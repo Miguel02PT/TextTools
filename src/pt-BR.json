@@ -789,6 +789,113 @@
     "description": "Guias práticos para contar, limpar e trabalhar com textos.",
     "intro": "Guias claros e práticos para ajudar você a contar, organizar e editar textos.",
     "posts": {
+      "fix-json-syntax-errors": {
+        "modified": "2026-11-25",
+        "image": "blog-images/pt-br/json-syntax-errors.svg",
+        "imageAlt": "Um objeto JSON inválido com uma vírgula final é corrigido e validado.",
+        "title": "Como corrigir erros comuns de sintaxe JSON | TextToools",
+        "description": "Corrija erros comuns de JSON, como vírgulas ausentes, aspas simples, vírgulas finais e escapes inválidos, com exemplos e um processo seguro de validação.",
+        "summary": "Use as mensagens do parser para localizar JSON malformado, corrigir a sintaxe e confirmar se o resultado atende ao que sua aplicação espera.",
+        "sections": [
+          {
+            "heading": "O que um erro de sintaxe JSON realmente significa",
+            "paragraphs": [
+              "Uma mensagem como “Token inesperado” significa que o parser não conseguiu interpretar o texto segundo a gramática JSON no ponto que estava lendo. Ela não informa automaticamente o que você pretendia escrever. JSON é um formato de dados rigoroso e independente de linguagem: facilidades do JavaScript, como comentários ou nomes de propriedades sem aspas, podem falhar mesmo parecendo familiares. O primeiro objetivo é tornar o texto JSON válido, não adivinhar o que a aplicação queria.",
+              "Comece pelo primeiro erro do parser. As mensagens seguintes podem ser consequência do mesmo caractere ausente. O texto exato do erro varia entre navegadores, bibliotecas e ferramentas de linha de comando. Algumas mostram linha e coluna; outras indicam uma posição ou um caractere inesperado. O local informado é onde o parser reconheceu o problema, talvez logo depois do caractere que realmente precisa ser corrigido.",
+              "Separe sintaxe de significado. Um documento pode ser interpretado como JSON e ainda ter campos, valores ou estrutura errados para uma API ou arquivo de configuração. Primeiro corrija a gramática; depois confira se o resultado válido atende ao esquema e aos requisitos do sistema que vai usá-lo."
+            ]
+          },
+          {
+            "heading": "Confira as vírgulas entre itens e depois do último item",
+            "paragraphs": [
+              "Objetos separam pares de propriedade e valor com vírgulas; arrays separam seus valores da mesma forma. Quando falta uma vírgula, o parser pode apontar para a propriedade ou o valor seguinte, embora a ausência esteja logo antes. Por exemplo, {\"nome\": \"Ada\" \"ativo\": true} precisa de uma vírgula depois da string. A forma correta é {\"nome\": \"Ada\", \"ativo\": true}.",
+              "Uma vírgula depois do último item é outro problema frequente. JavaScript e alguns formatos de configuração aceitam vírgulas finais, mas o JSON padrão não. O objeto {\"nome\": \"Ada\",} e o array [1, 2, 3,] não são JSON válido. Remova a vírgula final: use {\"nome\": \"Ada\"} ou [1, 2, 3].",
+              "Ao corrigir uma vírgula, confira o par correspondente de chaves ou colchetes em vez de apagar pontuação ao acaso. A vírgula fica entre dois itens, não antes de uma chave ou colchete de fechamento. Se houver dados aninhados, formate o texto com recuos para distinguir cada item e o contêiner ao qual pertence."
+            ]
+          },
+          {
+            "heading": "Use aspas duplas nos nomes das propriedades e nas strings",
+            "paragraphs": [
+              "Nomes de propriedades e valores de texto em JSON precisam de aspas duplas. O objeto no estilo JavaScript {'nome': 'Ada'} não é JSON, e {nome: \"Ada\"} também não. A forma válida é {\"nome\": \"Ada\"}. Essa diferença importa quando você copia um objeto do código-fonte: os formatos parecem semelhantes, mas seguem gramáticas diferentes.",
+              "Confira se cada aspa de abertura tem uma aspa de fechamento e se o nome da propriedade é seguido por dois-pontos. Uma aspa ausente pode fazer o parser apontar para uma letra bem mais adiante. Uma aspa extra pode transformar o que deveria ser um valor no começo de outra string.",
+              "Não substitua todos os apóstrofos do texto. Um apóstrofo dentro de uma string JSON delimitada por aspas duplas é válido, como em {\"nota\": \"rascunho de Ada\"}. A regra se refere às aspas que delimitam a string JSON. Preserve a mensagem e altere somente os delimitadores que deixam o documento inválido."
+            ]
+          },
+          {
+            "heading": "Combine chaves, colchetes e dois-pontos",
+            "paragraphs": [
+              "Um objeto começa com { e termina com }; um array começa com [ e termina com ]. Cada caractere de abertura precisa do fechamento correspondente. Se faltar um colchete perto do início, o parser pode reclamar no final do documento. A partir da posição indicada, procure para trás o objeto ou array que ficou aberto.",
+              "Objetos precisam de dois-pontos entre cada nome de propriedade e seu valor. Por exemplo, {\"status\" \"pronto\"} está sem os dois-pontos, enquanto {\"status\": \"pronto\"} é válido. Dois-pontos em um array ou vírgula no lugar de dois-pontos também pode gerar erros que parecem não ter relação com os dados próximos.",
+              "Em JSON aninhado, feche cada estrutura interna antes da externa. Em {\"itens\": [1, 2]}, o array é fechado antes do objeto. Se o documento for longo, revise um nível por vez: combine cada chave ou colchete de abertura com seu fechamento e confirme o separador entre cada chave e valor."
+            ]
+          },
+          {
+            "heading": "Escape aspas e barras invertidas dentro das strings",
+            "paragraphs": [
+              "Uma aspa dupla dentro de uma string JSON precisa ser escapada para que o parser não a confunda com o fim do texto. Na frase “Ela disse ‘olá’”, as aspas internas fazem parte do valor e precisam ser representadas com o escape correspondente. A barra invertida indica que aquela aspa pertence ao texto, em vez de encerrar a string.",
+              "Barras invertidas também introduzem sequências de escape JSON. Se o valor contiver um caminho do Windows, cada barra literal precisa ser escapada no texto JSON. Uma combinação não reconhecida, como uma barra seguida de uma letra inválida, causa erro. Entre os escapes comuns estão quebra de linha, tabulação e a própria barra invertida.",
+              "Uma quebra de linha real ou outro caractere de controle não pode aparecer diretamente dentro de uma string entre aspas. Se o texto veio de uma planilha, registro ou editor com várias linhas, confira se uma quebra não dividiu a string. Use o escape apropriado se a quebra fizer parte do valor; caso contrário, mantenha o texto em uma única linha."
+            ]
+          },
+          {
+            "heading": "Remova comentários e valores exclusivos do JavaScript",
+            "paragraphs": [
+              "O JSON padrão não aceita comentários. Linhas iniciadas por duas barras ou blocos delimitados como comentários podem funcionar em JavaScript ou em certos formatos de configuração, mas tornam o documento inválido como JSON. Se precisar de uma observação, inclua uma propriedade comum somente se a aplicação de destino permitir; caso contrário, mantenha a explicação fora dos dados.",
+              "JSON também tem um conjunto limitado de valores: objetos, arrays, strings, números, true, false e null. Valores como undefined, NaN, Infinity e funções pertencem ao JavaScript, não ao JSON. Use null apenas quando ele representar o dado pretendido; não substitua automaticamente um valor não aceito só para silenciar o parser.",
+              "Números também têm regras de sintaxe. JSON não permite sinal de mais no início nem zeros à esquerda, como em 007, e todo ponto decimal precisa ser seguido por dígitos. Escreva 7 ou 7.0, não 007 nem 7. Essas mudanças tornam o número válido, mas confirme com o sistema de destino se a representação escolhida é adequada."
+            ]
+          },
+          {
+            "heading": "Use a posição do erro como pista, não como diagnóstico completo",
+            "paragraphs": [
+              "Quando o parser informar linha, coluna ou posição, use esse dado para restringir a busca. Observe o caractere indicado e os poucos caracteres anteriores. Se a mensagem disser que esperava uma vírgula ou chave de fechamento, confira o valor anterior e o separador que deveria vir depois dele. O erro costuma aparecer no primeiro caractere que o parser não aceita, não no ponto onde a omissão começou.",
+              "JSON minificado em uma única linha é difícil de revisar. Formatar uma entrada válida acrescenta recuos e quebras de linha que facilitam a inspeção. Se o documento estiver inválido, corrija primeiro o problema apontado; um formatador não consegue deduzir com segurança quais dados estão faltando.",
+              "As mensagens dependem da implementação. Um navegador pode descrever o erro de forma diferente de uma biblioteca no servidor, e as posições podem ser contadas de outro jeito quando há caracteres Unicode. Use a mensagem para se orientar e confirme a sintaxe pelas regras do JSON, em vez de tratar uma frase específica como diagnóstico universal."
+            ]
+          },
+          {
+            "heading": "JSON válido não significa dados corretos para a aplicação",
+            "paragraphs": [
+              "Uma análise bem-sucedida prova apenas que o texto segue a sintaxe JSON. Ela não prova que um campo obrigatório existe, que um valor tem o tipo esperado ou que os dados atendem ao contrato de uma API. Por exemplo, {\"ativo\": \"true\"} é JSON válido, mas contém uma string em vez do valor booleano true. A aceitação depende do sistema.",
+              "Algumas aplicações também exigem um esquema: nomes de propriedades obrigatórios, valores permitidos e regras para objetos aninhados. Um validador JSON genérico não conhece esses requisitos, a menos que você forneça o esquema ou use a validação da própria aplicação. Depois de corrigir a sintaxe, teste os dados no sistema que vai consumi-los.",
+              "Nomes de propriedade duplicados são outro motivo para revisar uma saída válida. A especificação JSON recomenda que sejam únicos, mas programas podem tratar repetições de maneiras diferentes. Um parser pode aceitar um documento cujas chaves repetidas sejam ambíguas para uma pessoa ou inconsistentes entre sistemas. Mantenha cada chave única dentro do objeto."
+            ]
+          },
+          {
+            "heading": "Um processo seguro para corrigir um arquivo JSON",
+            "paragraphs": [
+              "Guarde uma cópia sem alterações antes de editar dados importantes. Depois, valide o original e anote o primeiro erro. Corrija um problema por vez — por exemplo, acrescente uma vírgula ou ajuste uma aspa — e valide novamente. Mudanças pequenas ajudam a identificar se a correção resolveu o problema ou introduziu outro.",
+              "Quando o texto puder ser interpretado, formate-o para revisar objetos aninhados, arrays e chaves repetidas. Compare o resultado formatado com a origem para garantir que nenhum valor foi removido ou alterado por acidente. A formatação deve mudar espaços fora das strings, não substituir a revisão dos dados.",
+              "Por fim, valide com o sistema de destino. Confira campos obrigatórios, tipos esperados e regras de esquema ou configuração. Se o arquivo contiver credenciais ou dados privados, use um fluxo local confiável e siga as regras da sua organização em vez de colá-lo em um serviço desconhecido.",
+              "O formatador e validador JSON do TextToools funciona no navegador. Use-o para localizar erros de sintaxe, escolher uma indentação legível ou minificar um documento válido quando realmente precisar de uma versão compacta. Ele verifica a sintaxe JSON, não as regras da sua API ou aplicação; por isso, a validação no destino continua sendo a etapa final."
+            ]
+          },
+          {
+            "heading": "Uma nota do fundador",
+            "paragraphs": [
+              "Percebi que, quando o JSON não pode ser interpretado, a solução mais rápida costuma ser olhar o primeiro erro e os caracteres logo antes dele. Criei o validador do TextToools para facilitar essa conferência; a revisão final dos dados e das regras específicas da aplicação continua com quem conhece o arquivo."
+            ]
+          },
+          {
+            "heading": "Sobre o autor",
+            "paragraphs": [
+              "Escrito pelo fundador do TextToools, uma coleção de ferramentas simples para trabalhar com texto diretamente no navegador."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "RFC 8259: formato de intercâmbio de dados JavaScript Object Notation (JSON)",
+            "publisher": "Internet Engineering Task Force",
+            "url": "https://www.rfc-editor.org/rfc/rfc8259.html"
+          },
+          {
+            "title": "SyntaxError: JSON.parse: bad parsing",
+            "publisher": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/JSON_bad_parse"
+          }
+        ]
+      },
       "instagram-caption-character-limit": {
         "modified": "2026-11-20",
         "image": "blog-images/pt-br/instagram-caption-character-limit.svg",

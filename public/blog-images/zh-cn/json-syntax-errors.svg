@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">如何修复常见的 JSON 语法错误</title>
+  <desc id="desc">一个带有多余逗号的无效 JSON 对象经过修正并验证。</desc>
+  <rect width="1200" height="630" rx="36" fill="#F4F1F8"/>
+  <circle cx="1070" cy="68" r="152" fill="#E8E1F1"/>
+  <circle cx="148" cy="610" r="138" fill="#EAE5F0"/>
+  <text x="80" y="78" fill="#69558E" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">TEXTTOOOLS  /  JSON 格式化工具</text>
+  <text x="80" y="154" fill="#172033" font-family="Arial, sans-serif" font-size="48" font-weight="700">修复常见 JSON 语法错误</text>
+  <rect x="80" y="190" width="500" height="226" rx="24" fill="#FFFFFF"/>
+  <rect x="620" y="190" width="500" height="226" rx="24" fill="#FFFFFF"/>
+  <text x="116" y="238" fill="#A44444" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">无效  /  末尾多余逗号</text>
+  <text x="116" y="300" fill="#172033" font-family="Consolas, monospace" font-size="23">{"name": "Ada",}</text>
+  <text x="116" y="354" fill="#647084" font-family="Arial, sans-serif" font-size="19">删除 } 前面的逗号</text>
+  <text x="656" y="238" fill="#408454" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">有效 JSON</text>
+  <text x="656" y="300" fill="#172033" font-family="Consolas, monospace" font-size="23">{"name": "Ada"}</text>
+  <text x="656" y="354" fill="#647084" font-family="Arial, sans-serif" font-size="19">然后检查数据内容</text>
+  <path d="M585 303h30m-12-12 12 12-12 12" stroke="#8068A8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="80" y="440" width="1040" height="112" rx="22" fill="#E8E1F1"/>
+  <text x="116" y="486" fill="#69558E" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">先检查语法  ·  再核对应用规则</text>
+  <text x="116" y="526" fill="#172033" font-family="Arial, sans-serif" font-size="25" font-weight="700">定位错误，验证结果。</text>
+</svg>

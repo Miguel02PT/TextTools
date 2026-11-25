@@ -614,6 +614,113 @@
     "description": "Guías prácticas sobre recuento de palabras y caracteres, limpieza de texto y escritura.",
     "intro": "Guías claras y prácticas para entender los recuentos, ordenar contenido y trabajar mejor con texto.",
     "posts": {
+      "fix-json-syntax-errors": {
+        "modified": "2026-11-25",
+        "image": "blog-images/es/json-syntax-errors.svg",
+        "imageAlt": "Un objeto JSON no válido con una coma final se corrige y se valida.",
+        "title": "Cómo corregir errores comunes de sintaxis JSON | TextToools",
+        "description": "Corrige errores JSON habituales, como comas ausentes, comillas simples, comas finales y caracteres de escape incorrectos, con ejemplos y un método seguro de validación.",
+        "summary": "Usa los mensajes del analizador para localizar JSON mal formado, corregir la sintaxis y comprobar que el resultado cumple lo que espera tu aplicación.",
+        "sections": [
+          {
+            "heading": "Qué significa realmente un error de sintaxis JSON",
+            "paragraphs": [
+              "Un mensaje como «Token inesperado» significa que el analizador no pudo interpretar el texto según la gramática JSON en el punto que estaba leyendo. No indica automáticamente qué querías escribir. JSON es un formato de datos estricto e independiente del lenguaje: algunas comodidades de JavaScript, como los comentarios o las propiedades sin comillas, no son válidas aunque resulten familiares. El primer objetivo es hacer que el texto sea JSON válido, no adivinar lo que necesita la aplicación.",
+              "Empieza por el primer error. Los mensajes posteriores pueden ser consecuencias del mismo carácter que falta. El texto exacto del error cambia entre navegadores, bibliotecas y herramientas de terminal. Algunas muestran línea y columna; otras indican una posición o un carácter inesperado. La ubicación señala dónde se detectó el problema, que puede estar justo después del carácter que en realidad debes corregir.",
+              "Separa la sintaxis del significado. Un documento puede analizarse como JSON y aun así tener campos, valores o una estructura incorrectos para una API o un archivo de configuración. Primero corrige la gramática; después comprueba que el resultado válido cumple el esquema y los requisitos del sistema que lo utilizará."
+            ]
+          },
+          {
+            "heading": "Revisa las comas entre elementos y después del último",
+            "paragraphs": [
+              "Los objetos separan pares de propiedad y valor con comas, y los arrays separan sus valores del mismo modo. Si olvidas una coma, el analizador puede señalar la propiedad o el valor siguiente, aunque la omisión esté justo antes. Por ejemplo, {\"nombre\": \"Ada\" \"activo\": true} necesita una coma después de la cadena. La forma correcta es {\"nombre\": \"Ada\", \"activo\": true}.",
+              "Una coma después del último elemento es otro error frecuente. JavaScript y algunos formatos de configuración admiten comas finales, pero JSON estándar no. El objeto {\"nombre\": \"Ada\",} y el array [1, 2, 3,] no son JSON válido. Elimina la coma final: escribe {\"nombre\": \"Ada\"} o [1, 2, 3].",
+              "Al corregir una coma, revisa el par de llaves o corchetes correspondiente en vez de borrar puntuación al azar. La coma va entre dos elementos, no antes de una llave o un corchete de cierre. Si hay datos anidados, aplica formato con sangría para distinguir cada elemento y el contenedor al que pertenece."
+            ]
+          },
+          {
+            "heading": "Usa comillas dobles en las propiedades y las cadenas",
+            "paragraphs": [
+              "Los nombres de propiedades y los valores de texto JSON deben ir entre comillas dobles. El objeto de estilo JavaScript {'nombre': 'Ada'} no es JSON, y {nombre: \"Ada\"} tampoco. La forma válida es {\"nombre\": \"Ada\"}. La diferencia importa al copiar un objeto desde código fuente: los formatos se parecen, pero tienen gramáticas distintas.",
+              "Comprueba que cada comilla de apertura tenga su pareja de cierre y que el nombre de la propiedad vaya seguido de dos puntos. Si falta una comilla, el analizador puede señalar una letra mucho más adelante. Una comilla extra puede convertir el texto que debía ser un valor en el comienzo de otra cadena.",
+              "No sustituyas todos los apóstrofos del texto. Un apóstrofo dentro de una cadena JSON delimitada por comillas dobles es válido, como en {\"nota\": \"borrador de Ada\"}. La regla se refiere a las comillas que delimitan la cadena JSON. Conserva el mensaje y cambia solo los delimitadores que hacen que el documento no sea válido."
+            ]
+          },
+          {
+            "heading": "Haz coincidir llaves, corchetes y dos puntos",
+            "paragraphs": [
+              "Un objeto empieza con { y termina con }; un array empieza con [ y termina con ]. Cada carácter de apertura necesita el cierre correspondiente. Si falta un corchete cerca del inicio, el analizador puede quejarse al llegar al final, así que desde la posición indicada busca hacia atrás el objeto o el array que quedó abierto.",
+              "Los objetos necesitan dos puntos entre cada nombre de propiedad y su valor. Por ejemplo, {\"estado\" \"listo\"} no tiene los dos puntos, mientras que {\"estado\": \"listo\"} sí es válido. Un dos puntos en un array, o una coma donde debería ir un dos puntos, también puede generar errores que parecen no guardar relación con los datos cercanos.",
+              "En el JSON anidado, cierra cada estructura interna antes que la externa. En {\"elementos\": [1, 2]}, el array se cierra antes que el objeto. Si el documento es largo, revisa un nivel a la vez: empareja cada llave o corchete de apertura y confirma que cada clave y su valor tengan el separador correcto."
+            ]
+          },
+          {
+            "heading": "Escapa las comillas y las barras invertidas dentro de las cadenas",
+            "paragraphs": [
+              "Una comilla doble dentro de una cadena JSON debe escaparse para que el analizador no la confunda con el final del texto. En la frase «Dijo “hola”», las comillas interiores forman parte del valor y deben representarse con el escape correspondiente. La barra invertida indica que esa comilla pertenece a la cadena, no que la cierra.",
+              "Las barras invertidas también introducen secuencias de escape JSON. Si el valor contiene una ruta de Windows, cada barra literal debe escaparse en el texto JSON. Una combinación no reconocida, como una barra seguida de una letra que no sea válida, produce un error. Entre los escapes habituales están el salto de línea, la tabulación y la barra invertida literal.",
+              "Un salto de línea real u otro carácter de control no puede aparecer directamente dentro de una cadena entre comillas. Si copiaste el texto desde una hoja de cálculo, un registro o un editor multilínea, comprueba si un salto de línea ha partido la cadena. Usa el escape adecuado si el salto debe formar parte del valor; de lo contrario, conserva el texto en una sola línea."
+            ]
+          },
+          {
+            "heading": "Quita los comentarios y los valores exclusivos de JavaScript",
+            "paragraphs": [
+              "JSON estándar no admite comentarios. Las líneas que empiezan con dos barras o los bloques delimitados como comentarios pueden funcionar en JavaScript o en algunos formatos de configuración, pero hacen que el documento no sea JSON válido. Si necesitas una nota, añade una propiedad normal solo cuando la aplicación de destino lo permita; de lo contrario, guarda la explicación fuera de los datos.",
+              "JSON también tiene un conjunto limitado de valores: objetos, arrays, cadenas, números, true, false y null. Valores como undefined, NaN, Infinity y las funciones pertenecen a JavaScript, no a JSON. Usa null solo si representa el dato que necesitas; no sustituyas automáticamente un valor no admitido con tal de silenciar el analizador.",
+              "Los números también tienen reglas de sintaxis. JSON no permite un signo más inicial ni ceros a la izquierda, como en 007, y todo punto decimal debe ir seguido de dígitos. Escribe 7 o 7.0, no 007 ni 7. Estos cambios hacen que el número sea válido, pero confirma con el sistema de destino que la representación elegida es adecuada."
+            ]
+          },
+          {
+            "heading": "Usa la posición del error como pista, no como diagnóstico completo",
+            "paragraphs": [
+              "Si el analizador indica una línea, columna o posición, úsala para acotar la búsqueda. Mira el carácter señalado y los pocos caracteres anteriores. Si esperaba una coma o una llave de cierre, revisa el valor anterior y el separador que debería ir después. El error suele aparecer en el primer carácter que el analizador no puede aceptar, no donde empezó la omisión.",
+              "El JSON minificado en una sola línea es difícil de revisar. Aplicar formato a una entrada válida añade saltos de línea y sangría para que resulte más fácil recorrer la estructura. Si el documento no es válido, corrige primero el problema de sintaxis indicado; un formateador no puede deducir de forma segura los datos que faltan.",
+              "Los mensajes dependen de la implementación. Un navegador puede describir el problema de forma distinta a una biblioteca del servidor, y las posiciones pueden contarse de manera diferente cuando hay caracteres Unicode. Usa el mensaje para orientarte y confirma la sintaxis con las reglas de JSON, en lugar de tratar una frase concreta como diagnóstico universal."
+            ]
+          },
+          {
+            "heading": "JSON válido no significa datos correctos para la aplicación",
+            "paragraphs": [
+              "Que el análisis termine correctamente solo demuestra que el texto cumple la sintaxis JSON. No demuestra que exista un campo obligatorio, que un valor tenga el tipo esperado o que se cumpla un contrato de API. Por ejemplo, {\"activo\": \"true\"} es JSON válido, pero contiene una cadena en vez del valor booleano true. Que eso sea aceptable depende del sistema.",
+              "Algunas aplicaciones también exigen un esquema: nombres de propiedades obligatorios, valores permitidos y reglas para los objetos anidados. Un validador JSON genérico no puede conocer esos requisitos a menos que le proporciones el esquema o uses la validación de la propia aplicación. Después de corregir la sintaxis, prueba los datos en el sistema que los consumirá.",
+              "Los nombres de propiedad duplicados son otro motivo para revisar el resultado válido. La especificación JSON recomienda que sean únicos, pero cada programa puede tratar las repeticiones de forma distinta. Un analizador podría aceptar un documento cuyos nombres repetidos resulten ambiguos para una persona o inconsistentes entre sistemas. Mantén única cada clave dentro de su objeto."
+            ]
+          },
+          {
+            "heading": "Un método seguro para reparar un archivo JSON",
+            "paragraphs": [
+              "Guarda una copia sin cambios antes de editar datos importantes. Después, valida el original y apunta el primer error. Corrige un problema cada vez —por ejemplo, añade una coma o cambia una comilla— y vuelve a validar. Los cambios pequeños ayudan a comprobar si la reparación funcionó o si introdujo otro problema.",
+              "Cuando el texto se pueda analizar, aplícale formato para revisar los objetos anidados, los arrays y las claves repetidas. Compara el resultado con el original para asegurarte de que no se hayan eliminado o cambiado valores por accidente. El formato debería cambiar los espacios fuera de las cadenas, no sustituir la revisión de los datos.",
+              "Por último, valida el documento con el sistema de destino. Comprueba los campos obligatorios, los tipos esperados y las reglas del esquema o de configuración. Si el archivo contiene credenciales o información privada, utiliza un flujo de trabajo local de confianza y respeta las normas de tu organización en vez de pegarlo en un servicio desconocido.",
+              "El formateador y validador JSON de TextToools funciona en tu navegador. Puedes usarlo para localizar errores de sintaxis, elegir una sangría legible o minificar un documento válido cuando realmente necesites una versión compacta. Comprueba también el sistema de destino: la herramienta valida la sintaxis JSON, no las reglas de tu API o aplicación."
+            ]
+          },
+          {
+            "heading": "Una nota del fundador",
+            "paragraphs": [
+              "Cuando JSON no se puede analizar, lo más rápido suele ser mirar el primer error y los caracteres que lo preceden. Creé el validador de TextToools para facilitar esa comprobación; la revisión final de los datos y de los requisitos de cada aplicación sigue correspondiendo a quien conoce el archivo."
+            ]
+          },
+          {
+            "heading": "Sobre el autor",
+            "paragraphs": [
+              "Escrito por el fundador de TextToools, una colección de herramientas sencillas para trabajar con texto directamente en el navegador."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "RFC 8259: formato de intercambio de datos JavaScript Object Notation (JSON)",
+            "publisher": "Internet Engineering Task Force",
+            "url": "https://www.rfc-editor.org/rfc/rfc8259.html"
+          },
+          {
+            "title": "SyntaxError: JSON.parse: bad parsing",
+            "publisher": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/JSON_bad_parse"
+          }
+        ]
+      },
       "instagram-caption-character-limit": {
         "modified": "2026-11-20",
         "image": "blog-images/es/instagram-caption-character-limit.svg",

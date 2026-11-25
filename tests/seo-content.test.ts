@@ -657,6 +657,54 @@ test('Instagram caption guide has distinct intent, sourced limits, and complete 
   }
 })
 
+test('JSON syntax-error guide targets troubleshooting intent and includes complete translations', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (article: { slug: string }) => article.slug === 'fix-json-syntax-errors',
+  )
+  const localizedPosts = [
+    post,
+    parsedSpanishContent.blog.posts['fix-json-syntax-errors'],
+    parsedPortugueseContent.blog.posts['fix-json-syntax-errors'],
+    parsedFrenchContent.blog.posts['fix-json-syntax-errors'],
+    parsedChineseContent.blog.posts['fix-json-syntax-errors'],
+  ]
+  const sourceUrls = [
+    'https://www.rfc-editor.org/rfc/rfc8259.html',
+    'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/JSON_bad_parse',
+  ].sort()
+
+  assert.ok(post)
+  assert.equal(post.published, '2026-11-25')
+  assert.match(post.title, /common JSON syntax errors/i)
+  assert.doesNotMatch(post.title, /free JSON formatter|online JSON validator/i)
+  assert.match(post.sections[1].paragraphs.join(' '), /trailing comma/i)
+  assert.match(post.sections[7].paragraphs.join(' '), /schema|API/i)
+  const articleText = [
+    post.title,
+    post.description,
+    post.summary,
+    ...post.sections.flatMap((section: { heading: string; paragraphs: string[] }) => [
+      section.heading,
+      ...section.paragraphs,
+    ]),
+  ].join(' ')
+  assert.ok((articleText.match(/\S+/gu) ?? []).length >= 1200)
+
+  for (const localizedPost of localizedPosts) {
+    assert.ok(localizedPost)
+    assert.equal(localizedPost.sections.length, post.sections.length)
+    assert.ok(localizedPost.sections.every(
+      (section: { heading: string; paragraphs: string[] }) =>
+        section.heading && section.paragraphs.length > 0 && section.paragraphs.every(Boolean),
+    ))
+    assert.match(localizedPost.sections.at(-1).paragraphs.join(' '), /TextToools/)
+    assert.deepEqual(
+      localizedPost.sources.map(({ url }: { url: string }) => url).sort(),
+      sourceUrls,
+    )
+  }
+})
+
 test('daily task list download filename prefix is localized in every supported language', () => {
   const prefixes = [
     dailyTodoListGuide.filenamePrefix,

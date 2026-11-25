@@ -2974,6 +2974,8 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                             ? toolList.filter((tool) => tool.id === 'daily-todo-list')
                             : activeBlogPost.slug === 'find-replace-text-safely'
                             ? toolList.filter((tool) => tool.id === 'find-replace')
+                            : activeBlogPost.slug === 'fix-json-syntax-errors'
+                              ? toolList.filter((tool) => tool.id === 'json-formatter')
                                 : activeBlogPost.slug === 'sort-list-alphabetically'
                                   ? toolList.filter((tool) => tool.id === 'text-sorter')
                               : toolList.filter((tool) => tool.id === 'word-counter')

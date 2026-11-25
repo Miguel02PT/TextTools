@@ -877,6 +877,113 @@
     "description": "Guides pratiques sur le comptage de mots et de caractères, le nettoyage de texte et l'écriture.",
     "intro": "Des guides clairs et pratiques pour comprendre les décomptes, organiser le contenu et mieux travailler avec le texte.",
     "posts": {
+      "fix-json-syntax-errors": {
+        "modified": "2026-11-25",
+        "image": "blog-images/json-syntax-errors.svg",
+        "imageAlt": "Un objet JSON invalide avec une virgule finale est corrigé puis validé.",
+        "title": "Comment corriger les erreurs de syntaxe JSON courantes | TextToools",
+        "description": "Corrigez les erreurs JSON courantes : virgules manquantes, apostrophes, virgules finales ou échappements invalides, avec des exemples et une méthode de validation sûre.",
+        "summary": "Utilisez les messages du parseur pour localiser un JSON mal formé, corriger la syntaxe et vérifier que le résultat répond aux attentes de votre application.",
+        "sections": [
+          {
+            "heading": "Ce que signifie réellement une erreur de syntaxe JSON",
+            "paragraphs": [
+              "Un message comme « jeton inattendu » signifie que le parseur n’a pas pu interpréter le texte selon la grammaire JSON à l’endroit où il se trouvait. Il ne révèle pas automatiquement ce que vous vouliez écrire. JSON est un format de données strict et indépendant du langage : des commodités JavaScript, comme les commentaires ou les noms de propriétés sans guillemets, peuvent échouer même si elles semblent familières. Le premier objectif est de rendre le texte conforme à JSON, pas de deviner ce que l’application attend.",
+              "Commencez par la première erreur. Les messages suivants peuvent être les conséquences du même caractère manquant. Leur formulation varie selon les navigateurs, les bibliothèques et les outils en ligne de commande. Certains indiquent une ligne et une colonne ; d’autres, une position ou un caractère inattendu. L’emplacement correspond au moment où le parseur a détecté le problème, parfois juste après le caractère à corriger.",
+              "Distinguez la syntaxe du sens. Un document peut être analysé comme JSON tout en contenant des champs, des valeurs ou une structure incorrects pour une API ou un fichier de configuration. Corrigez d’abord la grammaire, puis vérifiez que le résultat respecte le schéma et les exigences du système qui l’utilisera."
+            ]
+          },
+          {
+            "heading": "Vérifiez les virgules entre les éléments et après le dernier",
+            "paragraphs": [
+              "Les objets séparent les paires propriété-valeur par des virgules ; les tableaux séparent leurs valeurs de la même façon. Lorsqu’une virgule manque, le parseur peut signaler la propriété ou la valeur suivante, alors que l’oubli se trouve juste avant. Par exemple, {\"nom\": \"Ada\" \"actif\": true} a besoin d’une virgule après la chaîne. Écrivez plutôt {\"nom\": \"Ada\", \"actif\": true}.",
+              "Une virgule après le dernier élément est un autre problème fréquent. JavaScript et certains formats de configuration autorisent les virgules finales, mais pas JSON standard. L’objet {\"nom\": \"Ada\",} et le tableau [1, 2, 3,] ne sont pas du JSON valide. Supprimez la dernière virgule : utilisez {\"nom\": \"Ada\"} ou [1, 2, 3].",
+              "Pour corriger une virgule, vérifiez la paire d’accolades ou de crochets concernée au lieu de supprimer la ponctuation au hasard. La virgule se place entre deux éléments, jamais avant une accolade ou un crochet fermant. Si les données sont imbriquées, ajoutez une indentation afin de mieux distinguer chaque élément et son conteneur."
+            ]
+          },
+          {
+            "heading": "Utilisez des guillemets doubles pour les propriétés et les chaînes",
+            "paragraphs": [
+              "Les noms de propriétés et les valeurs textuelles JSON doivent être entourés de guillemets doubles. L’objet de style JavaScript {'nom': 'Ada'} n’est pas du JSON, pas plus que {nom: \"Ada\"}. La forme valide est {\"nom\": \"Ada\"}. Cette différence est importante lorsque vous copiez un objet depuis du code : les formats se ressemblent, mais leur grammaire diffère.",
+              "Vérifiez que chaque guillemet ouvrant a un guillemet fermant et que le nom de propriété est suivi de deux-points. Un guillemet manquant peut faire signaler une lettre beaucoup plus loin. Un guillemet supplémentaire peut transformer ce qui devait être une valeur en début d’une nouvelle chaîne.",
+              "Ne remplacez pas toutes les apostrophes dans le texte. Une apostrophe à l’intérieur d’une chaîne JSON délimitée par des guillemets doubles est autorisée, comme dans {\"note\": \"brouillon d’Ada\"}. La règle concerne les guillemets qui délimitent la chaîne JSON. Gardez le sens du message et ne changez que les délimiteurs qui rendent le document invalide."
+            ]
+          },
+          {
+            "heading": "Faites correspondre accolades, crochets et deux-points",
+            "paragraphs": [
+              "Un objet commence par { et se termine par } ; un tableau commence par [ et se termine par ]. Chaque caractère ouvrant doit avoir le caractère fermant correspondant. Si un crochet manque près du début, le parseur peut ne signaler le problème qu’à la fin du document. Depuis la position indiquée, cherchez en arrière l’objet ou le tableau resté ouvert.",
+              "Les objets ont besoin de deux-points entre chaque nom de propriété et sa valeur. Par exemple, {\"état\" \"prêt\"} n’a pas de deux-points, tandis que {\"état\": \"prêt\"} est valide. Un deux-points dans un tableau, ou une virgule à la place du deux-points, peut aussi produire une erreur qui semble sans rapport avec les données voisines.",
+              "Dans un JSON imbriqué, fermez chaque structure interne avant son parent. Dans {\"éléments\": [1, 2]}, le tableau se ferme avant l’objet. Pour un long document, vérifiez un niveau à la fois : faites correspondre chaque accolade ou crochet ouvrant à sa fermeture et confirmez le séparateur entre chaque clé et sa valeur."
+            ]
+          },
+          {
+            "heading": "Échappez les guillemets et les barres obliques inverses dans les chaînes",
+            "paragraphs": [
+              "Un guillemet double à l’intérieur d’une chaîne JSON doit être échappé pour que le parseur ne le confonde pas avec la fin du texte. Dans la phrase « Elle a dit “bonjour” », les guillemets intérieurs font partie de la valeur et doivent être représentés avec l’échappement approprié. La barre oblique inverse indique que le guillemet appartient à la chaîne au lieu de la fermer.",
+              "Les barres obliques inverses introduisent également des séquences d’échappement JSON. Si une valeur contient un chemin Windows, chaque barre oblique inverse littérale doit être échappée dans le texte JSON. Une combinaison non reconnue, comme une barre suivie d’une lettre invalide, provoque une erreur. Les séquences courantes représentent notamment un retour à la ligne, une tabulation et une barre oblique inverse littérale.",
+              "Un retour à la ligne réel ou un autre caractère de contrôle ne peut pas apparaître directement dans une chaîne entre guillemets. Si le texte vient d’un tableur, d’un journal ou d’un éditeur multiligne, vérifiez qu’un retour à la ligne n’a pas coupé la chaîne. Utilisez l’échappement adapté si ce retour fait partie de la valeur ; sinon, gardez le texte sur une seule ligne."
+            ]
+          },
+          {
+            "heading": "Supprimez les commentaires et les valeurs propres à JavaScript",
+            "paragraphs": [
+              "JSON standard n’accepte pas les commentaires. Les lignes commençant par deux barres obliques ou les blocs délimités comme des commentaires peuvent fonctionner en JavaScript ou dans certains formats de configuration, mais rendent le document invalide en JSON. Pour ajouter une note, utilisez une propriété ordinaire uniquement si l’application de destination l’autorise ; sinon, conservez l’explication en dehors des données.",
+              "JSON possède aussi un ensemble limité de valeurs : objets, tableaux, chaînes, nombres, true, false et null. Des valeurs comme undefined, NaN, Infinity et les fonctions appartiennent à JavaScript, pas à JSON. N’utilisez null que s’il représente réellement la donnée voulue ; ne remplacez pas automatiquement une valeur non prise en charge uniquement pour faire disparaître l’erreur.",
+              "Les nombres ont eux aussi des règles de syntaxe. JSON n’autorise ni signe plus initial ni zéro superflu au début, comme dans 007, et un point décimal doit être suivi de chiffres. Écrivez 7 ou 7.0 plutôt que 007 ou 7. Ces modifications rendent le nombre valide, mais vérifiez auprès du système destinataire que cette représentation est appropriée."
+            ]
+          },
+          {
+            "heading": "Utilisez la position de l’erreur comme indice, pas comme diagnostic complet",
+            "paragraphs": [
+              "Si le parseur indique une ligne, une colonne ou une position, utilisez-la pour réduire la zone à vérifier. Regardez le caractère signalé et les quelques caractères qui le précèdent. S’il attendait une virgule ou une accolade fermante, examinez la valeur précédente et le séparateur attendu. L’erreur apparaît souvent au premier caractère que le parseur ne peut pas accepter, et non à l’endroit où l’omission a commencé.",
+              "Un JSON minifié sur une seule ligne est difficile à examiner. La mise en forme d’une entrée valide ajoute des retours à la ligne et de l’indentation pour mieux parcourir sa structure. Si le document est invalide, corrigez d’abord le problème signalé : un formateur ne peut pas deviner sans risque les données manquantes.",
+              "Les messages dépendent de l’implémentation. Un navigateur peut formuler l’erreur autrement qu’une bibliothèque côté serveur, et les positions peuvent être comptées différemment en présence de caractères Unicode. Servez-vous du message pour vous orienter, puis confirmez la syntaxe avec les règles JSON plutôt que de considérer une formulation particulière comme un diagnostic universel."
+            ]
+          },
+          {
+            "heading": "Un JSON valide ne garantit pas des données correctes pour l’application",
+            "paragraphs": [
+              "Une analyse réussie prouve seulement que le texte respecte la syntaxe JSON. Elle ne prouve pas qu’un champ obligatoire existe, qu’une valeur a le type attendu ou que les données respectent le contrat d’une API. Par exemple, {\"activé\": \"true\"} est du JSON valide, mais contient une chaîne au lieu de la valeur booléenne true. Son acceptabilité dépend du système.",
+              "Certaines applications imposent aussi un schéma : noms de propriétés obligatoires, valeurs autorisées et règles pour les objets imbriqués. Un validateur JSON générique ne connaît pas ces exigences, sauf si vous lui fournissez le schéma ou utilisez la validation de l’application. Après la correction de la syntaxe, testez les données avec le système qui les consommera.",
+              "Les noms de propriétés en double sont une autre raison d’examiner un résultat valide. La spécification JSON recommande des noms uniques, mais les logiciels peuvent traiter les doublons différemment. Un parseur peut accepter un document dont les clés répétées sont ambiguës pour une personne ou incohérentes d’un système à l’autre. Gardez chaque clé unique dans son objet."
+            ]
+          },
+          {
+            "heading": "Une méthode sûre pour réparer un fichier JSON",
+            "paragraphs": [
+              "Conservez une copie intacte avant de modifier des données importantes. Validez ensuite l’original et notez la première erreur. Corrigez un problème à la fois — par exemple en ajoutant une virgule manquante ou en rectifiant un guillemet — puis validez à nouveau. De petites modifications permettent de savoir si la correction a fonctionné ou créé un autre problème.",
+              "Une fois le texte analysable, mettez-le en forme afin d’examiner les objets imbriqués, les tableaux et les clés répétées. Comparez le résultat à la source pour vérifier qu’aucune valeur n’a été supprimée ou modifiée par accident. La mise en forme doit changer les espaces hors des chaînes, pas remplacer l’examen des données.",
+              "Enfin, validez le document avec le système destinataire. Vérifiez les champs obligatoires, les types attendus ainsi que les règles de schéma ou de configuration. Si le fichier contient des identifiants ou des données privées, utilisez un processus local de confiance et respectez les règles de votre organisation au lieu de le coller dans un service inconnu.",
+              "Le formateur et validateur JSON de TextToools fonctionne dans votre navigateur. Utilisez-le pour repérer les erreurs de syntaxe, choisir une indentation lisible ou minifier un document valide lorsqu’un format compact est réellement nécessaire. Il vérifie la syntaxe JSON, pas les règles de votre API ou application : la vérification auprès du système destinataire reste donc indispensable."
+            ]
+          },
+          {
+            "heading": "Un mot du fondateur",
+            "paragraphs": [
+              "Quand un JSON ne peut pas être analysé, le plus rapide consiste souvent à examiner la première erreur et les caractères qui la précèdent. J’ai créé le validateur TextToools pour simplifier cette vérification ; la revue finale des données et des règles propres à chaque application revient toujours à la personne qui connaît le fichier."
+            ]
+          },
+          {
+            "heading": "À propos de l’auteur",
+            "paragraphs": [
+              "Écrit par le fondateur de TextToools, une collection d’outils simples pour travailler avec du texte directement dans le navigateur."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "RFC 8259 : format d’échange de données JavaScript Object Notation (JSON)",
+            "publisher": "Internet Engineering Task Force",
+            "url": "https://www.rfc-editor.org/rfc/rfc8259.html"
+          },
+          {
+            "title": "SyntaxError: JSON.parse: bad parsing",
+            "publisher": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/JSON_bad_parse"
+          }
+        ]
+      },
       "instagram-caption-character-limit": {
         "modified": "2026-11-20",
         "image": "blog-images/instagram-caption-character-limit.svg",
