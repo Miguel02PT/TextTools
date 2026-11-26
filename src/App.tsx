@@ -60,6 +60,7 @@ import {
   formatSelectedLinesAsList,
   replaceMatches,
   resolveRouteKind,
+  getBrowserNoteDownloadFilename,
   sortLines,
   type BrowserNote,
   type CaseFormat,
@@ -186,6 +187,7 @@ const GOOGLE_ANALYTICS_SCRIPT_ID = 'google-analytics-script'
 const ANALYTICS_CONSENT_CHANGE_EVENT = 'texttools-analytics-consent-change'
 const BROWSER_NOTEPAD_STORAGE_KEY = 'texttools-browser-notepad'
 const DAILY_TODO_LIST_STORAGE_KEY = 'texttools-daily-todo-lists'
+const TOOL_MENU_CLOSE_DISTANCE = 64
 
 type AnalyticsConsent = 'accepted' | 'rejected' | null
 let analyticsConsentMemoryFallback: AnalyticsConsent = null
@@ -821,6 +823,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
   const [themeStorageError, setThemeStorageError] = useState(false)
   const [isLanguageSuggestionDismissed, setIsLanguageSuggestionDismissed] = useState(false)
   const toolMenuRef = useRef<HTMLElement>(null)
+  const toolMenuPanelRef = useRef<HTMLDivElement>(null)
   const allToolsButtonRef = useRef<HTMLButtonElement>(null)
   const gridToolsButtonRef = useRef<HTMLButtonElement>(null)
   const [selectedCategory, setSelectedCategory] = useState<(typeof categories)[number]>('All')
@@ -1025,14 +1028,28 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
       }
     }
 
+    function handlePointerMove(event: PointerEvent) {
+      const panel = toolMenuPanelRef.current
+      if (!panel) return
+
+      const rect = panel.getBoundingClientRect()
+      const distanceX = Math.max(rect.left - event.clientX, 0, event.clientX - rect.right)
+      const distanceY = Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom)
+      if (Math.hypot(distanceX, distanceY) > TOOL_MENU_CLOSE_DISTANCE) {
+        setIsToolMenuOpen(false)
+      }
+    }
+
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') setIsToolMenuOpen(false)
     }
 
     document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('pointermove', handlePointerMove)
     document.addEventListener('keydown', handleKeyDown)
     return () => {
       document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('pointermove', handlePointerMove)
       document.removeEventListener('keydown', handleKeyDown)
     }
   }, [isToolMenuOpen])
@@ -1246,7 +1263,13 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                 todoSelectedDate,
                 localeText?.filenamePrefix ?? 'daily task list',
               )
-            : `${activeToolInfo.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.txt`
+            : activeTool === 'browser-notepad'
+              ? getBrowserNoteDownloadFilename(
+                  activeNotepadNote?.title ?? notepadDraftTitle,
+                  activeNotepadNote?.updatedAt ?? getCurrentIsoTimestamp(),
+                  localeText?.notepadUntitled ?? 'Untitled note',
+                )
+              : `${activeToolInfo.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.txt`
       document.body.appendChild(anchor)
       anchor.click()
       anchor.remove()
@@ -1718,6 +1741,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
 
           {isToolMenuOpen ? (
             <div
+              ref={toolMenuPanelRef}
               id="all-tools-menu"
               style={{ left: `${toolMenuLeft}px` }}
               className="absolute left-2 top-full z-30 mt-2 max-h-[calc(100dvh-5rem)] w-[min(92vw,48rem)] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-4 shadow-xl sm:p-5"

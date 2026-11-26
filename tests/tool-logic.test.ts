@@ -17,6 +17,7 @@ import {
   formatSelectedLinesAsList,
   formatTodoList,
   getLocalDateInputValue,
+  getBrowserNoteDownloadFilename,
   getTodoDownloadFilename,
   generateLoremText,
   getKeywordData,
@@ -333,6 +334,22 @@ test('copy/download source preserves an intentionally empty transformed result',
   assert.equal(getToolOutputContent('text-cleaner', '', metrics, 200, 'en'), '')
   assert.equal(getToolOutputContent('text-sorter', '', metrics, 200, 'en'), '')
   assert.equal(getToolOutputContent('find-replace', '', metrics, 200, 'en'), '')
+})
+
+test('browser note download filenames include a safe title and last-modified date', () => {
+  const updatedAt = '2026-11-05T23:30:00.000Z'
+  assert.equal(
+    getBrowserNoteDownloadFilename('Meeting: /Agenda?', updatedAt),
+    'Meeting Agenda - 2026-11-05.txt',
+  )
+  assert.equal(
+    getBrowserNoteDownloadFilename('', updatedAt, 'Nota sem título'),
+    'Nota sem título - 2026-11-05.txt',
+  )
+  assert.throws(
+    () => getBrowserNoteDownloadFilename('Meeting', 'not-a-date'),
+    /invalid last-modified date/i,
+  )
 })
 
 test('route resolver distinguishes valid routes from unknown paths', () => {

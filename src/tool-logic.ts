@@ -310,6 +310,35 @@ export function getTodoDownloadFilename(date: string, prefix: string) {
   return `${prefix} ${date}.txt`
 }
 
+export function getBrowserNoteDownloadFilename(
+  title: string,
+  updatedAt: string,
+  fallbackTitle = 'Untitled note',
+) {
+  const updatedDate = new Date(updatedAt)
+  if (!Number.isFinite(updatedDate.getTime())) {
+    throw new TypeError('Browser note has an invalid last-modified date.')
+  }
+
+  const safeTitle = (value: string) =>
+    value
+      .replace(/[<>:"/\\|?*]/g, ' ')
+      .split('')
+      .map((character) => (character.charCodeAt(0) < 32 ? ' ' : character))
+      .join('')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/[. ]+$/g, '')
+  const filenameTitle = safeTitle(title) || safeTitle(fallbackTitle)
+  const date = [
+    updatedDate.getUTCFullYear(),
+    String(updatedDate.getUTCMonth() + 1).padStart(2, '0'),
+    String(updatedDate.getUTCDate()).padStart(2, '0'),
+  ].join('-')
+
+  return `${filenameTitle} - ${date}.txt`
+}
+
 export function formatSelectedLinesAsList(
   text: string,
   selectionStart: number,

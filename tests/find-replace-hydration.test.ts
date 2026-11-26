@@ -86,7 +86,29 @@ async function assertPreRenderedRouteHydrates(
           }),
         )
       })
+      const menu = dom.window.document.querySelector<HTMLDivElement>('#all-tools-menu')
+      assert.ok(menu)
+      menu.getBoundingClientRect = () => new dom!.window.DOMRect(100, 100, 400, 300)
+      await act(async () => {
+        dom!.window.document.dispatchEvent(
+          new dom!.window.MouseEvent('pointermove', {
+            bubbles: true,
+            clientX: 40,
+            clientY: 200,
+          }),
+        )
+      })
       assert.ok(dom.window.document.querySelector('#all-tools-menu'))
+      await act(async () => {
+        dom!.window.document.dispatchEvent(
+          new dom!.window.MouseEvent('pointermove', {
+            bubbles: true,
+            clientX: 29,
+            clientY: 200,
+          }),
+        )
+      })
+      assert.equal(dom.window.document.querySelector('#all-tools-menu'), null)
     }
     if (verifyEmptyNotepad) {
       await act(async () => {
