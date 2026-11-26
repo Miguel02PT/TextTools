@@ -154,9 +154,15 @@ async function assertPreRenderedRouteHydrates(
       })
       const titleInput = dom.window.document.querySelector<HTMLInputElement>('#notepad-title')
       const noteInput = dom.window.document.querySelector<HTMLTextAreaElement>('#tool-input')
+      const activeNoteCard = dom.window.document.querySelector<HTMLButtonElement>(
+        'button[aria-label="Open note: Untitled note"]',
+      )
       assert.ok(titleInput)
       assert.ok(noteInput)
+      assert.ok(activeNoteCard)
       assert.equal(dom.window.document.activeElement, noteInput)
+      assert.equal(activeNoteCard.getAttribute('aria-pressed'), 'true')
+      assert.ok(activeNoteCard.classList.contains('notepad-note-selected'))
       await act(async () => {
         changeValue(titleInput, 'Meeting')
         changeValue(noteInput, 'Agenda\nActions')

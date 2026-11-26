@@ -266,3 +266,15 @@ html.dark [class~='disabled:text-slate-400']:disabled {
 html.dark [class~='accent-slate-900'] {
   accent-color: #cbd5e1;
 }
+
+button.notepad-note-selected {
+  border-color: #2563eb;
+  background-color: #eff6ff;
+  box-shadow: 0 0 0 2px #3b82f6;
+}
+
+html.dark button.notepad-note-selected {
+  border-color: #60a5fa;
+  background-color: #172554;
+  box-shadow: 0 0 0 2px #60a5fa;
+}

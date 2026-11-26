@@ -816,10 +816,13 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
     .replace('{total}', String(blogPosts.length))
   const [activeTool] = useState<ToolId>(routeTool?.id ?? 'word-counter')
   const [isToolMenuOpen, setIsToolMenuOpen] = useState(false)
+  const [toolMenuLeft, setToolMenuLeft] = useState(8)
   const [isDarkMode, setIsDarkMode] = useState(false)
   const [themeStorageError, setThemeStorageError] = useState(false)
   const [isLanguageSuggestionDismissed, setIsLanguageSuggestionDismissed] = useState(false)
-  const toolMenuRef = useRef<HTMLDivElement>(null)
+  const toolMenuRef = useRef<HTMLElement>(null)
+  const allToolsButtonRef = useRef<HTMLButtonElement>(null)
+  const gridToolsButtonRef = useRef<HTMLButtonElement>(null)
   const [selectedCategory, setSelectedCategory] = useState<(typeof categories)[number]>('All')
   const [search, setSearch] = useState('')
   const [text, setText] = useState('')
@@ -856,6 +859,21 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
   const [removeExtraBlankLines, setRemoveExtraBlankLines] = useState(true)
   const notepadRef = useRef<HTMLTextAreaElement>(null)
   const activeNotepadNote = notepadNotes.find((note) => note.id === activeNotepadNoteId)
+
+  const openToolMenu = (anchor: HTMLButtonElement | null, alignRight = false) => {
+    const nav = toolMenuRef.current
+    if (anchor && nav) {
+      const navRect = nav.getBoundingClientRect()
+      const anchorRect = anchor.getBoundingClientRect()
+      const menuWidth = Math.min(window.innerWidth * 0.92, 768)
+      const desiredLeft = alignRight
+        ? anchorRect.right - navRect.left - menuWidth
+        : anchorRect.left - navRect.left
+      const maxLeft = Math.max(8, nav.clientWidth - menuWidth - 8)
+      setToolMenuLeft(Math.max(8, Math.min(desiredLeft, maxLeft)))
+    }
+    setIsToolMenuOpen(true)
+  }
 
   useEffect(() => {
     const syncTheme = () => {
@@ -1609,9 +1627,10 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
     <div className="min-h-screen bg-[#f7f6fa] text-slate-900">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
         <nav
+          ref={toolMenuRef}
           aria-label={copy('Main navigation', '主导航')}
           onMouseLeave={() => setIsToolMenuOpen(false)}
-          className="flex w-full items-center gap-4 px-4 py-3 sm:px-6 lg:px-8"
+          className="relative flex w-full items-center gap-4 px-4 py-3 sm:px-6 lg:px-8"
         >
           <a
             href={localizedHref()}
@@ -1640,11 +1659,12 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
               </a>
             ))}
             <button
+              ref={allToolsButtonRef}
               type="button"
               aria-expanded={isToolMenuOpen}
               aria-controls="all-tools-menu"
-              onMouseEnter={() => setIsToolMenuOpen(true)}
-              onClick={() => setIsToolMenuOpen(true)}
+              onMouseEnter={() => openToolMenu(allToolsButtonRef.current)}
+              onClick={() => openToolMenu(allToolsButtonRef.current)}
               className="inline-flex shrink-0 items-center gap-1 transition hover:text-slate-950"
             >
               {localeText?.allTools ?? 'All tools'}
@@ -1677,27 +1697,32 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
               ? (localeText?.themeSaveError ?? 'Your browser could not save this theme preference.')
               : ''}
           </span>
-          <div ref={toolMenuRef} className="relative shrink-0">
+          <div className="relative shrink-0">
             <button
+              ref={gridToolsButtonRef}
               type="button"
               aria-label={isToolMenuOpen
                 ? (localeText?.closeToolsMenu ?? 'Close all tools menu')
                 : (localeText?.openToolsMenu ?? 'Open all tools menu')}
               aria-expanded={isToolMenuOpen}
               aria-controls="all-tools-menu"
-              onMouseEnter={() => setIsToolMenuOpen(true)}
-              onClick={() => setIsToolMenuOpen(true)}
+              onMouseEnter={() => openToolMenu(gridToolsButtonRef.current, true)}
+              onClick={() => openToolMenu(gridToolsButtonRef.current, true)}
               className="flex h-10 w-10 items-center justify-center gap-0 rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
             >
               <Grid2X2 className="h-5 w-5" aria-hidden="true" />
               <ChevronDown className={`h-3 w-3 transition-transform ${isToolMenuOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
 
-            {isToolMenuOpen ? (
-              <div
-                id="all-tools-menu"
-                className="absolute right-0 top-12 z-30 max-h-[calc(100dvh-5rem)] w-[min(92vw,48rem)] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-4 shadow-xl sm:p-5"
-              >
+          </div>
+          </div>
+
+          {isToolMenuOpen ? (
+            <div
+              id="all-tools-menu"
+              style={{ left: `${toolMenuLeft}px` }}
+              className="absolute left-2 top-full z-30 mt-2 max-h-[calc(100dvh-5rem)] w-[min(92vw,48rem)] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-4 shadow-xl sm:p-5"
+            >
                 <div className="mb-4 flex items-start justify-between gap-4">
                   <div>
                     <h2 className="font-semibold text-slate-900">{localeText?.allTextTools ?? 'All text tools'}</h2>
@@ -1781,10 +1806,8 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                   {localeText?.blog ?? 'Blog'}
                   </a>
                 </div>
-              </div>
-            ) : null}
-          </div>
-          </div>
+            </div>
+          ) : null}
         </nav>
       </header>
 
@@ -2137,7 +2160,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                                       aria-pressed={note.id === activeNotepadNoteId}
                                       className={`min-h-36 rounded-xl border bg-white p-4 text-left transition hover:border-slate-400 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 ${
                                         note.id === activeNotepadNoteId
-                                          ? 'border-slate-900'
+                                          ? 'notepad-note-selected'
                                           : 'border-slate-200'
                                       }`}
                                     >
