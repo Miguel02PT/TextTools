@@ -20,7 +20,9 @@ import {
   getTodoDownloadFilename,
   generateLoremText,
   getKeywordData,
+  parseBrowserNotes,
   parseTodoLists,
+  serializeBrowserNotes,
   getToolOutputContent,
   removeDuplicateLines,
   replaceMatches,
@@ -172,6 +174,30 @@ test('daily task lists validate storage and export the selected date and complet
   assert.throws(() => parseTodoLists('null'), TypeError)
   assert.throws(() => parseTodoLists('{"2026-02-30":[]}'), TypeError)
   assert.throws(() => parseTodoLists('{"2026-11-05":[{"id":"a","text":"Task"}]}'), TypeError)
+})
+
+test('browser notes preserve multiple notes and migrate the existing single-note draft', () => {
+  const timestamp = '2026-11-26T12:00:00.000Z'
+  const notes = [
+    { id: 'one', title: 'Meeting', text: 'Agenda', createdAt: timestamp, updatedAt: timestamp },
+    { id: 'two', title: 'Ideas', text: 'A draft', createdAt: timestamp, updatedAt: timestamp },
+  ]
+
+  assert.deepEqual(parseBrowserNotes(serializeBrowserNotes(notes)), notes)
+  assert.deepEqual(parseBrowserNotes('Existing draft', 'Untitled note', new Date(timestamp)), [
+    {
+      id: 'migrated-note',
+      title: 'Untitled note',
+      text: 'Existing draft',
+      createdAt: timestamp,
+      updatedAt: timestamp,
+    },
+  ])
+  assert.deepEqual(parseBrowserNotes(''), [])
+  assert.throws(
+    () => parseBrowserNotes('{"format":"texttools-browser-notes","version":1,"notes":[{}]}'),
+    /saved browser note is invalid/i,
+  )
 })
 
 test('find and replace treats the search term literally and supports empty replacements', () => {

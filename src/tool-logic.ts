@@ -21,6 +21,85 @@ export type ToolId =
 export type TextListStyle = 'bulleted' | 'numbered'
 export type TodoItem = { id: string; text: string; completed: boolean }
 export type TodoLists = Record<string, TodoItem[]>
+export type BrowserNote = {
+  id: string
+  title: string
+  text: string
+  createdAt: string
+  updatedAt: string
+}
+
+const BROWSER_NOTES_FORMAT = 'texttools-browser-notes'
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function isValidTimestamp(value: unknown): value is string {
+  return typeof value === 'string' && Number.isFinite(Date.parse(value))
+}
+
+export function parseBrowserNotes(
+  value: string,
+  defaultTitle = 'Untitled note',
+  now = new Date(),
+): BrowserNote[] {
+  if (!value) return []
+
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(value)
+  } catch {
+    const timestamp = now.toISOString()
+    return [{
+      id: 'migrated-note',
+      title: defaultTitle,
+      text: value,
+      createdAt: timestamp,
+      updatedAt: timestamp,
+    }]
+  }
+
+  if (!isRecord(parsed) || parsed.format !== BROWSER_NOTES_FORMAT) {
+    const timestamp = now.toISOString()
+    return [{
+      id: 'migrated-note',
+      title: defaultTitle,
+      text: value,
+      createdAt: timestamp,
+      updatedAt: timestamp,
+    }]
+  }
+
+  if (parsed.version !== 1 || !Array.isArray(parsed.notes)) {
+    throw new TypeError('Saved browser notes have an unsupported format.')
+  }
+
+  return parsed.notes.map((note) => {
+    if (
+      !isRecord(note) ||
+      typeof note.id !== 'string' ||
+      typeof note.title !== 'string' ||
+      typeof note.text !== 'string' ||
+      !isValidTimestamp(note.createdAt) ||
+      !isValidTimestamp(note.updatedAt)
+    ) {
+      throw new TypeError('A saved browser note is invalid.')
+    }
+
+    return {
+      id: note.id,
+      title: note.title,
+      text: note.text,
+      createdAt: note.createdAt,
+      updatedAt: note.updatedAt,
+    }
+  })
+}
+
+export function serializeBrowserNotes(notes: readonly BrowserNote[]) {
+  return JSON.stringify({ format: BROWSER_NOTES_FORMAT, version: 1, notes })
+}
 
 export function formatJsonText(
   input: string,

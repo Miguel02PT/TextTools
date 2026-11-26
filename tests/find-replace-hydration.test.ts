@@ -10,6 +10,7 @@ async function assertPreRenderedRouteHydrates(
   pathname: string,
   expectedContent?: RegExp,
   initialDarkMode = false,
+  verifyNotepad = false,
 ) {
   const vite = await createServer({
     configFile: join(process.cwd(), 'vite.config.ts'),
@@ -45,6 +46,9 @@ async function assertPreRenderedRouteHydrates(
     })
     if (initialDarkMode) dom.window.document.documentElement.classList.add('dark')
     dom.window.localStorage.setItem('texttools-ga4-consent', 'accepted')
+    if (verifyNotepad) {
+      dom.window.localStorage.setItem('texttools-browser-notepad', 'Migrated draft')
+    }
     Object.defineProperty(globalThis, 'window', { configurable: true, value: dom.window })
     Object.defineProperty(globalThis, 'document', { configurable: true, value: dom.window.document })
     Object.defineProperty(globalThis, 'navigator', { configurable: true, value: dom.window.navigator })
@@ -63,6 +67,54 @@ async function assertPreRenderedRouteHydrates(
     })
 
     assert.equal(errors.some((message) => /hydration|#418|didn't match/i.test(message)), false, errors.join('\n'))
+    if (verifyNotepad) {
+      await act(async () => {
+        await new Promise((resolve) => dom!.window.setTimeout(resolve, 30))
+      })
+      const openButton = dom.window.document.querySelector<HTMLButtonElement>(
+        'button[aria-label="Open note: Untitled note"]',
+      )
+      assert.ok(openButton)
+      await act(async () => openButton.click())
+
+      const titleInput = dom.window.document.querySelector<HTMLInputElement>('#notepad-title')
+      const noteInput = dom.window.document.querySelector<HTMLTextAreaElement>('#tool-input')
+      assert.ok(titleInput)
+      assert.ok(noteInput)
+      const changeValue = (element: HTMLInputElement | HTMLTextAreaElement, value: string) => {
+        const setter = Object.getOwnPropertyDescriptor(
+          Object.getPrototypeOf(element),
+          'value',
+        )?.set
+        setter?.call(element, value)
+        element.dispatchEvent(new dom!.window.Event('input', { bubbles: true }))
+      }
+      await act(async () => {
+        changeValue(titleInput, 'Meeting')
+        changeValue(noteInput, 'Agenda\nActions')
+      })
+
+      const saved = JSON.parse(dom.window.localStorage.getItem('texttools-browser-notepad') ?? '{}')
+      assert.equal(saved.notes[0].title, 'Meeting')
+      assert.equal(saved.notes[0].text, 'Agenda\nActions')
+      const backButton = [...dom.window.document.querySelectorAll('button')].find(
+        (button) => button.textContent?.trim() === 'All notes',
+      )
+      assert.ok(backButton)
+      await act(async () => backButton.click())
+      assert.ok(
+        dom.window.document.querySelector('button[aria-label="Open note: Meeting"]'),
+      )
+      const createButton = [...dom.window.document.querySelectorAll('button')].find(
+        (button) => button.textContent?.includes('New note'),
+      )
+      assert.ok(createButton)
+      await act(async () => createButton.click())
+      const savedWithNewNote = JSON.parse(
+        dom.window.localStorage.getItem('texttools-browser-notepad') ?? '{}',
+      )
+      assert.equal(savedWithNewNote.notes.length, 2)
+    }
     if (initialDarkMode) {
       assert.equal(
         dom.window.document.querySelector('[aria-label="Switch to light mode"]') !== null,
@@ -110,6 +162,10 @@ test('pre-rendered route synchronizes the dark theme after hydration', async () 
 
 test('pre-rendered daily todo list route hydrates without React mismatch', async () => {
   await assertPreRenderedRouteHydrates('/tools/daily-todo-list/')
+})
+
+test('browser notepad migrates, edits, and saves multiple notes', async () => {
+  await assertPreRenderedRouteHydrates('/tools/browser-notepad/', undefined, false, true)
 })
 
 test('paginated blog routes show the correct range and localized navigation', async () => {
