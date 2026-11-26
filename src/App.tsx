@@ -1629,7 +1629,6 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
         <nav
           ref={toolMenuRef}
           aria-label={copy('Main navigation', '主导航')}
-          onMouseLeave={() => setIsToolMenuOpen(false)}
           className="relative flex w-full items-center gap-4 px-4 py-3 sm:px-6 lg:px-8"
         >
           <a

@@ -12,6 +12,7 @@ async function assertPreRenderedRouteHydrates(
   initialDarkMode = false,
   verifyNotepad = false,
   verifyEmptyNotepad = false,
+  verifyToolMenu = false,
 ) {
   const vite = await createServer({
     configFile: join(process.cwd(), 'vite.config.ts'),
@@ -68,6 +69,25 @@ async function assertPreRenderedRouteHydrates(
     })
 
     assert.equal(errors.some((message) => /hydration|#418|didn't match/i.test(message)), false, errors.join('\n'))
+    if (verifyToolMenu) {
+      const nav = dom.window.document.querySelector('nav[aria-label="Main navigation"]')
+      assert.ok(nav)
+      const allToolsButton = [...nav.querySelectorAll('button')].find(
+        (button) => button.textContent?.trim().startsWith('All tools'),
+      )
+      assert.ok(allToolsButton)
+      await act(async () => allToolsButton.click())
+      assert.ok(dom.window.document.querySelector('#all-tools-menu'))
+      await act(async () => {
+        nav.dispatchEvent(
+          new dom!.window.MouseEvent('mouseout', {
+            bubbles: true,
+            relatedTarget: dom!.window.document.body,
+          }),
+        )
+      })
+      assert.ok(dom.window.document.querySelector('#all-tools-menu'))
+    }
     if (verifyEmptyNotepad) {
       await act(async () => {
         await new Promise((resolve) => dom!.window.setTimeout(resolve, 30))
@@ -236,6 +256,10 @@ test('pre-rendered JSON formatter route hydrates without React mismatch', async 
 
 test('pre-rendered route synchronizes the dark theme after hydration', async () => {
   await assertPreRenderedRouteHydrates('/', undefined, true)
+})
+
+test('all-tools menu remains open while the pointer moves away from the navigation', async () => {
+  await assertPreRenderedRouteHydrates('/', undefined, false, false, false, true)
 })
 
 test('pre-rendered daily todo list route hydrates without React mismatch', async () => {
