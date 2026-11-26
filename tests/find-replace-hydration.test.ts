@@ -74,13 +74,12 @@ async function assertPreRenderedRouteHydrates(
       const openButton = dom.window.document.querySelector<HTMLButtonElement>(
         'button[aria-label="Open note: Untitled note"]',
       )
+      const defaultEditor = dom.window.document.querySelector<HTMLTextAreaElement>('#tool-input')
+      const defaultTitle = dom.window.document.querySelector<HTMLInputElement>('#notepad-title')
       assert.ok(openButton)
-      await act(async () => openButton.click())
-
-      const titleInput = dom.window.document.querySelector<HTMLInputElement>('#notepad-title')
-      const noteInput = dom.window.document.querySelector<HTMLTextAreaElement>('#tool-input')
-      assert.ok(titleInput)
-      assert.ok(noteInput)
+      assert.ok(defaultEditor)
+      assert.ok(defaultTitle)
+      assert.equal(defaultEditor.value, '')
       const changeValue = (element: HTMLInputElement | HTMLTextAreaElement, value: string) => {
         const setter = Object.getOwnPropertyDescriptor(
           Object.getPrototypeOf(element),
@@ -89,19 +88,35 @@ async function assertPreRenderedRouteHydrates(
         setter?.call(element, value)
         element.dispatchEvent(new dom!.window.Event('input', { bubbles: true }))
       }
+      await act(async () => changeValue(defaultTitle, 'Quick draft'))
+      await act(async () => changeValue(defaultEditor, 'Written in the default editor'))
+      const savedFromDefaultEditor = JSON.parse(
+        dom.window.localStorage.getItem('texttools-browser-notepad') ?? '{}',
+      )
+      assert.ok(
+        savedFromDefaultEditor.notes.some(
+          (note: { title: string; text: string }) =>
+            note.title === 'Quick draft' && note.text === 'Written in the default editor',
+        ),
+      )
+
+      await act(async () => openButton.click())
+      const titleInput = dom.window.document.querySelector<HTMLInputElement>('#notepad-title')
+      const noteInput = dom.window.document.querySelector<HTMLTextAreaElement>('#tool-input')
+      assert.ok(titleInput)
+      assert.ok(noteInput)
       await act(async () => {
         changeValue(titleInput, 'Meeting')
         changeValue(noteInput, 'Agenda\nActions')
       })
 
       const saved = JSON.parse(dom.window.localStorage.getItem('texttools-browser-notepad') ?? '{}')
-      assert.equal(saved.notes[0].title, 'Meeting')
-      assert.equal(saved.notes[0].text, 'Agenda\nActions')
-      const backButton = [...dom.window.document.querySelectorAll('button')].find(
-        (button) => button.textContent?.trim() === 'All notes',
+      assert.ok(
+        saved.notes.some(
+          (note: { title: string; text: string }) =>
+            note.title === 'Meeting' && note.text === 'Agenda\nActions',
+        ),
       )
-      assert.ok(backButton)
-      await act(async () => backButton.click())
       assert.ok(
         dom.window.document.querySelector('button[aria-label="Open note: Meeting"]'),
       )
@@ -113,7 +128,8 @@ async function assertPreRenderedRouteHydrates(
       const savedWithNewNote = JSON.parse(
         dom.window.localStorage.getItem('texttools-browser-notepad') ?? '{}',
       )
-      assert.equal(savedWithNewNote.notes.length, 2)
+      assert.equal(savedWithNewNote.notes.length, 3)
+      assert.ok(dom.window.document.querySelector('#tool-input'))
     }
     if (initialDarkMode) {
       assert.equal(

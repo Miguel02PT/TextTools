@@ -826,6 +826,9 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
   const [notepadLoaded, setNotepadLoaded] = useState(activeTool !== 'browser-notepad')
   const [notepadNotes, setNotepadNotes] = useState<BrowserNote[]>([])
   const [activeNotepadNoteId, setActiveNotepadNoteId] = useState<string | null>(null)
+  const [notepadDraftTitle, setNotepadDraftTitle] = useState(
+    localeText?.notepadUntitled ?? 'Untitled note',
+  )
   const [todoItemsByDate, setTodoItemsByDate] = useState<TodoLists>({})
   const [todoSelectedDate, setTodoSelectedDate] = useState('')
   const [todoDraft, setTodoDraft] = useState('')
@@ -907,6 +910,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
         )
         setActiveNotepadNoteId(null)
         setText('')
+        setNotepadDraftTitle(localeText?.notepadUntitled ?? 'Untitled note')
         setNotepadStorageError(false)
       } catch (error) {
         console.error('Unable to load saved browser notes.', error)
@@ -1257,6 +1261,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
     }
     setNotepadNotes((current) => [...current, note])
     setActiveNotepadNoteId(note.id)
+    setNotepadDraftTitle(note.title)
     setText('')
     setActionMessage('')
   }
@@ -1270,6 +1275,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
   const closeNotepadNote = () => {
     setActiveNotepadNoteId(null)
     setText('')
+    setNotepadDraftTitle(localeText?.notepadUntitled ?? 'Untitled note')
     setActionMessage('')
   }
 
@@ -1285,7 +1291,28 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
 
   const updateNotepadText = (value: string) => {
     setText(value)
-    updateActiveNotepadNote({ text: value })
+    if (activeNotepadNoteId) {
+      updateActiveNotepadNote({ text: value })
+    } else if (value) {
+      const timestamp = new Date().toISOString()
+      const note: BrowserNote = {
+        id: window.crypto.randomUUID(),
+        title: notepadDraftTitle,
+        text: value,
+        createdAt: timestamp,
+        updatedAt: timestamp,
+      }
+      setNotepadNotes((current) => [...current, note])
+      setActiveNotepadNoteId(note.id)
+    }
+  }
+
+  const updateNotepadTitle = (value: string) => {
+    if (activeNotepadNoteId) {
+      updateActiveNotepadNote({ title: value })
+    } else {
+      setNotepadDraftTitle(value)
+    }
   }
 
   const formatNoteAsList = (style: 'bulleted' | 'numbered') => {
@@ -2064,52 +2091,118 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                         <p role="status" className="py-8 text-center text-sm text-slate-500">
                           {localeText?.notepadLoading ?? 'Loading your notes…'}
                         </p>
-                      ) : activeNotepadNote ? (
+                      ) : (
                         <>
                           <div className="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                              <h2 className="text-lg font-semibold text-slate-900">
+                                {localeText?.notepadNotesHeading ?? 'Your notes'}
+                              </h2>
+                              <p className="mt-1 text-sm text-slate-500">
+                                {localeText?.notepadStorageNotice ??
+                                  'Notes are saved automatically in this browser and on this device only.'}
+                              </p>
+                            </div>
                             <button
                               type="button"
-                              onClick={closeNotepadNote}
-                              className="text-sm font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-slate-900"
+                              onClick={createNotepadNote}
+                              disabled={notepadStorageError}
+                              className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
                             >
-                              {localeText?.notepadBack ?? 'All notes'}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={deleteActiveNotepadNote}
-                              className="inline-flex items-center gap-2 rounded-md px-2 py-1 text-sm font-medium text-rose-700 transition hover:bg-rose-50"
-                            >
-                              <Trash2 className="h-4 w-4" aria-hidden="true" />
-                              {localeText?.notepadDelete ?? 'Delete note'}
+                              <Plus className="h-4 w-4" aria-hidden="true" />
+                              {localeText?.notepadCreate ?? 'New note'}
                             </button>
                           </div>
-                          <label htmlFor="notepad-title" className="block space-y-2 text-sm font-medium text-slate-700">
+                          {notepadNotes.length ? (
+                            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                              {[...notepadNotes]
+                                .sort(
+                                  (left, right) =>
+                                    Date.parse(right.updatedAt) - Date.parse(left.updatedAt),
+                                )
+                                .map((note) => {
+                                  const title =
+                                    note.title.trim() ||
+                                    localeText?.notepadUntitled ||
+                                    'Untitled note'
+                                  return (
+                                    <button
+                                      key={note.id}
+                                      type="button"
+                                      onClick={() => openNotepadNote(note)}
+                                      aria-label={`${localeText?.notepadOpen ?? 'Open note'}: ${title}`}
+                                      aria-pressed={note.id === activeNotepadNoteId}
+                                      className={`min-h-36 rounded-xl border bg-white p-4 text-left transition hover:border-slate-400 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 ${
+                                        note.id === activeNotepadNoteId
+                                          ? 'border-slate-900'
+                                          : 'border-slate-200'
+                                      }`}
+                                    >
+                                      <span className="block truncate text-base font-semibold text-slate-900">
+                                        {title}
+                                      </span>
+                                      <span className="mt-2 block max-h-12 overflow-hidden whitespace-pre-wrap break-words text-sm leading-6 text-slate-600">
+                                        {note.text.trim() ||
+                                          localeText?.notepadEmptyContent ||
+                                          'No text yet'}
+                                      </span>
+                                      <span className="mt-3 block text-xs text-slate-500">
+                                        {localeText?.notepadUpdated ?? 'Last edited'}{' '}
+                                        {formatNotepadDate(note.updatedAt, locale)}
+                                      </span>
+                                    </button>
+                                  )
+                                })}
+                            </div>
+                          ) : (
+                            <p className="rounded-xl border border-dashed border-slate-200 px-4 py-10 text-center text-sm text-slate-500">
+                              {localeText?.notepadEmpty ?? 'No notes yet. Create your first note.'}
+                            </p>
+                          )}
+                        </>
+                      )}
+                      {notepadLoaded ? (
+                        <>
+                          <label
+                            htmlFor="notepad-title"
+                            className="block space-y-2 text-sm font-medium text-slate-700"
+                          >
                             {localeText?.notepadTitleLabel ?? 'Title'}
                             <input
                               id="notepad-title"
                               type="text"
-                              value={activeNotepadNote.title}
-                              onChange={(event) =>
-                                updateActiveNotepadNote({ title: event.target.value })
-                              }
+                              value={activeNotepadNote?.title ?? notepadDraftTitle}
+                              onChange={(event) => updateNotepadTitle(event.target.value)}
                               maxLength={120}
                               className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base text-slate-900 outline-none transition focus:border-slate-400"
                             />
                           </label>
-                          <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-slate-500">
-                            <p>
-                              <span className="font-medium text-slate-600">
-                                {localeText?.notepadCreated ?? 'Created'}
-                              </span>{' '}
-                              {formatNotepadDate(activeNotepadNote.createdAt, locale)}
-                            </p>
-                            <p>
-                              <span className="font-medium text-slate-600">
-                                {localeText?.notepadUpdated ?? 'Last edited'}
-                              </span>{' '}
-                              {formatNotepadDate(activeNotepadNote.updatedAt, locale)}
-                            </p>
-                          </div>
+                          {activeNotepadNote ? (
+                            <div className="flex flex-wrap items-center justify-between gap-3">
+                              <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-slate-500">
+                                <p>
+                                  <span className="font-medium text-slate-600">
+                                    {localeText?.notepadCreated ?? 'Created'}
+                                  </span>{' '}
+                                  {formatNotepadDate(activeNotepadNote.createdAt, locale)}
+                                </p>
+                                <p>
+                                  <span className="font-medium text-slate-600">
+                                    {localeText?.notepadUpdated ?? 'Last edited'}
+                                  </span>{' '}
+                                  {formatNotepadDate(activeNotepadNote.updatedAt, locale)}
+                                </p>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={deleteActiveNotepadNote}
+                                className="inline-flex items-center gap-2 rounded-md px-2 py-1 text-sm font-medium text-rose-700 transition hover:bg-rose-50"
+                              >
+                                <Trash2 className="h-4 w-4" aria-hidden="true" />
+                                {localeText?.notepadDelete ?? 'Delete note'}
+                              </button>
+                            </div>
+                          ) : null}
                           <div
                             role="toolbar"
                             aria-label={localeText?.notepadListTools ?? 'Note formatting'}
@@ -2166,71 +2259,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                             {localeText?.notepadClear ?? 'Clear note'}
                           </button>
                         </>
-                      ) : (
-                        <>
-                          <div className="flex flex-wrap items-center justify-between gap-3">
-                            <div>
-                              <h2 className="text-lg font-semibold text-slate-900">
-                                {localeText?.notepadNotesHeading ?? 'Your notes'}
-                              </h2>
-                              <p className="mt-1 text-sm text-slate-500">
-                                {localeText?.notepadStorageNotice ??
-                                  'Notes are saved automatically in this browser and on this device only.'}
-                              </p>
-                            </div>
-                            <button
-                              type="button"
-                              onClick={createNotepadNote}
-                              disabled={notepadStorageError}
-                              className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
-                            >
-                              <Plus className="h-4 w-4" aria-hidden="true" />
-                              {localeText?.notepadCreate ?? 'New note'}
-                            </button>
-                          </div>
-                          {notepadNotes.length ? (
-                            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                              {[...notepadNotes]
-                                .sort(
-                                  (left, right) =>
-                                    Date.parse(right.updatedAt) - Date.parse(left.updatedAt),
-                                )
-                                .map((note) => {
-                                  const title =
-                                    note.title.trim() ||
-                                    localeText?.notepadUntitled ||
-                                    'Untitled note'
-                                  return (
-                                    <button
-                                      key={note.id}
-                                      type="button"
-                                      onClick={() => openNotepadNote(note)}
-                                      aria-label={`${localeText?.notepadOpen ?? 'Open note'}: ${title}`}
-                                      className="min-h-36 rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-slate-400 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
-                                    >
-                                      <span className="block truncate text-base font-semibold text-slate-900">
-                                        {title}
-                                      </span>
-                                      <span className="mt-2 block max-h-12 overflow-hidden whitespace-pre-wrap break-words text-sm leading-6 text-slate-600">
-                                        {note.text.trim() ||
-                                          localeText?.notepadEmptyContent ||
-                                          'No text yet'}
-                                      </span>
-                                      <span className="mt-3 block text-xs text-slate-500">
-                                        {localeText?.notepadUpdated ?? 'Last edited'}{' '}
-                                        {formatNotepadDate(note.updatedAt, locale)}
-                                      </span>
-                                    </button>
-                                  )
-                                })}
-                            </div>
-                          ) : (
-                            <p className="rounded-xl border border-dashed border-slate-200 px-4 py-10 text-center text-sm text-slate-500">
-                              {localeText?.notepadEmpty ?? 'No notes yet. Create your first note.'}
-                            </p>
-                          )}
-                        </>
-                      )}
+                      ) : null}
                       <p
                         role={notepadStorageError ? 'alert' : 'status'}
                         className={`text-xs leading-5 ${
@@ -2240,7 +2269,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                         {notepadStorageError
                           ? localeText?.notepadSaveError ??
                             'This browser could not save your notes. Copy or download them before leaving.'
-                          : activeNotepadNote
+                          : activeNotepadNote || notepadDraftTitle
                             ? localeText?.notepadStorageNotice ??
                               'Notes are saved automatically in this browser and on this device only.'
                             : ''}
