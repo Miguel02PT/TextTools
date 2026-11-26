@@ -151,6 +151,7 @@ async function assertPreRenderedRouteHydrates(
       assert.ok(openButton)
       assert.ok(defaultEditor)
       assert.ok(defaultTitle)
+      assert.ok(defaultTitle.classList.contains('notepad-title'))
       assert.equal(defaultEditor.value, '')
       const changeValue = (element: HTMLInputElement | HTMLTextAreaElement, value: string) => {
         const setter = Object.getOwnPropertyDescriptor(

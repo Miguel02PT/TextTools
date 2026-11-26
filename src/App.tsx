@@ -2229,7 +2229,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                                 }
                               }}
                               maxLength={120}
-                              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base text-slate-900 outline-none transition focus:border-slate-400"
+                              className="notepad-title w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base text-slate-900 outline-none transition focus:border-slate-400"
                             />
                           </label>
                           {activeNotepadNote ? (
