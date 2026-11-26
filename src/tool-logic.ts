@@ -29,6 +29,10 @@ export type BrowserNote = {
   updatedAt: string
 }
 
+export function getCurrentIsoTimestamp() {
+  return new Date().toISOString()
+}
+
 const BROWSER_NOTES_FORMAT = 'texttools-browser-notes'
 
 function isRecord(value: unknown): value is Record<string, unknown> {

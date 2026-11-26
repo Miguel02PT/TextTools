@@ -48,6 +48,7 @@ import {
   getBlogPaginationItems,
   getBlogPagePath,
   getLocalDateInputValue,
+  getCurrentIsoTimestamp,
   formatTodoList,
   getTodoDownloadFilename,
   parseBrowserNotes,
@@ -1242,7 +1243,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
 
   const updateActiveNotepadNote = (updates: Partial<Pick<BrowserNote, 'title' | 'text'>>) => {
     if (!activeNotepadNoteId) return
-    const updatedAt = new Date().toISOString()
+    const updatedAt = getCurrentIsoTimestamp()
     setNotepadNotes((current) =>
       current.map((note) =>
         note.id === activeNotepadNoteId ? { ...note, ...updates, updatedAt } : note,
@@ -1250,11 +1251,11 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
     )
   }
 
-  const createNotepadNote = () => {
-    const timestamp = new Date().toISOString()
+  const createNotepadNote = (title = localeText?.notepadUntitled ?? 'Untitled note') => {
+    const timestamp = getCurrentIsoTimestamp()
     const note: BrowserNote = {
       id: window.crypto.randomUUID(),
-      title: localeText?.notepadUntitled ?? 'Untitled note',
+      title: title.trim() || localeText?.notepadUntitled || 'Untitled note',
       text: '',
       createdAt: timestamp,
       updatedAt: timestamp,
@@ -1264,12 +1265,14 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
     setNotepadDraftTitle(note.title)
     setText('')
     setActionMessage('')
+    window.requestAnimationFrame(() => notepadRef.current?.focus())
   }
 
   const openNotepadNote = (note: BrowserNote) => {
     setActiveNotepadNoteId(note.id)
     setText(note.text)
     setActionMessage('')
+    window.requestAnimationFrame(() => notepadRef.current?.focus())
   }
 
   const closeNotepadNote = () => {
@@ -1294,7 +1297,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
     if (activeNotepadNoteId) {
       updateActiveNotepadNote({ text: value })
     } else if (value) {
-      const timestamp = new Date().toISOString()
+      const timestamp = getCurrentIsoTimestamp()
       const note: BrowserNote = {
         id: window.crypto.randomUUID(),
         title: notepadDraftTitle,
@@ -2105,7 +2108,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                             </div>
                             <button
                               type="button"
-                              onClick={createNotepadNote}
+                              onClick={() => createNotepadNote()}
                               disabled={notepadStorageError}
                               className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
                             >
@@ -2173,6 +2176,12 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                               type="text"
                               value={activeNotepadNote?.title ?? notepadDraftTitle}
                               onChange={(event) => updateNotepadTitle(event.target.value)}
+                              onKeyDown={(event) => {
+                                if (event.key === 'Enter' && !activeNotepadNoteId) {
+                                  event.preventDefault()
+                                  createNotepadNote(notepadDraftTitle)
+                                }
+                              }}
                               maxLength={120}
                               className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base text-slate-900 outline-none transition focus:border-slate-400"
                             />
@@ -2245,7 +2254,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                             }
                             autoCapitalize="off"
                             spellCheck
-                            className="min-h-[420px] w-full resize-y rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-base leading-7 text-slate-900 outline-none transition focus:border-slate-400"
+                            className="notepad-editor min-h-[420px] w-full resize-y rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-base leading-7 text-slate-900 outline-none transition focus:border-slate-400"
                           />
                           <button
                             type="button"

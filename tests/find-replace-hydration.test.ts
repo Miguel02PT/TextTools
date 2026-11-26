@@ -11,6 +11,7 @@ async function assertPreRenderedRouteHydrates(
   expectedContent?: RegExp,
   initialDarkMode = false,
   verifyNotepad = false,
+  verifyEmptyNotepad = false,
 ) {
   const vite = await createServer({
     configFile: join(process.cwd(), 'vite.config.ts'),
@@ -46,7 +47,7 @@ async function assertPreRenderedRouteHydrates(
     })
     if (initialDarkMode) dom.window.document.documentElement.classList.add('dark')
     dom.window.localStorage.setItem('texttools-ga4-consent', 'accepted')
-    if (verifyNotepad) {
+    if (verifyNotepad && !verifyEmptyNotepad) {
       dom.window.localStorage.setItem('texttools-browser-notepad', 'Migrated draft')
     }
     Object.defineProperty(globalThis, 'window', { configurable: true, value: dom.window })
@@ -67,6 +68,35 @@ async function assertPreRenderedRouteHydrates(
     })
 
     assert.equal(errors.some((message) => /hydration|#418|didn't match/i.test(message)), false, errors.join('\n'))
+    if (verifyEmptyNotepad) {
+      await act(async () => {
+        await new Promise((resolve) => dom!.window.setTimeout(resolve, 30))
+      })
+      const emptyTitle = dom.window.document.querySelector<HTMLInputElement>('#notepad-title')
+      const emptyEditor = dom.window.document.querySelector<HTMLTextAreaElement>('#tool-input')
+      assert.ok(emptyTitle)
+      assert.ok(emptyEditor)
+      assert.equal(
+        dom.window.document.querySelector('button[aria-label^="Open note:"]'),
+        null,
+      )
+      const changeValue = (element: HTMLInputElement | HTMLTextAreaElement, value: string) => {
+        const setter = Object.getOwnPropertyDescriptor(
+          Object.getPrototypeOf(element),
+          'value',
+        )?.set
+        setter?.call(element, value)
+        element.dispatchEvent(new dom!.window.Event('input', { bubbles: true }))
+      }
+      await act(async () => changeValue(emptyTitle, 'My first note'))
+      await act(async () => changeValue(emptyEditor, 'The first note body'))
+      const firstNoteStorage = JSON.parse(
+        dom.window.localStorage.getItem('texttools-browser-notepad') ?? '{}',
+      )
+      assert.equal(firstNoteStorage.notes.length, 1)
+      assert.equal(firstNoteStorage.notes[0].title, 'My first note')
+      assert.equal(firstNoteStorage.notes[0].text, 'The first note body')
+    }
     if (verifyNotepad) {
       await act(async () => {
         await new Promise((resolve) => dom!.window.setTimeout(resolve, 30))
@@ -88,6 +118,24 @@ async function assertPreRenderedRouteHydrates(
         setter?.call(element, value)
         element.dispatchEvent(new dom!.window.Event('input', { bubbles: true }))
       }
+      defaultTitle.focus()
+      changeValue(defaultTitle, 'Created with Enter')
+      const enterEvent = new dom.window.KeyboardEvent('keydown', {
+        key: 'Enter',
+        bubbles: true,
+        cancelable: true,
+      })
+      await act(async () => defaultTitle.dispatchEvent(enterEvent))
+      assert.equal(enterEvent.defaultPrevented, true)
+      const createdWithEnter = JSON.parse(
+        dom.window.localStorage.getItem('texttools-browser-notepad') ?? '{}',
+      )
+      assert.ok(
+        createdWithEnter.notes.some(
+          (note: { title: string; text: string }) =>
+            note.title === 'Created with Enter' && note.text === '',
+        ),
+      )
       await act(async () => changeValue(defaultTitle, 'Quick draft'))
       await act(async () => changeValue(defaultEditor, 'Written in the default editor'))
       const savedFromDefaultEditor = JSON.parse(
@@ -101,10 +149,14 @@ async function assertPreRenderedRouteHydrates(
       )
 
       await act(async () => openButton.click())
+      await act(async () => {
+        await new Promise((resolve) => dom!.window.requestAnimationFrame(resolve))
+      })
       const titleInput = dom.window.document.querySelector<HTMLInputElement>('#notepad-title')
       const noteInput = dom.window.document.querySelector<HTMLTextAreaElement>('#tool-input')
       assert.ok(titleInput)
       assert.ok(noteInput)
+      assert.equal(dom.window.document.activeElement, noteInput)
       await act(async () => {
         changeValue(titleInput, 'Meeting')
         changeValue(noteInput, 'Agenda\nActions')
@@ -125,11 +177,15 @@ async function assertPreRenderedRouteHydrates(
       )
       assert.ok(createButton)
       await act(async () => createButton.click())
+      await act(async () => {
+        await new Promise((resolve) => dom!.window.requestAnimationFrame(resolve))
+      })
       const savedWithNewNote = JSON.parse(
         dom.window.localStorage.getItem('texttools-browser-notepad') ?? '{}',
       )
       assert.equal(savedWithNewNote.notes.length, 3)
       assert.ok(dom.window.document.querySelector('#tool-input'))
+      assert.equal(dom.window.document.activeElement?.id, 'tool-input')
     }
     if (initialDarkMode) {
       assert.equal(
@@ -182,6 +238,10 @@ test('pre-rendered daily todo list route hydrates without React mismatch', async
 
 test('browser notepad migrates, edits, and saves multiple notes', async () => {
   await assertPreRenderedRouteHydrates('/tools/browser-notepad/', undefined, false, true)
+})
+
+test('browser notepad keeps the title when creating the first note from an empty state', async () => {
+  await assertPreRenderedRouteHydrates('/tools/browser-notepad/', undefined, false, false, true)
 })
 
 test('paginated blog routes show the correct range and localized navigation', async () => {
