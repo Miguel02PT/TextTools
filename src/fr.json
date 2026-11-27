@@ -890,6 +890,111 @@
     "description": "Guides pratiques sur le comptage de mots et de caractères, le nettoyage de texte et l'écriture.",
     "intro": "Des guides clairs et pratiques pour comprendre les décomptes, organiser le contenu et mieux travailler avec le texte.",
     "posts": {
+      "youtube-description-character-limit": {
+        "modified": "2026-11-27",
+        "image": "blog-images/fr/youtube-description-character-limit.svg",
+        "imageAlt": "Une description de vidéo YouTube est vérifiée par rapport au maximum documenté de 5 000 caractères.",
+        "title": "Limite de caractères d’une description YouTube : le guide des 5 000 | TextToools",
+        "description": "YouTube autorise jusqu’à 5 000 caractères dans la description d’une vidéo. Apprenez à structurer le début, ajouter des informations utiles, vérifier le texte final et garder de la place pour les spectateurs.",
+        "summary": "Les descriptions YouTube sont limitées à 5 000 caractères. Apprenez à utiliser cet espace clairement, à vérifier le champ complet et à ne pas prendre le maximum pour un objectif rédactionnel.",
+        "sections": [
+          {
+            "heading": "Quelle longueur peut avoir une description YouTube ?",
+            "paragraphs": [
+              "Le centre d’aide de YouTube indique qu’une description de vidéo peut contenir jusqu’à 5 000 caractères. Il s’agit du maximum du champ, pas de la longueur recommandée pour chaque publication. Un tutoriel court peut se contenter de quelques phrases et d’un lien ; une vidéo avec des chapitres, des sources, des crédits ou des ressources peut en demander davantage. Utilisez l’espace qui aide à comprendre et à exploiter la vidéo, pas simplement parce qu’il est disponible.",
+              "La description est distincte du titre. YouTube fixe une limite différente de 100 caractères pour les titres ; ne vous servez donc pas du maximum de la description pour déterminer si un titre tient. Vérifiez chaque champ selon sa propre limite actuelle dans YouTube Studio, surtout si le texte a été préparé dans une autre application.",
+              "Considérez les 5 000 caractères comme une limite pratique. Si la description s’en approche, vérifiez le texte final dans Studio avant de l’enregistrer. Les règles et les interfaces peuvent évoluer ; l’avertissement de la plateforme constitue le contrôle final. Un compteur aide à préparer le brouillon, mais ne remplace pas la validation de YouTube."
+            ]
+          },
+          {
+            "heading": "Que mettre dans le champ de description ?",
+            "paragraphs": [
+              "Une description utile explique le sujet de la vidéo et propose des suites pertinentes. Selon le contenu, elle peut comporter un résumé bref, des horodatages, des liens vers des ressources, des crédits, une mention ou des indications pour suivre un tutoriel. N’ajoutez que des informations exactes et utiles pour cette vidéo.",
+              "Pour vérifier la longueur, préparez le champ entier plutôt que de compter uniquement le premier paragraphe. Incluez les URL, les horodatages, leurs libellés, les retours à la ligne, les crédits et le texte récurrent de la chaîne que vous comptez coller. La limite publiée s’applique au champ complet ; l’aide ne précise pas le traitement de chaque séquence Unicode complexe. Gardez donc une marge au lieu de viser le dernier caractère.",
+              "Un lien doit être accompagné de contexte. Au lieu de coller une liste d’adresses sans explication, dites ce que la personne y trouvera et en quoi cela est pertinent. Vérifiez chaque destination et assurez-vous que vous souhaitez y diriger votre audience. En cas de partenariat ou de contenu sponsorisé, respectez les obligations de transparence plutôt que de supprimer une information importante pour gagner de la place."
+            ]
+          },
+          {
+            "heading": "Soignez les premières lignes avant « Plus »",
+            "paragraphs": [
+              "YouTube précise que les premières lignes sont visibles avant que la personne choisisse « Plus » pour lire la suite. L’aperçu varie selon l’écran et l’appareil ; ne comptez pas sur un nombre fixe de caractères visibles. Placez clairement au début ce que la vidéo montre, à qui elle s’adresse ou à quelle question elle répond.",
+              "Pour une recette, l’ouverture peut indiquer le plat préparé et où trouver la liste complète des ingrédients. Pour un tutoriel logiciel, elle peut nommer la tâche et la version présentée. Pour une interview, elle peut présenter l’invité et le sujet. Ce sont des pistes, pas des modèles obligatoires : décrivez le contenu réel et ne promettez pas un résultat que la vidéo ne montre pas.",
+              "Lorsque c’est pertinent, placez les liens complémentaires, les crédits et les informations sur la chaîne après l’explication principale. Les personnes qui développent la description trouveront ces détails ; celles qui n’en voient que le début auront assez de contexte pour décider de regarder. Si possible, vérifiez l’affichage sur les appareils utilisés par votre audience."
+            ]
+          },
+          {
+            "heading": "Rédigez une description spécifique au lieu de remplir l’espace",
+            "paragraphs": [
+              "La description doit correspondre à la vidéo publiée. YouTube recommande des descriptions uniques et suggère de choisir un ou deux termes principaux qui caractérisent la vidéo, puis de les intégrer naturellement au titre et à la description lorsqu’ils conviennent. C’est un conseil de clarté et de découverte, pas la promesse qu’ajouter des mots-clés modifiera le classement.",
+              "Commencez par un résumé simple. Indiquez le sujet, le résultat utile et le contexte important que le titre seul ne révèle pas. Si la vidéo concerne une version, un lieu, une date ou une méthode précise, mentionnez-le lorsqu’il aide à choisir le bon contenu. Évitez de répéter la même expression dans chaque phrase ou d’ajouter des termes populaires sans rapport.",
+              "Une description générique copiée sur chaque vidéo peut faire gagner du temps, mais priver le public de détails utiles. YouTube permet de définir un texte par défaut pour les informations récurrentes de la chaîne. Si vous l’utilisez, gardez-le court et relisez chaque description avant publication afin d’éviter les anciens liens, dates ou appels à l’action."
+            ]
+          },
+          {
+            "heading": "Utilisez les liens et les horodatages pour guider le public",
+            "paragraphs": [
+              "Les liens sont utiles lorsqu’ils mènent à un élément évoqué dans la vidéo : une source, une playlist associée, une page produit ou des instructions supplémentaires. Présentez chaque lien important avec un libellé bref et vérifiez sa destination après l’avoir collé. La personne doit savoir ce qui va s’ouvrir avant de quitter la page. Une liste courte permet de retrouver plus facilement les ressources utiles.",
+              "Pour une vidéo longue, les horodatages des chapitres aident à accéder à un sujet précis. YouTube prend en charge les chapitres, mais la description doit rester compréhensible si la liste n’est pas disponible ou si elle est lue en dehors de la page vidéo. Utilisez des libellés clairs et vérifiez les temps sur le montage final, pas sur une version précédente.",
+              "Si vous ajoutez des informations récurrentes de la chaîne, comme une adresse de contact ou des liens sociaux, placez-les après les détails propres à la vidéo. Vérifiez qu’ils sont encore à jour et qu’ils peuvent être publiés. L’ordre compte davantage que l’utilisation de chaque caractère : mettez d’abord les éléments les plus pertinents pour cette vidéo."
+            ]
+          },
+          {
+            "heading": "Pourquoi un compteur peut différer de YouTube Studio",
+            "paragraphs": [
+              "En informatique, le mot « caractère » peut désigner différentes unités. Une lettre accentuée ou un emoji visible peut être représenté par plusieurs points de code Unicode ; certains emojis en combinent plusieurs en un seul symbole. Les logiciels peuvent compter les unités de code, les points de code ou les graphèmes perçus, ce qui produit parfois des totaux différents pour le même texte.",
+              "Le compteur de caractères TextToools compte les graphèmes, une méthode pratique pour compter les caractères visibles pendant la rédaction. L’aide de YouTube confirme le maximum de 5 000, mais ne précise pas le traitement de chaque symbole combiné. Utilisez le compteur comme outil de préparation, pas comme garantie que Studio affichera exactement le même total pour chaque emoji ou caractère inhabituel.",
+              "Si la description contient beaucoup d’emojis, des alphabets non latins ou des accents combinés, gardez une marge plus large et vérifiez le texte exact dans Studio. Faites de même après l’ajout d’une URL ou la modification des retours à la ligne. En présence d’un avertissement clair de la plateforme, fiez-vous à celui-ci plutôt que d’essayer d’en déduire le calcul interne."
+            ]
+          },
+          {
+            "heading": "Si la description est trop longue, éditez-la pour la rendre utile",
+            "paragraphs": [
+              "Si le brouillon dépasse la limite, cherchez d’abord les répétitions avant de supprimer du contexte. Retirez une introduction qui dit seulement que vous êtes ravi de partager quelque chose, regroupez les phrases qui expriment la même idée et supprimez les liens inutiles. Gardez les noms, dates, instructions et précisions qui aident à comprendre la vidéo ou à utiliser ses ressources.",
+              "Par exemple, un brouillon peut répéter le sujet dans trois phrases d’ouverture, lister des liens sans les expliquer, puis reprendre le même sujet dans un long texte sur la chaîne. Une version plus claire peut énoncer le sujet une fois, donner le détail essentiel, nommer les deux liens utiles et placer une courte ligne de contact à la fin. L’objectif n’est pas seulement de raccourcir, mais de rendre les informations faciles à trouver.",
+              "Ne supprimez pas les mentions de partenariat, les informations de sécurité, les attributions ou d’autres détails obligatoires pour atteindre un nombre précis. Si les informations nécessaires ne tiennent pas, vérifiez si une page externe autorisée peut les présenter intégralement et indiquez clairement comment y accéder. Respectez les règles YouTube ainsi que les exigences légales ou organisationnelles applicables."
+            ]
+          },
+          {
+            "heading": "Une méthode pratique avant la publication",
+            "paragraphs": [
+              "Rédigez la description au même endroit et incluez tout ce qui figurera dans le champ final. Placez d’abord le résumé de la vidéo, puis ajoutez uniquement les chapitres, liens, crédits, mentions et informations récurrentes pertinents. Vous obtiendrez ainsi un compte réaliste et repérerez plus facilement les éléments manquants avant d’ouvrir YouTube Studio.",
+              "Collez le brouillon complet dans un compteur de caractères pour voir s’il approche du maximum indiqué. Si c’est le cas, supprimez les répétitions, vérifiez l’utilité de chaque lien et de chaque ligne, puis recomptez. Gardez une petite marge pour les corrections de dernière minute ou les changements de mise en forme au lieu de viser exactement 5 000.",
+              "Ouvrez les détails de la vidéo dans YouTube Studio, collez la description finale et relisez-la à cet endroit. Vérifiez que le début explique la vidéo, que les liens ouvrent les bonnes pages, que les horodatages correspondent au montage et que le texte par défaut n’est pas répété. Enregistrez lorsque la plateforme accepte le contenu et que la description se lit clairement.",
+              "Le compteur de caractères TextToools peut aider pendant le brouillon : collez la description, vérifiez le total, modifiez-la et recomptez. Comme l’outil fonctionne dans le navigateur, il convient à une vérification rapide ; YouTube Studio reste la référence finale pour déterminer ce que la plateforme accepte."
+            ]
+          },
+          {
+            "heading": "Une courte liste de vérification",
+            "paragraphs": [
+              "La limite de 5 000 caractères est un maximum, pas un objectif. Une description courte peut être complète ; une plus longue peut être utile si chaque élément aide le public. Avant de publier, vérifiez que les premières lignes expliquent la vidéo, que les liens et horodatages sont exacts et que le champ complet a été relu dans YouTube Studio."
+            ]
+          },
+          {
+            "heading": "Un mot du fondateur",
+            "paragraphs": [
+              "J’ai créé le compteur de caractères TextToools pour faciliter les vérifications rapides pendant la rédaction. Pour une description vidéo, je me sers du total pour repérer un éventuel dépassement, puis je relis le début et les liens comme le ferait une personne qui regarde la vidéo. Le décompte indique si le texte tient ; il ne dit pas si la description est utile."
+            ]
+          },
+          {
+            "heading": "À propos de l’auteur",
+            "paragraphs": [
+              "Écrit par le fondateur de TextToools, une collection d’outils simples pour travailler avec du texte directement dans le navigateur."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Conseils pour les descriptions de vidéos",
+            "publisher": "Aide YouTube",
+            "url": "https://support.google.com/youtube/answer/12948449?hl=en"
+          },
+          {
+            "title": "Modifier les paramètres d’une vidéo",
+            "publisher": "Aide YouTube",
+            "url": "https://support.google.com/youtube/answer/57404?hl=en"
+          }
+        ]
+      },
       "fix-json-syntax-errors": {
         "modified": "2026-11-25",
         "image": "blog-images/json-syntax-errors.svg",

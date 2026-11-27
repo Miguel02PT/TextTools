@@ -627,6 +627,111 @@
     "description": "Guías prácticas sobre recuento de palabras y caracteres, limpieza de texto y escritura.",
     "intro": "Guías claras y prácticas para entender los recuentos, ordenar contenido y trabajar mejor con texto.",
     "posts": {
+      "youtube-description-character-limit": {
+        "modified": "2026-11-27",
+        "image": "blog-images/es/youtube-description-character-limit.svg",
+        "imageAlt": "Una descripción de vídeo de YouTube se comprueba frente al máximo documentado de 5.000 caracteres.",
+        "title": "Límite de caracteres en descripciones de YouTube: guía de 5.000 | TextToools",
+        "description": "YouTube permite hasta 5.000 caracteres en la descripción de un vídeo. Aprende a organizar el inicio, añadir información útil, contar el texto final y reservar espacio para lo que necesitan los espectadores.",
+        "summary": "Las descripciones de YouTube tienen un límite de 5.000 caracteres. Aprende a aprovechar el espacio con claridad, revisar el campo completo y no tratar el máximo como un objetivo de redacción.",
+        "sections": [
+          {
+            "heading": "¿Cuántos caracteres puede tener una descripción de YouTube?",
+            "paragraphs": [
+              "El Centro de Ayuda de YouTube indica que una descripción de vídeo admite hasta 5.000 caracteres. Es el máximo del campo, no la longitud recomendada para cada publicación. Un tutorial breve puede necesitar solo unas frases y un enlace; un vídeo con capítulos, fuentes, créditos o recursos puede requerir más. Utiliza el espacio que ayude a entender y aprovechar el vídeo, no solo porque esté disponible.",
+              "La descripción es distinta del título. YouTube establece un límite diferente de 100 caracteres para los títulos, así que no uses el máximo de la descripción para decidir si el título cabe. Comprueba cada campo con su propio límite actual en YouTube Studio, sobre todo si preparaste el texto en otra aplicación.",
+              "Considera los 5.000 caracteres una frontera práctica. Si la descripción se acerca al máximo, revisa el texto final en Studio antes de guardarlo. Las reglas y las interfaces pueden cambiar, y el aviso de la plataforma es la comprobación definitiva. Un contador ayuda a preparar el borrador, pero no sustituye la validación de YouTube."
+            ]
+          },
+          {
+            "heading": "¿Qué conviene incluir en el campo de descripción?",
+            "paragraphs": [
+              "Una descripción útil explica al espectador de qué trata el vídeo y ofrece pasos siguientes pertinentes. Según el contenido, puede incluir un resumen breve, marcas de tiempo, enlaces relacionados, créditos, una declaración o indicaciones para seguir el tutorial. Incluye solo información exacta y útil para ese vídeo.",
+              "Al comprobar la longitud, prepara el campo completo, no solo el primer párrafo. Añade las URL, las marcas de tiempo, sus etiquetas, los saltos de línea, los créditos y el texto habitual del canal que vayas a pegar. El límite publicado se aplica al campo entero; la ayuda no explica cómo cuenta cada secuencia Unicode compleja, así que deja un margen en vez de apuntar al último carácter.",
+              "Un enlace necesita contexto. En lugar de pegar una lista de direcciones sin explicar, indica qué encontrará el espectador y por qué es relevante. Comprueba que cada destino funciona y que quieres dirigir allí a tu audiencia. Si hay una relación comercial o una colaboración patrocinada, cumple los requisitos de divulgación en vez de eliminar información importante para ahorrar espacio."
+            ]
+          },
+          {
+            "heading": "Haz que las primeras líneas sean útiles antes de «Mostrar más»",
+            "paragraphs": [
+              "YouTube señala que el espectador ve las primeras líneas antes de elegir «Mostrar más» para leer el resto. La vista previa puede variar según el dispositivo y la pantalla; no dependas de una cantidad fija de caracteres visibles. Coloca al principio la explicación más clara: qué muestra el vídeo, para quién es o qué pregunta responde.",
+              "En una receta, el inicio podría decir qué plato se prepara y dónde consultar la lista completa de ingredientes. En un tutorial de software, puede nombrar la tarea y la versión utilizada. En una entrevista, puede presentar a la persona invitada y el tema. Son ideas para empezar, no plantillas: describe lo que realmente aparece y no prometas un resultado que el vídeo no ofrece.",
+              "Cuando tenga sentido, deja los enlaces de apoyo, créditos e información del canal debajo de la explicación principal. Quien despliegue la descripción podrá encontrar esos datos y quien solo vea el comienzo tendrá contexto para decidir si quiere mirar. Si es posible, revisa cómo aparece el texto en los dispositivos que utiliza tu audiencia."
+            ]
+          },
+          {
+            "heading": "Escribe una descripción específica en vez de llenar el espacio",
+            "paragraphs": [
+              "La descripción debe corresponder al vídeo concreto. YouTube recomienda que cada una sea única y propone identificar uno o dos términos principales para el vídeo, incorporándolos con naturalidad al título y a la descripción cuando encajen. Es una recomendación de claridad y descubrimiento, no una promesa de que añadir palabras clave cambiará la posición.",
+              "Empieza con un resumen sencillo. Di el tema, el resultado útil y cualquier contexto que no se entienda solo con el título. Si el vídeo trata una versión, un lugar, una fecha o un método concretos, indícalo cuando ayude a elegir el contenido correcto. Evita repetir la misma expresión en todas las frases o añadir términos populares sin relación.",
+              "Copiar la misma descripción genérica en cada vídeo puede ahorrar tiempo, pero también dejar al espectador sin detalles. YouTube permite configurar texto predeterminado para información recurrente del canal. Si lo usas, mantenlo breve y revisa cada descripción específica antes de publicar para que no queden enlaces, fechas o llamadas a la acción antiguas."
+            ]
+          },
+          {
+            "heading": "Usa enlaces y marcas de tiempo para orientar al espectador",
+            "paragraphs": [
+              "Los enlaces son útiles cuando llevan a algo mencionado en el vídeo: una fuente, una lista de reproducción relacionada, una página de producto o instrucciones adicionales. Presenta cada enlace importante con una etiqueta breve y comprueba su destino después de pegarlo. La persona debería saber qué abrirá antes de abandonar la página. Una lista selectiva facilita encontrar los recursos importantes.",
+              "En vídeos más largos, las marcas de tiempo de los capítulos ayudan a llegar a un tema concreto. YouTube permite capítulos, pero la descripción debería seguir teniendo sentido si la lista no está disponible o se lee fuera de la página del vídeo. Usa etiquetas claras y comprueba los tiempos con la versión final, no con un montaje anterior.",
+              "Si añades datos recurrentes del canal, como un correo de contacto o enlaces a redes, colócalos después de la información específica del vídeo. Comprueba que siguen vigentes y que es apropiado publicarlos. El orden importa más que utilizar todos los caracteres: pon primero lo más relevante para ese contenido."
+            ]
+          },
+          {
+            "heading": "Por qué un contador puede diferir de YouTube Studio",
+            "paragraphs": [
+              "En informática, la palabra «carácter» puede referirse a distintas unidades. Una letra acentuada o un emoji visible puede estar representado por varios puntos de código Unicode; algunos emojis combinan varios en un solo símbolo. Los programas pueden contar unidades de código, puntos de código o clústeres de grafemas, y el total puede variar.",
+              "El contador de caracteres de TextToools cuenta clústeres de grafemas, un método práctico para contar caracteres visibles mientras redactas. La ayuda de YouTube confirma el máximo de 5.000, pero no especifica cómo trata cada símbolo combinado. Usa el contador como apoyo de edición, no como garantía de que Studio mostrará exactamente el mismo total para cada emoji o carácter inusual.",
+              "Si el texto incluye muchos emojis, escrituras no latinas o acentos combinados, deja más margen y comprueba el borrador exacto en Studio. Haz lo mismo después de añadir una URL o cambiar los saltos de línea. Si la plataforma muestra un aviso claro, sigue ese resultado en lugar de intentar deducir su método interno."
+            ]
+          },
+          {
+            "heading": "Si la descripción es demasiado larga, edita para que sea útil",
+            "paragraphs": [
+              "Cuando un borrador supera el límite, busca repeticiones antes de eliminar contexto. Quita una introducción que solo dice que te hace ilusión compartir algo, combina frases que expresan la misma idea y elimina enlaces que no se mencionan ni hacen falta. Conserva nombres, fechas, instrucciones y condiciones que ayuden a entender el vídeo o utilizar sus recursos.",
+              "Por ejemplo, un borrador puede repetir el tema en tres frases iniciales, enumerar enlaces sin etiqueta y repetir el mismo tema en un texto largo sobre el canal. Una versión más clara puede decir el tema una vez, añadir el detalle esencial, etiquetar los dos enlaces pertinentes y dejar una línea breve de contacto al final. No se trata solo de acortar, sino de facilitar la búsqueda de información.",
+              "No elimines declaraciones de patrocinio, información de seguridad, atribuciones ni otros datos obligatorios para alcanzar una cifra. Si los detalles necesarios no caben, comprueba si una página externa permitida puede contener la información completa e indica claramente cómo llegar a ella. Respeta las políticas de YouTube y los requisitos legales u organizativos aplicables."
+            ]
+          },
+          {
+            "heading": "Un flujo de trabajo práctico antes de publicar",
+            "paragraphs": [
+              "Redacta la descripción en un solo lugar e incluye todo lo que aparecerá en el campo final. Coloca primero el resumen del vídeo y añade solo los capítulos, enlaces, créditos, declaraciones y datos recurrentes pertinentes. Así obtendrás un recuento realista y será más fácil detectar la falta de contexto antes de abrir YouTube Studio.",
+              "Pega el borrador completo en un contador para comprobar si se acerca al máximo documentado. Si está cerca, revisa las repeticiones, confirma que cada enlace y línea sea útil y vuelve a contar. Deja un pequeño margen para correcciones o cambios de formato en vez de intentar llegar exactamente a 5.000.",
+              "Abre los detalles del vídeo en YouTube Studio, pega la descripción final y revísala allí. Confirma que el inicio explique el vídeo, que los enlaces lleven a donde deben, que las marcas de tiempo coincidan con el montaje y que no se haya duplicado el texto predeterminado. Guarda cuando la plataforma acepte el contenido y se lea con claridad.",
+              "El contador de caracteres de TextToools puede ayudarte con el borrador: pega la descripción, comprueba el total, edita y vuelve a contar. Como la herramienta funciona en el navegador, sirve para una comprobación rápida; YouTube Studio sigue siendo la referencia final sobre lo que acepta la plataforma."
+            ]
+          },
+          {
+            "heading": "Lista breve para una descripción clara",
+            "paragraphs": [
+              "El límite de 5.000 caracteres es un máximo, no un objetivo. Una descripción breve puede estar completa y una más larga puede ser útil si cada parte ayuda al espectador. Antes de publicar, comprueba si las primeras líneas explican el vídeo, si cada enlace y marca de tiempo es correcto y si revisaste el campo completo en YouTube Studio."
+            ]
+          },
+          {
+            "heading": "Una nota del fundador",
+            "paragraphs": [
+              "Creé el contador de caracteres de TextToools para facilitar las comprobaciones rápidas mientras escribes. En una descripción de vídeo, uso el número para detectar un problema de longitud y después vuelvo a leer el inicio y los enlaces como lo haría un espectador. El recuento indica si el texto cabe; no si la descripción es útil."
+            ]
+          },
+          {
+            "heading": "Sobre el autor",
+            "paragraphs": [
+              "Escrito por el fundador de TextToools, una colección de herramientas sencillas para trabajar con texto directamente en el navegador."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Consejos para las descripciones de vídeo",
+            "publisher": "Ayuda de YouTube",
+            "url": "https://support.google.com/youtube/answer/12948449?hl=en"
+          },
+          {
+            "title": "Editar la configuración del vídeo",
+            "publisher": "Ayuda de YouTube",
+            "url": "https://support.google.com/youtube/answer/57404?hl=en"
+          }
+        ]
+      },
       "fix-json-syntax-errors": {
         "modified": "2026-11-25",
         "image": "blog-images/es/json-syntax-errors.svg",

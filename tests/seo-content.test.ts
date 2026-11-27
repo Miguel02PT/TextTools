@@ -705,6 +705,65 @@ test('JSON syntax-error guide targets troubleshooting intent and includes comple
   }
 })
 
+test('YouTube description limit guide has distinct intent, official sources, and complete translations', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (article: { slug: string }) => article.slug === 'youtube-description-character-limit',
+  )
+  const localizedPosts = [
+    post,
+    parsedSpanishContent.blog.posts['youtube-description-character-limit'],
+    parsedPortugueseContent.blog.posts['youtube-description-character-limit'],
+    parsedFrenchContent.blog.posts['youtube-description-character-limit'],
+    parsedChineseContent.blog.posts['youtube-description-character-limit'],
+  ]
+  const sourceUrls = [
+    'https://support.google.com/youtube/answer/12948449?hl=en',
+    'https://support.google.com/youtube/answer/57404?hl=en',
+  ].sort()
+
+  assert.ok(post)
+  assert.equal(post.published, '2026-11-27')
+  assert.equal(
+    parsedEnglishBlogPosts.filter(
+      (article: { slug: string }) => article.slug === 'youtube-description-character-limit',
+    ).length,
+    1,
+  )
+  assert.match(post.title, /YouTube description character limit/i)
+  assert.doesNotMatch(post.title, /Instagram caption|JSON syntax/i)
+  const articleText = [
+    post.title,
+    post.description,
+    post.summary,
+    ...post.sections.flatMap(
+      (section: { heading: string; paragraphs: string[] }) => [
+        section.heading,
+        ...section.paragraphs,
+      ],
+    ),
+  ].join(' ')
+  assert.ok((articleText.match(/\S+/gu) ?? []).length >= 1200)
+  assert.match(articleText, /5,000 characters/i)
+  assert.match(articleText, /100 characters/i)
+  assert.match(articleText, /YouTube Studio/)
+  assert.match(articleText, /grapheme clusters/i)
+
+  for (const localizedPost of localizedPosts) {
+    assert.ok(localizedPost)
+    assert.ok(localizedPost.imageAlt)
+    assert.equal(localizedPost.sections.length, post.sections.length)
+    assert.ok(localizedPost.sections.every(
+      (section: { heading: string; paragraphs: string[] }) =>
+        section.heading && section.paragraphs.length > 0 && section.paragraphs.every(Boolean),
+    ))
+    assert.match(localizedPost.sections.at(-1).paragraphs.join(' '), /TextToools/)
+    assert.deepEqual(
+      localizedPost.sources.map(({ url }: { url: string }) => url).sort(),
+      sourceUrls,
+    )
+  }
+})
+
 test('daily task list download filename prefix is localized in every supported language', () => {
   const prefixes = [
     dailyTodoListGuide.filenamePrefix,

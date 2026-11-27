@@ -1,5 +1,112 @@
 [
   {
+    "slug": "youtube-description-character-limit",
+    "published": "2026-11-27",
+    "modified": "2026-11-27",
+    "title": "YouTube Description Character Limit: What 5,000 Characters Includes | TextToools",
+    "description": "YouTube allows up to 5,000 characters in a video description. Learn how to structure the opening, include useful details, check the final count, and leave room for what viewers need.",
+    "summary": "YouTube descriptions have a 5,000-character limit. Understand how to use the space clearly, check the finished field, and avoid treating the maximum as a writing target.",
+    "image": "blog-images/youtube-description-character-limit.svg",
+    "imageAlt": "A YouTube video description is checked against the documented 5,000-character maximum.",
+    "sections": [
+      {
+        "heading": "How many characters can a YouTube video description have?",
+        "paragraphs": [
+          "YouTube's Help Center says a video description can contain up to 5,000 characters. That is the maximum for the description field, not a recommended length for every upload. A short tutorial may need only a few sentences and one link; a video with chapters, references, credits, or several resources may need more. Use the space that helps viewers understand and use the video, rather than filling it just because it is available.",
+          "The description is separate from the video title. YouTube lists a different limit of 100 characters for titles, so do not use the description allowance to judge whether a title fits. Check each field against its own current limit in YouTube Studio, especially when editing content that was prepared in another application.",
+          "Treat 5,000 as a practical boundary. If the description is close to it, review the final text in Studio before saving. Platform rules and editing interfaces can change, and the platform's own warning is the final check. A character counter can help you prepare a draft, but it does not replace YouTube's validation."
+        ]
+      },
+      {
+        "heading": "What belongs in the description field?",
+        "paragraphs": [
+          "A useful description tells a viewer what the video covers and gives them relevant next steps. Depending on the video, that may include a concise explanation, chapter timestamps, links to related resources, credits, a disclosure, or a note about how to follow along. Include only details that are accurate and useful for that particular upload.",
+          "When checking the length, prepare the complete field rather than counting only the opening paragraph. Include the URLs, timestamps, labels, line breaks, credits, and any standard channel text you plan to paste. YouTube's published limit applies to the description field as a whole; its help page does not explain how every complex Unicode sequence is counted, so leave a little room instead of aiming at the last character.",
+          "A link should have context. Instead of pasting a stack of unexplained URLs, tell viewers what each resource is and why it is relevant. Check that the destination works and that you are comfortable directing viewers there. If a link is an affiliate link or the video is sponsored, follow the applicable disclosure rules rather than removing important information to save space."
+        ]
+      },
+      {
+        "heading": "Make the first lines useful before viewers expand the description",
+        "paragraphs": [
+          "YouTube notes that viewers see the first few lines before choosing “Show more” or “more” to read the rest. The preview can vary across devices and surfaces, so do not rely on an exact number of visible characters. Put the clearest explanation near the beginning: what the video demonstrates, who it is for, or what question it answers.",
+          "For a recipe, the opening could say what dish is being made and point to the full ingredient list. For a software tutorial, it could name the task and version being demonstrated. For an interview, it could identify the guest and the subject. These are starting points, not templates; describe what the video actually contains and avoid promising a result it does not deliver.",
+          "Move supporting links, credits, and channel information below the main explanation when that order makes sense. A viewer who expands the description can still find those details, while someone who only sees the beginning gets the context needed to decide whether to watch. Preview the description on the devices your audience uses when possible."
+        ]
+      },
+      {
+        "heading": "Write a specific description instead of filling the space",
+        "paragraphs": [
+          "A description should be written for the video in front of you. YouTube recommends unique descriptions and suggests identifying one or two main terms that describe the video, then using them prominently in the title and description where they fit naturally. This is guidance for clarity and discoverability, not a promise that adding keywords will move a video to a particular position.",
+          "Start with a plain-language summary. Name the subject, the useful outcome, and any important context that is easy to miss from the title alone. If the video covers a specific product version, location, date, or method, say so when it helps viewers choose the right video. Avoid repeating the same phrase in every sentence or adding unrelated popular terms.",
+          "A generic description copied to every upload may save time, but it can leave viewers without the details they need. YouTube does let channel owners set default description text for recurring information. If you use that feature, keep the default portion brief and review each video-specific description before publishing so an old link, date, or call to action is not left behind."
+        ]
+      },
+      {
+        "heading": "Use links and timestamps to help viewers navigate",
+        "paragraphs": [
+          "Links are useful when they lead to something the video refers to: a source, a related playlist, a product page, or additional instructions. Introduce each important link with a short label, and check it after pasting. A viewer should be able to tell what will open before leaving the watch page. Keep the list selective; a long directory of unrelated links makes the useful ones harder to find.",
+          "For a longer video, chapter timestamps can help viewers move to a topic they care about. YouTube supports video chapters, but the description should still make sense if a chapter list is not available or if a viewer reads it outside the watch page. Use clear labels and verify the timestamps against the finished video rather than copying them from an earlier edit.",
+          "If you add recurring channel details, such as a contact address or social links, place them after the video-specific information. Check that those details are current and appropriate to publish. The order matters more than using every available character: put the information most relevant to this video where it is easiest to see."
+        ]
+      },
+      {
+        "heading": "Why a character counter may differ from YouTube Studio",
+        "paragraphs": [
+          "The word “character” can refer to different units inside software. A visible accented letter or emoji may be represented by several Unicode code points; some emoji combine multiple code points into one symbol. Different systems may count code units, code points, or user-perceived grapheme clusters, and these methods can produce different totals for the same text.",
+          "TextToools' character counter counts grapheme clusters, a practical way to count visible characters while drafting. YouTube's help pages state the 5,000-character maximum but do not specify how every combined symbol is counted. Treat an online counter as an estimate for editing, not as a guarantee that YouTube Studio will display the identical number for every emoji or unusual character.",
+          "If a description contains many emoji, non-Latin scripts, or combined accents, leave a larger buffer and check the exact draft in Studio. The same is sensible after adding a URL or changing line breaks. When the destination provides a clear warning, use that result rather than trying to reverse-engineer its internal counting method."
+        ]
+      },
+      {
+        "heading": "If the description is too long, edit for usefulness",
+        "paragraphs": [
+          "When a draft exceeds the limit, look for repetition before deleting useful context. Remove an introduction that says only that you are excited to share something, combine sentences that make the same point, and delete links that are not mentioned or needed. Keep names, dates, instructions, and qualifications that help viewers understand the video or use its resources.",
+          "For example, a draft might repeat the video topic in three opening sentences, list several links without labels, then repeat the same topic in a long channel boilerplate. A clearer version can state the topic once, give the essential detail, label the two relevant links, and move a short channel contact line to the end. The goal is not simply to make the description shorter; it is to make the important information easier to find.",
+          "Do not remove sponsorship disclosures, safety information, attribution, or other required context just to meet a character target. If the necessary details do not fit, check whether a permitted external page can hold the full information and make that destination clear. Follow YouTube's policies and any legal or organizational requirements that apply to the video."
+        ]
+      },
+      {
+        "heading": "A practical workflow before publishing",
+        "paragraphs": [
+          "Draft the description in one place and include every item that will appear in the final field. Put the video summary first, then add only the relevant chapters, links, credits, disclosures, and recurring details. This gives you a realistic count and makes it easier to spot missing context before you open YouTube Studio.",
+          "Paste the complete draft into a character counter to see whether it is approaching the documented maximum. If it is, revise repeated wording, verify that each link and line is useful, and check the new total. Keep a little margin for last-minute corrections or formatting changes instead of trying to land exactly on 5,000.",
+          "Open the video's details in YouTube Studio, paste the finished description, and review the field there. Confirm that the opening explains the video, links point to the intended destinations, timestamps match the edit, and no default text is duplicated. Save only after the platform accepts the content and the description reads clearly on a watch page.",
+          "TextToools' character counter can help with the draft: paste the description, check the total, edit, and count again. Because the tool runs in the browser, it is convenient for a quick text check, but YouTube Studio remains the final authority for what the platform accepts."
+        ]
+      },
+      {
+        "heading": "A short checklist for a clear YouTube description",
+        "paragraphs": [
+          "The 5,000-character limit is a ceiling, not a target. A concise description can be complete, and a longer one can be useful when every part serves the viewer. Before publishing, ask whether the first lines explain the video, whether each link and timestamp is accurate, and whether the full field has been checked in YouTube Studio."
+        ]
+      },
+      {
+        "heading": "A note from the founder",
+        "paragraphs": [
+          "I built the TextToools character counter to make quick length checks easier while writing. For a video description, I use the number to catch a field-limit issue, then read the opening and the links again as a viewer would. A count can tell you whether text fits; it cannot tell you whether the description is useful."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools, a collection of straightforward browser tools for working with text."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Tips for video descriptions",
+        "publisher": "YouTube Help",
+        "url": "https://support.google.com/youtube/answer/12948449?hl=en"
+      },
+      {
+        "title": "Edit video settings",
+        "publisher": "YouTube Help",
+        "url": "https://support.google.com/youtube/answer/57404?hl=en"
+      }
+    ]
+  },
+  {
     "slug": "fix-json-syntax-errors",
     "published": "2026-11-25",
     "modified": "2026-11-25",
