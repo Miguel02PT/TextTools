@@ -18,4 +18,9 @@ test('loads only the locale selected by the route and respects the deployment ba
   assert.equal(spanish?.site.language, 'Español')
   assert.equal(portuguese?.site.language, 'Português')
   assert.equal(french?.site.switchToDarkMode, 'Activer le mode sombre')
+  for (const content of [chinese, spanish, portuguese, french]) {
+    assert.ok(content?.site.allToolsPageTitle)
+    assert.ok(content?.site.allToolsPageIntro)
+    assert.ok(content?.site.allToolsCardIntro)
+  }
 })

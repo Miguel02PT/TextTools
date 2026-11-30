@@ -181,7 +181,25 @@ const frenchInformationPages = {
     description: 'Signalez un problème rencontré avec un outil de texte TextToools.',
   },
 }
-
+const allToolsPageVariants = [
+  {
+    locale: 'en',
+    path: 'all-tools/',
+    title: 'All Text Tools | TextToools',
+    description: 'Browse every free browser-based text tool and its features, from counting and writing to formatting and cleaning text.',
+  },
+  ...[
+    { locale: 'zh-CN', pathPrefix: 'zh-cn/', content: chinese },
+    { locale: 'es', pathPrefix: 'es/', content: spanish },
+    { locale: 'pt-BR', pathPrefix: 'pt-br/', content: portuguese },
+    { locale: 'fr', pathPrefix: 'fr/', content: french },
+  ].map(({ locale, pathPrefix, content }) => ({
+    locale,
+    path: `${pathPrefix}all-tools/`,
+    title: `${content.site.allToolsPageTitle} | TextToools`,
+    description: content.site.allToolsPageIntro,
+  })),
+]
 function createPageHtml({
   title,
   description,
@@ -629,6 +647,33 @@ for (const page of informationPages) {
   )
 }
 
+for (const page of allToolsPageVariants) {
+  const canonicalUrl = `${siteBase}${page.path}`
+  const destination = path.join(outputRoot, ...page.path.split('/'), 'index.html')
+  await mkdir(path.dirname(destination), { recursive: true })
+  await writeFile(
+    destination,
+    createPageHtml({
+      title: page.title,
+      description: page.description,
+      canonicalUrl,
+      structuredData: {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: page.title,
+        description: page.description,
+        url: canonicalUrl,
+        inLanguage: page.locale,
+        isPartOf: { '@type': 'WebSite', name: 'TextToools', url: siteBase },
+      },
+      routePath: new URL(canonicalUrl).pathname,
+      locale: page.locale,
+      alternates: localizedAlternates('all-tools/'),
+    }),
+    'utf8',
+  )
+}
+
 const blogIndexUrls = {
   en: `${siteBase}blog/`,
   zh: `${siteBase}zh-cn/blog/`,
@@ -862,6 +907,7 @@ const urls = [
   ...informationPages.map((page) => `${siteBase}es/${page.slug}/`),
   ...informationPages.map((page) => `${siteBase}pt-br/${page.slug}/`),
   ...informationPages.map((page) => `${siteBase}fr/${page.slug}/`),
+  ...allToolsPageVariants.map((page) => `${siteBase}${page.path}`),
   blogIndexUrls.en,
   blogIndexUrls.zh,
   blogIndexUrls.es,

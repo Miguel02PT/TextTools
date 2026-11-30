@@ -378,6 +378,7 @@ const toolList: Tool[] = [
 ]
 
 const categories = ['All', 'Writing', 'Text Cleaning', 'Text Formatting', 'Text Analysis'] as const
+const HOME_FEATURED_TOOL_COUNT = 14
 const currentYear = new Date().getFullYear()
 const toolGuides: ToolGuide[] = importedToolGuides
 const blogPosts: BlogPost[] = [...importedBlogPosts].sort((left, right) =>
@@ -740,6 +741,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
     blogPosts.map((post) => post.slug),
   )
   const isHomePage = relativePath === '' || relativePath === '/'
+  const isAllToolsPage = routeKind === 'all-tools'
   const localeText = getLocaleSite(locale, localizedContent)
   const copy = (english: string, chineseText: string) =>
     localizedCopy(locale, english, chineseText, localizedContent)
@@ -1055,7 +1057,8 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
   }, [isToolMenuOpen])
 
   const filteredTools = useMemo(() => {
-    return toolList.filter((tool) => {
+    const availableTools = isAllToolsPage ? toolList : toolList.slice(0, HOME_FEATURED_TOOL_COUNT)
+    return availableTools.filter((tool) => {
       const matchesCategory = selectedCategory === 'All' || tool.category === selectedCategory
       const localizedTool = localizedContent?.tools[tool.id]
       const matchesSearch =
@@ -1069,6 +1072,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
       return matchesCategory && matchesSearch
     })
   }, [
+    isAllToolsPage,
     localizedContent,
     search,
     selectedCategory,
@@ -1091,6 +1095,80 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
     }
     return localeText[categoryKeys[category]]
   }
+  const renderToolGrid = (tools: Tool[], includeAllToolsCard = false) => (
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      {tools.map((tool) => {
+        const Icon = tool.icon
+
+        return (
+          <a
+            key={tool.id}
+            href={localizedHref(`tools/${tool.id}/`)}
+            className="group min-h-36 rounded-lg border border-slate-200 bg-white p-3.5 text-left transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-[0_5px_16px_rgba(30,41,59,0.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 sm:min-h-40 sm:p-4"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <span className={`flex h-9 w-9 items-center justify-center rounded-md sm:h-10 sm:w-10 ${categoryColors[tool.category]}`}>
+                <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+              </span>
+              <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-slate-900 opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true" />
+            </div>
+            <h2 className="mt-3 text-base font-semibold leading-6 text-slate-900 sm:mt-4">{getToolName(tool)}</h2>
+            <p className="mt-1 text-sm leading-6 text-slate-600">{getToolDescription(tool)}</p>
+          </a>
+        )
+      })}
+      {includeAllToolsCard ? (
+        <a
+          href={localizedHref('all-tools/')}
+          className="group min-h-36 rounded-lg border border-slate-200 bg-[#f0eef8] p-3.5 text-left transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-[0_5px_16px_rgba(30,41,59,0.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 sm:min-h-40 sm:p-4"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-md bg-white text-slate-700 sm:h-10 sm:w-10">
+              <Grid2X2 className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+            </span>
+            <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-slate-900 opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true" />
+          </div>
+          <h2 className="mt-3 text-base font-semibold leading-6 text-slate-900 sm:mt-4">
+            {localeText?.allTools ?? 'All tools'}
+          </h2>
+          <p className="mt-1 text-sm leading-6 text-slate-600">
+            {localeText?.allToolsCardIntro ?? 'Browse every tool and feature in one place.'}
+          </p>
+        </a>
+      ) : null}
+    </div>
+  )
+  const renderToolFilters = () => (
+    <div className="mb-5 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div id="categories" className="flex flex-wrap gap-2">
+        {categories.map((category) => (
+          <button
+            key={category}
+            type="button"
+            onClick={() => setSelectedCategory(category)}
+            aria-pressed={selectedCategory === category}
+            className={`rounded-full border px-3 py-1.5 text-sm transition ${
+              selectedCategory === category
+                ? 'border-slate-900 bg-slate-900 text-white'
+                : 'border-slate-200 bg-white text-slate-600 hover:border-slate-500 hover:text-slate-900'
+            }`}
+          >
+            {categoryLabel(category)}
+          </button>
+        ))}
+      </div>
+      <label id="search-tools" className="flex w-full items-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-500 transition-colors focus-within:border-slate-900 focus-within:ring-2 focus-within:ring-slate-900 focus-within:ring-offset-2 sm:max-w-xs">
+        <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <span className="sr-only">{localeText?.searchTools ?? 'Search tools'}</span>
+        <input
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder={localeText?.searchTools ?? 'Search tools'}
+          className="w-full bg-transparent text-slate-900 outline-none placeholder:text-slate-400"
+        />
+      </label>
+    </div>
+  )
   const activeToolName = getToolName(activeToolInfo)
 
   const toggleTheme = () => {
@@ -1755,7 +1833,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                   </div>
                   <div className="flex shrink-0 items-center gap-3">
                     <a
-                      href={localizedHref('#tools')}
+                      href={localizedHref('all-tools/')}
                       onClick={() => setIsToolMenuOpen(false)}
                       className="text-sm font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 hover:text-slate-900"
                     >
@@ -1931,58 +2009,11 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
         </section>
 
         <section id="tools" className="scroll-mt-20 py-7">
-          <div className="mb-5 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div id="categories" className="flex flex-wrap gap-2">
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setSelectedCategory(category)}
-                  aria-pressed={selectedCategory === category}
-                  className={`rounded-full border px-3 py-1.5 text-sm transition ${
-                    selectedCategory === category
-                      ? 'border-slate-900 bg-slate-900 text-white'
-                      : 'border-slate-200 bg-white text-slate-600 hover:border-slate-500 hover:text-slate-900'
-                  }`}
-                >
-                  {categoryLabel(category)}
-                </button>
-              ))}
-            </div>
-            <label id="search-tools" className="flex w-full items-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-500 transition-colors focus-within:border-slate-900 focus-within:ring-2 focus-within:ring-slate-900 focus-within:ring-offset-2 sm:max-w-xs">
-              <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="sr-only">{localeText?.searchTools ?? 'Search tools'}</span>
-              <input
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder={localeText?.searchTools ?? 'Search tools'}
-                className="w-full bg-transparent text-slate-900 outline-none placeholder:text-slate-400"
-              />
-            </label>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-            {filteredTools.map((tool) => {
-              const Icon = tool.icon
-
-              return (
-                <a
-                  key={tool.id}
-                  href={localizedHref(`tools/${tool.id}/`)}
-                  className="group min-h-36 rounded-lg border border-slate-200 bg-white p-3.5 text-left transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-[0_5px_16px_rgba(30,41,59,0.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 sm:min-h-40 sm:p-4"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <span className={`flex h-9 w-9 items-center justify-center rounded-md sm:h-10 sm:w-10 ${categoryColors[tool.category]}`}>
-                      <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-                    </span>
-                    <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-slate-900 opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true" />
-                  </div>
-                  <h2 className="mt-3 text-base font-semibold leading-6 text-slate-900 sm:mt-4">{getToolName(tool)}</h2>
-                  <p className="mt-1 text-sm leading-6 text-slate-600">{getToolDescription(tool)}</p>
-                </a>
-              )
-            })}
-          </div>
+          {renderToolFilters()}
+          {renderToolGrid(
+            filteredTools,
+            selectedCategory === 'All' && search.trim().length === 0,
+          )}
           {filteredTools.length === 0 ? (
             <p className="border-b border-slate-200 py-6 text-sm text-slate-500">
               {localeText?.noToolsFound ?? 'No tools found. Try a different search.'}
@@ -1992,13 +2023,43 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
           </>
         ) : null}
 
+        {isAllToolsPage ? (
+          <section className="space-y-6">
+            <nav aria-label={copy('Breadcrumb', '面包屑导航')} className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+              <a href={localizedHref()} className="hover:text-slate-900">
+                {localeText?.home ?? 'Home'}
+              </a>
+              <span aria-hidden="true">/</span>
+              <span className="text-slate-700">
+                {localeText?.allToolsPageTitle ?? 'All tools'}
+              </span>
+            </nav>
+            <header className="rounded-2xl bg-[#f0eef8] px-5 py-7 sm:px-8">
+              <p className="text-sm font-medium text-slate-600">TextToools</p>
+              <h1 className="mt-1 text-3xl font-semibold tracking-[-0.05em] text-slate-900 sm:text-4xl">
+                {localeText?.allToolsPageTitle ?? 'All tools'}
+              </h1>
+              <p className="mt-2 max-w-3xl text-base leading-7 text-slate-600">
+                {localeText?.allToolsPageIntro ?? 'Browse every tool and its features. Choose one to open its dedicated page.'}
+              </p>
+            </header>
+            {renderToolFilters()}
+            {renderToolGrid(filteredTools)}
+            {filteredTools.length === 0 ? (
+              <p className="border-b border-slate-200 py-6 text-sm text-slate-500">
+                {localeText?.noToolsFound ?? 'No tools found. Try a different search.'}
+              </p>
+            ) : null}
+          </section>
+        ) : null}
+
         {activeToolGuide ? (
           <div className="mb-5 flex flex-wrap items-center gap-2 text-sm text-slate-600">
             <a href={localizedHref()} className="hover:text-slate-900">
               {localeText?.home ?? 'Home'}
             </a>
             <span aria-hidden="true">/</span>
-            <a href={localizedHref('#tools')} className="hover:text-slate-900">
+            <a href={localizedHref('all-tools/')} className="hover:text-slate-900">
               {localeText?.toolBreadcrumb ?? 'All tools'}
             </a>
             <span aria-hidden="true">/</span>
@@ -3294,7 +3355,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
 
             <nav aria-label={localeText?.product ?? 'Product'} className="grid content-start gap-2 text-sm">
               <h2 className="mb-1 font-semibold text-slate-800">{localeText?.product ?? 'Product'}</h2>
-              <a href={localizedHref('#tools')} className="text-slate-500 hover:text-slate-900">
+              <a href={localizedHref('all-tools/')} className="text-slate-500 hover:text-slate-900">
                 {localeText?.allTools ?? 'All tools'}
               </a>
               <a href={localizedHref('faq/')} className="text-slate-500 hover:text-slate-900">

@@ -357,6 +357,8 @@ test('route resolver distinguishes valid routes from unknown paths', () => {
   const pages = ['faq', 'about']
   const posts = ['word-count-guide']
   assert.equal(resolveRouteKind('', tools, pages, posts), 'home')
+  assert.equal(resolveRouteKind('all-tools/', tools, pages, posts), 'all-tools')
+  assert.equal(resolveRouteKind('all-tools', tools, pages, posts), 'all-tools')
   assert.equal(resolveRouteKind('tools/word-counter/', tools, pages, posts), 'tool')
   assert.equal(resolveRouteKind('faq', tools, pages, posts), 'information')
   assert.equal(resolveRouteKind('blog/', tools, pages, posts), 'blog-index')

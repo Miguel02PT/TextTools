@@ -13,6 +13,7 @@ async function assertPreRenderedRouteHydrates(
   verifyNotepad = false,
   verifyEmptyNotepad = false,
   verifyToolMenu = false,
+  verifyAllToolsPage = false,
 ) {
   const vite = await createServer({
     configFile: join(process.cwd(), 'vite.config.ts'),
@@ -109,6 +110,13 @@ async function assertPreRenderedRouteHydrates(
         )
       })
       assert.equal(dom.window.document.querySelector('#all-tools-menu'), null)
+    }
+    if (verifyAllToolsPage) {
+      assert.equal(
+        dom.window.document.querySelector('main h1')?.textContent,
+        'All tools',
+      )
+      assert.ok(dom.window.document.querySelectorAll('main a[href^="/tools/"]').length >= 14)
     }
     if (verifyEmptyNotepad) {
       await act(async () => {
@@ -279,6 +287,10 @@ test('pre-rendered JSON formatter route hydrates without React mismatch', async 
 
 test('pre-rendered route synchronizes the dark theme after hydration', async () => {
   await assertPreRenderedRouteHydrates('/', undefined, true)
+})
+
+test('all-tools directory renders and hydrates with the complete tool catalog', async () => {
+  await assertPreRenderedRouteHydrates('/all-tools/', undefined, false, false, false, false, true)
 })
 
 test('all-tools menu remains open while the pointer moves away from the navigation', async () => {

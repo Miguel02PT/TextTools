@@ -39,6 +39,9 @@
     "footerDescription": "Outils de texte gratuits qui fonctionnent dans votre navigateur. Le texte que vous saisissez n'est pas envoyé à nos serveurs pour traitement.",
     "footerTagline": "Outils de texte simples. La confidentialité avant tout.",
     "allToolsHeading": "Tous les outils",
+    "allToolsCardIntro": "Découvrez tous les outils et leurs fonctionnalités au même endroit.",
+    "allToolsPageTitle": "Tous les outils",
+    "allToolsPageIntro": "Découvrez tous nos outils dans le navigateur et ce que chacun permet de faire. Choisissez-en un pour ouvrir sa page.",
     "openToolsMenu": "Ouvrir le menu outils",
     "closeToolsMenu": "Fermer le menu outils",
     "searchTools": "Rechercher des outils",
@@ -892,7 +895,7 @@
     "posts": {
       "youtube-description-character-limit": {
         "modified": "2026-11-27",
-        "image": "blog-images/fr/youtube-description-character-limit.svg",
+        "image": "blog-images/youtube-description-character-limit.svg",
         "imageAlt": "Une description de vidéo YouTube est vérifiée par rapport au maximum documenté de 5 000 caractères.",
         "title": "Limite de caractères d’une description YouTube : le guide des 5 000 | TextToools",
         "description": "YouTube autorise jusqu’à 5 000 caractères dans la description d’une vidéo. Apprenez à structurer le début, ajouter des informations utiles, vérifier le texte final et garder de la place pour les spectateurs.",
