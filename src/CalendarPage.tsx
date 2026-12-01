@@ -459,6 +459,7 @@ export default function CalendarPage({
                   const key = getCalendarDateKey(date)
                   const isCurrentMonth = date.getMonth() === selectedDate.getMonth()
                   const isToday = key === todayKey
+                  const isSelected = key === getCalendarDateKey(selectedDate)
                   return (
                     <div key={key} className={`min-h-28 border-b border-r border-slate-100 p-2 ${isCurrentMonth ? '' : 'bg-slate-50/70'}`}>
                       <div className="flex items-center justify-between gap-1">
@@ -467,7 +468,7 @@ export default function CalendarPage({
                           onClick={() => setSelectedDate(date)}
                           aria-label={new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(date)}
                           className={`flex h-7 min-w-7 items-center justify-center rounded-full px-1 text-sm ${
-                            isToday ? 'bg-slate-900 font-semibold text-white' : isCurrentMonth ? 'text-slate-700 hover:bg-slate-100' : 'text-slate-400 hover:bg-white'
+                            isToday ? 'bg-slate-900 font-semibold text-white' : `${isSelected ? 'ring-1 ring-slate-400 ' : ''}${isCurrentMonth ? 'text-slate-700 hover:bg-slate-100' : 'text-slate-400 hover:bg-white'}`
                           }`}
                         >
                           {formatDay(date, locale)}
@@ -499,6 +500,7 @@ export default function CalendarPage({
               {weekDates.map((date, index) => {
                 const key = getCalendarDateKey(date)
                 const isToday = key === todayKey
+                const isSelected = key === getCalendarDateKey(selectedDate)
                 return (
                   <section key={key} className="min-h-72 p-3">
                     <button
@@ -510,7 +512,7 @@ export default function CalendarPage({
                       className="flex w-full flex-col items-center rounded-lg py-2 text-sm text-slate-600 hover:bg-slate-50"
                     >
                       <span className="text-xs uppercase text-slate-500">{weekdays[index]}</span>
-                      <span className={`mt-1 flex h-8 w-8 items-center justify-center rounded-full ${isToday ? 'bg-slate-900 font-semibold text-white' : 'text-slate-800'}`}>
+                      <span className={`mt-1 flex h-8 w-8 items-center justify-center rounded-full ${isToday ? 'bg-slate-900 font-semibold text-white' : isSelected ? 'ring-1 ring-slate-400 text-slate-800' : 'text-slate-800'}`}>
                         {formatDay(date, locale)}
                       </span>
                     </button>

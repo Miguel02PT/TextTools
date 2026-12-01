@@ -98,7 +98,9 @@ export function getCalendarMonthDates(date: Date) {
     firstDay.getMonth(),
     firstDay.getDate() - firstDay.getDay(),
   )
-  return Array.from({ length: 42 }, (_, index) =>
+  const daysInMonth = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate()
+  const cellCount = Math.ceil((firstDay.getDay() + daysInMonth) / 7) * 7
+  return Array.from({ length: cellCount }, (_, index) =>
     new Date(start.getFullYear(), start.getMonth(), start.getDate() + index),
   )
 }

@@ -38,7 +38,13 @@ test('calendar events round-trip and reject malformed stored data', () => {
 test('calendar date helpers cover adjacent months and navigate each view', () => {
   const date = new Date(2026, 10, 30)
   assert.equal(getCalendarDateKey(date), '2026-11-30')
-  assert.equal(getCalendarMonthDates(date).length, 42)
+  assert.equal(getCalendarMonthDates(date).length, 35)
+  assert.equal(getCalendarMonthDates(new Date(2026, 11, 1)).length, 35)
+  assert.equal(getCalendarMonthDates(new Date(2026, 4, 1)).length, 42)
+  assert.deepEqual(
+    getCalendarMonthDates(new Date(2026, 11, 1)).slice(-7).map(getCalendarDateKey),
+    ['2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02'],
+  )
   assert.deepEqual(
     getCalendarWeekDates(date).map(getCalendarDateKey),
     ['2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05'],
