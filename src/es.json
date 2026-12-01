@@ -3716,6 +3716,180 @@
           }
         ]
       },
+      "how-to-write-a-research-paper-abstract": {
+        "modified": "2026-12-01",
+        "image": "blog-images/es/research-abstract.svg",
+        "imageAlt": "Un trabajo de investigación se resume en su pregunta, enfoque, hallazgo e importancia.",
+        "title": "Cómo escribir un resumen de investigación: estructura, ejemplo y lista de revisión | TextToools",
+        "description": "Escribe un resumen de investigación autónomo con una pregunta concreta, método, hallazgos e importancia. Incluye un ejemplo, una plantilla y una lista de revisión.",
+        "summary": "El resumen debe reflejar el trabajo que terminaste, no prometer resultados ni copiar la introducción. Aprende una estructura flexible, con un ejemplo ficticio y una lista final para revisar su precisión.",
+        "sections": [
+          {
+            "heading": "Qué hace un resumen de investigación y qué no hace",
+            "paragraphs": [
+              "Un resumen de investigación presenta de forma breve y autónoma el propósito, el enfoque, los principales hallazgos o argumentos y la importancia de un trabajo. Ayuda al lector a decidir si el texto completo responde a una pregunta que le interesa. No es un adelanto que oculta la respuesta ni una introducción más corta.",
+              "Debe describir el trabajo que realmente aparece en el texto. No añadas un resultado, una limitación o una conclusión que el trabajo no respalde. La tesis expresa una afirmación central que el texto desarrollará; el resumen sintetiza el trabajo terminado en torno a esa afirmación. Cumplen funciones distintas.",
+              "Piensa en el resumen como un pequeño mapa: el lector debería entender el problema, qué hiciste o defendiste, qué encontraste y por qué importa, sin tener que adivinar el contenido del trabajo."
+            ]
+          },
+          {
+            "heading": "Comprueba los requisitos antes de escribir",
+            "paragraphs": [
+              "Empieza por las instrucciones de la tarea, la guía para autores de la revista, la convocatoria del congreso o las reglas del repositorio. El destino define los requisitos, no una plantilla genérica de internet. Si el profesor facilita una rúbrica, síguela aunque un artículo publicado use otro formato.",
+              "Comprueba el límite de palabras, si se exigen subtítulos y si cuentan el título o las palabras clave. Revisa también las reglas sobre citas, abreviaturas, referencias, idioma, tiempo verbal y formato de párrafo. Algunas publicaciones piden etiquetas como Antecedentes, Métodos, Resultados y Conclusión.",
+              "La extensión y el formato varían. Una guía puede indicar un intervalo habitual, mientras que una revista o un programa académico puede fijar otro límite o exigir un resumen estructurado. Trata los ejemplos como ejemplos. Si las instrucciones no están claras, pregunta antes de recortar el texto según una cifra supuesta."
+            ],
+            "bullets": [
+              "Anota el límite exacto y qué partes incluye el recuento.",
+              "Copia los subtítulos y el orden requeridos en un borrador vacío.",
+              "Comprueba si hacen falta palabras clave o un campo de resumen aparte."
+            ]
+          },
+          {
+            "heading": "Redacta la versión final a partir del trabajo terminado",
+            "paragraphs": [
+              "Puedes preparar un resumen provisional al planificar un proyecto, pero escribe la versión de entrega cuando la pregunta, el método, las pruebas y la conclusión ya estén definidos. Los resultados pueden cambiar durante el análisis, y un borrador temprano puede conservar una afirmación que el trabajo final ya no sostiene.",
+              "Usa el texto final como fuente de verdad. Incluye solo información que aparezca en él y conserva el mismo alcance y las mismas reservas. Si el trabajo muestra una asociación en un estudio pequeño, no la conviertas en una prueba de causalidad. Si el análisis sigue en curso, no presentes resultados esperados como hallazgos.",
+              "Antes de pulir las frases, anota la pregunta exacta, el material o los participantes estudiados, el método o enfoque, el resultado o argumento principal y la conclusión que permiten las pruebas. Este inventario evita que el resumen se convierta en una lista de antecedentes."
+            ]
+          },
+          {
+            "heading": "Usa una estructura de cinco partes como guía flexible",
+            "paragraphs": [
+              "Muchos resúmenes pueden organizarse en cinco partes. Son funciones que el texto debe cumplir, no una regla que obligue a escribir cinco frases o cinco apartados."
+            ],
+            "bullets": [
+              "Contexto: incluye solo los antecedentes necesarios para entender el problema o la laguna.",
+              "Pregunta u objetivo: indica qué investiga, compara, explica o argumenta el trabajo.",
+              "Enfoque: menciona los datos, textos, materiales, método o alcance necesarios para interpretar el trabajo.",
+              "Hallazgo o argumento principal: comunica el resultado o la afirmación más importante con una precisión adecuada.",
+              "Importancia: explica la contribución sin afirmar más de lo que demuestra el trabajo."
+            ]
+          },
+          {
+            "heading": "Ejemplo práctico: un estudio ficticio en el aula",
+            "paragraphs": [
+              "El ejemplo es inventado con fines didácticos. El estudio, la muestra, las observaciones y los resultados son ficticios, no proceden de una clase real. Observa cómo presenta el objetivo y el método, informa de un resultado limitado y modera la conclusión. No hacen falta resultados espectaculares: un hallazgo nulo claro o una interpretación prudente puede ser más útil que una afirmación que las pruebas no sostienen."
+            ],
+            "examples": [
+              {
+                "count": 145,
+                "unit": "word",
+                "text": "Los estudiantes universitarios de primer año pueden recibir comentarios detallados de sus compañeros y aun así tener dificultades para convertirlos en revisiones. Este estudio ficticio examinó si una lista breve ayudaba a 36 estudiantes de dos clases de escritura a aplicar esos comentarios. Durante tres tareas, se compararon borradores anónimos y registros de revisión antes y después de introducir la lista. Después de su introducción, los estudiantes utilizaron más comentarios para hacer cambios en las frases, mientras que los cambios en la organización siguieron siendo poco frecuentes. Estos resultados inventados sugieren que una lista puede facilitar el uso de algunos comentarios, pero no demuestran que mejore la calidad del trabajo final. El ejemplo incluye solo dos clases y no tiene grupo de control. Futuras investigaciones podrían comprobar si el patrón se repite en otros cursos y si las revisiones hacen más claros los textos finales.",
+                "explanation": "El inicio presenta el problema, la segunda frase declara el objetivo y la tercera explica el método. El resultado es concreto, pero se identifica expresamente como ficticio. Las últimas frases limitan la conclusión a lo que permitiría afirmar un ejemplo pequeño y sin grupo de control."
+              }
+            ]
+          },
+          {
+            "heading": "Adapta la estructura a tu campo y al tipo de trabajo",
+            "paragraphs": [
+              "En estudios experimentales u observacionales, el lector suele necesitar el diseño, los participantes o datos, el método principal y el resultado. Incluye los detalles necesarios para interpretarlo; no gastes todo el límite enumerando instrumentos o procedimientos rutinarios.",
+              "En un trabajo humanístico o interpretativo, el resumen puede destacar la pregunta, la tesis, los textos u objetos examinados, el enfoque de lectura y la importancia. Solo menciona el método si ayuda a entender el argumento. El resumen debe sintetizar el trabajo, no elogiarlo ni evaluarlo.",
+              "En una revisión bibliográfica, indica el alcance y la pregunta que la organiza, y resume la síntesis o el argumento en vez de insinuar que se recogieron datos experimentales nuevos. Una propuesta puede usar el futuro y hablar de aportaciones previstas si las instrucciones lo permiten. No describas como terminada una investigación que aún está planificada."
+            ],
+            "bullets": [
+              "Estudio empírico: destaca el diseño y el hallazgo que responde a la pregunta.",
+              "Trabajo interpretativo: destaca la afirmación central, el material y la contribución.",
+              "Revisión: explica el alcance y la síntesis de la bibliografía.",
+              "Propuesta: presenta métodos y resultados esperados como planes, no como hallazgos."
+            ]
+          },
+          {
+            "heading": "Construye el resumen a partir de cinco notas",
+            "paragraphs": [
+              "Antes de buscar una prosa elegante, escribe una frase sencilla para cada parte y comprueba cada nota con el trabajo original. Selecciona el hallazgo más importante, no todos los resultados, y ordénalos según las instrucciones o según lo que facilite la lectura.",
+              "Si no puedes expresar el resultado en una frase clara, vuelve a aclarar la conclusión del trabajo. El resumen puede revelar lagunas del argumento, pero no reparar un texto cuya pregunta, pruebas o conclusión siguen sin definirse."
+            ],
+            "bullets": [
+              "Pregunta: ¿qué problema, laguna o afirmación concreta aborda el trabajo?",
+              "Alcance: ¿qué datos, textos, personas, periodo o material incluye y qué queda fuera?",
+              "Enfoque: ¿qué hiciste o cómo analizaste el material?",
+              "Hallazgo: ¿qué resultado o argumento respalda realmente el trabajo?",
+              "Importancia: ¿qué debería entender el lector y qué sigue siendo incierto?"
+            ]
+          },
+          {
+            "heading": "Revisa la precisión, la claridad y la lectura independiente",
+            "paragraphs": [
+              "Lee el resumen sin consultar el trabajo. Cambia frases como «este estudio tratará» por la acción o el hallazgo real. Nombra el tema en vez de usar «esto» o «estos resultados» antes de que el lector sepa a qué se refieren. Define las abreviaturas esenciales y elimina la jerga que no ayude a valorar la relevancia.",
+              "Comprueba cada afirmación. Usa lenguaje causal solo cuando el diseño lo permita, conserva los límites importantes de la muestra o el alcance y verifica que la conclusión se derive del resultado. Una frase pulida sigue siendo inexacta si exagera el alcance o la certeza.",
+              "Muchos resúmenes no incluyen citas porque sintetizan el trabajo de su autor, pero los requisitos cambian. Añádelas solo si lo pide la tarea o la publicación. Elige el tiempo verbal según el campo y las instrucciones, no a partir de una regla única."
+            ],
+            "bullets": [
+              "¿Se entienden el problema y el resultado sin abrir el trabajo?",
+              "¿Se informa de un hallazgo o argumento, y no solo de una intención?",
+              "¿Coinciden los datos, nombres y términos con la versión final?",
+              "¿Se conservan las incertidumbres necesarias y se eliminan las afirmaciones no respaldadas?"
+            ]
+          },
+          {
+            "heading": "Respeta el límite sin perder el sentido",
+            "paragraphs": [
+              "Primero cuenta las partes que indican las instrucciones. Los subtítulos, palabras clave, citas y etiquetas pueden incluirse o no. Si el límite es estricto, utiliza el sistema de envío o la aplicación indicada: los contadores pueden tratar de manera distinta los guiones, símbolos y signos de puntuación.",
+              "Si te pasas, elimina repeticiones antes que contenido esencial. Acorta los antecedentes generales, sustituye una frase larga por un verbo preciso y borra afirmaciones que el trabajo no necesita. Conserva la pregunta, el método o alcance principal, el hallazgo y las reservas necesarias para ser exacto.",
+              "El contador de palabras de TextToools permite revisar un borrador en texto plano desde el navegador. Cuenta grupos separados por espacios en blanco; una expresión con guion y sin espacios cuenta como un solo grupo. Es una comprobación rápida, no una garantía de que todas las revistas o universidades usen la misma regla. Repite el recuento después de la última edición y confirma el resultado en el sistema requerido."
+            ]
+          },
+          {
+            "heading": "Errores habituales en los resúmenes y cómo corregirlos",
+            "paragraphs": [
+              "Un resumen débil suele necesitar una decisión sobre lo que el lector debe saber, no vocabulario más sofisticado. Estas correcciones ayudan a hacerlo útil sin exagerar el trabajo.",
+              "Como prueba final, pide a un compañero que no haya leído el trabajo que explique qué se estudió y qué se encontró. Si su respuesta es incorrecta, revisa el enfoque antes de pulir palabras sueltas."
+            ],
+            "bullets": [
+              "Demasiados antecedentes: conserva solo el contexto que explica la pregunta.",
+              "Solo un objetivo: añade el resultado o argumento del trabajo terminado.",
+              "Hallazgo impreciso: sustituye «se comentan los resultados» por el patrón real.",
+              "Conclusión exagerada: ajústala a las pruebas, la muestra y el diseño.",
+              "Introducción copiada: reconstruye el resumen en torno a la pregunta, el método y la respuesta final.",
+              "Plantilla universal: adapta la estructura a la tarea, el campo y las reglas de publicación."
+            ]
+          },
+          {
+            "heading": "Lista final antes de entregar",
+            "paragraphs": [
+              "Lee el resumen una vez para comprobar el sentido y otra para verificar los requisitos. Debe ser conciso, pero no tan comprimido que el lector tenga que adivinar qué hizo el trabajo."
+            ],
+            "bullets": [
+              "Cumple los requisitos de la tarea o la publicación.",
+              "Resume el trabajo terminado y no promete resultados futuros.",
+              "Indica la pregunta, el enfoque o alcance, el hallazgo o argumento y su importancia.",
+              "Sus afirmaciones y reservas coinciden con las pruebas.",
+              "Se entiende por sí solo y utiliza términos claros.",
+              "El recuento final sigue el método exigido y respeta el límite."
+            ]
+          },
+          {
+            "heading": "Una nota del fundador",
+            "paragraphs": [
+              "Pienso en el resumen como una forma de respetar el tiempo del lector: explicar qué pregunta plantea el trabajo, qué encontró y qué no permiten concluir todavía las pruebas. La claridad depende de elegir bien, no de hacer que la investigación parezca más grande."
+            ]
+          },
+          {
+            "heading": "Sobre el autor",
+            "paragraphs": [
+              "Escrito por el fundador de TextToools. Desarrollo herramientas de texto que respetan la privacidad porque creo que tu texto no debería tener que salir de tu navegador."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Cómo escribir el resumen de un trabajo de investigación",
+            "publisher": "Writing Center de la Universidad de Wisconsin–Madison",
+            "url": "https://writing.wisc.edu/handbook/academicwriting/writing-an-abstract-for-your-research-paper/"
+          },
+          {
+            "title": "Resúmenes",
+            "publisher": "UNC Writing Center",
+            "url": "https://writingcenter.unc.edu/tips-and-tools/abstracts/"
+          },
+          {
+            "title": "Resúmenes",
+            "publisher": "Writing Center de Texas A&M University",
+            "url": "https://writingcenter.tamu.edu/guides/resources/abstracts.html"
+          }
+        ]
+      },
       "how-to-write-a-professional-bio": {
         "modified": "2026-11-18",
         "image": "blog-images/es/professional-bio.svg",

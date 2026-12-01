@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Write a research abstract</title>
+  <desc id="desc">A research paper is distilled into a question, approach, finding, and significance.</desc>
+  <rect width="1200" height="630" rx="36" fill="#F4F1F8"/>
+  <circle cx="1090" cy="548" r="170" fill="#E8E1F1"/>
+  <circle cx="86" cy="95" r="110" fill="#EAE5F0"/>
+  <text x="80" y="86" fill="#69558E" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">TEXTTOOOLS  /  ACADEMIC WRITING</text>
+  <text x="80" y="162" fill="#172033" font-family="Arial, sans-serif" font-size="48" font-weight="700">Write a research abstract</text>
+  <text x="80" y="205" fill="#647084" font-family="Arial, sans-serif" font-size="21">A clear question. A real finding. A careful conclusion.</text>
+  <rect x="80" y="250" width="1040" height="258" rx="24" fill="#FFFFFF"/>
+  <path d="M205 330H985" stroke="#D8D1E2" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="205" cy="330" r="25" fill="#69558E"/>
+  <circle cx="465" cy="330" r="25" fill="#69558E"/>
+  <circle cx="725" cy="330" r="25" fill="#69558E"/>
+  <circle cx="985" cy="330" r="25" fill="#69558E"/>
+  <text x="205" y="337" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="18" font-weight="700">01</text>
+  <text x="465" y="337" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="18" font-weight="700">02</text>
+  <text x="725" y="337" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="18" font-weight="700">03</text>
+  <text x="985" y="337" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="18" font-weight="700">04</text>
+  <text x="205" y="393" text-anchor="middle" fill="#172033" font-family="Arial, sans-serif" font-size="20" font-weight="700">QUESTION</text>
+  <text x="465" y="393" text-anchor="middle" fill="#172033" font-family="Arial, sans-serif" font-size="20" font-weight="700">APPROACH</text>
+  <text x="725" y="393" text-anchor="middle" fill="#172033" font-family="Arial, sans-serif" font-size="20" font-weight="700">FINDING</text>
+  <text x="985" y="393" text-anchor="middle" fill="#172033" font-family="Arial, sans-serif" font-size="20" font-weight="700">WHY IT MATTERS</text>
+  <text x="205" y="432" text-anchor="middle" fill="#647084" font-family="Arial, sans-serif" font-size="17">What is asked?</text>
+  <text x="465" y="432" text-anchor="middle" fill="#647084" font-family="Arial, sans-serif" font-size="17">What was done?</text>
+  <text x="725" y="432" text-anchor="middle" fill="#647084" font-family="Arial, sans-serif" font-size="17">What emerged?</text>
+  <text x="985" y="432" text-anchor="middle" fill="#647084" font-family="Arial, sans-serif" font-size="17">What can we say?</text>
+  <text x="80" y="570" fill="#647084" font-family="Arial, sans-serif" font-size="19">Build the summary from the work you actually completed.</text>
+</svg>

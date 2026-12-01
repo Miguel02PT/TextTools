@@ -4360,6 +4360,179 @@
           }
         ]
       },
+      "how-to-write-a-research-paper-abstract": {
+        "modified": "2026-12-01",
+        "image": "blog-images/research-abstract.svg",
+        "imageAlt": "Un article de recherche se résume en question, démarche, résultat et portée.",
+        "title": "Comment rédiger un résumé de recherche : structure, exemple et liste de vérification | TextToools",
+        "description": "Rédigez un résumé autonome avec une question précise, une méthode, des résultats et leur portée. Exemple commenté, modèle et liste de vérification.",
+        "summary": "Le résumé doit refléter le travail réellement terminé, sans promettre de résultats ni recopier l’introduction. Découvrez une structure souple, un exemple fictif et une liste de vérification.",
+        "sections": [
+          {
+            "heading": "Le rôle d’un résumé de recherche — et ses limites",
+            "paragraphs": [
+              "Un résumé de recherche présente brièvement et de façon autonome l’objectif, la démarche, les principaux résultats ou l’argumentation d’un article, ainsi que leur portée. Il aide le lecteur à décider si le texte complet répond à une question qui l’intéresse. Ce n’est ni un teaser qui cache la réponse ni une introduction raccourcie.",
+              "Il doit décrire le travail réellement présenté. N’ajoutez pas un résultat, une limite ou une conclusion que le texte ne justifie pas. La thèse formule une idée centrale que l’article développera ; le résumé synthétise le travail terminé autour de cette idée. Leurs fonctions sont différentes.",
+              "Considérez le résumé comme une petite carte du texte : le lecteur doit comprendre le problème, ce que vous avez fait ou défendu, ce que vous avez trouvé et pourquoi cela compte, sans devoir deviner le contenu de l’article."
+            ]
+          },
+          {
+            "heading": "Vérifiez les consignes avant de commencer",
+            "paragraphs": [
+              "Commencez par le sujet du cours, les instructions aux auteurs de la revue, l’appel à communications ou les règles du dépôt. C’est la destination qui fixe les exigences, pas un modèle générique trouvé en ligne. Si votre enseignant fournit un barème, suivez-le même si un article publié dans votre domaine adopte un autre format.",
+              "Vérifiez la limite de mots, les intertitres imposés et la façon de compter le titre ou les mots-clés. Notez également les règles concernant les citations, abréviations, références, langue, temps verbal et présentation. Certaines revues exigent des rubriques telles que Contexte, Méthodes, Résultats et Conclusion.",
+              "La longueur et le format varient. Un guide peut présenter une fourchette courante, tandis qu’une revue ou un programme universitaire fixe une autre limite ou impose un résumé structuré. Les exemples ne sont pas des règles universelles. En cas de doute, demandez une précision avant de réduire votre texte selon un nombre supposé."
+            ],
+            "bullets": [
+              "Notez la limite exacte et les éléments inclus dans le décompte.",
+              "Copiez les intertitres et l’ordre exigés dans un brouillon vierge.",
+              "Vérifiez si des mots-clés ou un champ de résumé séparé sont demandés."
+            ]
+          },
+          {
+            "heading": "Rédigez la version définitive à partir du travail achevé",
+            "paragraphs": [
+              "Vous pouvez préparer un résumé provisoire lors de la planification, mais rédigez la version destinée à la soumission une fois la question, la méthode, les preuves et la conclusion stabilisées. L’analyse peut modifier les résultats ; un texte précoce risque de conserver une affirmation que la version finale ne soutient plus.",
+              "Prenez l’article définitif comme référence. N’incluez que des informations qui s’y trouvent et conservez le même périmètre et les mêmes réserves. Si une petite étude relève une association, ne la présentez pas comme une preuve de causalité. Si l’analyse est en cours, ne décrivez pas des résultats attendus comme des conclusions.",
+              "Avant de soigner le style, notez la question exacte, le matériau ou les participants étudiés, la méthode ou l’angle d’analyse, le résultat ou l’argument principal et la conclusion que les preuves permettent. Cet inventaire évite de transformer le résumé en liste de généralités."
+            ]
+          },
+          {
+            "heading": "Utilisez une structure en cinq parties comme plan souple",
+            "paragraphs": [
+              "De nombreux résumés peuvent s’organiser autour de cinq éléments. Il s’agit des fonctions que le texte doit remplir, pas d’une règle imposant cinq phrases ou cinq rubriques."
+            ],
+            "bullets": [
+              "Contexte : donnez uniquement les repères nécessaires pour comprendre le problème ou la lacune.",
+              "Question ou objectif : précisez ce que l’article étudie, compare, explique ou défend.",
+              "Démarche : nommez les données, textes, matériaux, méthodes ou le périmètre utiles à l’interprétation.",
+              "Résultat ou argument principal : présentez le point essentiel avec les nuances nécessaires.",
+              "Portée : expliquez la contribution sans aller au-delà de ce que le travail établit."
+            ]
+          },
+          {
+            "heading": "Exemple commenté : une étude fictive en classe",
+            "paragraphs": [
+              "L’exemple ci-dessous est inventé à des fins pédagogiques. L’étude, l’échantillon, les observations et les résultats sont fictifs : ils ne proviennent pas d’une vraie classe. Observez comment le résumé indique l’objectif et la méthode, présente un résultat limité et nuance la conclusion. Un résumé utile n’a pas besoin de résultats spectaculaires ; une conclusion prudente vaut mieux qu’une affirmation que les preuves ne justifient pas."
+            ],
+            "examples": [
+              {
+                "count": 142,
+                "unit": "word",
+                "text": "Les étudiants de première année peuvent recevoir des commentaires détaillés de leurs pairs sans parvenir à les transformer en révisions. Cette étude de classe fictive examine si une courte liste de vérification aide 36 étudiants de deux cours d’écriture à utiliser ces commentaires. Sur trois travaux, les chercheurs comparent des versions anonymisées et de brefs journaux de révision avant et après l’introduction de la liste. Les étudiants utilisent ensuite davantage de commentaires pour modifier des phrases, tandis que les changements d’organisation restent rares. Ces résultats inventés suggèrent qu’une liste peut faciliter l’application de certains commentaires, mais ils ne prouvent pas qu’elle améliore la qualité du texte final. L’exemple ne porte que sur deux cours et ne comporte aucun groupe témoin. D’autres recherches pourraient vérifier si cette tendance se retrouve dans d’autres cours et si les révisions rendent les textes finaux plus clairs.",
+                "explanation": "Le début présente le problème, la deuxième phrase précise l’objectif et la suivante décrit la méthode. Le résultat est concret, mais explicitement fictif. La fin limite la conclusion à ce qu’un petit exemple sans groupe témoin permettrait d’affirmer."
+              }
+            ]
+          },
+          {
+            "heading": "Adaptez le plan à votre discipline et au type de texte",
+            "paragraphs": [
+              "Pour une étude expérimentale ou observationnelle, le lecteur a souvent besoin du protocole, des participants ou des données, de la méthode principale et du résultat. Gardez les détails utiles à son interprétation ; ne consacrez pas toute la limite de mots à une liste d’instruments ou de procédures courantes.",
+              "Pour un article en sciences humaines ou interprétatif, le résumé peut mettre en avant la question, la thèse, les textes ou objets étudiés, l’approche d’analyse et la portée. Une phrase sur la méthode n’est utile que si elle éclaire l’argument. Le résumé doit présenter le travail, pas l’évaluer ni en faire l’éloge.",
+              "Pour une revue de littérature, indiquez le périmètre et la question directrice, puis présentez la synthèse ou l’argument sans laisser croire que de nouvelles données expérimentales ont été recueillies. Une proposition peut employer le futur et parler de contributions attendues si les consignes le demandent. Ne présentez jamais un projet comme une recherche achevée."
+            ],
+            "bullets": [
+              "Étude empirique : mettez l’accent sur le protocole et le résultat lié à la question.",
+              "Article interprétatif : mettez en avant l’idée centrale, le matériau et la contribution.",
+              "Revue : expliquez le périmètre et la synthèse de la littérature.",
+              "Proposition : présentez les méthodes et résultats attendus comme des projets, pas comme des conclusions."
+            ]
+          },
+          {
+            "heading": "Construisez le résumé à partir de cinq notes",
+            "paragraphs": [
+              "Avant de chercher une formulation élégante, écrivez une phrase simple pour chaque élément et vérifiez-la dans l’article. Choisissez le résultat le plus important au lieu d’essayer de tout inclure, puis suivez l’ordre imposé ou le plus clair pour le lecteur.",
+              "Si vous ne pouvez pas résumer le résultat en une phrase claire, clarifiez d’abord la conclusion de l’article. Le résumé peut révéler une lacune dans l’argumentation, mais il ne peut pas réparer un texte dont la question, les preuves ou la conclusion restent incertaines."
+            ],
+            "bullets": [
+              "Question : quel problème, manque ou argument précis l’article traite-t-il ?",
+              "Périmètre : quelles données, quels textes, quelles personnes ou quelle période sont inclus ?",
+              "Démarche : qu’avez-vous fait ou comment avez-vous analysé le matériau ?",
+              "Résultat : quel résultat ou argument l’article justifie-t-il réellement ?",
+              "Portée : que doit comprendre le lecteur et qu’est-ce qui reste incertain ?"
+            ]
+          },
+          {
+            "heading": "Révisez la précision, la clarté et l’autonomie du texte",
+            "paragraphs": [
+              "Lisez le résumé sans consulter l’article. Remplacez « cette étude abordera » par l’action ou le résultat réel. N’employez pas « cela » ou « ces résultats » avant d’avoir nommé leur référent. Définissez les abréviations indispensables et retirez le jargon qui n’aide pas le lecteur à évaluer la pertinence.",
+              "Vérifiez chaque affirmation. N’utilisez un vocabulaire causal que si le protocole le permet ; conservez les limites importantes liées à l’échantillon ou au périmètre et vérifiez que la conclusion découle du résultat. Une phrase élégante reste inexacte si elle exagère la portée ou le degré de certitude.",
+              "Beaucoup de résumés n’incluent pas de références parce qu’ils présentent le travail de leur auteur, mais les consignes varient. Ajoutez une citation uniquement si le cours ou la publication l’exige. Choisissez aussi le temps verbal selon la discipline et les instructions."
+            ],
+            "bullets": [
+              "Le problème et le résultat sont-ils compréhensibles sans lire l’article ?",
+              "Le résumé présente-t-il un résultat ou un argument, et pas seulement un objectif ?",
+              "Les chiffres, noms et termes correspondent-ils à la version finale ?",
+              "Les incertitudes nécessaires sont-elles conservées et les affirmations non étayées supprimées ?"
+            ]
+          },
+          {
+            "heading": "Respectez la limite sans perdre le sens",
+            "paragraphs": [
+              "Comptez d’abord les éléments que les consignes incluent. Les intertitres, mots-clés, citations et rubriques peuvent être comptés ou non. Si la limite est stricte, utilisez le système de soumission ou le logiciel indiqué : les outils ne traitent pas tous de la même façon les tirets, symboles et signes de ponctuation.",
+              "Si le texte est trop long, supprimez les répétitions avant le contenu essentiel. Réduisez le contexte général, remplacez une longue formule par un verbe précis et retirez les affirmations inutiles. Gardez la question, la méthode ou le périmètre, le résultat principal et les réserves indispensables.",
+              "Le compteur de mots TextToools permet de vérifier un texte brut dans votre navigateur. Il compte les groupes séparés par des espaces ; une expression avec trait d’union et sans espace forme un groupe. C’est une vérification rapide, pas une garantie que toutes les revues ou universités appliquent la même règle. Recomptez après la dernière modification et confirmez le résultat dans le système exigé."
+            ]
+          },
+          {
+            "heading": "Erreurs fréquentes et façons de les corriger",
+            "paragraphs": [
+              "Un résumé faible manque souvent d’un choix sur ce que le lecteur doit savoir, pas de vocabulaire sophistiqué. Ces corrections le rendent plus utile sans exagérer le travail."
+            ],
+            "bullets": [
+              "Trop de contexte : gardez seulement les éléments qui éclairent la question.",
+              "Un objectif sans résultat : ajoutez le résultat ou l’argument du travail terminé.",
+              "Un résultat vague : remplacez « les résultats sont discutés » par ce qui a réellement été observé.",
+              "Une conclusion excessive : adaptez-la aux preuves, à l’échantillon et au protocole.",
+              "Une introduction recopiée : recentrez le résumé sur la question, la méthode et la réponse.",
+              "Un modèle universel : adaptez le plan aux consignes, à la discipline et à la publication."
+            ]
+          },
+          {
+            "heading": "Liste de vérification avant la remise",
+            "paragraphs": [
+              "Relisez le résumé une fois pour le sens et une seconde fois pour les consignes. Il doit être concis sans obliger le lecteur à deviner ce que l’article a réellement fait."
+            ],
+            "bullets": [
+              "Il respecte les consignes du cours ou de la publication.",
+              "Il résume un travail achevé au lieu de promettre des résultats futurs.",
+              "Il présente la question, la démarche ou le périmètre, le résultat ou l’argument et leur portée.",
+              "Ses affirmations et ses nuances correspondent aux preuves.",
+              "Il se comprend seul et emploie des termes accessibles.",
+              "Le décompte final suit la méthode demandée et respecte la limite."
+            ]
+          },
+          {
+            "heading": "Un mot du fondateur",
+            "paragraphs": [
+              "Je vois le résumé comme une façon de respecter le temps du lecteur : dire quelle question le travail pose, ce qu’il a réellement trouvé et ce que les preuves ne permettent pas encore de conclure. La clarté vient de ces choix, pas d’une présentation exagérée de l’étude."
+            ]
+          },
+          {
+            "heading": "À propos de l’auteur",
+            "paragraphs": [
+              "Rédigé par le fondateur de TextToools. Je crée des outils de texte respectueux de la vie privée, car je pense que votre texte ne devrait pas avoir à quitter votre navigateur."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Rédiger un résumé pour son article de recherche",
+            "publisher": "Writing Center de l’Université du Wisconsin–Madison",
+            "url": "https://writing.wisc.edu/handbook/academicwriting/writing-an-abstract-for-your-research-paper/"
+          },
+          {
+            "title": "Les résumés",
+            "publisher": "UNC Writing Center",
+            "url": "https://writingcenter.unc.edu/tips-and-tools/abstracts/"
+          },
+          {
+            "title": "Les résumés",
+            "publisher": "Writing Center de Texas A&M University",
+            "url": "https://writingcenter.tamu.edu/guides/resources/abstracts.html"
+          }
+        ]
+      },
       "how-to-write-a-professional-bio": {
         "modified": "2026-11-18",
         "image": "blog-images/professional-bio.svg",

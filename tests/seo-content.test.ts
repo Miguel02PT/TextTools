@@ -1291,6 +1291,7 @@ test('recent blog illustrations have prominent localized headlines', () => {
     ['how-to-create-content-calendar', 'Build a content calendar'],
     ['how-to-paraphrase-sources', 'Understand, rephrase, and cite'],
     ['how-to-write-a-thesis-statement', 'Turn a topic into a clear thesis'],
+    ['how-to-write-a-research-paper-abstract', 'Write a research abstract'],
     ['how-to-write-meeting-minutes', 'Meeting minutes: decisions and actions'],
     ['how-to-write-project-status-report', 'Project updates that move work forward'],
     ['how-to-write-out-of-office-message', 'A helpful reply while you’re away'],
@@ -1308,6 +1309,10 @@ test('recent blog illustrations have prominent localized headlines', () => {
     [
       parsedSpanishContent.blog.posts['how-to-write-a-thesis-statement'].image,
       'De tema amplio a tesis clara',
+    ],
+    [
+      parsedSpanishContent.blog.posts['how-to-write-a-research-paper-abstract'].image,
+      'Cómo escribir un resumen de investigación',
     ],
     [
       parsedSpanishContent.blog.posts['how-to-write-meeting-minutes'].image,
@@ -1338,6 +1343,10 @@ test('recent blog illustrations have prominent localized headlines', () => {
       'De tema amplo a tese clara',
     ],
     [
+      parsedPortugueseContent.blog.posts['how-to-write-a-research-paper-abstract'].image,
+      'Como escrever um resumo de pesquisa',
+    ],
+    [
       parsedPortugueseContent.blog.posts['how-to-write-meeting-minutes'].image,
       'Atas de reunião: decisões e tarefas',
     ],
@@ -1364,6 +1373,10 @@ test('recent blog illustrations have prominent localized headlines', () => {
     [
       parsedChineseContent.blog.posts['how-to-write-a-thesis-statement'].image,
       '把宽泛主题变成清晰论点',
+    ],
+    [
+      parsedChineseContent.blog.posts['how-to-write-a-research-paper-abstract'].image,
+      '如何写好研究论文摘要',
     ],
     [
       parsedChineseContent.blog.posts['how-to-write-meeting-minutes'].image,
@@ -1393,6 +1406,94 @@ test('recent blog illustrations have prominent localized headlines', () => {
   for (const [image, headline] of localizedHeadlines) {
     const svg = readFileSync(new URL(`../public/${image}`, import.meta.url), 'utf8')
     assert.ok(svg.includes(headline), `${image} displays its localized headline`)
+  }
+})
+
+test('research abstract guide has distinct intent, editorial depth, and complete translations', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (article: { slug: string }) => article.slug === 'how-to-write-a-research-paper-abstract',
+  )
+  assert.ok(post)
+  assert.equal(post.published, '2026-12-01')
+  assert.match(post.title, /research abstract/i)
+  assert.doesNotMatch(post.title, /thesis statement|keyword density|word counter/i)
+  assert.equal(
+    parsedEnglishBlogPosts.filter(
+      (article: { slug: string }) => article.slug === 'how-to-write-a-research-paper-abstract',
+    ).length,
+    1,
+  )
+  assert.ok(
+    !parsedEnglishBlogPosts.some(
+      (article: { slug: string; title: string }) =>
+        article.slug !== post.slug && /research abstract/i.test(article.title),
+    ),
+  )
+  const articleText = [
+    post.title,
+    post.description,
+    post.summary,
+    ...post.sections.flatMap((section: {
+      heading: string
+      paragraphs: string[]
+      bullets?: string[]
+      examples?: { text: string; explanation: string }[]
+    }) => [
+      section.heading,
+      ...section.paragraphs,
+      ...(section.bullets ?? []),
+      ...(section.examples ?? []).flatMap(({ text, explanation }) => [text, explanation]),
+    ]),
+  ].join(' ')
+  assert.ok((articleText.match(/\S+/gu) ?? []).length >= 1200)
+  assert.match(articleText, /fictional classroom study/i)
+  assert.match(articleText, /word limit/i)
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://writing.wisc.edu/handbook/academicwriting/writing-an-abstract-for-your-research-paper/'))
+
+  const allPosts = [
+    { post, locale: 'en' as const },
+    {
+      post: parsedSpanishContent.blog.posts['how-to-write-a-research-paper-abstract'],
+      locale: 'es' as const,
+    },
+    {
+      post: parsedFrenchContent.blog.posts['how-to-write-a-research-paper-abstract'],
+      locale: 'fr' as const,
+    },
+    {
+      post: parsedPortugueseContent.blog.posts['how-to-write-a-research-paper-abstract'],
+      locale: 'pt-BR' as const,
+    },
+    {
+      post: parsedChineseContent.blog.posts['how-to-write-a-research-paper-abstract'],
+      locale: 'zh-CN' as const,
+    },
+  ]
+
+  for (const { post: localizedPost, locale } of allPosts) {
+    assert.ok(localizedPost, `${locale} translation exists`)
+    assert.ok(localizedPost.imageAlt, `${locale} image has alt text`)
+    assert.equal(localizedPost.sections.length, post.sections.length, `${locale} sections align`)
+    assert.ok(localizedPost.sections.every(
+      (section: { heading: string; paragraphs: string[] }) =>
+        section.heading && section.paragraphs.length > 0,
+    ), `${locale} sections have content`)
+    assert.equal(localizedPost.sources.length, post.sources.length, `${locale} sources are complete`)
+    const example = localizedPost.sections[4].examples[0]
+    assert.equal(example.unit, 'word', `${locale} example count uses words`)
+    assert.equal(countWords(example.text, locale), example.count, `${locale} example word count`)
+    const svgPath = new URL(`../public/${localizedPost.image}`, import.meta.url)
+    const pngPath = new URL(
+      `../public/${localizedPost.image.replace(/\.svg$/i, '.png')}`,
+      import.meta.url,
+    )
+    assert.ok(existsSync(svgPath), `${locale} SVG exists`)
+    assert.ok(existsSync(pngPath), `${locale} PNG preview exists`)
+    const png = readFileSync(pngPath)
+    assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+    assert.equal(png.readUInt32BE(16), 1200)
+    assert.equal(png.readUInt32BE(20), 630)
   }
 })
 
