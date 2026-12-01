@@ -1,7 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { CalendarDays, ChevronLeft, ChevronRight, Plus, Repeat, Trash2, X } from 'lucide-react'
-import { parseTodoLists, type Locale, type TodoItem, type TodoLists } from './tool-logic'
+import {
+  BROWSER_NOTEPAD_STORAGE_KEY,
+  parseBrowserNotes,
+  parseTodoLists,
+  type BrowserNote,
+  type Locale,
+  type TodoItem,
+  type TodoLists,
+} from './tool-logic'
 import {
   CALENDAR_EVENT_COLORS,
   formatCalendarRange,
@@ -54,9 +62,17 @@ const calendarCopy = {
     nav: 'Calendar',
     title: 'Calendar',
     intro: 'Plan your day, week, and month in one place.',
-    storageNotice: 'Your events are saved only in this browser and on this device. They are not synced or uploaded.',
+    storageNotice: 'Your events and notes are saved only in this browser and on this device. They are not synced or uploaded.',
     storageError: 'This browser could not load or save your calendar. Your existing data was left untouched.',
     todoStorageError: 'Daily task lists could not be loaded, so they are not shown on the calendar.',
+    notesHeading: 'Notes',
+    notesLoading: 'Loading notes…',
+    noSavedNotes: 'There are no saved notes yet.',
+    chooseNote: 'Select a note to preview its contents.',
+    notesStorageError: 'Saved notes could not be loaded.',
+    untitledNote: 'Untitled note',
+    notesListLabel: 'Saved notes',
+    noteContentLabel: 'Note content',
     breadcrumb: 'Breadcrumb',
     viewLabel: 'Calendar view',
     previous: 'Previous period',
@@ -112,9 +128,17 @@ const calendarCopy = {
     nav: 'Calendário',
     title: 'Calendário',
     intro: 'Organize seu dia, sua semana e seu mês em um só lugar.',
-    storageNotice: 'Seus eventos ficam salvos somente neste navegador e dispositivo. Eles não são enviados nem sincronizados.',
+    storageNotice: 'Seus eventos e notas ficam salvos somente neste navegador e dispositivo. Eles não são enviados nem sincronizados.',
     storageError: 'Este navegador não conseguiu carregar ou salvar seu calendário. Os dados existentes foram mantidos.',
     todoStorageError: 'Não foi possível carregar as listas de tarefas diárias; por isso, elas não aparecem no calendário.',
+    notesHeading: 'Notas',
+    notesLoading: 'Carregando notas…',
+    noSavedNotes: 'Ainda não há notas salvas.',
+    chooseNote: 'Selecione uma nota para ver o conteúdo.',
+    notesStorageError: 'Não foi possível carregar as notas salvas.',
+    untitledNote: 'Nota sem título',
+    notesListLabel: 'Notas salvas',
+    noteContentLabel: 'Conteúdo da nota',
     breadcrumb: 'Navegação estrutural',
     viewLabel: 'Visualização do calendário',
     previous: 'Período anterior',
@@ -170,9 +194,17 @@ const calendarCopy = {
     nav: 'Calendario',
     title: 'Calendario',
     intro: 'Organiza tu día, semana y mes en un solo lugar.',
-    storageNotice: 'Tus eventos se guardan solo en este navegador y dispositivo. No se envían ni se sincronizan.',
+    storageNotice: 'Tus eventos y notas se guardan solo en este navegador y dispositivo. No se envían ni se sincronizan.',
     storageError: 'Este navegador no pudo cargar o guardar tu calendario. Los datos existentes se conservaron.',
     todoStorageError: 'No se pudieron cargar las listas de tareas diarias, por lo que no aparecen en el calendario.',
+    notesHeading: 'Notas',
+    notesLoading: 'Cargando notas…',
+    noSavedNotes: 'Todavía no hay notas guardadas.',
+    chooseNote: 'Selecciona una nota para ver su contenido.',
+    notesStorageError: 'No se pudieron cargar las notas guardadas.',
+    untitledNote: 'Nota sin título',
+    notesListLabel: 'Notas guardadas',
+    noteContentLabel: 'Contenido de la nota',
     breadcrumb: 'Ruta de navegación',
     viewLabel: 'Vista del calendario',
     previous: 'Periodo anterior',
@@ -228,9 +260,17 @@ const calendarCopy = {
     nav: 'Calendrier',
     title: 'Calendrier',
     intro: 'Organisez votre journée, votre semaine et votre mois au même endroit.',
-    storageNotice: 'Vos événements sont enregistrés uniquement dans ce navigateur et sur cet appareil. Ils ne sont ni envoyés ni synchronisés.',
+    storageNotice: 'Vos événements et notes sont enregistrés uniquement dans ce navigateur et sur cet appareil. Ils ne sont ni envoyés ni synchronisés.',
     storageError: 'Ce navigateur n’a pas pu charger ou enregistrer votre calendrier. Les données existantes ont été conservées.',
     todoStorageError: 'Les listes de tâches quotidiennes n’ont pas pu être chargées et ne s’affichent donc pas dans le calendrier.',
+    notesHeading: 'Notes',
+    notesLoading: 'Chargement des notes…',
+    noSavedNotes: 'Aucune note enregistrée pour le moment.',
+    chooseNote: 'Sélectionnez une note pour afficher son contenu.',
+    notesStorageError: 'Impossible de charger les notes enregistrées.',
+    untitledNote: 'Note sans titre',
+    notesListLabel: 'Notes enregistrées',
+    noteContentLabel: 'Contenu de la note',
     breadcrumb: 'Fil d’Ariane',
     viewLabel: 'Vue du calendrier',
     previous: 'Période précédente',
@@ -286,9 +326,17 @@ const calendarCopy = {
     nav: '日历',
     title: '日历',
     intro: '在一个地方安排每天、每周和每月的日程。',
-    storageNotice: '日程仅保存在此浏览器和设备中，不会上传或同步。',
+    storageNotice: '日程和笔记仅保存在此浏览器和设备中，不会上传或同步。',
     storageError: '此浏览器无法读取或保存日历，现有数据未被覆盖。',
     todoStorageError: '无法加载每日任务清单，因此任务不会显示在日历中。',
+    notesHeading: '笔记',
+    notesLoading: '正在加载笔记…',
+    noSavedNotes: '还没有保存的笔记。',
+    chooseNote: '选择一条笔记以预览内容。',
+    notesStorageError: '无法加载已保存的笔记。',
+    untitledNote: '无标题笔记',
+    notesListLabel: '已保存的笔记',
+    noteContentLabel: '笔记内容',
     breadcrumb: '面包屑导航',
     viewLabel: '日历视图',
     previous: '上一周期',
@@ -397,9 +445,13 @@ export default function CalendarPage({
   const [view, setView] = useState<CalendarView>('month')
   const [events, setEvents] = useState<CalendarEvent[]>([])
   const [todoItemsByDate, setTodoItemsByDate] = useState<TodoLists>({})
+  const [savedNotes, setSavedNotes] = useState<BrowserNote[]>([])
+  const [selectedNoteId, setSelectedNoteId] = useState<string | null>(null)
   const [todoStorageError, setTodoStorageError] = useState(false)
   const [eventsLoaded, setEventsLoaded] = useState(false)
   const [storageError, setStorageError] = useState(false)
+  const [notesLoaded, setNotesLoaded] = useState(false)
+  const [notesStorageError, setNotesStorageError] = useState(false)
   const [editorEventId, setEditorEventId] = useState<string | null>(null)
   const [isEditorOpen, setIsEditorOpen] = useState(false)
   const [draft, setDraft] = useState<EventDraft>(() => getDefaultDraft(new Date()))
@@ -442,8 +494,50 @@ export default function CalendarPage({
     return () => window.removeEventListener('storage', handleStorageChange)
   }, [])
 
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      try {
+        setSavedNotes(parseBrowserNotes(
+          window.localStorage.getItem(BROWSER_NOTEPAD_STORAGE_KEY) ?? '',
+          text.untitledNote,
+        ))
+        setNotesStorageError(false)
+      } catch (error) {
+        console.error('Unable to load saved browser notes for the calendar.', error)
+        setNotesStorageError(true)
+      }
+      setNotesLoaded(true)
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [text.untitledNote])
+
+  useEffect(() => {
+    function handleStorageChange(event: StorageEvent) {
+      if (event.key !== BROWSER_NOTEPAD_STORAGE_KEY && event.key !== null) return
+      try {
+        const nextNotes = parseBrowserNotes(event.newValue ?? '', text.untitledNote)
+        setSavedNotes(nextNotes)
+        setSelectedNoteId((current) => (
+          current && nextNotes.some((note) => note.id === current) ? current : null
+        ))
+        setNotesStorageError(false)
+      } catch (error) {
+        console.error('Unable to update saved browser notes in the calendar.', error)
+        setNotesStorageError(true)
+      }
+    }
+
+    window.addEventListener('storage', handleStorageChange)
+    return () => window.removeEventListener('storage', handleStorageChange)
+  }, [text.untitledNote])
+
   const orderedEvents = useMemo(() => sortEvents(events), [events])
+  const orderedNotes = useMemo(
+    () => [...savedNotes].sort((left, right) => right.updatedAt.localeCompare(left.updatedAt)),
+    [savedNotes],
+  )
   const weekdays = useMemo(() => getCalendarWeekdayLabels(locale), [locale])
+  const selectedNote = savedNotes.find((note) => note.id === selectedNoteId)
 
   function persistEvents(nextEvents: CalendarEvent[]) {
     try {
@@ -721,6 +815,7 @@ export default function CalendarPage({
         </p>
       ) : null}
 
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <section aria-label={text.title} className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
         <div className="flex flex-col gap-4 border-b border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
           <div className="flex flex-wrap items-center gap-2">
@@ -967,6 +1062,58 @@ export default function CalendarPage({
           </div>
         ) : null}
       </section>
+
+      <aside
+        aria-labelledby="calendar-notes-heading"
+        className="min-w-0 self-start rounded-2xl border border-slate-200 bg-white p-4 sm:p-5"
+      >
+        <h2 id="calendar-notes-heading" className="text-lg font-semibold text-slate-900">
+          {text.notesHeading}
+        </h2>
+        {notesStorageError ? (
+          <p role="alert" className="mt-3 text-sm text-rose-700">{text.notesStorageError}</p>
+        ) : !notesLoaded ? (
+          <p role="status" className="mt-3 text-sm text-slate-500">{text.notesLoading}</p>
+        ) : orderedNotes.length ? (
+          <div className="mt-4 space-y-4">
+            <ul aria-label={text.notesListLabel} className="max-h-64 space-y-1 overflow-y-auto">
+              {orderedNotes.map((note) => {
+                const isSelected = selectedNoteId === note.id
+                return (
+                  <li key={note.id}>
+                    <button
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => setSelectedNoteId(note.id)}
+                      className={`w-full rounded-lg px-3 py-2 text-left text-sm transition ${isSelected
+                        ? 'bg-slate-100 font-medium text-slate-900'
+                        : 'text-slate-600 hover:bg-slate-50'} ${focusRingClasses}`}
+                    >
+                      <span className="block truncate">{note.title.trim() || text.untitledNote}</span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+            {selectedNote ? (
+              <section
+                role="region"
+                aria-label={text.noteContentLabel}
+                className="max-h-[28rem] overflow-y-auto border-t border-slate-100 pt-4"
+              >
+                <p className="whitespace-pre-wrap break-words text-sm leading-6 text-slate-700">
+                  {selectedNote.text}
+                </p>
+              </section>
+            ) : (
+              <p role="status" className="text-sm text-slate-500">{text.chooseNote}</p>
+            )}
+          </div>
+        ) : (
+          <p role="status" className="mt-3 text-sm text-slate-500">{text.noSavedNotes}</p>
+        )}
+      </aside>
+      </div>
 
       {isEditorOpen ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onMouseDown={(event) => {

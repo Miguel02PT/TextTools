@@ -37,6 +37,7 @@ import {
   type ToolAnalyticsEvent,
 } from './analytics'
 import {
+  BROWSER_NOTEPAD_STORAGE_KEY,
   cleanText,
   computeMetrics,
   convertCase,
@@ -186,7 +187,6 @@ const GA_MEASUREMENT_ID = 'G-CDBK2W6TB0'
 const ANALYTICS_CONSENT_STORAGE_KEY = 'texttools-ga4-consent'
 const GOOGLE_ANALYTICS_SCRIPT_ID = 'google-analytics-script'
 const ANALYTICS_CONSENT_CHANGE_EVENT = 'texttools-analytics-consent-change'
-const BROWSER_NOTEPAD_STORAGE_KEY = 'texttools-browser-notepad'
 const DAILY_TODO_LIST_STORAGE_KEY = 'texttools-daily-todo-lists'
 const TOOL_MENU_CLOSE_DISTANCE = 64
 

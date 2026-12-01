@@ -67,6 +67,20 @@ async function assertPreRenderedRouteHydrates(
           [todayKey]: [{ id: 'todo-1', text: 'Read the assignment brief', completed: false }],
         }),
       )
+      dom.window.localStorage.setItem(
+        'texttools-browser-notepad',
+        JSON.stringify({
+          format: 'texttools-browser-notes',
+          version: 1,
+          notes: [{
+            id: 'calendar-note-1',
+            title: 'Planning note',
+            text: 'First line\nSecond line',
+            createdAt: '2026-01-02T03:04:05.000Z',
+            updatedAt: '2026-01-02T03:04:05.000Z',
+          }],
+        }),
+      )
     }
     Object.defineProperty(globalThis, 'window', { configurable: true, value: dom.window })
     Object.defineProperty(globalThis, 'document', { configurable: true, value: dom.window.document })
@@ -138,6 +152,18 @@ async function assertPreRenderedRouteHydrates(
       await act(async () => {
         await new Promise((resolve) => dom!.window.setTimeout(resolve, 20))
       })
+      const notesPanel = dom.window.document.querySelector('aside[aria-labelledby="calendar-notes-heading"]')
+      assert.ok(notesPanel)
+      const noteButton = [...notesPanel.querySelectorAll<HTMLButtonElement>('button')]
+        .find((button) => button.textContent?.trim() === 'Planning note')
+      assert.ok(noteButton)
+      assert.doesNotMatch(notesPanel.textContent ?? '', /First line/)
+      await act(async () => noteButton.click())
+      assert.equal(noteButton.getAttribute('aria-pressed'), 'true')
+      assert.equal(
+        notesPanel.querySelector('[aria-label="Note content"]')?.textContent,
+        'First line\nSecond line',
+      )
       const currentDate = new Date()
       const currentDateKey = [
         currentDate.getFullYear(),
@@ -170,6 +196,29 @@ async function assertPreRenderedRouteHydrates(
         }))
       })
       assert.match(dom.window.document.querySelector('main')?.textContent ?? '', /Updated task from another tab/)
+      const updatedNotes = JSON.stringify({
+        format: 'texttools-browser-notes',
+        version: 1,
+        notes: [{
+          id: 'calendar-note-1',
+          title: 'Updated planning note',
+          text: 'Updated contents',
+          createdAt: '2026-01-02T03:04:05.000Z',
+          updatedAt: '2026-01-03T03:04:05.000Z',
+        }],
+      })
+      dom.window.localStorage.setItem('texttools-browser-notepad', updatedNotes)
+      await act(async () => {
+        dom!.window.dispatchEvent(new dom!.window.StorageEvent('storage', {
+          key: 'texttools-browser-notepad',
+          newValue: updatedNotes,
+        }))
+      })
+      assert.match(notesPanel.textContent ?? '', /Updated planning note/)
+      assert.equal(
+        notesPanel.querySelector('[aria-label="Note content"]')?.textContent,
+        'Updated contents',
+      )
       const createButton = [...dom.window.document.querySelectorAll('button')].find(
         (button) => button.textContent?.includes('New event'),
       )

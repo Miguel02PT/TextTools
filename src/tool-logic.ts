@@ -29,6 +29,8 @@ export type BrowserNote = {
   updatedAt: string
 }
 
+export const BROWSER_NOTEPAD_STORAGE_KEY = 'texttools-browser-notepad'
+
 export function getCurrentIsoTimestamp() {
   return new Date().toISOString()
 }
