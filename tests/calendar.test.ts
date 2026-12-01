@@ -3,6 +3,7 @@ import test from 'node:test'
 import {
   formatCalendarRange,
   getCalendarDateKey,
+  getCalendarEventColor,
   getCalendarMonthDates,
   getCalendarWeekDates,
   parseCalendarEvents,
@@ -16,6 +17,7 @@ const sampleEvent: CalendarEvent = {
   title: 'Planning',
   date: '2026-11-30',
   endDate: '2026-11-30',
+  color: 'indigo',
   startTime: '09:00',
   endTime: '10:00',
   description: 'Weekly review',
@@ -33,6 +35,7 @@ test('calendar events round-trip and reject malformed stored data', () => {
     })),
     [sampleEvent],
   )
+  assert.equal(getCalendarEventColor(1), 'blue')
   assert.deepEqual(parseCalendarEvents(''), [])
   assert.throws(() => parseCalendarEvents('{bad json'), /not valid JSON/)
   assert.throws(() => parseCalendarEvents(JSON.stringify({ format: 'other', version: 1, events: [] })), /unsupported format/)
@@ -46,6 +49,14 @@ test('calendar events round-trip and reject malformed stored data', () => {
   )
   assert.throws(
     () => parseCalendarEvents(serializeCalendarEvents([{ ...sampleEvent, endDate: '2026-11-29' }])),
+    /invalid/,
+  )
+  assert.throws(
+    () => parseCalendarEvents(JSON.stringify({
+      format: 'texttools-calendar-events',
+      version: 1,
+      events: [{ ...sampleEvent, color: 'invalid' }],
+    })),
     /invalid/,
   )
 })

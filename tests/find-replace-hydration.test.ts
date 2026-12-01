@@ -53,6 +53,20 @@ async function assertPreRenderedRouteHydrates(
     if (verifyNotepad && !verifyEmptyNotepad) {
       dom.window.localStorage.setItem('texttools-browser-notepad', 'Migrated draft')
     }
+    if (verifyCalendar) {
+      const today = new Date()
+      const todayKey = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, '0'),
+        String(today.getDate()).padStart(2, '0'),
+      ].join('-')
+      dom.window.localStorage.setItem(
+        'texttools-daily-todo-lists',
+        JSON.stringify({
+          [todayKey]: [{ id: 'todo-1', text: 'Read the assignment brief', completed: false }],
+        }),
+      )
+    }
     Object.defineProperty(globalThis, 'window', { configurable: true, value: dom.window })
     Object.defineProperty(globalThis, 'document', { configurable: true, value: dom.window.document })
     Object.defineProperty(globalThis, 'navigator', { configurable: true, value: dom.window.navigator })
@@ -123,7 +137,23 @@ async function assertPreRenderedRouteHydrates(
       await act(async () => {
         await new Promise((resolve) => dom!.window.setTimeout(resolve, 20))
       })
+      const currentDate = new Date()
+      const currentDateKey = [
+        currentDate.getFullYear(),
+        String(currentDate.getMonth() + 1).padStart(2, '0'),
+        String(currentDate.getDate()).padStart(2, '0'),
+      ].join('-')
       assert.equal(dom.window.document.querySelector('main h1')?.textContent, 'Calendar')
+      assert.match(dom.window.document.querySelector('main')?.textContent ?? '', /Read the assignment brief/)
+      await act(async () => {
+        dom!.window.dispatchEvent(new dom!.window.StorageEvent('storage', {
+          key: 'texttools-daily-todo-lists',
+          newValue: JSON.stringify({
+            [currentDateKey]: [{ id: 'todo-2', text: 'Updated task from another tab', completed: true }],
+          }),
+        }))
+      })
+      assert.match(dom.window.document.querySelector('main')?.textContent ?? '', /Updated task from another tab/)
       const createButton = [...dom.window.document.querySelectorAll('button')].find(
         (button) => button.textContent?.includes('New event'),
       )
@@ -146,6 +176,9 @@ async function assertPreRenderedRouteHydrates(
       assert.ok(titleInput)
       assert.ok(dateInput)
       assert.ok(endDateInput)
+      const roseColorButton = dialog.querySelector<HTMLButtonElement>('button[aria-label="Event color: Rose"]')
+      assert.ok(roseColorButton)
+      await act(async () => roseColorButton.click())
       const eventDate = dateInput.value
       const eventEndDate = new Date(`${eventDate}T00:00:00`)
       eventEndDate.setDate(eventEndDate.getDate() + 2)
@@ -167,6 +200,7 @@ async function assertPreRenderedRouteHydrates(
       assert.equal(saved.events[0].title, 'Test calendar event')
       assert.equal(saved.events[0].date, eventDate)
       assert.equal(saved.events[0].endDate, eventEndDateKey)
+      assert.equal(saved.events[0].color, 'rose')
       const endDateButton = [...dom.window.document.querySelectorAll<HTMLButtonElement>('button[aria-label]')]
         .find((button) => button.getAttribute('aria-label') === new Intl.DateTimeFormat('en', { dateStyle: 'full' }).format(eventEndDate))
       assert.ok(endDateButton)

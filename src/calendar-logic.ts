@@ -1,11 +1,21 @@
 import type { Locale } from './tool-logic'
 
 export type CalendarView = 'day' | 'week' | 'month' | 'year'
+export const CALENDAR_EVENT_COLORS = [
+  'indigo',
+  'blue',
+  'emerald',
+  'amber',
+  'rose',
+  'violet',
+] as const
+export type CalendarEventColor = (typeof CALENDAR_EVENT_COLORS)[number]
 export type CalendarEvent = {
   id: string
   title: string
   date: string
   endDate: string
+  color: CalendarEventColor
   startTime: string
   endTime: string
   description: string
@@ -30,11 +40,19 @@ function isCalendarDate(value: unknown): value is string {
   )
 }
 
+function isCalendarEventColor(value: unknown): value is CalendarEventColor {
+  return CALENDAR_EVENT_COLORS.some((color) => color === value)
+}
+
 export function getCalendarDateKey(date: Date) {
   const year = date.getFullYear()
   const month = String(date.getMonth() + 1).padStart(2, '0')
   const day = String(date.getDate()).padStart(2, '0')
   return `${year}-${month}-${day}`
+}
+
+export function getCalendarEventColor(index: number): CalendarEventColor {
+  return CALENDAR_EVENT_COLORS[Math.abs(index) % CALENDAR_EVENT_COLORS.length]
 }
 
 export function parseCalendarEvents(value: string): CalendarEvent[] {
@@ -56,7 +74,7 @@ export function parseCalendarEvents(value: string): CalendarEvent[] {
     throw new TypeError('Saved calendar events have an unsupported format.')
   }
 
-  return parsed.events.map((event) => {
+  return parsed.events.map((event, index) => {
     if (
       !isRecord(event) ||
       typeof event.id !== 'string' ||
@@ -65,6 +83,7 @@ export function parseCalendarEvents(value: string): CalendarEvent[] {
       !isCalendarDate(event.date) ||
       (event.endDate !== undefined && !isCalendarDate(event.endDate)) ||
       (typeof event.endDate === 'string' && event.endDate < event.date) ||
+      (event.color !== undefined && !isCalendarEventColor(event.color)) ||
       typeof event.startTime !== 'string' ||
       !TIME_PATTERN.test(event.startTime) ||
       typeof event.endTime !== 'string' ||
@@ -80,6 +99,7 @@ export function parseCalendarEvents(value: string): CalendarEvent[] {
       title: event.title,
       date: event.date,
       endDate: typeof event.endDate === 'string' ? event.endDate : event.date,
+      color: isCalendarEventColor(event.color) ? event.color : getCalendarEventColor(index),
       startTime: event.startTime,
       endTime: event.endTime,
       description: event.description,

@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { CalendarDays, ChevronLeft, ChevronRight, Plus, Trash2, X } from 'lucide-react'
-import type { Locale } from './tool-logic'
+import { parseTodoLists, type Locale, type TodoItem, type TodoLists } from './tool-logic'
 import {
+  CALENDAR_EVENT_COLORS,
   formatCalendarRange,
+  getCalendarEventColor,
   getCalendarDateKey,
   getCalendarMonthDates,
   getCalendarWeekDates,
@@ -12,10 +14,34 @@ import {
   serializeCalendarEvents,
   shiftCalendarDate,
   type CalendarEvent,
+  type CalendarEventColor,
   type CalendarView,
 } from './calendar-logic'
 
 const STORAGE_KEY = 'texttools-calendar-events'
+const TODO_STORAGE_KEY = 'texttools-daily-todo-lists'
+
+const eventColorClasses: Record<CalendarEventColor, string> = {
+  indigo: 'border-indigo-300 bg-indigo-50 text-indigo-900 hover:bg-indigo-100',
+  blue: 'border-blue-300 bg-blue-50 text-blue-900 hover:bg-blue-100',
+  emerald: 'border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100',
+  amber: 'border-amber-300 bg-amber-50 text-amber-950 hover:bg-amber-100',
+  rose: 'border-rose-300 bg-rose-50 text-rose-900 hover:bg-rose-100',
+  violet: 'border-violet-300 bg-violet-50 text-violet-900 hover:bg-violet-100',
+}
+
+const eventMarkerClasses: Record<CalendarEventColor, string> = {
+  indigo: 'bg-indigo-100 text-indigo-900',
+  blue: 'bg-blue-100 text-blue-900',
+  emerald: 'bg-emerald-100 text-emerald-900',
+  amber: 'bg-amber-100 text-amber-950',
+  rose: 'bg-rose-100 text-rose-900',
+  violet: 'bg-violet-100 text-violet-900',
+}
+
+type CalendarItem =
+  | { kind: 'event'; event: CalendarEvent }
+  | { kind: 'todo'; task: TodoItem }
 
 const calendarCopy = {
   en: {
@@ -24,6 +50,7 @@ const calendarCopy = {
     intro: 'Plan your day, week, and month in one place.',
     storageNotice: 'Your events are saved only in this browser and on this device. They are not synced or uploaded.',
     storageError: 'This browser could not load or save your calendar. Your existing data was left untouched.',
+    todoStorageError: 'Daily task lists could not be loaded, so they are not shown on the calendar.',
     previous: 'Previous period',
     next: 'Next period',
     today: 'Today',
@@ -34,6 +61,10 @@ const calendarCopy = {
     addEvent: 'New event',
     noEvents: 'No events for this day yet.',
     eventTitle: 'Event title',
+    eventColor: 'Event color',
+    colors: { indigo: 'Indigo', blue: 'Blue', emerald: 'Emerald', amber: 'Amber', rose: 'Rose', violet: 'Violet' },
+    taskLabel: 'Task',
+    completedLabel: 'Completed',
     date: 'Date',
     endDate: 'End date',
     startTime: 'Starts',
@@ -57,6 +88,7 @@ const calendarCopy = {
     intro: 'Organize seu dia, sua semana e seu mês em um só lugar.',
     storageNotice: 'Seus eventos ficam salvos somente neste navegador e dispositivo. Eles não são enviados nem sincronizados.',
     storageError: 'Este navegador não conseguiu carregar ou salvar seu calendário. Os dados existentes foram mantidos.',
+    todoStorageError: 'Não foi possível carregar as listas de tarefas diárias; por isso, elas não aparecem no calendário.',
     previous: 'Período anterior',
     next: 'Próximo período',
     today: 'Hoje',
@@ -67,6 +99,10 @@ const calendarCopy = {
     addEvent: 'Novo evento',
     noEvents: 'Ainda não há eventos neste dia.',
     eventTitle: 'Título do evento',
+    eventColor: 'Cor do evento',
+    colors: { indigo: 'Índigo', blue: 'Azul', emerald: 'Esmeralda', amber: 'Âmbar', rose: 'Rosa', violet: 'Violeta' },
+    taskLabel: 'Tarefa',
+    completedLabel: 'Concluída',
     date: 'Data',
     endDate: 'Data final',
     startTime: 'Início',
@@ -90,6 +126,7 @@ const calendarCopy = {
     intro: 'Organiza tu día, semana y mes en un solo lugar.',
     storageNotice: 'Tus eventos se guardan solo en este navegador y dispositivo. No se envían ni se sincronizan.',
     storageError: 'Este navegador no pudo cargar o guardar tu calendario. Los datos existentes se conservaron.',
+    todoStorageError: 'No se pudieron cargar las listas de tareas diarias, por lo que no aparecen en el calendario.',
     previous: 'Periodo anterior',
     next: 'Periodo siguiente',
     today: 'Hoy',
@@ -100,6 +137,10 @@ const calendarCopy = {
     addEvent: 'Nuevo evento',
     noEvents: 'Todavía no hay eventos para este día.',
     eventTitle: 'Título del evento',
+    eventColor: 'Color del evento',
+    colors: { indigo: 'Índigo', blue: 'Azul', emerald: 'Esmeralda', amber: 'Ámbar', rose: 'Rosa', violet: 'Violeta' },
+    taskLabel: 'Tarea',
+    completedLabel: 'Completada',
     date: 'Fecha',
     endDate: 'Fecha de finalización',
     startTime: 'Empieza',
@@ -123,6 +164,7 @@ const calendarCopy = {
     intro: 'Organisez votre journée, votre semaine et votre mois au même endroit.',
     storageNotice: 'Vos événements sont enregistrés uniquement dans ce navigateur et sur cet appareil. Ils ne sont ni envoyés ni synchronisés.',
     storageError: 'Ce navigateur n’a pas pu charger ou enregistrer votre calendrier. Les données existantes ont été conservées.',
+    todoStorageError: 'Les listes de tâches quotidiennes n’ont pas pu être chargées et ne s’affichent donc pas dans le calendrier.',
     previous: 'Période précédente',
     next: 'Période suivante',
     today: 'Aujourd’hui',
@@ -133,6 +175,10 @@ const calendarCopy = {
     addEvent: 'Nouvel événement',
     noEvents: 'Aucun événement pour cette journée.',
     eventTitle: 'Titre de l’événement',
+    eventColor: 'Couleur de l’événement',
+    colors: { indigo: 'Indigo', blue: 'Bleu', emerald: 'Émeraude', amber: 'Ambre', rose: 'Rose', violet: 'Violet' },
+    taskLabel: 'Tâche',
+    completedLabel: 'Terminée',
     date: 'Date',
     endDate: 'Date de fin',
     startTime: 'Début',
@@ -156,6 +202,7 @@ const calendarCopy = {
     intro: '在一个地方安排每天、每周和每月的日程。',
     storageNotice: '日程仅保存在此浏览器和设备中，不会上传或同步。',
     storageError: '此浏览器无法读取或保存日历，现有数据未被覆盖。',
+    todoStorageError: '无法加载每日任务清单，因此任务不会显示在日历中。',
     previous: '上一周期',
     next: '下一周期',
     today: '今天',
@@ -166,6 +213,10 @@ const calendarCopy = {
     addEvent: '新建日程',
     noEvents: '这一天还没有日程。',
     eventTitle: '日程标题',
+    eventColor: '日程颜色',
+    colors: { indigo: '靛蓝', blue: '蓝色', emerald: '翠绿', amber: '琥珀', rose: '玫瑰', violet: '紫罗兰' },
+    taskLabel: '任务',
+    completedLabel: '已完成',
     date: '日期',
     endDate: '结束日期',
     startTime: '开始时间',
@@ -183,7 +234,10 @@ const calendarCopy = {
     allDay: '全天',
     monthEvents: '项日程',
   },
-} satisfies Record<Locale, Record<string, string>>
+} satisfies Record<
+  Locale,
+  { colors: Record<CalendarEventColor, string>; [key: string]: string | Record<CalendarEventColor, string> }
+>
 
 type EventDraft = Omit<CalendarEvent, 'id'>
 
@@ -197,6 +251,7 @@ function getDefaultDraft(date: Date): EventDraft {
     title: '',
     date: getCalendarDateKey(date),
     endDate: getCalendarDateKey(date),
+    color: 'indigo',
     startTime: '09:00',
     endTime: '10:00',
     description: '',
@@ -227,6 +282,8 @@ export default function CalendarPage({
   const [todayKey] = useState(() => getCalendarDateKey(new Date()))
   const [view, setView] = useState<CalendarView>('month')
   const [events, setEvents] = useState<CalendarEvent[]>([])
+  const [todoItemsByDate, setTodoItemsByDate] = useState<TodoLists>({})
+  const [todoStorageError, setTodoStorageError] = useState(false)
   const [eventsLoaded, setEventsLoaded] = useState(false)
   const [storageError, setStorageError] = useState(false)
   const [editorEventId, setEditorEventId] = useState<string | null>(null)
@@ -242,9 +299,33 @@ export default function CalendarPage({
         console.error('Unable to load saved calendar events.', error)
         setStorageError(true)
       }
+      try {
+        const savedTodoLists = window.localStorage.getItem(TODO_STORAGE_KEY)
+        setTodoItemsByDate(savedTodoLists ? parseTodoLists(savedTodoLists) : {})
+        setTodoStorageError(false)
+      } catch (error) {
+        console.error('Unable to load daily task lists for the calendar.', error)
+        setTodoStorageError(true)
+      }
       setEventsLoaded(true)
     })
     return () => window.cancelAnimationFrame(frame)
+  }, [])
+
+  useEffect(() => {
+    function handleStorageChange(event: StorageEvent) {
+      if (event.key !== TODO_STORAGE_KEY) return
+      try {
+        setTodoItemsByDate(event.newValue ? parseTodoLists(event.newValue) : {})
+        setTodoStorageError(false)
+      } catch (error) {
+        console.error('Unable to update daily task lists in the calendar.', error)
+        setTodoStorageError(true)
+      }
+    }
+
+    window.addEventListener('storage', handleStorageChange)
+    return () => window.removeEventListener('storage', handleStorageChange)
   }, [])
 
   const orderedEvents = useMemo(() => sortEvents(events), [events])
@@ -266,7 +347,7 @@ export default function CalendarPage({
   function openNewEvent(date = selectedDate) {
     if (!eventsLoaded || storageError) return
     setEditorEventId(null)
-    setDraft(getDefaultDraft(date))
+    setDraft({ ...getDefaultDraft(date), color: getCalendarEventColor(events.length) })
     setValidationMessage('')
     setSelectedDate(date)
     setIsEditorOpen(true)
@@ -279,6 +360,7 @@ export default function CalendarPage({
       title: event.title,
       date: event.date,
       endDate: event.endDate,
+      color: event.color,
       startTime: event.startTime,
       endTime: event.endTime,
       description: event.description,
@@ -332,6 +414,24 @@ export default function CalendarPage({
     return orderedEvents.filter((event) => event.date <= key && event.endDate >= key)
   }
 
+  function getCalendarItems(date: Date): CalendarItem[] {
+    return [
+      ...getEvents(date).map((event) => ({ kind: 'event' as const, event })),
+      ...(todoItemsByDate[getCalendarDateKey(date)] ?? []).map((task) => ({
+        kind: 'todo' as const,
+        task,
+      })),
+    ]
+  }
+
+  function getCalendarMarkerClass(date: Date) {
+    const firstItem = getCalendarItems(date)[0]
+    if (!firstItem) return ''
+    return firstItem.kind === 'event'
+      ? eventMarkerClasses[firstItem.event.color]
+      : 'bg-cyan-100 text-cyan-950'
+  }
+
   const monthDates = getCalendarMonthDates(selectedDate)
   const weekDates = getCalendarWeekDates(selectedDate)
   const monthNames = Array.from({ length: 12 }, (_, month) =>
@@ -355,7 +455,7 @@ export default function CalendarPage({
         type="button"
         onClick={() => openEvent(event)}
         disabled={!eventsLoaded || storageError}
-        className={`block w-full truncate rounded-md bg-indigo-50 px-2 py-1 text-left text-xs text-indigo-900 transition hover:bg-indigo-100 disabled:cursor-not-allowed ${
+        className={`block w-full truncate rounded-md border-l-2 px-2 py-1 text-left text-xs transition disabled:cursor-not-allowed ${eventColorClasses[event.color]} ${
           compact ? 'mt-1' : 'mt-2'
         }`}
         aria-label={`${timeLabel} ${event.title}`}
@@ -366,14 +466,31 @@ export default function CalendarPage({
     )
   }
 
+  function renderCalendarItem(item: CalendarItem, date: Date, compact = false) {
+    if (item.kind === 'event') return renderEventButton(item.event, date, compact)
+
+    return (
+      <div
+        key={`todo-${item.task.id}`}
+        aria-label={`${text.taskLabel}: ${item.task.text}${item.task.completed ? `, ${text.completedLabel}` : ''}`}
+        className={`flex w-full items-center gap-1 truncate rounded-md border-l-2 border-cyan-400 bg-cyan-50 px-2 py-1 text-xs text-cyan-950 ${
+          item.task.completed ? 'line-through opacity-70' : ''
+        } ${compact ? 'mt-1' : 'mt-2'}`}
+      >
+        <span aria-hidden="true" className="shrink-0">{item.task.completed ? '✓' : '○'}</span>
+        <span className="truncate">{item.task.text}</span>
+      </div>
+    )
+  }
+
   function renderDateEvents(date: Date, compact = false) {
-    const dayEvents = getEvents(date)
-    if (!dayEvents.length) {
+    const items = getCalendarItems(date)
+    if (!items.length) {
       return <p className="mt-3 text-xs text-slate-400">{text.noEvents}</p>
     }
     return (
       <div className={compact ? 'mt-1 space-y-1' : 'space-y-2'}>
-        {dayEvents.map((event) => renderEventButton(event, date, compact))}
+        {items.map((item) => renderCalendarItem(item, date, compact))}
       </div>
     )
   }
@@ -402,6 +519,11 @@ export default function CalendarPage({
       {storageError ? (
         <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
           {text.storageError}
+        </p>
+      ) : null}
+      {todoStorageError ? (
+        <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+          {text.todoStorageError}
         </p>
       ) : null}
 
@@ -504,7 +626,7 @@ export default function CalendarPage({
                         </button>
                       </div>
                       <div className="mt-1 max-h-20 overflow-y-auto">
-                        {getEvents(date).map((event) => renderEventButton(event, date, true))}
+                        {getCalendarItems(date).map((item) => renderCalendarItem(item, date, true))}
                       </div>
                     </div>
                   )
@@ -558,28 +680,42 @@ export default function CalendarPage({
             <h3 className="sr-only">
               {new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(selectedDate)}
             </h3>
-            {getEvents(selectedDate).length ? (
+            {getCalendarItems(selectedDate).length ? (
               <div className="divide-y divide-slate-100">
-                {getEvents(selectedDate).map((event) => (
-                  <button
-                    key={event.id}
-                    type="button"
-                    onClick={() => openEvent(event)}
-                    disabled={storageError}
-                    className="flex w-full gap-4 py-4 text-left transition hover:bg-slate-50"
+                {getCalendarItems(selectedDate).map((item) => item.kind === 'todo' ? (
+                  <div
+                    key={`todo-${item.task.id}`}
+                    aria-label={`${text.taskLabel}: ${item.task.text}${item.task.completed ? `, ${text.completedLabel}` : ''}`}
+                    className={`flex w-full gap-4 py-4 text-left ${item.task.completed ? 'opacity-70' : ''}`}
                   >
-                    <span className="w-24 shrink-0 pt-0.5 text-sm font-medium text-slate-500">
-                      {event.date === event.endDate
-                        ? `${event.startTime} – ${event.endTime}`
-                        : getCalendarDateKey(selectedDate) === event.date
-                          ? event.startTime
-                          : getCalendarDateKey(selectedDate) === event.endDate
-                            ? event.endTime
+                    <span aria-hidden="true" className="w-24 shrink-0 pt-0.5 text-center text-sm text-cyan-800">
+                      {item.task.completed ? '✓' : '○'}
+                    </span>
+                    <span className={`min-w-0 flex-1 border-l-2 border-cyan-400 pl-4 text-slate-900 ${item.task.completed ? 'line-through' : ''}`}>
+                      <span className="block font-semibold">{item.task.text}</span>
+                      <span className="mt-1 block text-xs text-cyan-800">{text.taskLabel}</span>
+                    </span>
+                  </div>
+                ) : (
+                  <button
+                    key={item.event.id}
+                    type="button"
+                    onClick={() => openEvent(item.event)}
+                    disabled={storageError}
+                    className={`flex w-full gap-4 py-4 text-left transition ${eventColorClasses[item.event.color]}`}
+                  >
+                    <span className="w-24 shrink-0 pt-0.5 text-sm font-medium">
+                      {item.event.date === item.event.endDate
+                        ? `${item.event.startTime} – ${item.event.endTime}`
+                        : getCalendarDateKey(selectedDate) === item.event.date
+                          ? item.event.startTime
+                          : getCalendarDateKey(selectedDate) === item.event.endDate
+                            ? item.event.endTime
                             : text.allDay}
                     </span>
-                    <span className="min-w-0 flex-1 border-l-2 border-indigo-400 pl-4">
-                      <span className="block font-semibold text-slate-900">{event.title}</span>
-                      {event.description ? <span className="mt-1 block whitespace-pre-wrap text-sm text-slate-600">{event.description}</span> : null}
+                    <span className="min-w-0 flex-1 border-l-2 border-current pl-4">
+                      <span className="block font-semibold">{item.event.title}</span>
+                      {item.event.description ? <span className="mt-1 block whitespace-pre-wrap text-sm">{item.event.description}</span> : null}
                     </span>
                   </button>
                 ))}
@@ -595,7 +731,9 @@ export default function CalendarPage({
             {monthNames.map((monthName, month) => {
               const firstDay = new Date(selectedDate.getFullYear(), month, 1)
               const days = getCalendarMonthDates(firstDay).filter((date) => date.getMonth() === month)
-              const eventCount = new Set(days.flatMap((date) => getEvents(date).map((event) => event.id))).size
+              const eventCount = new Set(days.flatMap((date) => getCalendarItems(date).map((item) =>
+                item.kind === 'event' ? item.event.id : `todo-${item.task.id}`,
+              ))).size
               return (
                 <button
                   key={monthName}
@@ -614,7 +752,7 @@ export default function CalendarPage({
                     {days.map((date) => (
                       <span
                         key={getCalendarDateKey(date)}
-                        className={getEvents(date).length ? 'rounded-full bg-indigo-100 font-semibold text-indigo-900' : ''}
+                        className={`rounded-full font-semibold ${getCalendarMarkerClass(date)}`}
                       >
                         {formatDay(date, locale)}
                       </span>
@@ -652,6 +790,28 @@ export default function CalendarPage({
                   className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
                 />
               </label>
+              <fieldset className="space-y-2">
+                <legend className="text-sm font-medium text-slate-700">{text.eventColor}</legend>
+                <div className="flex flex-wrap gap-2">
+                  {CALENDAR_EVENT_COLORS.map((color) => (
+                    <button
+                      key={color}
+                      type="button"
+                      aria-label={`${text.eventColor}: ${text.colors[color]}`}
+                      aria-pressed={draft.color === color}
+                      onClick={() => setDraft((current) => ({ ...current, color }))}
+                      className={`h-8 w-8 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 ${{
+                        indigo: 'bg-indigo-500',
+                        blue: 'bg-blue-500',
+                        emerald: 'bg-emerald-500',
+                        amber: 'bg-amber-500',
+                        rose: 'bg-rose-500',
+                        violet: 'bg-violet-500',
+                      }[color]} ${draft.color === color ? 'ring-2 ring-slate-900 ring-offset-2' : ''}`}
+                    />
+                  ))}
+                </div>
+              </fieldset>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <label className="block space-y-1.5 text-sm font-medium text-slate-700">
                   {text.date}
