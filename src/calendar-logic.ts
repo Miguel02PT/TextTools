@@ -1,6 +1,16 @@
 import type { Locale } from './tool-logic'
 
 export type CalendarView = 'day' | 'week' | 'month' | 'year'
+export type CalendarRecurrenceUnit = 'day' | 'week' | 'month'
+export type CalendarRecurrenceEnd =
+  | { type: 'never' }
+  | { type: 'date'; date: string }
+  | { type: 'count'; count: number }
+export type CalendarRecurrence = {
+  interval: number
+  unit: CalendarRecurrenceUnit
+  end: CalendarRecurrenceEnd
+}
 export const CALENDAR_EVENT_COLORS = [
   'indigo',
   'blue',
@@ -19,6 +29,11 @@ export type CalendarEvent = {
   startTime: string
   endTime: string
   description: string
+  recurrence?: CalendarRecurrence
+}
+export type CalendarEventOccurrence = {
+  startDate: string
+  endDate: string
 }
 
 const CALENDAR_EVENTS_FORMAT = 'texttools-calendar-events'
@@ -44,6 +59,35 @@ function isCalendarEventColor(value: unknown): value is CalendarEventColor {
   return CALENDAR_EVENT_COLORS.some((color) => color === value)
 }
 
+export function isValidCalendarRecurrence(
+  value: unknown,
+  startDate: string,
+): value is CalendarRecurrence {
+  if (
+    !isRecord(value) ||
+    typeof value.interval !== 'number' ||
+    !Number.isInteger(value.interval) ||
+    value.interval < 1 ||
+    value.interval > 999 ||
+    (value.unit !== 'day' && value.unit !== 'week' && value.unit !== 'month') ||
+    !isRecord(value.end)
+  ) {
+    return false
+  }
+
+  if (value.end.type === 'never') return true
+  if (value.end.type === 'date') {
+    return isCalendarDate(value.end.date) && value.end.date >= startDate
+  }
+  return (
+    value.end.type === 'count' &&
+    typeof value.end.count === 'number' &&
+    Number.isInteger(value.end.count) &&
+    value.end.count >= 1 &&
+    value.end.count <= 9999
+  )
+}
+
 export function getCalendarDateKey(date: Date) {
   const year = date.getFullYear()
   const month = String(date.getMonth() + 1).padStart(2, '0')
@@ -53,6 +97,95 @@ export function getCalendarDateKey(date: Date) {
 
 export function getCalendarEventColor(index: number): CalendarEventColor {
   return CALENDAR_EVENT_COLORS[Math.abs(index) % CALENDAR_EVENT_COLORS.length]
+}
+
+const DAY_IN_MILLISECONDS = 24 * 60 * 60 * 1000
+
+function getUtcDate(year: number, monthIndex: number, day: number) {
+  const date = new Date(0)
+  date.setUTCHours(0, 0, 0, 0)
+  date.setUTCFullYear(year, monthIndex, day)
+  return date
+}
+
+function getDateOrdinal(dateKey: string) {
+  const [year, month, day] = dateKey.split('-').map(Number)
+  return Math.floor(getUtcDate(year, month - 1, day).getTime() / DAY_IN_MILLISECONDS)
+}
+
+function getDateKeyFromOrdinal(ordinal: number) {
+  const date = new Date(ordinal * DAY_IN_MILLISECONDS)
+  const year = String(date.getUTCFullYear()).padStart(4, '0')
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0')
+  const day = String(date.getUTCDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+function getMonthOccurrenceDate(dateKey: string, monthsFromStart: number) {
+  const [year, month, day] = dateKey.split('-').map(Number)
+  const monthIndex = year * 12 + month - 1 + monthsFromStart
+  const targetYear = Math.floor(monthIndex / 12)
+  const targetMonthIndex = monthIndex - targetYear * 12
+  const lastDay = getUtcDate(targetYear, targetMonthIndex + 1, 0).getUTCDate()
+  return getDateKeyFromOrdinal(
+    Math.floor(getUtcDate(targetYear, targetMonthIndex, Math.min(day, lastDay)).getTime() / DAY_IN_MILLISECONDS),
+  )
+}
+
+function getOccurrenceIndexOnOrBefore(
+  startDate: string,
+  targetDate: string,
+  unit: CalendarRecurrenceUnit,
+  interval: number,
+) {
+  if (unit === 'month') {
+    const [startYear, startMonth] = startDate.split('-').map(Number)
+    const [targetYear, targetMonth] = targetDate.split('-').map(Number)
+    const monthsSinceStart = (targetYear - startYear) * 12 + targetMonth - startMonth
+    let occurrenceIndex = Math.floor(monthsSinceStart / interval)
+    if (getMonthOccurrenceDate(startDate, occurrenceIndex * interval) > targetDate) {
+      occurrenceIndex -= 1
+    }
+    return occurrenceIndex
+  }
+
+  const daysSinceStart = getDateOrdinal(targetDate) - getDateOrdinal(startDate)
+  const intervalInDays = interval * (unit === 'week' ? 7 : 1)
+  return Math.floor(daysSinceStart / intervalInDays)
+}
+
+export function getCalendarEventOccurrence(
+  event: CalendarEvent,
+  dateKey: string,
+): CalendarEventOccurrence | null {
+  if (!isCalendarDate(dateKey) || dateKey < event.date) return null
+
+  const durationInDays = getDateOrdinal(event.endDate) - getDateOrdinal(event.date)
+  if (!event.recurrence) {
+    return dateKey <= event.endDate
+      ? { startDate: event.date, endDate: event.endDate }
+      : null
+  }
+
+  const { interval, unit, end } = event.recurrence
+  const currentIndex = getOccurrenceIndexOnOrBefore(event.date, dateKey, unit, interval)
+  const lastAllowedIndex = end.type === 'count'
+    ? end.count - 1
+    : end.type === 'date'
+      ? getOccurrenceIndexOnOrBefore(event.date, end.date, unit, interval)
+      : Number.POSITIVE_INFINITY
+  const occurrenceIndex = Math.min(currentIndex, lastAllowedIndex)
+  if (occurrenceIndex < 0) return null
+
+  const startDate = unit === 'month'
+    ? getMonthOccurrenceDate(event.date, occurrenceIndex * interval)
+    : getDateKeyFromOrdinal(
+      getDateOrdinal(event.date) +
+      occurrenceIndex * interval * (unit === 'week' ? 7 : 1),
+    )
+
+  const endDate = getDateKeyFromOrdinal(getDateOrdinal(startDate) + durationInDays)
+  return dateKey <= endDate ? { startDate, endDate } : null
 }
 
 export function parseCalendarEvents(value: string): CalendarEvent[] {
@@ -94,6 +227,11 @@ export function parseCalendarEvents(value: string): CalendarEvent[] {
       throw new TypeError('A saved calendar event is invalid.')
     }
 
+    const recurrence = event.recurrence
+    if (recurrence !== undefined && !isValidCalendarRecurrence(recurrence, event.date)) {
+      throw new TypeError('A saved calendar event is invalid.')
+    }
+
     return {
       id: event.id,
       title: event.title,
@@ -103,6 +241,7 @@ export function parseCalendarEvents(value: string): CalendarEvent[] {
       startTime: event.startTime,
       endTime: event.endTime,
       description: event.description,
+      ...(recurrence === undefined ? {} : { recurrence }),
     }
   })
 }

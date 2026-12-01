@@ -4,6 +4,7 @@ import {
   formatCalendarRange,
   getCalendarDateKey,
   getCalendarEventColor,
+  getCalendarEventOccurrence,
   getCalendarMonthDates,
   getCalendarWeekDates,
   parseCalendarEvents,
@@ -25,6 +26,18 @@ const sampleEvent: CalendarEvent = {
 
 test('calendar events round-trip and reject malformed stored data', () => {
   assert.deepEqual(parseCalendarEvents(serializeCalendarEvents([sampleEvent])), [sampleEvent])
+  const recurringEvent: CalendarEvent = {
+    ...sampleEvent,
+    recurrence: {
+      interval: 2,
+      unit: 'week',
+      end: { type: 'count', count: 8 },
+    },
+  }
+  assert.deepEqual(
+    parseCalendarEvents(serializeCalendarEvents([recurringEvent])),
+    [recurringEvent],
+  )
   const legacyEvent = { ...sampleEvent }
   delete (legacyEvent as Partial<CalendarEvent>).endDate
   assert.deepEqual(
@@ -49,6 +62,13 @@ test('calendar events round-trip and reject malformed stored data', () => {
   )
   assert.throws(
     () => parseCalendarEvents(serializeCalendarEvents([{ ...sampleEvent, endDate: '2026-11-29' }])),
+    /invalid/,
+  )
+  assert.throws(
+    () => parseCalendarEvents(serializeCalendarEvents([{
+      ...sampleEvent,
+      recurrence: { interval: 0, unit: 'day', end: { type: 'never' } },
+    }])),
     /invalid/,
   )
   assert.throws(
@@ -80,4 +100,85 @@ test('calendar date helpers cover adjacent months and navigate each view', () =>
   assert.equal(getCalendarDateKey(shiftCalendarDate(date, 'month', 1)), '2026-12-01')
   assert.equal(getCalendarDateKey(shiftCalendarDate(date, 'year', 1)), '2027-11-01')
   assert.equal(formatCalendarRange(date, 'year', 'en'), '2026')
+})
+
+test('daily recurrence respects its count and preserves the final multi-day occurrence', () => {
+  const event: CalendarEvent = {
+    ...sampleEvent,
+    date: '2026-11-30',
+    endDate: '2026-12-01',
+    recurrence: {
+      interval: 1,
+      unit: 'day',
+      end: { type: 'count', count: 3 },
+    },
+  }
+
+  assert.deepEqual(getCalendarEventOccurrence(event, '2026-12-02'), {
+    startDate: '2026-12-02',
+    endDate: '2026-12-03',
+  })
+  assert.deepEqual(getCalendarEventOccurrence(event, '2026-12-03'), {
+    startDate: '2026-12-02',
+    endDate: '2026-12-03',
+  })
+  assert.equal(getCalendarEventOccurrence(event, '2026-12-04'), null)
+})
+
+test('weekly recurrence uses the start weekday and stops after its end date', () => {
+  const event: CalendarEvent = {
+    ...sampleEvent,
+    recurrence: {
+      interval: 2,
+      unit: 'week',
+      end: { type: 'date', date: '2026-12-14' },
+    },
+  }
+
+  assert.deepEqual(getCalendarEventOccurrence(event, '2026-12-14'), {
+    startDate: '2026-12-14',
+    endDate: '2026-12-14',
+  })
+  assert.equal(getCalendarEventOccurrence(event, '2026-12-15'), null)
+  assert.equal(getCalendarEventOccurrence(event, '2026-12-07'), null)
+
+  const unboundedEvent: CalendarEvent = {
+    ...sampleEvent,
+    recurrence: {
+      interval: 1,
+      unit: 'week',
+      end: { type: 'never' },
+    },
+  }
+  assert.deepEqual(getCalendarEventOccurrence(unboundedEvent, '2027-01-04'), {
+    startDate: '2027-01-04',
+    endDate: '2027-01-04',
+  })
+})
+
+test('monthly recurrence clamps short months and crosses year boundaries', () => {
+  const event: CalendarEvent = {
+    ...sampleEvent,
+    date: '2024-01-31',
+    endDate: '2024-01-31',
+    recurrence: {
+      interval: 1,
+      unit: 'month',
+      end: { type: 'count', count: 4 },
+    },
+  }
+
+  assert.deepEqual(getCalendarEventOccurrence(event, '2024-02-29'), {
+    startDate: '2024-02-29',
+    endDate: '2024-02-29',
+  })
+  assert.deepEqual(getCalendarEventOccurrence(event, '2024-03-31'), {
+    startDate: '2024-03-31',
+    endDate: '2024-03-31',
+  })
+  assert.deepEqual(getCalendarEventOccurrence(event, '2024-04-30'), {
+    startDate: '2024-04-30',
+    endDate: '2024-04-30',
+  })
+  assert.equal(getCalendarEventOccurrence(event, '2024-05-01'), null)
 })

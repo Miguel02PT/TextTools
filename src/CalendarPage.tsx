@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
-import { CalendarDays, ChevronLeft, ChevronRight, Plus, Trash2, X } from 'lucide-react'
+import { CalendarDays, ChevronLeft, ChevronRight, Plus, Repeat, Trash2, X } from 'lucide-react'
 import { parseTodoLists, type Locale, type TodoItem, type TodoLists } from './tool-logic'
 import {
   CALENDAR_EVENT_COLORS,
@@ -15,7 +15,12 @@ import {
   shiftCalendarDate,
   type CalendarEvent,
   type CalendarEventColor,
+  type CalendarEventOccurrence,
+  type CalendarRecurrence,
+  type CalendarRecurrenceEnd,
   type CalendarView,
+  getCalendarEventOccurrence,
+  isValidCalendarRecurrence,
 } from './calendar-logic'
 
 const STORAGE_KEY = 'texttools-calendar-events'
@@ -41,7 +46,7 @@ const eventMarkerClasses: Record<CalendarEventColor, string> = {
 }
 
 type CalendarItem =
-  | { kind: 'event'; event: CalendarEvent }
+  | { kind: 'event'; event: CalendarEvent; occurrence: CalendarEventOccurrence }
   | { kind: 'todo'; task: TodoItem }
 
 const calendarCopy = {
@@ -70,6 +75,24 @@ const calendarCopy = {
     completedLabel: 'Completed',
     date: 'Date',
     endDate: 'End date',
+    repeat: 'Repeat',
+    doesNotRepeat: 'Does not repeat',
+    customRepeat: 'Custom interval',
+    repeatEvery: 'Repeat every',
+    repeatDays: 'days',
+    repeatWeeks: 'weeks',
+    repeatMonths: 'months',
+    repeatEnd: 'End repetition',
+    never: 'Never',
+    onDate: 'On a date',
+    afterCount: 'After a number of occurrences',
+    repeatUntilDate: 'Repeat until',
+    repeatCountLabel: 'Number of occurrences',
+    repeatPatternHint: 'Weekly events use the weekday of the start date. Monthly events use the same day, or the last day of a shorter month.',
+    recurringSeriesNote: 'Editing or deleting this event applies to the whole series.',
+    invalidRecurrence: 'Check the repeat interval and end condition.',
+    repeats: 'Repeats',
+    deleteRecurringConfirm: 'Delete this recurring event and its whole series?',
     startTime: 'Starts',
     endTime: 'Ends',
     description: 'Notes',
@@ -110,6 +133,24 @@ const calendarCopy = {
     completedLabel: 'Concluída',
     date: 'Data',
     endDate: 'Data final',
+    repeat: 'Repetir',
+    doesNotRepeat: 'Não se repete',
+    customRepeat: 'Intervalo personalizado',
+    repeatEvery: 'Repetir a cada',
+    repeatDays: 'dias',
+    repeatWeeks: 'semanas',
+    repeatMonths: 'meses',
+    repeatEnd: 'Fim da repetição',
+    never: 'Nunca',
+    onDate: 'Em uma data',
+    afterCount: 'Após um número de ocorrências',
+    repeatUntilDate: 'Repetir até',
+    repeatCountLabel: 'Número de ocorrências',
+    repeatPatternHint: 'Eventos semanais usam o dia da semana da data inicial. Eventos mensais usam o mesmo dia ou o último dia de um mês mais curto.',
+    recurringSeriesNote: 'Editar ou excluir este evento altera toda a série.',
+    invalidRecurrence: 'Confira o intervalo e o fim da repetição.',
+    repeats: 'Repetição',
+    deleteRecurringConfirm: 'Excluir este evento recorrente e toda a série?',
     startTime: 'Início',
     endTime: 'Fim',
     description: 'Observações',
@@ -150,6 +191,24 @@ const calendarCopy = {
     completedLabel: 'Completada',
     date: 'Fecha',
     endDate: 'Fecha de finalización',
+    repeat: 'Repetir',
+    doesNotRepeat: 'No se repite',
+    customRepeat: 'Intervalo personalizado',
+    repeatEvery: 'Repetir cada',
+    repeatDays: 'días',
+    repeatWeeks: 'semanas',
+    repeatMonths: 'meses',
+    repeatEnd: 'Fin de la repetición',
+    never: 'Nunca',
+    onDate: 'En una fecha',
+    afterCount: 'Después de un número de repeticiones',
+    repeatUntilDate: 'Repetir hasta',
+    repeatCountLabel: 'Número de repeticiones',
+    repeatPatternHint: 'Los eventos semanales usan el día de la semana de la fecha inicial. Los mensuales usan el mismo día o el último día de un mes más corto.',
+    recurringSeriesNote: 'Editar o eliminar este evento afecta a toda la serie.',
+    invalidRecurrence: 'Comprueba el intervalo y el fin de la repetición.',
+    repeats: 'Se repite',
+    deleteRecurringConfirm: '¿Eliminar este evento recurrente y toda la serie?',
     startTime: 'Empieza',
     endTime: 'Termina',
     description: 'Notas',
@@ -190,6 +249,24 @@ const calendarCopy = {
     completedLabel: 'Terminée',
     date: 'Date',
     endDate: 'Date de fin',
+    repeat: 'Répétition',
+    doesNotRepeat: 'Ne se répète pas',
+    customRepeat: 'Intervalle personnalisé',
+    repeatEvery: 'Répéter tous les',
+    repeatDays: 'jours',
+    repeatWeeks: 'semaines',
+    repeatMonths: 'mois',
+    repeatEnd: 'Fin de la répétition',
+    never: 'Jamais',
+    onDate: 'À une date',
+    afterCount: 'Après un nombre de répétitions',
+    repeatUntilDate: 'Répéter jusqu’au',
+    repeatCountLabel: 'Nombre de répétitions',
+    repeatPatternHint: 'Les événements hebdomadaires reprennent le jour de la semaine de la date de début. Les événements mensuels reprennent le même jour, ou le dernier jour d’un mois plus court.',
+    recurringSeriesNote: 'Modifier ou supprimer cet événement affecte toute la série.',
+    invalidRecurrence: 'Vérifiez l’intervalle et la fin de la répétition.',
+    repeats: 'Répétition',
+    deleteRecurringConfirm: 'Supprimer cet événement récurrent et toute sa série ?',
     startTime: 'Début',
     endTime: 'Fin',
     description: 'Notes',
@@ -230,6 +307,24 @@ const calendarCopy = {
     completedLabel: '已完成',
     date: '日期',
     endDate: '结束日期',
+    repeat: '重复',
+    doesNotRepeat: '不重复',
+    customRepeat: '自定义间隔',
+    repeatEvery: '每隔',
+    repeatDays: '天',
+    repeatWeeks: '周',
+    repeatMonths: '个月',
+    repeatEnd: '重复结束',
+    never: '永不',
+    onDate: '指定日期',
+    afterCount: '指定重复次数后',
+    repeatUntilDate: '重复至',
+    repeatCountLabel: '重复次数',
+    repeatPatternHint: '每周按开始日期对应的星期重复；每月按同一日期重复，较短月份则使用最后一天。',
+    recurringSeriesNote: '编辑或删除此日程会影响整个重复系列。',
+    invalidRecurrence: '请检查重复间隔和结束条件。',
+    repeats: '重复',
+    deleteRecurringConfirm: '确定删除此重复日程及整个系列吗？',
     startTime: '开始时间',
     endTime: '结束时间',
     description: '备注',
@@ -266,6 +361,14 @@ function getDefaultDraft(date: Date): EventDraft {
     startTime: '09:00',
     endTime: '10:00',
     description: '',
+  }
+}
+
+function getDefaultRecurrence(): CalendarRecurrence {
+  return {
+    interval: 1,
+    unit: 'week',
+    end: { type: 'never' },
   }
 }
 
@@ -375,6 +478,7 @@ export default function CalendarPage({
       startTime: event.startTime,
       endTime: event.endTime,
       description: event.description,
+      ...(event.recurrence ? { recurrence: event.recurrence } : {}),
     })
     setValidationMessage('')
     setIsEditorOpen(true)
@@ -386,6 +490,60 @@ export default function CalendarPage({
     setIsEditorOpen(false)
   }
 
+  function changeRepeatMode(mode: string) {
+    setDraft((current) => {
+      if (mode === 'none') {
+        const nextDraft = { ...current }
+        delete nextDraft.recurrence
+        return nextDraft
+      }
+      return {
+        ...current,
+        recurrence: current.recurrence ?? getDefaultRecurrence(),
+      }
+    })
+  }
+
+  function changeRecurrenceUnit(unit: string) {
+    if (unit !== 'day' && unit !== 'week' && unit !== 'month') return
+    setDraft((current) => current.recurrence
+      ? { ...current, recurrence: { ...current.recurrence, unit } }
+      : current,
+    )
+  }
+
+  function changeRecurrenceEnd(endType: string) {
+    setDraft((current) => {
+      if (!current.recurrence) return current
+
+      let end: CalendarRecurrenceEnd
+      if (endType === 'date') {
+        end = {
+          type: 'date',
+          date: current.recurrence.end.type === 'date'
+            ? current.recurrence.end.date
+            : current.date,
+        }
+      } else if (endType === 'count') {
+        end = {
+          type: 'count',
+          count: current.recurrence.end.type === 'count'
+            ? current.recurrence.end.count
+            : 10,
+        }
+      } else if (endType === 'never') {
+        end = { type: 'never' }
+      } else {
+        return current
+      }
+
+      return {
+        ...current,
+        recurrence: { ...current.recurrence, end },
+      }
+    })
+  }
+
   function handleSaveEvent(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (draft.endDate < draft.date) {
@@ -394,6 +552,10 @@ export default function CalendarPage({
     }
     if (draft.endTime <= draft.startTime) {
       setValidationMessage(text.invalidTime)
+      return
+    }
+    if (draft.recurrence && !isValidCalendarRecurrence(draft.recurrence, draft.date)) {
+      setValidationMessage(text.invalidRecurrence)
       return
     }
 
@@ -411,7 +573,11 @@ export default function CalendarPage({
   }
 
   function handleDeleteEvent() {
-    if (!editorEventId || !window.confirm(text.deleteConfirm)) return
+    const eventToDelete = events.find((event) => event.id === editorEventId)
+    if (
+      !editorEventId ||
+      !window.confirm(eventToDelete?.recurrence ? text.deleteRecurringConfirm : text.deleteConfirm)
+    ) return
     const nextEvents = events.filter((event) => event.id !== editorEventId)
     if (persistEvents(nextEvents)) closeEditor()
   }
@@ -422,12 +588,19 @@ export default function CalendarPage({
 
   function getEvents(date: Date) {
     const key = getCalendarDateKey(date)
-    return orderedEvents.filter((event) => event.date <= key && event.endDate >= key)
+    return orderedEvents.flatMap((event) => {
+      const occurrence = getCalendarEventOccurrence(event, key)
+      return occurrence ? [{ event, occurrence }] : []
+    })
   }
 
   function getCalendarItems(date: Date): CalendarItem[] {
     return [
-      ...getEvents(date).map((event) => ({ kind: 'event' as const, event })),
+      ...getEvents(date).map(({ event, occurrence }) => ({
+        kind: 'event' as const,
+        event,
+        occurrence,
+      })),
       ...(todoItemsByDate[getCalendarDateKey(date)] ?? []).map((task) => ({
         kind: 'todo' as const,
         task,
@@ -452,12 +625,17 @@ export default function CalendarPage({
   )
   const editingEvent = editorEventId !== null
 
-  function renderEventButton(event: CalendarEvent, date: Date, compact = false) {
+  function renderEventButton(
+    event: CalendarEvent,
+    occurrence: CalendarEventOccurrence,
+    date: Date,
+    compact = false,
+  ) {
     const dateKey = getCalendarDateKey(date)
-    const isMultiDay = event.endDate > event.date
-    const timeLabel = !isMultiDay || dateKey === event.date
+    const isMultiDay = occurrence.endDate > occurrence.startDate
+    const timeLabel = !isMultiDay || dateKey === occurrence.startDate
       ? event.startTime
-      : dateKey === event.endDate
+      : dateKey === occurrence.endDate
         ? event.endTime
         : text.allDay
     return (
@@ -469,16 +647,21 @@ export default function CalendarPage({
         className={`block w-full truncate rounded-md border-l-2 px-2 py-1 text-left text-xs transition disabled:cursor-not-allowed ${focusRingClasses} ${eventColorClasses[event.color]} ${
           compact ? 'mt-1' : 'mt-2'
         }`}
-        aria-label={`${timeLabel} ${event.title}`}
+        aria-label={`${timeLabel} ${event.title}${event.recurrence ? `, ${text.repeats}` : ''}`}
       >
         <span className="font-semibold">{timeLabel}</span>{' '}
-        <span>{event.title}</span>
+        <span>
+          {event.title}
+          {event.recurrence ? <Repeat className="ml-1 inline h-3 w-3" aria-hidden="true" /> : null}
+        </span>
       </button>
     )
   }
 
   function renderCalendarItem(item: CalendarItem, date: Date, compact = false) {
-    if (item.kind === 'event') return renderEventButton(item.event, date, compact)
+    if (item.kind === 'event') {
+      return renderEventButton(item.event, item.occurrence, date, compact)
+    }
 
     return (
       <div
@@ -717,19 +900,23 @@ export default function CalendarPage({
                     type="button"
                     onClick={() => openEvent(item.event)}
                     disabled={storageError}
+                    aria-label={`${item.event.title}${item.event.recurrence ? `, ${text.repeats}` : ''}`}
                     className={`flex w-full gap-4 py-4 text-left transition ${eventColorClasses[item.event.color]}`}
                   >
                     <span className="w-24 shrink-0 pt-0.5 text-sm font-medium">
-                      {item.event.date === item.event.endDate
+                      {item.occurrence.startDate === item.occurrence.endDate
                         ? `${item.event.startTime} – ${item.event.endTime}`
-                        : getCalendarDateKey(selectedDate) === item.event.date
+                        : getCalendarDateKey(selectedDate) === item.occurrence.startDate
                           ? item.event.startTime
-                          : getCalendarDateKey(selectedDate) === item.event.endDate
+                          : getCalendarDateKey(selectedDate) === item.occurrence.endDate
                             ? item.event.endTime
                             : text.allDay}
                     </span>
                     <span className="min-w-0 flex-1 border-l-2 border-current pl-4">
-                      <span className="block font-semibold">{item.event.title}</span>
+                      <span className="block font-semibold">
+                        {item.event.title}
+                        {item.event.recurrence ? <Repeat className="ml-1 inline h-3 w-3" aria-hidden="true" /> : null}
+                      </span>
                       {item.event.description ? <span className="mt-1 block whitespace-pre-wrap text-sm">{item.event.description}</span> : null}
                     </span>
                   </button>
@@ -785,7 +972,7 @@ export default function CalendarPage({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onMouseDown={(event) => {
           if (event.target === event.currentTarget) closeEditor()
         }}>
-          <section role="dialog" aria-modal="true" aria-labelledby="calendar-event-heading" className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:p-6">
+          <section role="dialog" aria-modal="true" aria-labelledby="calendar-event-heading" className="max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:p-6">
             <div className="mb-5 flex items-start justify-between gap-4">
               <h2 id="calendar-event-heading" className="text-xl font-semibold text-slate-900">
                 {editingEvent ? text.update : text.addEvent}
@@ -835,11 +1022,19 @@ export default function CalendarPage({
                     type="date"
                     required
                     value={draft.date}
-                    onChange={(event) => setDraft((current) => ({
-                      ...current,
-                      date: event.target.value,
-                      endDate: current.endDate < event.target.value ? event.target.value : current.endDate,
-                    }))}
+                    onChange={(event) => setDraft((current) => {
+                      const date = event.target.value
+                      const nextRecurrence = current.recurrence?.end.type === 'date' &&
+                        current.recurrence.end.date < date
+                        ? { ...current.recurrence, end: { type: 'date' as const, date } }
+                        : current.recurrence
+                      return {
+                        ...current,
+                        date,
+                        endDate: current.endDate < date ? date : current.endDate,
+                        ...(nextRecurrence ? { recurrence: nextRecurrence } : {}),
+                      }
+                    })}
                     className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
                   />
                 </label>
@@ -874,6 +1069,119 @@ export default function CalendarPage({
                     className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
                   />
                 </label>
+              </div>
+              <div className="space-y-3">
+                <label className="block space-y-1.5 text-sm font-medium text-slate-700">
+                  {text.repeat}
+                  <select
+                    value={draft.recurrence ? 'custom' : 'none'}
+                    onChange={(event) => changeRepeatMode(event.target.value)}
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                  >
+                    <option value="none">{text.doesNotRepeat}</option>
+                    <option value="custom">{text.customRepeat}</option>
+                  </select>
+                </label>
+                {draft.recurrence ? (
+                  <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <label className="block space-y-1.5 text-sm font-medium text-slate-700">
+                        {text.repeatEvery}
+                        <div className="flex gap-2">
+                          <input
+                            type="number"
+                            min={1}
+                            max={999}
+                            required
+                            value={draft.recurrence.interval}
+                            onChange={(event) => setDraft((current) => current.recurrence
+                              ? {
+                                  ...current,
+                                  recurrence: {
+                                    ...current.recurrence,
+                                    interval: Number(event.target.value),
+                                  },
+                                }
+                              : current,
+                            )}
+                            className="w-24 rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                          />
+                          <select
+                            aria-label={text.repeat}
+                            value={draft.recurrence.unit}
+                            onChange={(event) => changeRecurrenceUnit(event.target.value)}
+                            className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                          >
+                            <option value="day">{text.repeatDays}</option>
+                            <option value="week">{text.repeatWeeks}</option>
+                            <option value="month">{text.repeatMonths}</option>
+                          </select>
+                        </div>
+                      </label>
+                      <label className="block space-y-1.5 text-sm font-medium text-slate-700">
+                        {text.repeatEnd}
+                        <select
+                          value={draft.recurrence.end.type}
+                          onChange={(event) => changeRecurrenceEnd(event.target.value)}
+                          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                        >
+                          <option value="never">{text.never}</option>
+                          <option value="date">{text.onDate}</option>
+                          <option value="count">{text.afterCount}</option>
+                        </select>
+                      </label>
+                      {draft.recurrence.end.type === 'date' ? (
+                        <label className="block space-y-1.5 text-sm font-medium text-slate-700">
+                          {text.repeatUntilDate}
+                          <input
+                            type="date"
+                            required
+                            min={draft.date}
+                            value={draft.recurrence.end.date}
+                            onChange={(event) => setDraft((current) => current.recurrence?.end.type === 'date'
+                              ? {
+                                  ...current,
+                                  recurrence: {
+                                    ...current.recurrence,
+                                    end: { type: 'date', date: event.target.value },
+                                  },
+                                }
+                              : current,
+                            )}
+                            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                          />
+                        </label>
+                      ) : null}
+                      {draft.recurrence.end.type === 'count' ? (
+                        <label className="block space-y-1.5 text-sm font-medium text-slate-700">
+                          {text.repeatCountLabel}
+                          <input
+                            type="number"
+                            min={1}
+                            max={9999}
+                            required
+                            value={draft.recurrence.end.count}
+                            onChange={(event) => setDraft((current) => current.recurrence?.end.type === 'count'
+                              ? {
+                                  ...current,
+                                  recurrence: {
+                                    ...current.recurrence,
+                                    end: { type: 'count', count: Number(event.target.value) },
+                                  },
+                                }
+                              : current,
+                            )}
+                            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                          />
+                        </label>
+                      ) : null}
+                    </div>
+                    <p className="text-xs leading-relaxed text-slate-600">{text.repeatPatternHint}</p>
+                    {editingEvent ? (
+                      <p className="text-xs font-medium text-slate-700">{text.recurringSeriesNote}</p>
+                    ) : null}
+                  </div>
+                ) : null}
               </div>
               <label className="block space-y-1.5 text-sm font-medium text-slate-700">
                 {text.description}
