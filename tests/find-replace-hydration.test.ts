@@ -15,6 +15,7 @@ async function assertPreRenderedRouteHydrates(
   verifyToolMenu = false,
   verifyAllToolsPage = false,
   verifyCalendar = false,
+  verifyContentCalendar = false,
 ) {
   const vite = await createServer({
     configFile: join(process.cwd(), 'vite.config.ts'),
@@ -207,6 +208,16 @@ async function assertPreRenderedRouteHydrates(
       assert.match(endDateButton.parentElement?.parentElement?.textContent ?? '', /Test calendar event/)
       assert.equal(dom.window.document.querySelector('[role="dialog"]'), null)
     }
+    if (verifyContentCalendar) {
+      assert.equal(
+        dom.window.document.querySelector('main h1')?.textContent,
+        'How to Create a Content Calendar: A Simple Step-by-Step Template | TextToools',
+      )
+      const mainLinks = [...dom.window.document.querySelectorAll('main a[href]')]
+      assert.ok(mainLinks.some((link) => link.getAttribute('href')?.includes('/tools/daily-todo-list/')))
+      assert.ok(mainLinks.some((link) => link.getAttribute('href')?.endsWith('/calendar/')))
+      assert.ok(dom.window.document.querySelector('main img[alt*="four-week content calendar"]'))
+    }
     if (verifyEmptyNotepad) {
       await act(async () => {
         await new Promise((resolve) => dom!.window.setTimeout(resolve, 30))
@@ -384,6 +395,20 @@ test('all-tools directory renders and hydrates with the complete tool catalog', 
 
 test('calendar page renders, hydrates, and saves an event in this browser', async () => {
   await assertPreRenderedRouteHydrates('/calendar/', undefined, false, false, false, false, false, true)
+})
+
+test('content calendar guide hydrates with its calendar and daily task list links', async () => {
+  await assertPreRenderedRouteHydrates(
+    '/blog/how-to-create-content-calendar/',
+    undefined,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+  )
 })
 
 test('localized calendar page hydrates with the selected language', async () => {

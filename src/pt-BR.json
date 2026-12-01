@@ -805,6 +805,135 @@
     "description": "Guias práticos para contar, limpar e trabalhar com textos.",
     "intro": "Guias claros e práticos para ajudar você a contar, organizar e editar textos.",
     "posts": {
+      "how-to-create-content-calendar": {
+        "modified": "2026-12-01",
+        "image": "blog-images/pt-br/how-to-create-content-calendar.svg",
+        "imageAlt": "Um calendário de conteúdo de quatro semanas conecta datas de artigos e posts sociais a tarefas de pesquisa, escrita e revisão.",
+        "title": "Como criar um calendário de conteúdo: guia passo a passo com modelo | TextToools",
+        "description": "Monte um calendário de conteúdo prático com temas, responsáveis, prazos e datas de publicação bem definidos. Inclui um modelo reutilizável e um exemplo realista de quatro semanas.",
+        "summary": "Planeje conteúdo útil sem transformar o calendário em uma meta irreal de publicações. Defina um propósito, escolha uma frequência sustentável, planeje de trás para frente e use este modelo simples.",
+        "sections": [
+          {
+            "heading": "Para que serve um calendário de conteúdo",
+            "paragraphs": [
+              "Um calendário de conteúdo é um plano de trabalho para o material que você pretende criar e publicar. Ele mostra o que vem pela frente, por que cada conteúdo importa e o que precisa acontecer antes de ficar pronto. Dependendo da sua atividade, pode incluir artigos, newsletters, posts sociais, vídeos, materiais didáticos ou vários formatos sobre o mesmo assunto.",
+              "Ele não é uma promessa de publicar todos os dias nem uma ferramenta que publica automaticamente em todas as plataformas. É uma visão compartilhada de decisões e prazos. Um bom plano deixa a próxima ação mais clara; se atualizar o calendário dá mais trabalho do que criar o conteúdo, o sistema está complicado demais."
+            ]
+          },
+          {
+            "heading": "Comece pelo público e pelo propósito",
+            "paragraphs": [
+              "Antes de escolher datas, anote para quem o conteúdo é feito e o que essa pessoa precisa resolver. Um criador pode ajudar novos clientes a entender um produto; um professor pode preparar os alunos para uma atividade; um escritor pode responder a uma dúvida recorrente. Um público e uma necessidade específicos ajudam você a decidir quais ideias merecem espaço.",
+              "Dê um propósito principal a cada conteúdo: explicar um processo, responder a uma pergunta, apresentar um recurso ou ajudar alguém a tomar uma decisão. Se a ideia não tem propósito claro, deixe-a em uma lista de possibilidades em vez de reservar uma data. Uma data pode fazer uma ideia fraca parecer urgente sem torná-la útil.",
+              "Escreva a pergunta do público ao lado do título provisório. Em vez de planejar algo vago chamado Conteúdo de inverno, escreva O que uma pequena padaria deve publicar antes de abrir os pedidos de fim de ano? A pergunta define o enfoque e ajuda a conferir se o material final realmente responde."
+            ]
+          },
+          {
+            "heading": "Escolha um horizonte que você consiga manter",
+            "paragraphs": [
+              "Uma visão de longo prazo ajuda a perceber temas sazonais e datas importantes, mas os detalhes ficam menos confiáveis quanto mais distantes estão. Comece com um calendário de trabalho de duas a quatro semanas e mantenha uma lista mais flexível de temas para o próximo trimestre. Revise o plano de curto prazo com frequência, sem tratar cada item como imutável.",
+              "Escolha uma frequência de publicação compatível com o tempo e as pessoas disponíveis. Um artigo bem pesquisado por mês pode ser mais sustentável do que vários posts apressados por semana. Inclua também pesquisa, redação, edição, imagens, aprovações e distribuição: tudo isso toma tempo.",
+              "Se você trabalha sozinho, deixe espaço para imprevistos e não ocupe todas as datas. Se há uma equipe, pergunte quanto tempo cada pessoa pode dedicar. O Content Marketing Institute recomenda considerar capacidade, funções, objetivos e frequência ao criar um calendário editorial. Na prática, planeje a partir dos recursos disponíveis, e não de uma meta arbitrária."
+            ]
+          },
+          {
+            "heading": "Use poucos campos, mas escolha os certos",
+            "paragraphs": [
+              "Comece com campos que ajudem a agir: título provisório, pergunta do público, formato ou canal, data de publicação, responsável, status, próxima tarefa e link para o rascunho ou as fontes. Acrescente um tema somente se ele ajudar a equilibrar os assuntos que você aborda. Um campo que ninguém usa é excesso, não organização.",
+              "Separe a data de publicação dos prazos de produção. Um conteúdo previsto para sexta talvez precise de pesquisa na segunda, primeiro rascunho na terça e revisão final na quinta. Se todas essas datas forem substituídas por uma só, o plano parece simples, mas esconde o trabalho necessário para publicar no prazo.",
+              "Use status curtos e consistentes, como Ideia, Planejado, Em produção, Em revisão, Pronto e Publicado. Defina o que cada um significa. Por exemplo, Pronto pode indicar que texto, links, imagens e aprovação estão concluídos, e não apenas que existe um rascunho."
+            ]
+          },
+          {
+            "heading": "Um modelo simples de calendário de conteúdo",
+            "paragraphs": [
+              "Copie esta linha para uma planilha, documento ou anotação e remova o que não for necessário: Data de publicação | Título provisório | Pergunta do público | Formato ou canal | Responsável | Status | Próxima tarefa e prazo | Link do rascunho ou material. Você pode acrescentar um resultado ou uma data de atualização quando tiver motivo para analisar esses dados.",
+              "Exemplo: 12 de março | Como preparar a primeira newsletter | O que um novo assinante deve receber? | Artigo e trecho curto para redes | Maya | Em produção | Conferir duas fontes até 8 de março | Link do rascunho. Essa linha informa o que será criado, para quem, quando deve ficar pronto e qual é o próximo passo.",
+              "Se trabalha sozinho, o responsável pode ser você. Em uma sala de aula, pode ser quem prepara a aula ou quem revisa o material. Mantenha rascunhos longos, instruções detalhadas e arquivos grandes em documentos com links, em vez de tentar colocar tudo em uma célula."
+            ]
+          },
+          {
+            "heading": "Planeje de trás para frente a partir da publicação",
+            "paragraphs": [
+              "Escolha uma data de publicação depois de estimar as etapas necessárias. Comece pelo prazo final e volte: conferência final, revisão, rascunho, estrutura e pesquisa. Reserve um intervalo para comentários ou uma fonte que ainda falta. Um post curto e um guia pesquisado exigem processos diferentes; não dê a todos os formatos o mesmo prazo.",
+              "Deixe cada tarefa concreta o bastante para ser concluída de uma vez. Pesquisar o tema é difícil de começar; encontrar e verificar três fontes primárias é mais claro. Preparar o artigo é vago; escrever a introdução e as duas primeiras seções é uma ação. Tarefas menores ajudam a perceber atrasos enquanto ainda dá para ajustar o plano.",
+              "Um prazo deve marcar o próximo ponto de controle, não punir quem está trabalhando. Se o rascunho depende da resposta de um especialista, registre essa dependência e altere a data de forma visível. Manter um prazo antigo não organiza o projeto: apenas reduz a confiança no calendário."
+            ]
+          },
+          {
+            "heading": "Equilibre temas e formatos sem se repetir",
+            "paragraphs": [
+              "Agrupe ideias em alguns temas importantes para o público. Um site sobre escrita pode abordar planejamento, redação, edição e publicação. Um professor pode alternar explicações, exercícios e orientação de estudos. As categorias ajudam a encontrar lacunas, mas não devem obrigar você a publicar algo fraco só para cumprir uma cota.",
+              "Um tema pode render formatos diferentes quando cada versão tem uma função própria. Um artigo detalhado explica um processo; um post curto compartilha um exemplo e aponta para o guia completo; uma newsletter acrescenta uma observação pessoal. Não copie o mesmo texto em todos os canais e chame isso de estratégia: adapte a mensagem ao formato e ao contexto do leitor.",
+              "Procure repetições antes de adicionar assuntos. Se três conteúdos planejados respondem quase à mesma pergunta para o mesmo público, combine-os, escolha um enfoque mais específico ou adie um deles. O calendário ajuda a identificar padrões antes de terminar os rascunhos."
+            ]
+          },
+          {
+            "heading": "Mantenha o calendário flexível e faça revisões",
+            "paragraphs": [
+              "Reserve um momento curto por semana para conferir o que mudou e definir as próximas ações. Marque o que foi publicado, confirme os prazos próximos e identifique o que está bloqueado. Uma revisão rápida costuma ser mais útil do que mover datas repetidamente sem decidir o que fazer.",
+              "Deixe espaço para perguntas atuais, informações novas e mudanças de disponibilidade. Quando surgir uma ideia, compare-a com o plano: ela é mais útil para o público? Tem prazo? O que precisa sair ou mudar para incluí-la? Deixar a troca explícita evita que toda nova ideia vire trabalho extra.",
+              "Depois de publicar, registre apenas o que será útil: se o conteúdo respondeu à pergunta, se os leitores pediram uma continuação ou se o formato levou mais tempo do que o esperado. Não trate um resultado isolado como prova de sucesso ou fracasso permanente. Use as observações para melhorar o próximo plano, não para prometer resultados."
+            ]
+          },
+          {
+            "heading": "Um exemplo realista de quatro semanas",
+            "paragraphs": [
+              "Imagine uma designer independente que quer explicar um novo serviço sem publicar todos os dias. Na primeira semana, escolhe uma dúvida de cliente e reúne exemplos. Na segunda, escreve um guia e pede que um colega revise a explicação. Na terceira, edita o texto, verifica os links e prepara uma imagem simples. Na quarta, publica o guia e compartilha um trecho curto que leva ao artigo.",
+              "O calendário tem uma data principal de publicação, vários prazos de produção e uma nota sobre o público. O post seguinte não é uma cópia: traz uma dica prática e facilita encontrar a explicação completa. Se a revisão demorar, a designer muda a data e avisa as pessoas envolvidas, em vez de publicar algo incompleto.",
+              "Esse exemplo não define uma frequência ideal para todo mundo. Ele mostra como planejar uma peça principal como uma sequência de tarefas menores e adicionar uma publicação relacionada com objetivo próprio. Seu ritmo pode ser semanal, mensal, sazonal ou ligado a um curso ou campanha. Deixe que a carga de trabalho real determine a frequência."
+            ]
+          },
+          {
+            "heading": "Use o calendário para datas e a lista para ações",
+            "paragraphs": [
+              "O calendário ajuda a ver quando algo acontece; a lista de tarefas registra a próxima ação. Coloque a data de publicação ou de revisão no calendário e programe tarefas como conferir fontes, pedir aprovação ou preparar a imagem para os dias em que vai realizá-las. Assim, a visão mensal continua legível sem esconder as próximas etapas.",
+              "O Calendário do TextToools permite criar eventos com data, escolher cores e definir uma data inicial e outra final. A Lista diária de tarefas guarda tarefas para o dia selecionado, e elas também aparecem no calendário. Os dois recursos ficam salvos neste navegador e dispositivo; não publicam conteúdo nem sincronizam automaticamente com o Google Calendar.",
+              "Se você precisa compartilhar responsabilidades, publicar automaticamente, criar fluxos recorrentes ou sincronizar dispositivos, escolha um sistema que ofereça essas funções explicitamente. Um calendário local ajuda a planejar datas e prazos, mas não deve ser confundido com uma plataforma completa de gestão editorial."
+            ]
+          },
+          {
+            "heading": "Erros comuns que dificultam o uso do calendário",
+            "paragraphs": [
+              "O primeiro erro é detalhar demais os próximos meses. Uma ideia distante pode valer a pena, mas um prazo preciso provavelmente mudará. Mantenha os temas futuros flexíveis e deixe as tarefas detalhadas para as semanas mais próximas.",
+              "O segundo é registrar informação demais. Se o calendário vira uma cópia de cada briefing, rascunho, comentário e relatório, atualizá-lo vira outro trabalho. Guarde os materiais em outro lugar e crie links. Mantenha apenas os campos necessários para decidir, criar, revisar e publicar.",
+              "O terceiro é medir o sucesso pela quantidade de datas preenchidas. Espaços vazios não são fracasso: podem proteger o tempo de pesquisa, abrir espaço para uma resposta oportuna ou representar um ritmo sustentável. O objetivo é produzir algo útil para pessoas reais, não preencher uma grade colorida."
+            ]
+          },
+          {
+            "heading": "Monte seu primeiro calendário em 30 minutos",
+            "paragraphs": [
+              "Comece pelas próximas duas semanas, não pelo ano inteiro. Anote três dúvidas reais do público, escolha aquela que pode responder melhor e dê a ela um título provisório. Escolha um formato e uma data compatíveis com o tempo que você tem.",
+              "Adicione as etapas de produção, defina responsáveis se houver outras pessoas e identifique aprovações ou fontes necessárias. Deixe um ou dois espaços livres para mudanças e escolha um horário semanal para revisar o plano.",
+              "A primeira versão serve para testar o fluxo de trabalho, não para definir um sistema permanente. Depois de publicar, confira quais campos ajudaram e quais prazos foram irreais. Remova o que não agregou valor e acrescente apenas o que evitaria um problema concreto na próxima vez. Um calendário pequeno que você mantém é mais útil do que um perfeito que abandona."
+            ]
+          },
+          {
+            "heading": "Uma nota do fundador",
+            "paragraphs": [
+              "Criei o Calendário e a Lista diária de tarefas do TextToools como formas simples de manter datas e próximas ações visíveis. Percebi que um plano de conteúdo fica mais fácil de seguir quando a data de publicação está ligada a tarefas pequenas e específicas, mas o calendário também precisa deixar espaço para fazer o trabalho bem. Comece com um plano que consiga manter e ajuste-o conforme aprender."
+            ]
+          },
+          {
+            "heading": "Sobre o autor",
+            "paragraphs": [
+              "Escrito pelo fundador do TextToools, uma coleção de ferramentas simples no navegador para trabalhar com texto e organizar tarefas do dia a dia."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "7 Steps to a More Strategic Editorial Calendar",
+            "publisher": "Content Marketing Institute",
+            "url": "https://contentmarketinginstitute.com/content-optimization/7-steps-to-a-more-strategic-editorial-calendar"
+          },
+          {
+            "title": "Social Media Calendar: 11 Free Templates + How to Make Your Own",
+            "publisher": "Buffer",
+            "url": "https://buffer.com/resources/social-media-calendar-template/"
+          }
+        ]
+      },
       "youtube-description-character-limit": {
         "modified": "2026-11-27",
         "image": "blog-images/pt-br/youtube-description-character-limit.svg",

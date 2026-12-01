@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">创建实用的内容日历</title>
+  <desc id="desc">在清晰的日历中安排主题、截止日期和发布时间。</desc>
+  <rect width="1200" height="630" rx="36" fill="#F4F1F8"/>
+  <circle cx="1095" cy="72" r="155" fill="#E8E1F1"/>
+  <circle cx="80" cy="590" r="120" fill="#EAE5F0"/>
+  <text x="80" y="78" fill="#69558E" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">TEXTTOOOLS  /  创作者工作流</text>
+  <text x="80" y="150" fill="#172033" font-family="Arial, sans-serif" font-size="48" font-weight="700">创建实用的内容日历</text>
+  <text x="80" y="192" fill="#647084" font-family="Arial, sans-serif" font-size="22">清晰安排主题、截止日期和发布时间。</text>
+  <rect x="80" y="236" width="600" height="318" rx="24" fill="#FFFFFF"/>
+  <text x="112" y="280" fill="#69558E" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2">四周计划视图</text>
+  <text x="120" y="324" fill="#647084" font-family="Arial, sans-serif" font-size="15" font-weight="700">周一</text>
+  <text x="255" y="324" fill="#647084" font-family="Arial, sans-serif" font-size="15" font-weight="700">周二</text>
+  <text x="390" y="324" fill="#647084" font-family="Arial, sans-serif" font-size="15" font-weight="700">周三</text>
+  <text x="525" y="324" fill="#647084" font-family="Arial, sans-serif" font-size="15" font-weight="700">周四</text>
+  <text x="120" y="364" fill="#172033" font-family="Arial, sans-serif" font-size="18">搜集资料</text>
+  <circle cx="264" cy="358" r="8" fill="#6F5A9B"/>
+  <text x="390" y="364" fill="#172033" font-family="Arial, sans-serif" font-size="18">撰写草稿</text>
+  <circle cx="535" cy="358" r="8" fill="#41846A"/>
+  <text x="120" y="410" fill="#172033" font-family="Arial, sans-serif" font-size="18">审核修改</text>
+  <circle cx="264" cy="404" r="8" fill="#D99A36"/>
+  <text x="390" y="410" fill="#172033" font-family="Arial, sans-serif" font-size="18">正式发布</text>
+  <circle cx="535" cy="404" r="8" fill="#4776B5"/>
+  <path d="M112 434H648" stroke="#E8E5ED" stroke-width="2"/>
+  <text x="112" y="478" fill="#647084" font-family="Arial, sans-serif" font-size="17">把有价值的主题拆解为可完成的任务。</text>
+  <rect x="720" y="236" width="400" height="318" rx="24" fill="#E8E1F1"/>
+  <text x="756" y="282" fill="#69558E" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2">从想法到发布</text>
+  <rect x="756" y="314" width="328" height="56" rx="12" fill="#FFFFFF"/>
+  <circle cx="780" cy="342" r="8" fill="#6F5A9B"/>
+  <text x="802" y="349" fill="#172033" font-family="Arial, sans-serif" font-size="20" font-weight="700">选择真实读者问题</text>
+  <rect x="756" y="388" width="328" height="56" rx="12" fill="#FFFFFF"/>
+  <circle cx="780" cy="416" r="8" fill="#D99A36"/>
+  <text x="802" y="423" fill="#172033" font-family="Arial, sans-serif" font-size="20" font-weight="700">设定合理的期限</text>
+  <rect x="756" y="462" width="328" height="56" rx="12" fill="#FFFFFF"/>
+  <circle cx="780" cy="490" r="8" fill="#41846A"/>
+  <text x="802" y="497" fill="#172033" font-family="Arial, sans-serif" font-size="20" font-weight="700">为调整计划留出空间</text>
+</svg>

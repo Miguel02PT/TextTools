@@ -1247,6 +1247,7 @@ test('every English article has localized Chinese, Spanish, and Portuguese image
 
 test('recent blog illustrations have prominent localized headlines', () => {
   const englishPosts = [
+    ['how-to-create-content-calendar', 'Build a content calendar'],
     ['how-to-paraphrase-sources', 'Understand, rephrase, and cite'],
     ['how-to-write-a-thesis-statement', 'Turn a topic into a clear thesis'],
     ['how-to-write-meeting-minutes', 'Meeting minutes: decisions and actions'],
@@ -1255,6 +1256,10 @@ test('recent blog illustrations have prominent localized headlines', () => {
     ['instagram-caption-character-limit', 'Instagram caption limit'],
   ]
   const localizedHeadlines = [
+    [
+      parsedSpanishContent.blog.posts['how-to-create-content-calendar'].image,
+      'Planifica contenidos con claridad',
+    ],
     [
       parsedSpanishContent.blog.posts['how-to-paraphrase-sources'].image,
       'Comprende, reformula y cita',
@@ -1280,6 +1285,10 @@ test('recent blog illustrations have prominent localized headlines', () => {
       'Límite de caracteres en Instagram',
     ],
     [
+      parsedPortugueseContent.blog.posts['how-to-create-content-calendar'].image,
+      'Planeje conteúdo com clareza',
+    ],
+    [
       parsedPortugueseContent.blog.posts['how-to-paraphrase-sources'].image,
       'Entenda, reformule e cite',
     ],
@@ -1302,6 +1311,10 @@ test('recent blog illustrations have prominent localized headlines', () => {
     [
       parsedPortugueseContent.blog.posts['instagram-caption-character-limit'].image,
       'Limite de caracteres no Instagram',
+    ],
+    [
+      parsedChineseContent.blog.posts['how-to-create-content-calendar'].image,
+      '创建实用的内容日历',
     ],
     [
       parsedChineseContent.blog.posts['how-to-paraphrase-sources'].image,
@@ -1339,6 +1352,63 @@ test('recent blog illustrations have prominent localized headlines', () => {
   for (const [image, headline] of localizedHeadlines) {
     const svg = readFileSync(new URL(`../public/${image}`, import.meta.url), 'utf8')
     assert.ok(svg.includes(headline), `${image} displays its localized headline`)
+  }
+})
+
+test('content calendar guide has distinct intent, practical planning guidance, and complete translations', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (article: { slug: string }) => article.slug === 'how-to-create-content-calendar',
+  )
+  const localizedPosts = [
+    post,
+    parsedSpanishContent.blog.posts['how-to-create-content-calendar'],
+    parsedPortugueseContent.blog.posts['how-to-create-content-calendar'],
+    parsedFrenchContent.blog.posts['how-to-create-content-calendar'],
+    parsedChineseContent.blog.posts['how-to-create-content-calendar'],
+  ]
+  const sourceUrls = [
+    'https://contentmarketinginstitute.com/content-optimization/7-steps-to-a-more-strategic-editorial-calendar',
+    'https://buffer.com/resources/social-media-calendar-template/',
+  ].sort()
+
+  assert.ok(post)
+  assert.equal(post.published, '2026-12-01')
+  assert.match(post.title, /how to create a content calendar/i)
+  assert.doesNotMatch(post.title, /task prioritization|instagram caption|youtube description/i)
+  assert.equal(
+    parsedEnglishBlogPosts.filter(
+      (article: { slug: string }) => article.slug === 'how-to-create-content-calendar',
+    ).length,
+    1,
+  )
+  const articleText = [
+    post.title,
+    post.description,
+    post.summary,
+    ...post.sections.flatMap((section: { heading: string; paragraphs: string[] }) => [
+      section.heading,
+      ...section.paragraphs,
+    ]),
+  ].join(' ')
+  assert.ok((articleText.match(/\S+/gu) ?? []).length >= 1200)
+  assert.match(articleText, /two-to-four-week working calendar/i)
+  assert.match(articleText, /Publish date \| Working title \| Reader question/)
+  assert.match(articleText, /Daily To-Do List/)
+  assert.match(articleText, /do not automatically publish content or synchronize with Google Calendar/i)
+
+  for (const localizedPost of localizedPosts) {
+    assert.ok(localizedPost)
+    assert.ok(localizedPost.imageAlt)
+    assert.equal(localizedPost.sections.length, post.sections.length)
+    assert.ok(localizedPost.sections.every(
+      (section: { heading: string; paragraphs: string[] }) =>
+        section.heading && section.paragraphs.length > 0 && section.paragraphs.every(Boolean),
+    ))
+    assert.match(localizedPost.sections.at(-1).paragraphs.join(' '), /TextToools/)
+    assert.deepEqual(
+      localizedPost.sources.map(({ url }: { url: string }) => url).sort(),
+      sourceUrls,
+    )
   }
 })
 

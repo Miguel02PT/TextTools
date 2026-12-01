@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Planeje conteúdo com clareza</title>
+  <desc id="desc">Organize temas, prazos e datas de publicação em um calendário simples.</desc>
+  <rect width="1200" height="630" rx="36" fill="#F4F1F8"/>
+  <circle cx="1095" cy="72" r="155" fill="#E8E1F1"/>
+  <circle cx="80" cy="590" r="120" fill="#EAE5F0"/>
+  <text x="80" y="78" fill="#69558E" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">TEXTTOOOLS  /  PLANEJAMENTO CRIATIVO</text>
+  <text x="80" y="150" fill="#172033" font-family="Arial, sans-serif" font-size="48" font-weight="700">Planeje conteúdo com clareza</text>
+  <text x="80" y="192" fill="#647084" font-family="Arial, sans-serif" font-size="22">Organize temas, prazos e datas de publicação em uma só visão.</text>
+  <rect x="80" y="236" width="600" height="318" rx="24" fill="#FFFFFF"/>
+  <text x="112" y="280" fill="#69558E" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2">VISÃO DE QUATRO SEMANAS</text>
+  <text x="120" y="324" fill="#647084" font-family="Arial, sans-serif" font-size="15" font-weight="700">SEG</text>
+  <text x="255" y="324" fill="#647084" font-family="Arial, sans-serif" font-size="15" font-weight="700">TER</text>
+  <text x="390" y="324" fill="#647084" font-family="Arial, sans-serif" font-size="15" font-weight="700">QUA</text>
+  <text x="525" y="324" fill="#647084" font-family="Arial, sans-serif" font-size="15" font-weight="700">QUI</text>
+  <text x="120" y="364" fill="#172033" font-family="Arial, sans-serif" font-size="18">Pesquisar</text>
+  <circle cx="264" cy="358" r="8" fill="#6F5A9B"/>
+  <text x="390" y="364" fill="#172033" font-family="Arial, sans-serif" font-size="18">Escrever</text>
+  <circle cx="535" cy="358" r="8" fill="#41846A"/>
+  <text x="120" y="410" fill="#172033" font-family="Arial, sans-serif" font-size="18">Revisar</text>
+  <circle cx="264" cy="404" r="8" fill="#D99A36"/>
+  <text x="390" y="410" fill="#172033" font-family="Arial, sans-serif" font-size="18">Publicar</text>
+  <circle cx="535" cy="404" r="8" fill="#4776B5"/>
+  <path d="M112 434H648" stroke="#E8E5ED" stroke-width="2"/>
+  <text x="112" y="478" fill="#647084" font-family="Arial, sans-serif" font-size="17">Um tema útil, dividido em tarefas possíveis.</text>
+  <rect x="720" y="236" width="400" height="318" rx="24" fill="#E8E1F1"/>
+  <text x="756" y="282" fill="#69558E" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2">DA IDEIA À PUBLICAÇÃO</text>
+  <rect x="756" y="314" width="328" height="56" rx="12" fill="#FFFFFF"/>
+  <circle cx="780" cy="342" r="8" fill="#6F5A9B"/>
+  <text x="802" y="349" fill="#172033" font-family="Arial, sans-serif" font-size="20" font-weight="700">Escolha uma dúvida real</text>
+  <rect x="756" y="388" width="328" height="56" rx="12" fill="#FFFFFF"/>
+  <circle cx="780" cy="416" r="8" fill="#D99A36"/>
+  <text x="802" y="423" fill="#172033" font-family="Arial, sans-serif" font-size="20" font-weight="700">Defina prazos possíveis</text>
+  <rect x="756" y="462" width="328" height="56" rx="12" fill="#FFFFFF"/>
+  <circle cx="780" cy="490" r="8" fill="#41846A"/>
+  <text x="802" y="497" fill="#172033" font-family="Arial, sans-serif" font-size="20" font-weight="700">Reserve espaço para ajustes</text>
+</svg>

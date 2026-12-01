@@ -3337,7 +3337,9 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                         ? toolList.filter((tool) => tool.id === 'reading-time')
                         : activeBlogPost.slug === 'how-long-should-a-blog-post-be'
                           ? toolList.filter((tool) => tool.id === 'word-counter' || tool.id === 'reading-time')
-                          : activeBlogPost.slug === 'how-to-prioritize-tasks'
+                          : activeBlogPost.slug === 'how-to-create-content-calendar'
+                            ? toolList.filter((tool) => tool.id === 'daily-todo-list')
+                            : activeBlogPost.slug === 'how-to-prioritize-tasks'
                             ? toolList.filter((tool) => tool.id === 'daily-todo-list')
                             : activeBlogPost.slug === 'find-replace-text-safely'
                             ? toolList.filter((tool) => tool.id === 'find-replace')
@@ -3355,6 +3357,22 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                     {getToolName(tool)}
                   </a>
                 ))}
+                {activeBlogPost.slug === 'how-to-create-content-calendar' ? (
+                  <a
+                    href={localizedHref('calendar/')}
+                    className="rounded-full border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:border-slate-400"
+                  >
+                    {locale === 'pt-BR'
+                      ? 'Abrir calendário'
+                      : locale === 'es'
+                        ? 'Abrir calendario'
+                        : locale === 'fr'
+                          ? 'Ouvrir le calendrier'
+                          : locale === 'zh-CN'
+                            ? '打开日历'
+                            : 'Open Calendar'}
+                  </a>
+                ) : null}
                 <a
                   href={localizedHref('blog/')}
                   className="rounded-full border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:border-slate-400"
