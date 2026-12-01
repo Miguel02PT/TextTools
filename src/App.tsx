@@ -2942,18 +2942,9 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                 </p>
                 <h2 className="text-lg font-semibold text-slate-900">{localeText?.privacyStorageHeading ?? 'Local storage and analytics'}</h2>
                 <p>
-                  {localeText?.privacyStorage ?? 'Calendar events, Browser Notepad notes, and Daily To-Do List entries are saved in local storage on this browser and device; they are not uploaded to TextToools or synced with our servers. Task lists are stored by date. Text entered into other tools is not saved, and no account is required. We use Cloudflare Web Analytics to measure aggregate page views, visits, and page performance, including Core Web Vitals. Cloudflare states that Web Analytics does not track individual end users across customer websites or collect or use visitors’ personal data. We also use Google Analytics 4 (GA4) to understand site usage only after you explicitly accept. If you reject or make no choice, the GA4 tag is not loaded and no GA4 requests are sent. With consent, GA4 records page views, which tool you start using, and copy or download actions. Your choice is stored in this browser’s local storage and can be changed at any time using Privacy settings. GA4 never receives text entered into tools, search terms, replacement values, or generated output; all text processing stays in your browser.'}
+                  {localeText?.privacyStorage ?? 'Calendar events, Browser Notepad notes, and Daily To-Do List entries are saved in local storage on this browser and device; they are not uploaded to TextToools or synced with our servers. Task lists are stored by date. Text entered into other tools is not saved, and no account is required. We do not currently use Cloudflare Web Analytics. We use Google Analytics 4 (GA4) to understand site usage only after you explicitly accept. If you reject or make no choice, the GA4 tag is not loaded and no GA4 requests are sent. With consent, GA4 records page views, which tool you start using, and copy or download actions. Your choice is stored in this browser’s local storage and can be changed at any time using Privacy settings. GA4 never receives text entered into tools, search terms, replacement values, or generated output; all text processing stays in your browser.'}
                 </p>
                 <p>
-                  <a
-                    href="https://developers.cloudflare.com/web-analytics/about/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-slate-900"
-                  >
-                    {copy('Learn how Cloudflare Web Analytics handles data.', '了解 Cloudflare Web Analytics 如何处理数据。')}
-                  </a>
-                  {' · '}
                   <a
                     href="https://policies.google.com/privacy"
                     target="_blank"
@@ -3523,7 +3514,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                 {copy('Google Analytics choice', 'Google Analytics 选择')}
               </h2>
               <p className="mt-1 text-sm leading-6 text-slate-600">
-                {localeText?.analyticsConsentBody ?? 'Cloudflare Web Analytics remains active for aggregate traffic and performance measurement. Google Analytics 4 loads only if you explicitly accept; if you reject or make no choice, no GA4 requests are sent to Google. After acceptance, GA4 records page views, which tool you start using, and copy or download actions, but never the text you enter. Your choice is saved in this browser and can be changed at any time in Privacy settings.'}
+                {localeText?.analyticsConsentBody ?? 'Cloudflare Web Analytics is currently disabled. Google Analytics 4 loads only if you explicitly accept; if you reject or make no choice, no GA4 requests are sent to Google. After acceptance, GA4 records page views, which tool you start using, and copy or download actions, but never the text you enter. Your choice is saved in this browser and can be changed at any time in Privacy settings.'}
                 {' '}
                 <a
                   href={localizedHref('privacy/')}
