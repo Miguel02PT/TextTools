@@ -2691,6 +2691,27 @@
             ]
           },
           {
+            "heading": "Exemple pratique : comparer les versions avec la même méthode",
+            "paragraphs": [
+              "Supposons qu’un brouillon de 500 mots contienne 10 fois l’expression exacte « densité des mots clés ». Avec cette règle, le calcul est de 10 ÷ 500 × 100 = 2 %. Après révision, une version de 450 mots contient l’expression 8 fois : 8 ÷ 450 × 100 ≈ 1,8 %. Le nombre d’occurrences et le total ont changé, donc le pourcentage a évolué pour deux raisons.",
+              "Cela ne prouve pas que la deuxième version est meilleure. Examinez les changements en contexte : avez-vous supprimé une répétition inutile ou une explication dont les lecteurs avaient besoin ? Si vous ajoutez du contenu utile sans changer le nombre d’occurrences, le pourcentage peut baisser alors que l’expression apparaît aussi souvent. Notez le nombre d’occurrences, le total de mots et les limites du passage pour comparer les versions."
+            ]
+          },
+          {
+            "heading": "Définir ce qui compte comme une occurrence",
+            "paragraphs": [
+              "Compter une expression exacte n’est pas la même chose que compter chacun de ses mots séparément. Si votre cible est « densité des mots clés », décidez si les mots doivent apparaître ensemble et dans cet ordre. Définissez aussi si la casse, la ponctuation, les titres ou une expression plus longue contenant la cible comptent. Une page peut mentionner « mots clés » ou « densité » sans contenir l’expression exacte.",
+              "Distinguez les correspondances exactes des formes apparentées. Le singulier et le pluriel, les variantes orthographiques et les traductions peuvent avoir un sens proche sans constituer la même occurrence selon votre règle. Écrivez cette règle et appliquez-la à chaque version. Le compteur TextToools répertorie les mots individuels fréquents ; il ne calcule pas la fréquence des expressions de plusieurs mots. Pour cela, utilisez une recherche d’expression cohérente ou un outil qui compte explicitement les correspondances exactes, puis relisez-les en contexte."
+            ]
+          },
+          {
+            "heading": "Transformer un pourcentage en décision de révision",
+            "paragraphs": [
+              "Considérez une fréquence élevée comme un indice à vérifier, pas comme un verdict. Repérez où le terme apparaît — dans l’introduction, les titres ou plusieurs paragraphes proches — et demandez-vous si chaque occurrence aide à expliquer le sujet. Si une expression est là uniquement pour atteindre une densité cible, supprimez-la ou reformulez la phrase. Ne remplacez pas un terme exact par un synonyme maladroit et ne supprimez pas un mot nécessaire pour faire baisser le pourcentage.",
+              "Tenez compte du besoin du lecteur et de l’ensemble du passage. Un calculateur peut compter les répétitions ; il ne peut pas juger si l’explication est exacte, complète ou claire. Utilisez le pourcentage pour repérer les passages à relire, puis privilégiez la précision et le contexte utile. Recalculez après une modification importante si cela permet de comparer les versions, mais aucun seuil ne prouve la qualité du positionnement."
+            ]
+          },
+          {
             "heading": "Que mesure le compteur TextToools ?",
             "paragraphs": [
               "TextToools trie jusqu'à dix termes individuels courants à partir du texte que vous collez. Il n'est pas sensible à la casse, exclut les mots vides courants de la liste et calcule chaque pourcentage du total des mots, y compris ces mots vides. C'est pourquoi la somme des pourcentages indiqués ne doit pas nécessairement correspondre à 100 %.",

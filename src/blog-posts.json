@@ -1930,6 +1930,27 @@
         ]
       },
       {
+        "heading": "Worked example: compare drafts consistently",
+        "paragraphs": [
+          "Suppose a 500-word draft contains the exact phrase “keyword density” 10 times. With that rule, the density is 10 ÷ 500 × 100 = 2%. After editing, a 450-word draft contains the phrase eight times: 8 ÷ 450 × 100 ≈ 1.8%. Both the count and the total changed, so the percentage moved for two reasons.",
+          "That change does not prove the second draft is better. Check what changed in context: did you remove redundant wording, or did you cut an explanation readers needed? If you add useful material while keeping the phrase count steady, the percentage can fall even though the phrase appears just as often. Record the phrase count, word total, and passage boundaries when comparing versions."
+        ]
+      },
+      {
+        "heading": "Define what counts as an occurrence",
+        "paragraphs": [
+          "An exact-phrase count is not the same as counting each word separately. If your target is “keyword density,” decide whether those words must appear together in that order. Also decide whether capitalization, punctuation, headings, or a longer phrase containing the target qualifies. A page can mention “keyword” or “density” on its own without containing the exact phrase.",
+          "Distinguish exact matches from related forms. Singular and plural forms, inflections, spelling variants, and translations can be related in meaning without being the same occurrence under your rule. Write down the rule and apply it to every draft. The TextToools checker lists frequent individual words; it does not calculate multi-word phrase frequency. For that, use a consistent phrase search or a tool that explicitly counts exact phrases, then review the matches in context."
+        ]
+      },
+      {
+        "heading": "Turn a percentage into a useful edit",
+        "paragraphs": [
+          "Treat a high frequency as a pointer to inspect the passage, not as a verdict. Note where the term appears—in the opening, headings, or several nearby paragraphs—and ask whether each use helps explain the subject. If a phrase is present only to reach a density target, remove it or rewrite the sentence. Do not replace an accurate term with an awkward synonym or delete a necessary word just to lower the percentage.",
+          "Check the reader’s task and the passage as a whole. A calculator can count repetitions; it cannot tell whether the explanation is accurate, complete, or clear. Use the percentage to find text worth reviewing, then favor precise language and useful context. Recalculate after meaningful edits if comparing versions helps, but do not treat any threshold as evidence of ranking quality."
+        ]
+      },
+      {
         "heading": "What the TextToools checker measures",
         "paragraphs": [
           "The TextToools Keyword Density Checker ranks up to ten frequent individual terms in the text you paste. It matches without regard to capitalization, excludes common stop words from the ranked list, and calculates each displayed percentage against the full word total, including those stop words. The listed percentages therefore do not have to add up to 100%.",

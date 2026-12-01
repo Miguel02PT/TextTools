@@ -2603,6 +2603,27 @@
             ]
           },
           {
+            "heading": "Exemplo prático: compare versões com o mesmo critério",
+            "paragraphs": [
+              "Imagine um rascunho de 500 palavras com a frase exata “densidade de palavras-chave” 10 vezes. Com essa regra, o cálculo é 10 ÷ 500 × 100 = 2%. Depois da edição, uma versão de 450 palavras traz a frase 8 vezes: 8 ÷ 450 × 100 ≈ 1,8%. Tanto a contagem quanto o total mudaram, então o percentual variou por dois motivos.",
+              "Isso não prova que a segunda versão seja melhor. Examine as mudanças no contexto: você removeu uma repetição desnecessária ou cortou uma explicação importante para o leitor? Se acrescentar conteúdo útil e mantiver o mesmo número de ocorrências, o percentual pode cair mesmo que a frase apareça com a mesma frequência. Anote a contagem, o total de palavras e os limites do trecho ao comparar versões."
+            ]
+          },
+          {
+            "heading": "Defina o que conta como uma ocorrência",
+            "paragraphs": [
+              "Contar uma frase exata não é o mesmo que contar cada palavra separadamente. Se o alvo é “densidade de palavras-chave”, decida se as palavras precisam aparecer juntas e nessa ordem. Defina também se maiúsculas, pontuação, títulos ou uma expressão mais longa que contenha o alvo contam. Uma página pode mencionar “palavra-chave” ou “densidade” sem conter a frase exata.",
+              "Diferencie correspondências exatas de formas relacionadas. Singular e plural, variações de grafia e traduções podem ter sentidos próximos sem serem a mesma ocorrência segundo a sua regra. Registre o critério e aplique-o a todos os rascunhos. O contador do TextToools lista palavras individuais frequentes; ele não calcula a frequência de frases com várias palavras. Para isso, use uma busca consistente pela frase ou uma ferramenta que conte correspondências exatas e depois confira os resultados no contexto."
+            ]
+          },
+          {
+            "heading": "Transforme o percentual em uma decisão de edição",
+            "paragraphs": [
+              "Use uma frequência alta como pista para revisar o trecho, não como veredito. Observe onde o termo aparece — na abertura, nos títulos ou em parágrafos próximos — e pergunte se cada uso ajuda a explicar o assunto. Se a frase estiver ali apenas para alcançar uma meta de densidade, remova-a ou reescreva a sentença. Não troque um termo preciso por um sinônimo estranho nem apague uma palavra necessária só para diminuir o percentual.",
+              "Considere a tarefa do leitor e o texto como um todo. Uma calculadora pode contar repetições, mas não consegue dizer se a explicação está correta, completa ou clara. Use o percentual para encontrar trechos que merecem revisão e depois priorize precisão e contexto útil. Recalcule depois de mudanças relevantes apenas se isso ajudar a comparar versões; nenhum limite comprova qualidade de ranqueamento."
+            ]
+          },
+          {
             "heading": "O que o contador do TextToools mede",
             "paragraphs": [
               "O Contador de densidade de palavras-chave do TextToools classifica até dez termos individuais frequentes no texto colado. Ele não diferencia maiúsculas de minúsculas, exclui palavras comuns da lista e calcula cada porcentagem com base no total de palavras, incluindo essas palavras comuns. Por isso, as porcentagens exibidas não precisam somar 100%.",

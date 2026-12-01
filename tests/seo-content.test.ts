@@ -1654,6 +1654,36 @@ test('average sentence length examples match each locale word and sentence count
   }
 })
 
+test('keyword density guide meets the editorial depth standard for its calculation intent', () => {
+  assert.ok(keywordDensityGuidePost)
+  const articleText = [
+    keywordDensityGuidePost.title,
+    keywordDensityGuidePost.description,
+    keywordDensityGuidePost.summary,
+    ...keywordDensityGuidePost.sections.flatMap(
+      (section: {
+        heading: string
+        paragraphs: string[]
+        bullets?: string[]
+        examples?: { text: string; explanation: string }[]
+      }) => [
+        section.heading,
+        ...section.paragraphs,
+        ...(section.bullets ?? []),
+        ...(section.examples ?? []).flatMap(({ text, explanation }) => [text, explanation]),
+      ],
+    ),
+  ].join(' ')
+
+  assert.ok((articleText.match(/\S+/gu) ?? []).length >= 1200)
+  const headings = keywordDensityGuidePost.sections.map(
+    (section: { heading: string }) => section.heading,
+  )
+  assert.ok(headings.includes('Worked example: compare drafts consistently'))
+  assert.ok(headings.includes('Define what counts as an occurrence'))
+  assert.ok(headings.includes('Turn a percentage into a useful edit'))
+})
+
 test('keyword density examples match the localized checker and explain its limits', () => {
   const posts = [
     {
