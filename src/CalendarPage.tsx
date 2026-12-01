@@ -20,6 +20,7 @@ import {
 
 const STORAGE_KEY = 'texttools-calendar-events'
 const TODO_STORAGE_KEY = 'texttools-daily-todo-lists'
+const focusRingClasses = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2'
 
 const eventColorClasses: Record<CalendarEventColor, string> = {
   indigo: 'border-indigo-300 bg-indigo-50 text-indigo-900 hover:bg-indigo-100',
@@ -51,6 +52,8 @@ const calendarCopy = {
     storageNotice: 'Your events are saved only in this browser and on this device. They are not synced or uploaded.',
     storageError: 'This browser could not load or save your calendar. Your existing data was left untouched.',
     todoStorageError: 'Daily task lists could not be loaded, so they are not shown on the calendar.',
+    breadcrumb: 'Breadcrumb',
+    viewLabel: 'Calendar view',
     previous: 'Previous period',
     next: 'Next period',
     today: 'Today',
@@ -89,6 +92,8 @@ const calendarCopy = {
     storageNotice: 'Seus eventos ficam salvos somente neste navegador e dispositivo. Eles não são enviados nem sincronizados.',
     storageError: 'Este navegador não conseguiu carregar ou salvar seu calendário. Os dados existentes foram mantidos.',
     todoStorageError: 'Não foi possível carregar as listas de tarefas diárias; por isso, elas não aparecem no calendário.',
+    breadcrumb: 'Navegação estrutural',
+    viewLabel: 'Visualização do calendário',
     previous: 'Período anterior',
     next: 'Próximo período',
     today: 'Hoje',
@@ -127,6 +132,8 @@ const calendarCopy = {
     storageNotice: 'Tus eventos se guardan solo en este navegador y dispositivo. No se envían ni se sincronizan.',
     storageError: 'Este navegador no pudo cargar o guardar tu calendario. Los datos existentes se conservaron.',
     todoStorageError: 'No se pudieron cargar las listas de tareas diarias, por lo que no aparecen en el calendario.',
+    breadcrumb: 'Ruta de navegación',
+    viewLabel: 'Vista del calendario',
     previous: 'Periodo anterior',
     next: 'Periodo siguiente',
     today: 'Hoy',
@@ -165,6 +172,8 @@ const calendarCopy = {
     storageNotice: 'Vos événements sont enregistrés uniquement dans ce navigateur et sur cet appareil. Ils ne sont ni envoyés ni synchronisés.',
     storageError: 'Ce navigateur n’a pas pu charger ou enregistrer votre calendrier. Les données existantes ont été conservées.',
     todoStorageError: 'Les listes de tâches quotidiennes n’ont pas pu être chargées et ne s’affichent donc pas dans le calendrier.',
+    breadcrumb: 'Fil d’Ariane',
+    viewLabel: 'Vue du calendrier',
     previous: 'Période précédente',
     next: 'Période suivante',
     today: 'Aujourd’hui',
@@ -203,6 +212,8 @@ const calendarCopy = {
     storageNotice: '日程仅保存在此浏览器和设备中，不会上传或同步。',
     storageError: '此浏览器无法读取或保存日历，现有数据未被覆盖。',
     todoStorageError: '无法加载每日任务清单，因此任务不会显示在日历中。',
+    breadcrumb: '面包屑导航',
+    viewLabel: '日历视图',
     previous: '上一周期',
     next: '下一周期',
     today: '今天',
@@ -455,7 +466,7 @@ export default function CalendarPage({
         type="button"
         onClick={() => openEvent(event)}
         disabled={!eventsLoaded || storageError}
-        className={`block w-full truncate rounded-md border-l-2 px-2 py-1 text-left text-xs transition disabled:cursor-not-allowed ${eventColorClasses[event.color]} ${
+        className={`block w-full truncate rounded-md border-l-2 px-2 py-1 text-left text-xs transition disabled:cursor-not-allowed ${focusRingClasses} ${eventColorClasses[event.color]} ${
           compact ? 'mt-1' : 'mt-2'
         }`}
         aria-label={`${timeLabel} ${event.title}`}
@@ -497,7 +508,7 @@ export default function CalendarPage({
 
   return (
     <section className="space-y-6">
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-slate-600">
+      <nav aria-label={text.breadcrumb} className="flex items-center gap-2 text-sm text-slate-600">
         <a href={homeHref} className="hover:text-slate-900">
           {locale === 'pt-BR' ? 'Início' : locale === 'es' ? 'Inicio' : locale === 'fr' ? 'Accueil' : locale === 'zh-CN' ? '首页' : 'Home'}
         </a>
@@ -533,7 +544,7 @@ export default function CalendarPage({
             <button
               type="button"
               onClick={() => setSelectedDate(new Date())}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+              className={`rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 ${focusRingClasses}`}
             >
               {text.today}
             </button>
@@ -541,7 +552,7 @@ export default function CalendarPage({
               type="button"
               onClick={() => changePeriod(-1)}
               aria-label={text.previous}
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-50"
+              className={`flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-50 ${focusRingClasses}`}
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -549,7 +560,7 @@ export default function CalendarPage({
               type="button"
               onClick={() => changePeriod(1)}
               aria-label={text.next}
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-50"
+              className={`flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-50 ${focusRingClasses}`}
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -559,14 +570,14 @@ export default function CalendarPage({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex rounded-lg border border-slate-200 p-1" role="group" aria-label="Calendar view">
+            <div className="inline-flex rounded-lg border border-slate-200 p-1" role="group" aria-label={text.viewLabel}>
               {(['day', 'week', 'month', 'year'] as const).map((option) => (
                 <button
                   key={option}
                   type="button"
                   aria-pressed={view === option}
                   onClick={() => setView(option)}
-                  className={`rounded-md px-2.5 py-1.5 text-sm transition sm:px-3 ${
+                  className={`rounded-md px-2.5 py-1.5 text-sm transition sm:px-3 ${focusRingClasses} ${
                     view === option ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
                   }`}
                 >
@@ -578,7 +589,7 @@ export default function CalendarPage({
               type="button"
               onClick={() => openNewEvent()}
               disabled={!eventsLoaded || storageError}
-              className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+              className={`inline-flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 ${focusRingClasses}`}
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               {text.addEvent}
@@ -609,7 +620,9 @@ export default function CalendarPage({
                           type="button"
                           onClick={() => setSelectedDate(date)}
                           aria-label={new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(date)}
-                          className={`flex h-7 min-w-7 items-center justify-center rounded-full px-1 text-sm ${
+                          aria-current={isToday ? 'date' : undefined}
+                          aria-pressed={isSelected}
+                          className={`flex h-7 min-w-7 items-center justify-center rounded-full px-1 text-sm ${focusRingClasses} ${
                             isToday ? 'bg-slate-900 font-semibold text-white' : `${isSelected ? 'ring-1 ring-slate-400 ' : ''}${isCurrentMonth ? 'text-slate-700 hover:bg-slate-100' : 'text-slate-400 hover:bg-white'}`
                           }`}
                         >
@@ -620,7 +633,7 @@ export default function CalendarPage({
                           onClick={() => openNewEvent(date)}
                           disabled={!eventsLoaded || storageError}
                           aria-label={`${text.addEvent}: ${new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(date)}`}
-                          className="flex h-6 w-6 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-40"
+                          className={`flex h-6 w-6 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-40 ${focusRingClasses}`}
                         >
                           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -651,7 +664,9 @@ export default function CalendarPage({
                         setSelectedDate(date)
                         setView('day')
                       }}
-                      className="flex w-full flex-col items-center rounded-lg py-2 text-sm text-slate-600 hover:bg-slate-50"
+                      aria-current={isToday ? 'date' : undefined}
+                      aria-pressed={isSelected}
+                      className={`flex w-full flex-col items-center rounded-lg py-2 text-sm text-slate-600 hover:bg-slate-50 ${focusRingClasses}`}
                     >
                       <span className="text-xs uppercase text-slate-500">{weekdays[index]}</span>
                       <span className={`mt-1 flex h-8 w-8 items-center justify-center rounded-full ${isToday ? 'bg-slate-900 font-semibold text-white' : isSelected ? 'ring-1 ring-slate-400 text-slate-800' : 'text-slate-800'}`}>
@@ -662,7 +677,7 @@ export default function CalendarPage({
                       type="button"
                       onClick={() => openNewEvent(date)}
                       disabled={!eventsLoaded || storageError}
-                      className="mt-2 flex w-full items-center justify-center rounded-md border border-dashed border-slate-200 py-1 text-slate-400 hover:border-slate-400 hover:text-slate-700 disabled:opacity-40"
+                      className={`mt-2 flex w-full items-center justify-center rounded-md border border-dashed border-slate-200 py-1 text-slate-400 hover:border-slate-400 hover:text-slate-700 disabled:opacity-40 ${focusRingClasses}`}
                       aria-label={`${text.addEvent}: ${new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(date)}`}
                     >
                       <Plus className="h-4 w-4" aria-hidden="true" />
@@ -742,13 +757,14 @@ export default function CalendarPage({
                     setSelectedDate(firstDay)
                     setView('month')
                   }}
-                  className="rounded-xl border border-slate-200 p-4 text-left transition hover:border-slate-400 hover:bg-slate-50"
+                  aria-label={`${monthName}, ${eventCount} ${text.monthEvents}`}
+                  className={`rounded-xl border border-slate-200 p-4 text-left transition hover:border-slate-400 hover:bg-slate-50 ${focusRingClasses}`}
                 >
                   <span className="font-semibold capitalize text-slate-900">{monthName}</span>
                   <span className="mt-1 block text-sm text-slate-500">
                     {eventCount} {text.monthEvents}
                   </span>
-                  <span className="mt-3 grid grid-cols-7 gap-1 text-center text-[11px] text-slate-500">
+                  <span aria-hidden="true" className="mt-3 grid grid-cols-7 gap-1 text-center text-[11px] text-slate-500">
                     {days.map((date) => (
                       <span
                         key={getCalendarDateKey(date)}
@@ -774,7 +790,7 @@ export default function CalendarPage({
               <h2 id="calendar-event-heading" className="text-xl font-semibold text-slate-900">
                 {editingEvent ? text.update : text.addEvent}
               </h2>
-              <button type="button" onClick={closeEditor} aria-label={text.close} className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100">
+              <button type="button" onClick={closeEditor} aria-label={text.close} className={`flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 ${focusRingClasses}`}>
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
@@ -874,17 +890,17 @@ export default function CalendarPage({
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
                 <div>
                   {editingEvent ? (
-                    <button type="button" onClick={handleDeleteEvent} className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-50">
+                    <button type="button" onClick={handleDeleteEvent} className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-50 ${focusRingClasses}`}>
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                       {text.delete}
                     </button>
                   ) : null}
                 </div>
                 <div className="flex gap-2">
-                  <button type="button" onClick={closeEditor} className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                  <button type="button" onClick={closeEditor} className={`rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 ${focusRingClasses}`}>
                     {text.cancel}
                   </button>
-                  <button type="submit" className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800">
+                  <button type="submit" className={`rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 ${focusRingClasses}`}>
                     {editingEvent ? text.update : text.save}
                   </button>
                 </div>

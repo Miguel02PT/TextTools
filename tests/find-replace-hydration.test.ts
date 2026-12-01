@@ -144,6 +144,21 @@ async function assertPreRenderedRouteHydrates(
         String(currentDate.getMonth() + 1).padStart(2, '0'),
         String(currentDate.getDate()).padStart(2, '0'),
       ].join('-')
+      const currentDateLabel = new Intl.DateTimeFormat('en', { dateStyle: 'full' }).format(currentDate)
+      const currentDateButton = [...dom.window.document.querySelectorAll<HTMLButtonElement>('button[aria-current="date"]')]
+        .find((button) => button.getAttribute('aria-label') === currentDateLabel)
+      assert.ok(currentDateButton)
+      assert.equal(currentDateButton.getAttribute('aria-pressed'), 'true')
+      assert.ok(dom.window.document.querySelector('[role="group"][aria-label="Calendar view"]'))
+      const nextDate = new Date(currentDate)
+      nextDate.setDate(nextDate.getDate() + 1)
+      const nextDateLabel = new Intl.DateTimeFormat('en', { dateStyle: 'full' }).format(nextDate)
+      const nextDateButton = [...dom.window.document.querySelectorAll<HTMLButtonElement>('button[aria-label]')]
+        .find((button) => button.getAttribute('aria-label') === nextDateLabel)
+      assert.ok(nextDateButton)
+      await act(async () => nextDateButton.click())
+      assert.equal(nextDateButton.getAttribute('aria-pressed'), 'true')
+      assert.equal(currentDateButton.getAttribute('aria-pressed'), 'false')
       assert.equal(dom.window.document.querySelector('main h1')?.textContent, 'Calendar')
       assert.match(dom.window.document.querySelector('main')?.textContent ?? '', /Read the assignment brief/)
       await act(async () => {
@@ -412,7 +427,10 @@ test('content calendar guide hydrates with its calendar and daily task list link
 })
 
 test('localized calendar page hydrates with the selected language', async () => {
-  await assertPreRenderedRouteHydrates('/pt-br/calendar/', /Calendário/)
+  await assertPreRenderedRouteHydrates(
+    '/pt-br/calendar/',
+    /(?=[\s\S]*Calendário)(?=[\s\S]*aria-label="Navegação estrutural")(?=[\s\S]*aria-label="Visualização do calendário")/,
+  )
 })
 
 test('all-tools menu remains open while the pointer moves away from the navigation', async () => {
