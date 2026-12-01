@@ -983,7 +983,7 @@ export function getToolOutputContent(
   }
 }
 
-export type RouteKind = 'home' | 'all-tools' | 'tool' | 'information' | 'blog-index' | 'blog-post' | 'not-found'
+export type RouteKind = 'home' | 'all-tools' | 'calendar' | 'tool' | 'information' | 'blog-index' | 'blog-post' | 'not-found'
 
 export function resolveRouteKind(
   relativePath: string,
@@ -993,6 +993,7 @@ export function resolveRouteKind(
 ): RouteKind {
   if (relativePath === '' || relativePath === 'index.html') return 'home'
   if (relativePath === 'all-tools' || relativePath === 'all-tools/') return 'all-tools'
+  if (relativePath === 'calendar' || relativePath === 'calendar/') return 'calendar'
   if (relativePath === 'blog' || relativePath === 'blog/') return 'blog-index'
   const blogPage = relativePath.match(/^blog\/page\/(\d+)\/?$/)?.[1]
   if (blogPage) {

@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import {
+  formatCalendarRange,
+  getCalendarDateKey,
+  getCalendarMonthDates,
+  getCalendarWeekDates,
+  parseCalendarEvents,
+  serializeCalendarEvents,
+  shiftCalendarDate,
+  type CalendarEvent,
+} from '../src/calendar-logic.ts'
+
+const sampleEvent: CalendarEvent = {
+  id: 'event-1',
+  title: 'Planning',
+  date: '2026-11-30',
+  startTime: '09:00',
+  endTime: '10:00',
+  description: 'Weekly review',
+}
+
+test('calendar events round-trip and reject malformed stored data', () => {
+  assert.deepEqual(parseCalendarEvents(serializeCalendarEvents([sampleEvent])), [sampleEvent])
+  assert.deepEqual(parseCalendarEvents(''), [])
+  assert.throws(() => parseCalendarEvents('{bad json'), /not valid JSON/)
+  assert.throws(() => parseCalendarEvents(JSON.stringify({ format: 'other', version: 1, events: [] })), /unsupported format/)
+  assert.throws(
+    () => parseCalendarEvents(serializeCalendarEvents([{ ...sampleEvent, endTime: '08:59' }])),
+    /invalid/,
+  )
+  assert.throws(
+    () => parseCalendarEvents(serializeCalendarEvents([{ ...sampleEvent, date: '2026-02-30' }])),
+    /invalid/,
+  )
+})
+
+test('calendar date helpers cover adjacent months and navigate each view', () => {
+  const date = new Date(2026, 10, 30)
+  assert.equal(getCalendarDateKey(date), '2026-11-30')
+  assert.equal(getCalendarMonthDates(date).length, 42)
+  assert.deepEqual(
+    getCalendarWeekDates(date).map(getCalendarDateKey),
+    ['2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05'],
+  )
+  assert.equal(getCalendarDateKey(shiftCalendarDate(date, 'day', 1)), '2026-12-01')
+  assert.equal(getCalendarDateKey(shiftCalendarDate(date, 'week', -1)), '2026-11-23')
+  assert.equal(getCalendarDateKey(shiftCalendarDate(date, 'month', 1)), '2026-12-01')
+  assert.equal(getCalendarDateKey(shiftCalendarDate(date, 'year', 1)), '2027-11-01')
+  assert.equal(formatCalendarRange(date, 'year', 'en'), '2026')
+})

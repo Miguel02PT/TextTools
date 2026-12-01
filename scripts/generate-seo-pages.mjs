@@ -200,6 +200,38 @@ const allToolsPageVariants = [
     description: content.site.allToolsPageIntro,
   })),
 ]
+const calendarPageVariants = [
+  {
+    locale: 'en',
+    path: 'calendar/',
+    title: 'Calendar | TextToools',
+    description: 'Plan your day, week, and month with the TextToools calendar. Events are saved in your browser.',
+  },
+  {
+    locale: 'zh-CN',
+    path: 'zh-cn/calendar/',
+    title: '日历 | TextToools',
+    description: '使用 TextToools 日历安排每天、每周和每月的日程。日程保存在浏览器中。',
+  },
+  {
+    locale: 'es',
+    path: 'es/calendar/',
+    title: 'Calendario | TextToools',
+    description: 'Organiza tu día, semana y mes con el calendario de TextToools. Los eventos se guardan en tu navegador.',
+  },
+  {
+    locale: 'pt-BR',
+    path: 'pt-br/calendar/',
+    title: 'Calendário | TextToools',
+    description: 'Organize seu dia, sua semana e seu mês com o calendário do TextToools. Os eventos ficam salvos no navegador.',
+  },
+  {
+    locale: 'fr',
+    path: 'fr/calendar/',
+    title: 'Calendrier | TextToools',
+    description: 'Organisez votre journée, votre semaine et votre mois avec le calendrier TextToools. Les événements sont enregistrés dans votre navigateur.',
+  },
+]
 function createPageHtml({
   title,
   description,
@@ -674,6 +706,33 @@ for (const page of allToolsPageVariants) {
   )
 }
 
+for (const page of calendarPageVariants) {
+  const canonicalUrl = `${siteBase}${page.path}`
+  const destination = path.join(outputRoot, ...page.path.split('/'), 'index.html')
+  await mkdir(path.dirname(destination), { recursive: true })
+  await writeFile(
+    destination,
+    createPageHtml({
+      title: page.title,
+      description: page.description,
+      canonicalUrl,
+      structuredData: {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: page.title,
+        description: page.description,
+        url: canonicalUrl,
+        inLanguage: page.locale,
+        isPartOf: { '@type': 'WebSite', name: 'TextToools', url: siteBase },
+      },
+      routePath: new URL(canonicalUrl).pathname,
+      locale: page.locale,
+      alternates: localizedAlternates('calendar/'),
+    }),
+    'utf8',
+  )
+}
+
 const blogIndexUrls = {
   en: `${siteBase}blog/`,
   zh: `${siteBase}zh-cn/blog/`,
@@ -908,6 +967,7 @@ const urls = [
   ...informationPages.map((page) => `${siteBase}pt-br/${page.slug}/`),
   ...informationPages.map((page) => `${siteBase}fr/${page.slug}/`),
   ...allToolsPageVariants.map((page) => `${siteBase}${page.path}`),
+  ...calendarPageVariants.map((page) => `${siteBase}${page.path}`),
   blogIndexUrls.en,
   blogIndexUrls.zh,
   blogIndexUrls.es,

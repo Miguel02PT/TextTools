@@ -29,6 +29,7 @@ import {
 } from 'lucide-react'
 import importedToolGuides from './tool-pages.json'
 import importedBlogPosts from './blog-posts.json'
+import CalendarPage from './CalendarPage'
 import { getBrowserLocaleSuggestion } from './browser-language'
 import { createGoogleAnalyticsCommand } from './google-analytics'
 import {
@@ -742,6 +743,12 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
   )
   const isHomePage = relativePath === '' || relativePath === '/'
   const isAllToolsPage = routeKind === 'all-tools'
+  const isCalendarPage = routeKind === 'calendar'
+  const calendarLabel =
+    locale === 'pt-BR' ? 'Calendário' :
+      locale === 'es' ? 'Calendario' :
+        locale === 'fr' ? 'Calendrier' :
+          locale === 'zh-CN' ? '日历' : 'Calendar'
   const localeText = getLocaleSite(locale, localizedContent)
   const copy = (english: string, chineseText: string) =>
     localizedCopy(locale, english, chineseText, localizedContent)
@@ -1770,6 +1777,13 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
               {localeText?.allTools ?? 'All tools'}
               <ChevronDown className={`h-4 w-4 transition-transform ${isToolMenuOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
+            <a
+              href={localizedHref('calendar/')}
+              aria-current={isCalendarPage ? 'page' : undefined}
+              className={`shrink-0 transition hover:text-slate-950 ${isCalendarPage ? 'text-slate-950' : ''}`}
+            >
+              {calendarLabel}
+            </a>
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-2">
@@ -1797,6 +1811,17 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
               ? (localeText?.themeSaveError ?? 'Your browser could not save this theme preference.')
               : ''}
           </span>
+          <a
+            href={localizedHref('calendar/')}
+            aria-label={calendarLabel}
+            aria-current={isCalendarPage ? 'page' : undefined}
+            title={calendarLabel}
+            className={`flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 lg:hidden ${
+              isCalendarPage ? 'border-slate-400' : ''
+            }`}
+          >
+            <CalendarDays className="h-5 w-5" aria-hidden="true" />
+          </a>
           <div className="relative shrink-0">
             <button
               ref={gridToolsButtonRef}
@@ -2051,6 +2076,10 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
               </p>
             ) : null}
           </section>
+        ) : null}
+
+        {isCalendarPage ? (
+          <CalendarPage locale={locale} homeHref={localizedHref()} />
         ) : null}
 
         {activeToolGuide ? (
@@ -2905,7 +2934,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                 <p className="font-medium text-slate-800">{localeText?.lastUpdated ?? 'Last updated:'} {currentYear}</p>
                 <h2 className="text-lg font-semibold text-slate-900">{localeText?.privacyInputHeading ?? 'Text entered into tools'}</h2>
                 <p>
-                  {localeText?.privacyInput ?? 'Text transformations and calculations run in your browser; text is not sent to TextToools servers. Other tools keep text only in memory and clear it when you close the page. Browser Notepad saves its notes, and the Daily To-Do List saves separate lists by date, in this browser’s local storage so they are available when you return. Deleting a note removes it from the list; removing tasks or clearing this site’s browser data can remove saved lists. Do not store sensitive information here.'}
+                  {localeText?.privacyInput ?? 'Text transformations and calculations run in your browser; text is not sent to TextToools servers. Other tools keep text only in memory and clear it when you close the page. Calendar events, Browser Notepad notes, and Daily To-Do List entries are saved in this browser’s local storage so they are available when you return. Clearing this site’s browser data can remove them. Do not store sensitive information here.'}
                 </p>
                 <h2 className="text-lg font-semibold text-slate-900">{localeText?.privacyFormsHeading ?? 'Contact forms'}</h2>
                 <p>
@@ -2913,7 +2942,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                 </p>
                 <h2 className="text-lg font-semibold text-slate-900">{localeText?.privacyStorageHeading ?? 'Local storage and analytics'}</h2>
                 <p>
-                  {localeText?.privacyStorage ?? 'Browser Notepad and the Daily To-Do List save their data in local storage on this browser and device; they are not uploaded to TextToools or synced with our servers. Task lists are stored by date. Text entered into other tools is not saved, and no account is required. We use Cloudflare Web Analytics to measure aggregate page views, visits, and page performance, including Core Web Vitals. Cloudflare states that Web Analytics does not track individual end users across customer websites or collect or use visitors’ personal data. We also use Google Analytics 4 (GA4) to understand site usage only after you explicitly accept. If you reject or make no choice, the GA4 tag is not loaded and no GA4 requests are sent. With consent, GA4 records page views, which tool you start using, and copy or download actions. Your choice is stored in this browser’s local storage and can be changed at any time using Privacy settings. GA4 never receives text entered into tools, search terms, replacement values, or generated output; all text processing stays in your browser.'}
+                  {localeText?.privacyStorage ?? 'Calendar events, Browser Notepad notes, and Daily To-Do List entries are saved in local storage on this browser and device; they are not uploaded to TextToools or synced with our servers. Task lists are stored by date. Text entered into other tools is not saved, and no account is required. We use Cloudflare Web Analytics to measure aggregate page views, visits, and page performance, including Core Web Vitals. Cloudflare states that Web Analytics does not track individual end users across customer websites or collect or use visitors’ personal data. We also use Google Analytics 4 (GA4) to understand site usage only after you explicitly accept. If you reject or make no choice, the GA4 tag is not loaded and no GA4 requests are sent. With consent, GA4 records page views, which tool you start using, and copy or download actions. Your choice is stored in this browser’s local storage and can be changed at any time using Privacy settings. GA4 never receives text entered into tools, search terms, replacement values, or generated output; all text processing stays in your browser.'}
                 </p>
                 <p>
                   <a
@@ -3357,6 +3386,9 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
               <h2 className="mb-1 font-semibold text-slate-800">{localeText?.product ?? 'Product'}</h2>
               <a href={localizedHref('all-tools/')} className="text-slate-500 hover:text-slate-900">
                 {localeText?.allTools ?? 'All tools'}
+              </a>
+              <a href={localizedHref('calendar/')} className="text-slate-500 hover:text-slate-900">
+                {calendarLabel}
               </a>
               <a href={localizedHref('faq/')} className="text-slate-500 hover:text-slate-900">
                 {localeText?.faq ?? 'FAQ'}

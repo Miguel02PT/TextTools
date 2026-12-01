@@ -14,6 +14,7 @@ async function assertPreRenderedRouteHydrates(
   verifyEmptyNotepad = false,
   verifyToolMenu = false,
   verifyAllToolsPage = false,
+  verifyCalendar = false,
 ) {
   const vite = await createServer({
     configFile: join(process.cwd(), 'vite.config.ts'),
@@ -117,6 +118,44 @@ async function assertPreRenderedRouteHydrates(
         'All tools',
       )
       assert.ok(dom.window.document.querySelectorAll('main a[href^="/tools/"]').length >= 14)
+    }
+    if (verifyCalendar) {
+      await act(async () => {
+        await new Promise((resolve) => dom!.window.setTimeout(resolve, 20))
+      })
+      assert.equal(dom.window.document.querySelector('main h1')?.textContent, 'Calendar')
+      const createButton = [...dom.window.document.querySelectorAll('button')].find(
+        (button) => button.textContent?.includes('New event'),
+      )
+      assert.ok(createButton)
+      await act(async () => createButton.click())
+      const dialog = dom.window.document.querySelector('[role="dialog"]')
+      assert.ok(dialog)
+      const changeValue = (element: HTMLInputElement | HTMLTextAreaElement, value: string) => {
+        const setter = Object.getOwnPropertyDescriptor(
+          Object.getPrototypeOf(element),
+          'value',
+        )?.set
+        setter?.call(element, value)
+        element.dispatchEvent(new dom!.window.Event('input', { bubbles: true }))
+      }
+      const titleInput = dialog.querySelector<HTMLInputElement>('input:not([type="date"]):not([type="time"])')
+      const dateInput = dialog.querySelector<HTMLInputElement>('input[type="date"]')
+      assert.ok(titleInput)
+      assert.ok(dateInput)
+      const eventDate = dateInput.value
+      await act(async () => changeValue(titleInput, 'Test calendar event'))
+      const submit = [...dialog.querySelectorAll('button')].find(
+        (button) => button.textContent?.includes('Save event'),
+      )
+      assert.ok(submit)
+      await act(async () => submit.click())
+      const saved = JSON.parse(dom.window.localStorage.getItem('texttools-calendar-events') ?? '{}')
+      assert.equal(saved.format, 'texttools-calendar-events')
+      assert.equal(saved.events.length, 1)
+      assert.equal(saved.events[0].title, 'Test calendar event')
+      assert.equal(saved.events[0].date, eventDate)
+      assert.equal(dom.window.document.querySelector('[role="dialog"]'), null)
     }
     if (verifyEmptyNotepad) {
       await act(async () => {
@@ -291,6 +330,14 @@ test('pre-rendered route synchronizes the dark theme after hydration', async () 
 
 test('all-tools directory renders and hydrates with the complete tool catalog', async () => {
   await assertPreRenderedRouteHydrates('/all-tools/', undefined, false, false, false, false, true)
+})
+
+test('calendar page renders, hydrates, and saves an event in this browser', async () => {
+  await assertPreRenderedRouteHydrates('/calendar/', undefined, false, false, false, false, false, true)
+})
+
+test('localized calendar page hydrates with the selected language', async () => {
+  await assertPreRenderedRouteHydrates('/pt-br/calendar/', /Calendário/)
 })
 
 test('all-tools menu remains open while the pointer moves away from the navigation', async () => {
