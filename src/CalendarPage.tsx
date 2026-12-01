@@ -35,6 +35,7 @@ const calendarCopy = {
     noEvents: 'No events for this day yet.',
     eventTitle: 'Event title',
     date: 'Date',
+    endDate: 'End date',
     startTime: 'Starts',
     endTime: 'Ends',
     description: 'Notes',
@@ -46,6 +47,8 @@ const calendarCopy = {
     deleteConfirm: 'Delete this event?',
     close: 'Close',
     invalidTime: 'The end time must be later than the start time.',
+    invalidDateRange: 'The end date must be the same as or later than the start date.',
+    allDay: 'All day',
     monthEvents: 'events',
   },
   'pt-BR': {
@@ -65,6 +68,7 @@ const calendarCopy = {
     noEvents: 'Ainda não há eventos neste dia.',
     eventTitle: 'Título do evento',
     date: 'Data',
+    endDate: 'Data final',
     startTime: 'Início',
     endTime: 'Fim',
     description: 'Observações',
@@ -76,6 +80,8 @@ const calendarCopy = {
     deleteConfirm: 'Excluir este evento?',
     close: 'Fechar',
     invalidTime: 'O horário de término precisa ser posterior ao horário de início.',
+    invalidDateRange: 'A data final deve ser igual ou posterior à data de início.',
+    allDay: 'Dia inteiro',
     monthEvents: 'eventos',
   },
   es: {
@@ -95,6 +101,7 @@ const calendarCopy = {
     noEvents: 'Todavía no hay eventos para este día.',
     eventTitle: 'Título del evento',
     date: 'Fecha',
+    endDate: 'Fecha de finalización',
     startTime: 'Empieza',
     endTime: 'Termina',
     description: 'Notas',
@@ -106,6 +113,8 @@ const calendarCopy = {
     deleteConfirm: '¿Eliminar este evento?',
     close: 'Cerrar',
     invalidTime: 'La hora de finalización debe ser posterior a la de inicio.',
+    invalidDateRange: 'La fecha de finalización debe ser igual o posterior a la fecha de inicio.',
+    allDay: 'Todo el día',
     monthEvents: 'eventos',
   },
   fr: {
@@ -125,6 +134,7 @@ const calendarCopy = {
     noEvents: 'Aucun événement pour cette journée.',
     eventTitle: 'Titre de l’événement',
     date: 'Date',
+    endDate: 'Date de fin',
     startTime: 'Début',
     endTime: 'Fin',
     description: 'Notes',
@@ -136,6 +146,8 @@ const calendarCopy = {
     deleteConfirm: 'Supprimer cet événement ?',
     close: 'Fermer',
     invalidTime: 'L’heure de fin doit être postérieure à l’heure de début.',
+    invalidDateRange: 'La date de fin doit être identique ou postérieure à la date de début.',
+    allDay: 'Toute la journée',
     monthEvents: 'événements',
   },
   'zh-CN': {
@@ -155,6 +167,7 @@ const calendarCopy = {
     noEvents: '这一天还没有日程。',
     eventTitle: '日程标题',
     date: '日期',
+    endDate: '结束日期',
     startTime: '开始时间',
     endTime: '结束时间',
     description: '备注',
@@ -166,6 +179,8 @@ const calendarCopy = {
     deleteConfirm: '确定删除此日程吗？',
     close: '关闭',
     invalidTime: '结束时间必须晚于开始时间。',
+    invalidDateRange: '结束日期必须等于或晚于开始日期。',
+    allDay: '全天',
     monthEvents: '项日程',
   },
 } satisfies Record<Locale, Record<string, string>>
@@ -181,6 +196,7 @@ function getDefaultDraft(date: Date): EventDraft {
   return {
     title: '',
     date: getCalendarDateKey(date),
+    endDate: getCalendarDateKey(date),
     startTime: '09:00',
     endTime: '10:00',
     description: '',
@@ -232,15 +248,6 @@ export default function CalendarPage({
   }, [])
 
   const orderedEvents = useMemo(() => sortEvents(events), [events])
-  const eventsByDate = useMemo(() => {
-    const grouped = new Map<string, CalendarEvent[]>()
-    for (const event of orderedEvents) {
-      const current = grouped.get(event.date) ?? []
-      current.push(event)
-      grouped.set(event.date, current)
-    }
-    return grouped
-  }, [orderedEvents])
   const weekdays = useMemo(() => getCalendarWeekdayLabels(locale), [locale])
 
   function persistEvents(nextEvents: CalendarEvent[]) {
@@ -271,6 +278,7 @@ export default function CalendarPage({
     setDraft({
       title: event.title,
       date: event.date,
+      endDate: event.endDate,
       startTime: event.startTime,
       endTime: event.endTime,
       description: event.description,
@@ -287,6 +295,10 @@ export default function CalendarPage({
 
   function handleSaveEvent(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (draft.endDate < draft.date) {
+      setValidationMessage(text.invalidDateRange)
+      return
+    }
     if (draft.endTime <= draft.startTime) {
       setValidationMessage(text.invalidTime)
       return
@@ -316,7 +328,8 @@ export default function CalendarPage({
   }
 
   function getEvents(date: Date) {
-    return eventsByDate.get(getCalendarDateKey(date)) ?? []
+    const key = getCalendarDateKey(date)
+    return orderedEvents.filter((event) => event.date <= key && event.endDate >= key)
   }
 
   const monthDates = getCalendarMonthDates(selectedDate)
@@ -328,7 +341,14 @@ export default function CalendarPage({
   )
   const editingEvent = editorEventId !== null
 
-  function renderEventButton(event: CalendarEvent, compact = false) {
+  function renderEventButton(event: CalendarEvent, date: Date, compact = false) {
+    const dateKey = getCalendarDateKey(date)
+    const isMultiDay = event.endDate > event.date
+    const timeLabel = !isMultiDay || dateKey === event.date
+      ? event.startTime
+      : dateKey === event.endDate
+        ? event.endTime
+        : text.allDay
     return (
       <button
         key={event.id}
@@ -338,9 +358,9 @@ export default function CalendarPage({
         className={`block w-full truncate rounded-md bg-indigo-50 px-2 py-1 text-left text-xs text-indigo-900 transition hover:bg-indigo-100 disabled:cursor-not-allowed ${
           compact ? 'mt-1' : 'mt-2'
         }`}
-        aria-label={`${event.startTime} ${event.title}`}
+        aria-label={`${timeLabel} ${event.title}`}
       >
-        <span className="font-semibold">{event.startTime}</span>{' '}
+        <span className="font-semibold">{timeLabel}</span>{' '}
         <span>{event.title}</span>
       </button>
     )
@@ -353,7 +373,7 @@ export default function CalendarPage({
     }
     return (
       <div className={compact ? 'mt-1 space-y-1' : 'space-y-2'}>
-        {dayEvents.map((event) => renderEventButton(event, compact))}
+        {dayEvents.map((event) => renderEventButton(event, date, compact))}
       </div>
     )
   }
@@ -484,7 +504,7 @@ export default function CalendarPage({
                         </button>
                       </div>
                       <div className="mt-1 max-h-20 overflow-y-auto">
-                        {(eventsByDate.get(key) ?? []).map((event) => renderEventButton(event, true))}
+                        {getEvents(date).map((event) => renderEventButton(event, date, true))}
                       </div>
                     </div>
                   )
@@ -549,7 +569,13 @@ export default function CalendarPage({
                     className="flex w-full gap-4 py-4 text-left transition hover:bg-slate-50"
                   >
                     <span className="w-24 shrink-0 pt-0.5 text-sm font-medium text-slate-500">
-                      {event.startTime} – {event.endTime}
+                      {event.date === event.endDate
+                        ? `${event.startTime} – ${event.endTime}`
+                        : getCalendarDateKey(selectedDate) === event.date
+                          ? event.startTime
+                          : getCalendarDateKey(selectedDate) === event.endDate
+                            ? event.endTime
+                            : text.allDay}
                     </span>
                     <span className="min-w-0 flex-1 border-l-2 border-indigo-400 pl-4">
                       <span className="block font-semibold text-slate-900">{event.title}</span>
@@ -569,7 +595,7 @@ export default function CalendarPage({
             {monthNames.map((monthName, month) => {
               const firstDay = new Date(selectedDate.getFullYear(), month, 1)
               const days = getCalendarMonthDates(firstDay).filter((date) => date.getMonth() === month)
-              const eventCount = days.reduce((count, date) => count + getEvents(date).length, 0)
+              const eventCount = new Set(days.flatMap((date) => getEvents(date).map((event) => event.id))).size
               return (
                 <button
                   key={monthName}
@@ -627,13 +653,28 @@ export default function CalendarPage({
                 />
               </label>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <label className="block space-y-1.5 text-sm font-medium text-slate-700 sm:col-span-1">
+                <label className="block space-y-1.5 text-sm font-medium text-slate-700">
                   {text.date}
                   <input
                     type="date"
                     required
                     value={draft.date}
-                    onChange={(event) => setDraft((current) => ({ ...current, date: event.target.value }))}
+                    onChange={(event) => setDraft((current) => ({
+                      ...current,
+                      date: event.target.value,
+                      endDate: current.endDate < event.target.value ? event.target.value : current.endDate,
+                    }))}
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                  />
+                </label>
+                <label className="block space-y-1.5 text-sm font-medium text-slate-700">
+                  {text.endDate}
+                  <input
+                    type="date"
+                    required
+                    min={draft.date}
+                    value={draft.endDate}
+                    onChange={(event) => setDraft((current) => ({ ...current, endDate: event.target.value }))}
                     className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
                   />
                 </label>

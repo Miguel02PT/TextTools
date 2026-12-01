@@ -5,6 +5,7 @@ export type CalendarEvent = {
   id: string
   title: string
   date: string
+  endDate: string
   startTime: string
   endTime: string
   description: string
@@ -62,6 +63,8 @@ export function parseCalendarEvents(value: string): CalendarEvent[] {
       typeof event.title !== 'string' ||
       !event.title.trim() ||
       !isCalendarDate(event.date) ||
+      (event.endDate !== undefined && !isCalendarDate(event.endDate)) ||
+      (typeof event.endDate === 'string' && event.endDate < event.date) ||
       typeof event.startTime !== 'string' ||
       !TIME_PATTERN.test(event.startTime) ||
       typeof event.endTime !== 'string' ||
@@ -76,6 +79,7 @@ export function parseCalendarEvents(value: string): CalendarEvent[] {
       id: event.id,
       title: event.title,
       date: event.date,
+      endDate: typeof event.endDate === 'string' ? event.endDate : event.date,
       startTime: event.startTime,
       endTime: event.endTime,
       description: event.description,

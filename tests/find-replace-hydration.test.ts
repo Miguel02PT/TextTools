@@ -140,11 +140,22 @@ async function assertPreRenderedRouteHydrates(
         element.dispatchEvent(new dom!.window.Event('input', { bubbles: true }))
       }
       const titleInput = dialog.querySelector<HTMLInputElement>('input:not([type="date"]):not([type="time"])')
-      const dateInput = dialog.querySelector<HTMLInputElement>('input[type="date"]')
+      const dateInputs = dialog.querySelectorAll<HTMLInputElement>('input[type="date"]')
+      const dateInput = dateInputs[0]
+      const endDateInput = dateInputs[1]
       assert.ok(titleInput)
       assert.ok(dateInput)
+      assert.ok(endDateInput)
       const eventDate = dateInput.value
+      const eventEndDate = new Date(`${eventDate}T00:00:00`)
+      eventEndDate.setDate(eventEndDate.getDate() + 2)
+      const eventEndDateKey = [
+        eventEndDate.getFullYear(),
+        String(eventEndDate.getMonth() + 1).padStart(2, '0'),
+        String(eventEndDate.getDate()).padStart(2, '0'),
+      ].join('-')
       await act(async () => changeValue(titleInput, 'Test calendar event'))
+      await act(async () => changeValue(endDateInput, eventEndDateKey))
       const submit = [...dialog.querySelectorAll('button')].find(
         (button) => button.textContent?.includes('Save event'),
       )
@@ -155,6 +166,11 @@ async function assertPreRenderedRouteHydrates(
       assert.equal(saved.events.length, 1)
       assert.equal(saved.events[0].title, 'Test calendar event')
       assert.equal(saved.events[0].date, eventDate)
+      assert.equal(saved.events[0].endDate, eventEndDateKey)
+      const endDateButton = [...dom.window.document.querySelectorAll<HTMLButtonElement>('button[aria-label]')]
+        .find((button) => button.getAttribute('aria-label') === new Intl.DateTimeFormat('en', { dateStyle: 'full' }).format(eventEndDate))
+      assert.ok(endDateButton)
+      assert.match(endDateButton.parentElement?.parentElement?.textContent ?? '', /Test calendar event/)
       assert.equal(dom.window.document.querySelector('[role="dialog"]'), null)
     }
     if (verifyEmptyNotepad) {

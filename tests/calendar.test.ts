@@ -15,6 +15,7 @@ const sampleEvent: CalendarEvent = {
   id: 'event-1',
   title: 'Planning',
   date: '2026-11-30',
+  endDate: '2026-11-30',
   startTime: '09:00',
   endTime: '10:00',
   description: 'Weekly review',
@@ -22,6 +23,16 @@ const sampleEvent: CalendarEvent = {
 
 test('calendar events round-trip and reject malformed stored data', () => {
   assert.deepEqual(parseCalendarEvents(serializeCalendarEvents([sampleEvent])), [sampleEvent])
+  const legacyEvent = { ...sampleEvent }
+  delete (legacyEvent as Partial<CalendarEvent>).endDate
+  assert.deepEqual(
+    parseCalendarEvents(JSON.stringify({
+      format: 'texttools-calendar-events',
+      version: 1,
+      events: [legacyEvent],
+    })),
+    [sampleEvent],
+  )
   assert.deepEqual(parseCalendarEvents(''), [])
   assert.throws(() => parseCalendarEvents('{bad json'), /not valid JSON/)
   assert.throws(() => parseCalendarEvents(JSON.stringify({ format: 'other', version: 1, events: [] })), /unsupported format/)
@@ -31,6 +42,10 @@ test('calendar events round-trip and reject malformed stored data', () => {
   )
   assert.throws(
     () => parseCalendarEvents(serializeCalendarEvents([{ ...sampleEvent, date: '2026-02-30' }])),
+    /invalid/,
+  )
+  assert.throws(
+    () => parseCalendarEvents(serializeCalendarEvents([{ ...sampleEvent, endDate: '2026-11-29' }])),
     /invalid/,
   )
 })
