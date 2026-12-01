@@ -3166,7 +3166,7 @@
   {
     "slug": "how-to-write-meeting-minutes",
     "published": "2026-11-10",
-    "modified": "2026-11-10",
+    "modified": "2026-12-01",
     "title": "How to Write Meeting Minutes: A Practical Guide and Template | TextToools",
     "description": "Learn what to include in meeting minutes, how to record decisions and action items, and use a simple template to prepare a clear, neutral record.",
     "summary": "Good meeting minutes record the decisions and actions people need to refer to later—not a transcript of every comment. Use this step-by-step guide and reusable template.",
@@ -3221,6 +3221,52 @@
           "Action | owner | target date: [next step | responsible person | date]",
           "Next meeting: [date or to be confirmed]",
           "Approval status: [draft, approved, and approval date]"
+        ]
+      },
+      {
+        "heading": "A completed meeting minutes example",
+        "paragraphs": [
+          "The short example below uses a fictional project team and invented people, dates, and decisions. It shows how a useful record can capture an agenda item without turning the minutes into a transcript. Replace details with information that was actually agreed, and follow your organization's approved format.",
+          "The team is reviewing a new help-center page. The decision depends on two checks, so the record names both checks and their owners rather than implying the page is already approved.",
+          "This format is deliberately concise: the summary explains the decision, while the decision and action lines state what happens next. If an owner, deadline, vote result, or approval date was not agreed, record it as unassigned or to be confirmed and ask the chair to resolve it. Do not fill gaps by guessing."
+        ],
+        "bullets": [
+          "Meeting: Northstar help-center launch check-in (fictional)",
+          "Date, time, and location: 10 November 2026, 10:00-10:30 UTC, online",
+          "Chair and minute-taker: Maya Chen (chair); Jordan Lee (minute-taker)",
+          "Present: Maya Chen, Jordan Lee, and Sam Patel; no apologies",
+          "Agenda item: Readiness of the new help-center page",
+          "Discussion summary: The draft answers five common account questions; the billing steps need one more review.",
+          "Decision: Publish on 18 November if the billing review and link check are complete; keep the existing support channel during the first week.",
+          "Action | owner | due date: Review billing steps | Sam Patel | 14 November; verify links | Jordan Lee | 16 November; approve publication | Maya Chen | 17 November.",
+          "Next meeting: 20 November 2026; review the first week's support questions.",
+          "Approval status: Draft for chair review."
+        ]
+      },
+      {
+        "heading": "Adapt the example to the type of meeting",
+        "paragraphs": [
+          "The fields that matter depend on the meeting's purpose and rules. A recurring project check-in may focus on open actions, blockers, owners, and dates. A board or committee may need attendance, quorum, conflicts of interest, motions, and votes recorded exactly as required by its procedure.",
+          "For a client meeting, capture commitments and dependencies in language both sides can recognize. For a decision meeting, give each agenda item its own outcome and any reason needed to understand it later. If attendees did not reach agreement, record that clearly and name the next step rather than writing as though a decision was made.",
+          "When discussion includes confidential or personal details, include only what is needed for an accurate record. Follow the organization's approved access and retention rules; if sensitive detail must be recorded separately, use its restricted process instead of placing it in minutes shared with everyone.",
+          "When notes are fragmented, group them under agenda items, separate status updates from decisions, and turn agreed next steps into actions with owners. Ask for clarification wherever the notes do not show whether a proposal was accepted."
+        ]
+      },
+      {
+        "heading": "A final accuracy check before sharing",
+        "paragraphs": [
+          "Before sending a draft, check it against the agenda, notes, or an authorized recording if one exists. Review the details below, then mark the document's approval state so recipients know whether they are reading a draft or an approved record.",
+          "Check the final file name and storage location too, especially when several drafts are circulating. Correcting a factual error should not silently change a decision; send disputed wording back to the chair or the group's designated reviewer."
+        ],
+        "bullets": [
+          "Names and roles are correct, and attendance is recorded as required.",
+          "The meeting date, start and end times, and location or link are accurate.",
+          "Each decision says what was agreed, deferred, rejected, or left open.",
+          "Every action has an accepted owner and a clear due date.",
+          "Unassigned tasks and missing dates are labeled for follow-up.",
+          "No opinion, promise, or vote result has been added by assumption.",
+          "Confidential details are shared only with authorized recipients.",
+          "Draft or approved status and the approval date are clear."
         ]
       },
       {

@@ -3874,6 +3874,52 @@
             ]
           },
           {
+            "heading": "Exemplo completo de ata de reunião",
+            "paragraphs": [
+              "O exemplo abaixo usa uma equipe de projeto fictícia e pessoas, datas e decisões inventadas. Ele mostra como registrar um item da pauta sem transformar a ata em uma transcrição. Substitua os detalhes por informações realmente acordadas e siga o modelo aprovado pela sua organização.",
+              "A equipe está avaliando uma nova página de ajuda. Como a decisão depende de duas verificações, a ata identifica ambas e seus responsáveis, sem dar a entender que a página já foi aprovada.",
+              "Este formato é intencionalmente conciso: o resumo explica a decisão, enquanto os itens de decisão e ação mostram o que acontecerá em seguida. Se não houver um responsável, prazo, resultado de votação ou data de aprovação acordados, registre como não atribuído ou a confirmar e peça à presidência que resolva. Não preencha lacunas com suposições."
+            ],
+            "bullets": [
+              "Reunião: acompanhamento do lançamento da central de ajuda Northstar (fictícia)",
+              "Data, horário e local: 10 de novembro de 2026, 10h-10h30 UTC, online",
+              "Presidência e responsável pela ata: Maya Chen (presidência); Jordan Lee (ata)",
+              "Participantes: Maya Chen, Jordan Lee e Sam Patel; sem ausências informadas",
+              "Item da pauta: situação da nova página da central de ajuda",
+              "Resumo da discussão: o rascunho responde a cinco dúvidas comuns sobre a conta; os passos de cobrança precisam de mais uma revisão.",
+              "Decisão: publicar em 18 de novembro se a revisão de cobrança e a verificação dos links forem concluídas; manter o canal de suporte atual durante a primeira semana.",
+              "Ação | responsável | prazo: revisar os passos de cobrança | Sam Patel | 14 de novembro; verificar os links | Jordan Lee | 16 de novembro; aprovar a publicação | Maya Chen | 17 de novembro.",
+              "Próxima reunião: 20 de novembro de 2026; revisar as dúvidas de suporte da primeira semana.",
+              "Status de aprovação: rascunho para revisão da presidência."
+            ]
+          },
+          {
+            "heading": "Adapte o exemplo ao tipo de reunião",
+            "paragraphs": [
+              "Os campos importantes dependem do objetivo e das regras da reunião. Um acompanhamento recorrente de projeto pode priorizar ações em aberto, bloqueios, responsáveis e prazos. Um conselho ou comissão pode precisar registrar presença, quórum, conflitos de interesse, propostas e votações conforme o procedimento aplicável.",
+              "Em uma reunião com cliente, registre compromissos e dependências com termos que as duas partes reconheçam. Em uma reunião de decisão, associe um resultado a cada item da pauta e inclua o contexto necessário para entendê-lo depois. Se não houver acordo, deixe isso claro e registre o próximo passo.",
+              "Se a conversa incluir informações confidenciais ou pessoais, mantenha apenas o necessário para um registro preciso. Siga as regras aprovadas de acesso e retenção; se um detalhe sensível precisar ser registrado à parte, use o procedimento restrito em vez de incluí-lo em uma ata compartilhada com todos.",
+              "Quando as anotações estiverem fragmentadas, organize-as por item da pauta, separe atualizações de status de decisões e transforme os próximos passos acordados em ações com responsáveis. Peça esclarecimentos quando não estiver claro se uma proposta foi aceita."
+            ]
+          },
+          {
+            "heading": "Revisão final antes de compartilhar a ata",
+            "paragraphs": [
+              "Antes de enviar um rascunho, compare-o com a pauta, as anotações ou uma gravação autorizada, se houver. Revise os detalhes abaixo e marque o status de aprovação para que os destinatários saibam se estão lendo um rascunho ou uma ata aprovada.",
+              "Confira também o nome final do arquivo e onde ele será armazenado, especialmente se várias versões estiverem circulando. Corrigir um erro factual não deve alterar uma decisão silenciosamente; encaminhe qualquer redação contestada à presidência ou à pessoa designada para revisar."
+            ],
+            "bullets": [
+              "Nomes e funções estão corretos, e a presença foi registrada como necessário.",
+              "A data, os horários de início e fim e o local ou link estão corretos.",
+              "Cada decisão informa o que foi acordado, adiado, rejeitado ou deixado em aberto.",
+              "Toda ação tem um responsável que a aceitou e um prazo claro.",
+              "Tarefas sem responsável e datas ausentes estão marcadas para acompanhamento.",
+              "Nenhuma opinião, promessa ou votação foi incluída com base em suposições.",
+              "Detalhes confidenciais são compartilhados somente com pessoas autorizadas.",
+              "O status de rascunho ou aprovação e a data de aprovação estão claros."
+            ]
+          },
+          {
             "heading": "Revise, aprove e compartilhe a ata",
             "paragraphs": [
               "Envie o rascunho à pessoa que preside ou ao revisor designado para conferir os fatos e siga o processo do grupo para receber comentários e obter aprovação formal. Muitas comissões aprovam a ata na reunião seguinte, mas o procedimento correto depende da organização. Identifique claramente o documento como rascunho até a aprovação.",

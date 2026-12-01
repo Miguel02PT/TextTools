@@ -3958,6 +3958,52 @@
             ]
           },
           {
+            "heading": "Exemple complet de compte rendu de réunion",
+            "paragraphs": [
+              "L'exemple ci-dessous met en scène une équipe de projet fictive et des personnes, dates et décisions inventées. Il montre comment consigner un point de l'ordre du jour sans transformer le compte rendu en transcription. Remplacez ces détails par les éléments réellement convenus et suivez le modèle approuvé par votre organisation.",
+              "L'équipe examine une nouvelle page d'aide. Comme la décision dépend de deux vérifications, le compte rendu les précise ainsi que leurs responsables, sans laisser croire que la page est déjà approuvée.",
+              "Ce format est volontairement concis : le résumé explique la décision et les lignes consacrées aux décisions et aux actions indiquent la suite. Si aucun responsable, délai, résultat de vote ou date d'approbation n'a été convenu, indiquez que l'élément reste à attribuer ou à confirmer et demandez à la personne qui préside de le résoudre. Ne comblez pas les lacunes par des suppositions."
+            ],
+            "bullets": [
+              "Réunion : point de suivi du lancement du centre d'aide Northstar (fictif)",
+              "Date, heure et lieu : 10 novembre 2026, 10 h-10 h 30 UTC, en ligne",
+              "Présidence et rédaction : Maya Chen (présidente) ; Jordan Lee (rédacteur)",
+              "Présents : Maya Chen, Jordan Lee et Sam Patel ; aucune absence signalée",
+              "Point de l'ordre du jour : état de la nouvelle page du centre d'aide",
+              "Résumé des échanges : le brouillon répond à cinq questions fréquentes sur le compte ; les étapes de facturation doivent être vérifiées une dernière fois.",
+              "Décision : publier le 18 novembre si la vérification de la facturation et celle des liens sont terminées ; conserver le canal d'assistance actuel pendant la première semaine.",
+              "Action | responsable | échéance : vérifier les étapes de facturation | Sam Patel | 14 novembre ; vérifier les liens | Jordan Lee | 16 novembre ; approuver la publication | Maya Chen | 17 novembre.",
+              "Prochaine réunion : 20 novembre 2026 ; examiner les questions d'assistance de la première semaine.",
+              "État d'approbation : brouillon à relire par la présidente."
+            ]
+          },
+          {
+            "heading": "Adaptez l'exemple au type de réunion",
+            "paragraphs": [
+              "Les informations utiles dépendent de l'objectif et des règles de la réunion. Un point récurrent sur un projet peut se concentrer sur les actions en cours, les obstacles, les responsables et les dates. Un conseil ou un comité peut devoir consigner les présences, le quorum, les conflits d'intérêts, les motions et les votes conformément à sa procédure.",
+              "Lors d'une réunion avec un client, notez les engagements et les dépendances dans des termes que les deux parties reconnaîtront. Pour une réunion de décision, indiquez le résultat de chaque point de l'ordre du jour et le contexte nécessaire pour le comprendre plus tard. En l'absence d'accord, dites-le clairement et consignez la prochaine étape.",
+              "Si la discussion porte sur des informations confidentielles ou personnelles, ne gardez que les éléments nécessaires à l'exactitude du compte rendu. Respectez les règles approuvées d'accès et de conservation ; si un détail sensible doit être consigné séparément, utilisez la procédure restreinte plutôt que de l'inclure dans un document diffusé à tous.",
+              "Lorsque les notes sont fragmentaires, regroupez-les par point de l'ordre du jour, distinguez les mises à jour des décisions et transformez les suites convenues en actions avec un responsable. Demandez une précision si les notes ne permettent pas de savoir si une proposition a été acceptée."
+            ]
+          },
+          {
+            "heading": "Vérification finale avant de partager le compte rendu",
+            "paragraphs": [
+              "Avant d'envoyer un brouillon, comparez-le à l'ordre du jour, aux notes ou à un enregistrement autorisé, s'il en existe un. Vérifiez les éléments ci-dessous et indiquez le statut d'approbation pour que chacun sache s'il s'agit d'un brouillon ou d'un compte rendu approuvé.",
+              "Vérifiez aussi le nom du fichier final et son emplacement, surtout si plusieurs versions circulent. Corriger une erreur factuelle ne doit pas modifier silencieusement une décision ; soumettez toute formulation contestée à la personne qui préside ou au relecteur désigné."
+            ],
+            "bullets": [
+              "Les noms et fonctions sont exacts, et les présences sont consignées comme demandé.",
+              "La date, les heures de début et de fin, ainsi que le lieu ou le lien sont exacts.",
+              "Chaque décision indique ce qui a été convenu, reporté, rejeté ou laissé en suspens.",
+              "Chaque action a un responsable qui l'a acceptée et une échéance claire.",
+              "Les tâches sans responsable et les dates manquantes sont signalées pour suivi.",
+              "Aucun avis, engagement ou résultat de vote n'a été ajouté par supposition.",
+              "Les informations confidentielles ne sont partagées qu'avec les personnes autorisées.",
+              "Le statut de brouillon ou d'approbation ainsi que la date d'approbation sont clairs."
+            ]
+          },
+          {
             "heading": "Relisez, faites approuver et partagez le compte rendu",
             "paragraphs": [
               "Envoyez le brouillon à la personne qui préside ou au relecteur désigné pour vérifier les faits, puis suivez la procédure du groupe pour recueillir les commentaires et obtenir l’approbation officielle. De nombreux comités approuvent leur compte rendu à la réunion suivante, mais la procédure dépend de l’organisation. Indiquez clairement qu’il s’agit d’un brouillon tant qu’il n’est pas approuvé.",

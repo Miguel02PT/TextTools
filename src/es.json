@@ -3332,6 +3332,52 @@
             ]
           },
           {
+            "heading": "Ejemplo completo de un acta de reunión",
+            "paragraphs": [
+              "El ejemplo breve de abajo utiliza un equipo de proyecto ficticio y nombres, fechas y decisiones inventados. Muestra cómo registrar un punto del orden del día sin convertir el acta en una transcripción. Sustituye los detalles por información realmente acordada y sigue el formato aprobado por tu organización.",
+              "El equipo revisa una nueva página de ayuda. Como la decisión depende de dos comprobaciones, el acta indica ambas y quién se encarga, en lugar de dar a entender que la página ya está aprobada.",
+              "El formato es intencionadamente conciso: el resumen explica la decisión y las líneas de decisión y tareas aclaran qué ocurre después. Si no se acordó un responsable, un plazo, el resultado de una votación o una fecha de aprobación, indícalo como pendiente o por confirmar y pide a quien preside que lo resuelva. No rellenes lagunas con suposiciones."
+            ],
+            "bullets": [
+              "Reunión: reunión de seguimiento del lanzamiento del centro de ayuda Northstar (ficticia)",
+              "Fecha, hora y lugar: 10 de noviembre de 2026, 10:00-10:30 UTC, en línea",
+              "Presidencia y persona que redacta el acta: Maya Chen (presidencia); Jordan Lee (redacción)",
+              "Asistentes: Maya Chen, Jordan Lee y Sam Patel; sin ausencias comunicadas",
+              "Punto del orden del día: estado de la nueva página del centro de ayuda",
+              "Resumen del debate: el borrador responde a cinco preguntas frecuentes sobre la cuenta; los pasos de facturación necesitan una revisión más.",
+              "Decisión: publicar el 18 de noviembre si se completan la revisión de facturación y la comprobación de enlaces; mantener el canal de soporte actual durante la primera semana.",
+              "Tarea | responsable | fecha límite: revisar los pasos de facturación | Sam Patel | 14 de noviembre; comprobar los enlaces | Jordan Lee | 16 de noviembre; aprobar la publicación | Maya Chen | 17 de noviembre.",
+              "Próxima reunión: 20 de noviembre de 2026; revisar las preguntas de soporte de la primera semana.",
+              "Estado de aprobación: borrador pendiente de revisión por la presidencia."
+            ]
+          },
+          {
+            "heading": "Adapta el ejemplo al tipo de reunión",
+            "paragraphs": [
+              "Los campos importantes dependen del objetivo y las normas de la reunión. Una revisión periódica de un proyecto puede centrarse en tareas abiertas, obstáculos, responsables y fechas. Un consejo o comité puede tener que registrar asistentes, quórum, conflictos de intereses, propuestas y votaciones tal como exija su procedimiento.",
+              "En una reunión con un cliente, anota los compromisos y las dependencias con palabras que ambas partes reconozcan. En una reunión para tomar una decisión, asigna un resultado a cada punto del orden del día e incluye el motivo necesario para entenderlo más adelante. Si no hubo acuerdo, déjalo claro y registra el siguiente paso.",
+              "Si se tratan datos confidenciales o personales, incluye solo lo necesario para que el acta sea precisa. Sigue las normas aprobadas de acceso y conservación; si algún detalle sensible debe documentarse por separado, utiliza el procedimiento restringido en vez de incluirlo en un acta compartida con todos.",
+              "Cuando las notas estén fragmentadas, agrúpalas por puntos del orden del día, separa las actualizaciones de estado de las decisiones y convierte los siguientes pasos acordados en tareas con responsables. Pide aclaraciones si las notas no indican si se aceptó una propuesta."
+            ]
+          },
+          {
+            "heading": "Comprobación final antes de compartir el acta",
+            "paragraphs": [
+              "Antes de enviar un borrador, compáralo con el orden del día, las notas o una grabación autorizada, si existe. Revisa los detalles siguientes y marca el estado de aprobación para que los destinatarios sepan si leen un borrador o un acta aprobada.",
+              "Comprueba también el nombre final del archivo y dónde se guarda, especialmente si circulan varios borradores. Corregir un error factual no debe cambiar una decisión sin avisar; envía la redacción dudosa a quien preside o a la persona designada para revisarla."
+            ],
+            "bullets": [
+              "Los nombres y cargos son correctos, y la asistencia está registrada como corresponde.",
+              "La fecha, las horas de inicio y fin y el lugar o enlace son correctos.",
+              "Cada decisión indica qué se acordó, aplazó, rechazó o dejó pendiente.",
+              "Cada tarea tiene una persona responsable que la ha aceptado y una fecha límite clara.",
+              "Las tareas sin asignar y las fechas que faltan aparecen como asuntos pendientes.",
+              "No se han añadido opiniones, promesas ni resultados de votaciones por suposición.",
+              "Los detalles confidenciales solo se comparten con destinatarios autorizados.",
+              "El estado de borrador o aprobación y la fecha de aprobación están claros."
+            ]
+          },
+          {
             "heading": "Revisa, aprueba y comparte el acta",
             "paragraphs": [
               "Envía el borrador a quien preside o a la persona designada para comprobar los datos y sigue el procedimiento del grupo para recibir comentarios y aprobarlo formalmente. Muchos comités aprueban el acta en la siguiente reunión, pero el proceso correcto depende de cada organización. Indica claramente que sigue siendo un borrador hasta que se apruebe.",

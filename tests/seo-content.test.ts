@@ -150,8 +150,30 @@ test('meeting minutes guide has a distinct intent, usable template, and complete
   assert.doesNotMatch(meetingMinutesPost.title, /prioritize tasks|daily to-do list/i)
   assert.match(meetingMinutesPost.sections[0].paragraphs.join(' '), /not.*transcript/i)
   assert.match(meetingMinutesPost.sections[2].paragraphs.join(' '), /owner and a target date/i)
-  assert.match(meetingMinutesPost.sections[6].paragraphs.join(' '), /consent/i)
+  const recordingSection = meetingMinutesPost.sections.find(
+    (section: { heading: string }) => /recordings and confidential items/i.test(section.heading),
+  )
+  assert.ok(recordingSection)
+  assert.match(recordingSection.paragraphs.join(' '), /consent/i)
   assert.equal(meetingMinutesPost.sections[4].bullets.length, 9)
+  const completedExample = meetingMinutesPost.sections.find(
+    (section: { heading: string }) => /completed meeting minutes example/i.test(section.heading),
+  )
+  assert.ok(completedExample)
+  assert.match(completedExample.paragraphs.join(' '), /fictional/i)
+  const articleText = [
+    meetingMinutesPost.title,
+    meetingMinutesPost.description,
+    meetingMinutesPost.summary,
+    ...meetingMinutesPost.sections.flatMap(
+      (section: { heading: string; paragraphs: string[]; bullets?: string[] }) => [
+        section.heading,
+        ...section.paragraphs,
+        ...(section.bullets ?? []),
+      ],
+    ),
+  ].join(' ')
+  assert.ok((articleText.match(/\S+/gu) ?? []).length >= 1200)
 
   for (const post of localizedPosts) {
     assert.ok(post)
