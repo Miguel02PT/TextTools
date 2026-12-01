@@ -3317,7 +3317,7 @@
   {
     "slug": "how-to-write-project-status-report",
     "published": "2026-11-11",
-    "modified": "2026-11-11",
+    "modified": "2026-12-01",
     "title": "How to Write a Project Status Report (With a Simple Template) | TextToools",
     "description": "Write a clear project status report with a concise summary, milestone progress, risks, owners, and specific next steps.",
     "summary": "A useful project status report gives stakeholders a dated snapshot of where the work stands, what changed, what could affect the plan, and what needs to happen next.",
@@ -3374,6 +3374,29 @@
           "Decision or help needed: [request] | [decision-maker] | [needed by]",
           "Next update: [date]"
         ]
+      },
+      {
+        "heading": "A filled fictional project status report example",
+        "paragraphs": [
+          "The example below is fictional; its project, people, dates, and figures are illustrative. It shows how a short report can connect status to evidence and make the next action clear. Replace every detail with information verified for your own project.",
+          "Read the numbers together: 42 passed, five need fixes, and three are blocked, which accounts for all 50 tests. Calling this “84% complete” would conceal unresolved failures and the access dependency. A passing-test count is evidence of progress, not proof that the service is ready. State which acceptance criteria remain unmet and whether any open defect could affect safety, privacy, accessibility, or the core booking flow.",
+          "The yellow label should follow the team's agreed definition, not an assumed universal rule. If the organization has no traffic-light system, write “at risk” and explain why. When schedule, scope, cost, or quality differ, report those dimensions separately. Compare the current forecast with the agreed baseline and say what changed; avoid percentages unless readers can see what the numerator, denominator, and date actually mean.",
+          "Treat each report as a dated snapshot. In the next update, identify what changed, what decision was made, who owns the follow-up, and whether the milestone forecast moved. Recheck old risks instead of copying them forward after they are closed or replaced. Link to evidence only where readers have permission, and do not put credentials, personal details, or sensitive vendor information in a widely shared report."
+        ],
+        "bullets": [
+          "Project and report date: Harbor Community Library online-room booking pilot | November 27, 2026.",
+          "Reporting period and prepared by: November 23–27, 2026 | Maya Chen, project coordinator.",
+          "Overall status and reason: At risk (yellow). The December 14 public beta remains possible, but three acceptance tests are blocked by delayed vendor sandbox credentials.",
+          "Progress this period: 42 of 50 acceptance tests passed; five need fixes and three are waiting for access. The booking rules were approved, and two pilot staff completed training.",
+          "Next milestone: Finish retesting and accessibility checks by December 4 | Jordan Lee, QA lead | December 4.",
+          "Risk or blocker: Vendor access is two business days late. If credentials are not restored by November 30, the retest window before the beta will shrink. Owner: Priya Shah. Next step: escalate with the vendor and prepare manual test data. Checkpoint: November 30.",
+          "Decision or help needed: By December 1, the sponsor should confirm whether to move the beta to December 21 if access is still missing at noon on November 30. Maya Chen will prepare the date change if needed.",
+          "Next update: December 4, 2026, or earlier if the vendor's delivery date changes."
+        ],
+        "example": {
+          "input": "A project has a planned public beta, incomplete acceptance testing, and a dependency on vendor access.",
+          "output": "The report states what is still possible, supports the yellow status with a specific blocker, shows measurable progress, assigns the follow-up, and gives the sponsor a dated decision point."
+        }
       },
       {
         "heading": "Check the report before sharing it",

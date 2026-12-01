@@ -3965,7 +3965,7 @@
         ]
       },
       "how-to-write-project-status-report": {
-        "modified": "2026-11-11",
+        "modified": "2026-12-01",
         "image": "blog-images/pt-br/project-status-report.svg",
         "imageAlt": "Um relatório mostra o status atual do projeto, um risco de entrega, a pessoa responsável e a próxima ação.",
         "title": "Como escrever um relatório de status do projeto (com modelo simples) | TextToools",
@@ -4022,6 +4022,29 @@
               "Decisão ou ajuda necessária: [pedido] | [quem decide] | [prazo]",
               "Próxima atualização: [data]"
             ]
+          },
+          {
+            "heading": "Exemplo fictício de um relatório de status preenchido",
+            "paragraphs": [
+              "O exemplo é fictício: projeto, pessoas, datas e números são ilustrativos. Ele mostra como relacionar o status às evidências e deixar clara a próxima ação. Substitua cada detalhe por informações verificadas do seu próprio projeto.",
+              "Leia os números em conjunto: 42 testes passaram, cinco precisam de correção e três estão bloqueados, totalizando os 50 testes. Dizer “84% concluído” esconderia as falhas pendentes e a dependência de acesso. A quantidade de testes aprovados mostra progresso, mas não prova que o serviço está pronto. Informe quais critérios de aceitação ainda não foram atendidos e se algum defeito aberto afeta segurança, privacidade, acessibilidade ou o fluxo principal de reservas.",
+              "O rótulo amarelo deve seguir a definição acordada pela equipe, não uma regra universal presumida. Se a organização não usa um sistema de cores, escreva “em risco” e explique o motivo. Quando prazo, escopo, custo ou qualidade evoluírem de formas diferentes, apresente cada dimensão separadamente. Compare a previsão atual com a linha de base acordada e explique o que mudou; evite porcentagens sem deixar claro o que foi contado, qual é o total e a data de referência.",
+              "Trate cada relatório como um retrato com data. Na próxima atualização, informe o que mudou, qual decisão foi tomada, quem ficou responsável pelo acompanhamento e se a previsão do marco mudou. Reavalie riscos antigos em vez de copiá-los sem verificar se ainda estão ativos. Compartilhe links para evidências somente com quem tem permissão e não inclua credenciais, dados pessoais ou informações sensíveis do fornecedor em um relatório amplamente distribuído."
+            ],
+            "bullets": [
+              "Projeto e data do relatório: piloto de reserva de salas on-line da Biblioteca Comunitária Harbor | 27 de novembro de 2026.",
+              "Período e responsável pela preparação: 23–27 de novembro de 2026 | Maya Chen, coordenadora do projeto.",
+              "Status geral e motivo: Em risco (amarelo). A versão beta pública de 14 de dezembro ainda é possível, mas três testes de aceitação estão bloqueados pelo atraso nas credenciais do ambiente de testes do fornecedor.",
+              "Andamento no período: 42 dos 50 testes de aceitação passaram; cinco precisam de correções e três aguardam acesso. As regras de reserva foram aprovadas e duas pessoas da equipe piloto concluíram o treinamento.",
+              "Próximo marco: concluir os novos testes e as verificações de acessibilidade até 4 de dezembro | Jordan Lee, responsável pela qualidade | 4 de dezembro.",
+              "Risco ou bloqueio: o acesso do fornecedor está atrasado em dois dias úteis. Se as credenciais não forem restabelecidas até 30 de novembro, o período para repetir os testes antes da beta ficará menor. Responsável: Priya Shah. Próxima ação: escalar o pedido ao fornecedor e preparar dados de teste manuais. Verificação: 30 de novembro.",
+              "Decisão ou ajuda necessária: até 1º de dezembro, a pessoa patrocinadora deve confirmar se a beta será transferida para 21 de dezembro caso o acesso ainda não esteja disponível ao meio-dia de 30 de novembro. Maya Chen preparará a mudança de data, se necessário.",
+              "Próxima atualização: 4 de dezembro de 2026, ou antes se a data de entrega do fornecedor mudar."
+            ],
+            "example": {
+              "input": "Um projeto tem uma beta planejada, testes de aceitação incompletos e uma dependência de acesso fornecido por terceiros.",
+              "output": "O relatório explica o que ainda é possível, justifica o status amarelo com um bloqueio específico, mostra o progresso mensurável, atribui o acompanhamento e define quando a pessoa patrocinadora deve decidir."
+            }
           },
           {
             "heading": "Revise o relatório antes de compartilhar",

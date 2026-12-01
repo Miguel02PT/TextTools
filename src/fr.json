@@ -4049,7 +4049,7 @@
         ]
       },
       "how-to-write-project-status-report": {
-        "modified": "2026-11-11",
+        "modified": "2026-12-01",
         "image": "blog-images/project-status-report.svg",
         "imageAlt": "Un rapport présente l’état actuel du projet, un risque de livraison, un responsable et la prochaine action.",
         "title": "Comment rédiger un rapport d’avancement de projet (avec un modèle simple) | TextToools",
@@ -4106,6 +4106,29 @@
               "Décision ou aide nécessaire : [demande] | [décideur] | [date limite]",
               "Prochaine mise à jour : [date]"
             ]
+          },
+          {
+            "heading": "Exemple fictif d’un rapport d’avancement rempli",
+            "paragraphs": [
+              "L’exemple est fictif : le projet, les personnes, les dates et les chiffres sont donnés à titre indicatif. Il montre comment relier l’état du projet à des éléments concrets et préciser la prochaine action. Remplacez chaque détail par des informations vérifiées pour votre projet.",
+              "Lisez les chiffres ensemble : 42 tests réussis, cinq à corriger et trois bloqués, soit les 50 tests au total. Écrire « terminé à 84 % » masquerait les échecs non résolus et la dépendance d’accès. Le nombre de tests réussis montre un progrès, mais ne prouve pas que le service est prêt. Précisez les critères d’acceptation encore en suspens et si un défaut ouvert peut affecter la sécurité, la confidentialité, l’accessibilité ou le parcours de réservation principal.",
+              "La mention « à risque » doit suivre la définition convenue par l’équipe, et non une règle supposée universelle. Si votre organisation n’utilise pas de code couleur, écrivez « à risque » et expliquez pourquoi. Lorsque le calendrier, le périmètre, le coût ou la qualité évoluent différemment, présentez ces dimensions séparément. Comparez les prévisions actuelles à la référence convenue et expliquez les changements ; évitez les pourcentages si le numérateur, le dénominateur et la date ne sont pas clairs.",
+              "Considérez chaque rapport comme un instantané daté. Dans la mise à jour suivante, indiquez ce qui a changé, la décision prise, la personne chargée du suivi et toute évolution de la prévision du jalon. Réexaminez les anciens risques au lieu de les recopier sans vérifier s’ils sont toujours actifs. Ne partagez des liens vers des éléments justificatifs qu’avec les personnes autorisées et excluez les identifiants, détails personnels et informations sensibles sur le fournisseur d’un rapport largement diffusé."
+            ],
+            "bullets": [
+              "Projet et date du rapport : pilote de réservation de salles en ligne de la bibliothèque communautaire Harbor | 27 novembre 2026.",
+              "Période et rédaction : 23–27 novembre 2026 | Maya Chen, coordinatrice du projet.",
+              "État général et raison : à risque (jaune). La bêta publique du 14 décembre reste possible, mais trois tests d’acceptation sont bloqués par le retard des identifiants de test du fournisseur.",
+              "Avancement de la période : 42 tests d’acceptation sur 50 ont réussi ; cinq nécessitent des corrections et trois attendent l’accès. Les règles de réservation ont été approuvées et deux membres de l’équipe pilote ont terminé leur formation.",
+              "Prochain jalon : terminer les nouveaux tests et les vérifications d’accessibilité avant le 4 décembre | Jordan Lee, responsable qualité | 4 décembre.",
+              "Risque ou blocage : l’accès du fournisseur a deux jours ouvrés de retard. Si les identifiants ne sont pas rétablis avant le 30 novembre, le délai de reprise des tests avant la bêta sera réduit. Responsable : Priya Shah. Prochaine étape : relancer le fournisseur et préparer des données de test manuelles. Point de contrôle : 30 novembre.",
+              "Décision ou aide nécessaire : avant le 1er décembre, le sponsor doit confirmer si la bêta doit être reportée au 21 décembre si l’accès manque encore le 30 novembre à midi. Maya Chen préparera le changement de date si nécessaire.",
+              "Prochaine mise à jour : 4 décembre 2026, ou plus tôt si la date de livraison du fournisseur change."
+            ],
+            "example": {
+              "input": "Un projet prévoit une bêta publique, a des tests d’acceptation incomplets et dépend de l’accès fourni par un prestataire.",
+              "output": "Le rapport précise ce qui reste possible, justifie l’état jaune par un blocage concret, mesure l’avancement, attribue le suivi et fixe une échéance de décision au sponsor."
+            }
           },
           {
             "heading": "Vérifiez le rapport avant de le partager",

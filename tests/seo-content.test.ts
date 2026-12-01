@@ -289,10 +289,29 @@ test('project status report guide is distinct, actionable, and complete in all l
   )
   assert.match(projectStatusReportPost.title, /project status report/i)
   assert.doesNotMatch(projectStatusReportPost.title, /meeting minutes|prioritize tasks|daily to-do list/i)
-  assert.equal(projectStatusReportPost.sections.length, 9)
+  assert.equal(projectStatusReportPost.sections.length, 10)
   assert.equal(projectStatusReportPost.sections[5].bullets.length, 8)
   assert.match(projectStatusReportPost.sections[2].paragraphs.join(' '), /on track, at risk, or off track/)
   assert.match(projectStatusReportPost.sections[4].paragraphs.join(' '), /owner.*target date/i)
+  const completedExample = projectStatusReportPost.sections.find(
+    (section: { heading: string }) => /filled fictional project status report example/i.test(section.heading),
+  )
+  assert.ok(completedExample)
+  assert.match(completedExample.paragraphs.join(' '), /fictional/i)
+  assert.ok(completedExample.bullets.length >= 8)
+  const articleText = [
+    projectStatusReportPost.title,
+    projectStatusReportPost.description,
+    projectStatusReportPost.summary,
+    ...projectStatusReportPost.sections.flatMap(
+      (section: { heading: string; paragraphs: string[]; bullets?: string[] }) => [
+        section.heading,
+        ...section.paragraphs,
+        ...(section.bullets ?? []),
+      ],
+    ),
+  ].join(' ')
+  assert.ok((articleText.match(/\S+/gu) ?? []).length >= 1200)
   assert.ok(
     !englishToolGuides.some((guide: { id: string }) => guide.id === 'project-status-report'),
   )

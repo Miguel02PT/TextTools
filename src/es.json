@@ -3423,7 +3423,7 @@
         ]
       },
       "how-to-write-project-status-report": {
-        "modified": "2026-11-11",
+        "modified": "2026-12-01",
         "image": "blog-images/es/project-status-report.svg",
         "imageAlt": "Un informe de proyecto muestra el estado actual, un riesgo de entrega, una persona responsable y el siguiente paso.",
         "title": "Cómo redactar un informe de estado de proyecto: plantilla sencilla | TextToools",
@@ -3480,6 +3480,29 @@
               "Decisión o ayuda necesaria: [solicitud] | [persona que decide] | [fecha límite]",
               "Próxima actualización: [fecha]"
             ]
+          },
+          {
+            "heading": "Ejemplo ficticio de un informe de estado completo",
+            "paragraphs": [
+              "El ejemplo es ficticio: el proyecto, las personas, las fechas y las cifras son ilustrativos. Muestra cómo relacionar el estado con pruebas y dejar clara la siguiente acción. Sustituye cada dato por información verificada de tu propio proyecto.",
+              "Lee las cifras en conjunto: 42 pruebas superadas, cinco que requieren correcciones y tres bloqueadas, lo que suma las 50 pruebas. Decir «84 % completado» ocultaría los fallos pendientes y la dependencia del acceso. El número de pruebas superadas demuestra avances, pero no garantiza que el servicio esté listo. Indica qué criterios de aceptación siguen pendientes y si algún defecto abierto afecta a la seguridad, la privacidad, la accesibilidad o la reserva principal.",
+              "La etiqueta amarilla debe seguir la definición acordada por el equipo, no una regla universal supuesta. Si la organización no utiliza un sistema de colores, escribe «en riesgo» y explica el motivo. Cuando el calendario, el alcance, el coste o la calidad evolucionen de forma distinta, informa de cada dimensión por separado. Compara la previsión actual con la referencia acordada y explica qué ha cambiado; evita porcentajes si no se entiende qué representan, cuál es el total y a qué fecha corresponden.",
+              "Trata cada informe como una fotografía con fecha. En la siguiente actualización, explica qué cambió, qué decisión se tomó, quién se encargará del seguimiento y si se modificó la previsión del hito. Revisa los riesgos anteriores en lugar de copiarlos sin comprobar si siguen activos. Enlaza pruebas solo cuando los lectores tengan permiso y no incluyas credenciales, datos personales ni información sensible del proveedor en un informe compartido ampliamente."
+            ],
+            "bullets": [
+              "Proyecto y fecha del informe: piloto de reservas de salas de la Biblioteca Comunitaria Harbor | 27 de noviembre de 2026.",
+              "Periodo y responsable: 23–27 de noviembre de 2026 | Maya Chen, coordinadora del proyecto.",
+              "Estado general y motivo: En riesgo (amarillo). El lanzamiento beta público del 14 de diciembre sigue siendo posible, pero tres pruebas de aceptación están bloqueadas por el retraso de las credenciales de prueba del proveedor.",
+              "Avances del periodo: Se superaron 42 de 50 pruebas de aceptación; cinco necesitan correcciones y tres esperan acceso. Se aprobaron las reglas de reserva y dos personas del equipo piloto completaron la formación.",
+              "Siguiente hito: Terminar las nuevas pruebas y las comprobaciones de accesibilidad antes del 4 de diciembre | Jordan Lee, responsable de calidad | 4 de diciembre.",
+              "Riesgo o bloqueo: El acceso del proveedor lleva dos días laborables de retraso. Si no se restablecen las credenciales antes del 30 de noviembre, se reducirá el tiempo para repetir las pruebas antes de la beta. Responsable: Priya Shah. Siguiente paso: escalar el asunto con el proveedor y preparar datos de prueba manuales. Revisión: 30 de noviembre.",
+              "Decisión o ayuda necesaria: Antes del 1 de diciembre, la persona patrocinadora debe confirmar si se trasladará la beta al 21 de diciembre si el acceso sigue sin estar disponible al mediodía del 30 de noviembre. Maya Chen preparará el cambio de fecha si hace falta.",
+              "Próxima actualización: 4 de diciembre de 2026, o antes si cambia la fecha de entrega del proveedor."
+            ],
+            "example": {
+              "input": "Un proyecto tiene una beta prevista, pruebas de aceptación pendientes y una dependencia del acceso de un proveedor.",
+              "output": "El informe explica qué sigue siendo posible, justifica el estado amarillo con un bloqueo concreto, muestra avances medibles, asigna el seguimiento y fija una fecha para que la persona patrocinadora decida."
+            }
           },
           {
             "heading": "Revisa el informe antes de compartirlo",
