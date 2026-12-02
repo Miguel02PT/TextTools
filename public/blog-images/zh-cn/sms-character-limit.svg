@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">短信限制：160 不总是 160</title>
+  <desc id="desc">GSM-7 单段为 160 个单位，拼接段每段为 153 个；Unicode 分别为 70 和 67 个单位。</desc>
+  <rect width="1200" height="630" rx="36" fill="#F4F1F8"/>
+  <circle cx="1095" cy="72" r="155" fill="#E8E1F1"/>
+  <circle cx="86" cy="570" r="120" fill="#EAE5F0"/>
+  <text x="80" y="78" fill="#69558E" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">TEXTTOOOLS  /  短信长度指南</text>
+  <text x="80" y="145" fill="#172033" font-family="Arial, sans-serif" font-size="44" font-weight="700">短信限制：160 不总是 160</text>
+  <text x="80" y="184" fill="#647084" font-family="Arial, sans-serif" font-size="21">编码方式决定容量，不只是可见文本长度。</text>
+  <rect x="80" y="220" width="500" height="235" rx="24" fill="#FFFFFF"/>
+  <rect x="620" y="220" width="500" height="235" rx="24" fill="#FFFFFF"/>
+  <text x="112" y="270" fill="#69558E" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">GSM-7</text>
+  <text x="112" y="350" fill="#172033" font-family="Arial, sans-serif" font-size="52" font-weight="700">160 -&gt; 153</text>
+  <text x="112" y="390" fill="#647084" font-family="Arial, sans-serif" font-size="18">单条短信 / 拼接后每段</text>
+  <text x="652" y="270" fill="#69558E" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">UNICODE</text>
+  <text x="652" y="350" fill="#172033" font-family="Arial, sans-serif" font-size="52" font-weight="700">70 -&gt; 67</text>
+  <text x="652" y="390" fill="#647084" font-family="Arial, sans-serif" font-size="18">单条短信 / 拼接后每段</text>
+  <rect x="80" y="485" width="1040" height="70" rx="20" fill="#E8E1F1"/>
+  <text x="112" y="528" fill="#493867" font-family="Arial, sans-serif" font-size="19" font-weight="600">可见长度不等于短信编码单位。请在服务商平台检查最终文本。</text>
+</svg>

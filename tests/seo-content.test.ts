@@ -1296,6 +1296,7 @@ test('recent blog illustrations have prominent localized headlines', () => {
     ['how-to-write-project-status-report', 'Project updates that move work forward'],
     ['how-to-write-out-of-office-message', 'A helpful reply while you’re away'],
     ['instagram-caption-character-limit', 'Instagram caption limit'],
+    ['sms-character-limit-explained', "SMS limit: 160 isn't always 160"],
   ]
   const localizedHeadlines = [
     [
@@ -1331,6 +1332,10 @@ test('recent blog illustrations have prominent localized headlines', () => {
       'Límite de caracteres en Instagram',
     ],
     [
+      parsedSpanishContent.blog.posts['sms-character-limit-explained'].image,
+      'Límite SMS: 160 no siempre son 160',
+    ],
+    [
       parsedPortugueseContent.blog.posts['how-to-create-content-calendar'].image,
       'Planeje conteúdo com clareza',
     ],
@@ -1363,6 +1368,10 @@ test('recent blog illustrations have prominent localized headlines', () => {
       'Limite de caracteres no Instagram',
     ],
     [
+      parsedPortugueseContent.blog.posts['sms-character-limit-explained'].image,
+      'Limite SMS: 160 nem sempre são 160',
+    ],
+    [
       parsedChineseContent.blog.posts['how-to-create-content-calendar'].image,
       '创建实用的内容日历',
     ],
@@ -1393,6 +1402,10 @@ test('recent blog illustrations have prominent localized headlines', () => {
     [
       parsedChineseContent.blog.posts['instagram-caption-character-limit'].image,
       'Instagram 文案字符上限',
+    ],
+    [
+      parsedChineseContent.blog.posts['sms-character-limit-explained'].image,
+      '短信限制：160 不总是 160',
     ],
   ]
 
@@ -1495,6 +1508,110 @@ test('research abstract guide has distinct intent, editorial depth, and complete
     assert.equal(png.readUInt32BE(16), 1200)
     assert.equal(png.readUInt32BE(20), 630)
   }
+})
+
+test('SMS character-limit guide explains encoding limits with complete localized articles and previews', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (article: { slug: string }) => article.slug === 'sms-character-limit-explained',
+  )
+  assert.ok(post)
+  assert.equal(post.published, '2026-12-02')
+  assert.match(post.title, /SMS character limits/i)
+  assert.equal(
+    parsedEnglishBlogPosts.filter(
+      (article: { slug: string }) => article.slug === 'sms-character-limit-explained',
+    ).length,
+    1,
+  )
+  assert.ok(
+    !parsedEnglishBlogPosts.some(
+      (article: { slug: string; title: string }) =>
+        article.slug !== post.slug && /SMS character limits?/i.test(article.title),
+    ),
+  )
+
+  const allPosts = [
+    { post, locale: 'en' as const },
+    {
+      post: parsedSpanishContent.blog.posts['sms-character-limit-explained'],
+      locale: 'es' as const,
+    },
+    {
+      post: parsedFrenchContent.blog.posts['sms-character-limit-explained'],
+      locale: 'fr' as const,
+    },
+    {
+      post: parsedPortugueseContent.blog.posts['sms-character-limit-explained'],
+      locale: 'pt-BR' as const,
+    },
+    {
+      post: parsedChineseContent.blog.posts['sms-character-limit-explained'],
+      locale: 'zh-CN' as const,
+    },
+  ]
+  const sourceUrls = post.sources.map(({ url }: { url: string }) => url).sort()
+
+  for (const { post: localizedPost, locale } of allPosts) {
+    assert.ok(localizedPost, `${locale} translation exists`)
+    assert.ok(localizedPost.description, `${locale} description exists`)
+    assert.ok(localizedPost.summary, `${locale} summary exists`)
+    assert.ok(localizedPost.imageAlt, `${locale} image alt text exists`)
+    assert.equal(localizedPost.sections.length, post.sections.length, `${locale} sections align`)
+    assert.ok(localizedPost.sections.every(
+      (section: { heading: string; paragraphs: string[] }) =>
+        section.heading && section.paragraphs.length > 0 && section.paragraphs.every(Boolean),
+    ), `${locale} sections have content`)
+    assert.deepEqual(
+      localizedPost.sources.map(({ url }: { url: string }) => url).sort(),
+      sourceUrls,
+      `${locale} source links are complete`,
+    )
+    const articleText = [
+      localizedPost.title,
+      localizedPost.description,
+      localizedPost.summary,
+      ...localizedPost.sections.flatMap((section: {
+        heading: string
+        paragraphs: string[]
+        bullets?: string[]
+      }) => [section.heading, ...section.paragraphs, ...(section.bullets ?? [])]),
+    ].join(' ')
+    assert.ok(countWords(articleText, locale) >= 1200, `${locale} guide has substantive depth`)
+
+    const svgPath = new URL(`../public/${localizedPost.image}`, import.meta.url)
+    const pngPath = new URL(
+      `../public/${localizedPost.image.replace(/\.svg$/i, '.png')}`,
+      import.meta.url,
+    )
+    assert.ok(existsSync(svgPath), `${locale} SVG exists`)
+    assert.ok(existsSync(pngPath), `${locale} social preview exists`)
+    const png = readFileSync(pngPath)
+    assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+    assert.equal(png.readUInt32BE(16), 1200)
+    assert.equal(png.readUInt32BE(20), 630)
+  }
+
+  const articleText = [
+    post.title,
+    post.description,
+    post.summary,
+    ...post.sections.flatMap((section: {
+      heading: string
+      paragraphs: string[]
+      bullets?: string[]
+    }) => [section.heading, ...section.paragraphs, ...(section.bullets ?? [])]),
+  ].join(' ')
+  assert.match(articleText, /160 GSM-7 units or 70 Unicode units/)
+  assert.match(articleText, /153 GSM-7 septets or 67 Unicode units in each segment/)
+  assert.equal(countGraphemes('Use {name}'), 10)
+  assert.ok(articleText.includes('`Use {name}` has ten grapheme characters'))
+  assert.match(articleText, /does not determine the message's encoding/)
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://docs.aws.amazon.com/sms-voice/latest/userguide/sms-limitations-character.html'))
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://www.twilio.com/docs/glossary/what-is-gsm-7-character-encoding'))
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://developer.vonage.com/en/messages/guides/sms/concatenation-and-encoding'))
 })
 
 test('content calendar guide has distinct intent, practical planning guidance, and complete translations', () => {

@@ -4825,6 +4825,132 @@
             "url": "https://mitcommlab.mit.edu/cheme/commkit/professional-bio/"
           }
         ]
+      },
+      "sms-character-limit-explained": {
+        "modified": "2026-12-02",
+        "image": "blog-images/sms-character-limit.svg",
+        "imageAlt": "Comparaison des limites SMS : GSM-7 permet 160 unités dans un segment et 153 par segment concaténé ; Unicode, 70 et 67.",
+        "title": "Limite de caractères SMS : 160, 153, 70 et 67 expliqués | TextToools",
+        "description": "Comprenez les limites SMS, GSM-7 et Unicode, pourquoi les longs messages utilisent 153 ou 67 unités par segment et comment les emojis changent le compte.",
+        "summary": "La longueur d'un SMS dépend de l'encodage, pas seulement des caractères visibles. Découvrez comment GSM-7, Unicode, les segments concaténés et les règles du fournisseur influencent le message envoyé.",
+        "sections": [
+          {
+            "heading": "En bref : il n'existe pas une seule limite de caractères SMS",
+            "paragraphs": [
+              "Les chiffres les plus connus sont 160, 153, 70 et 67, mais ils correspondent à des situations différentes. Un SMS individuel peut contenir jusqu'à 160 unités GSM-7 ou 70 unités Unicode. Lorsqu'un long message est découpé en parties liées, la capacité habituelle descend à 153 unités GSM-7 ou 67 unités Unicode par segment, car chaque partie doit contenir des informations permettant au téléphone de la réassembler.",
+              "Ces chiffres sont des repères utiles, pas une promesse universelle applicable à tous les services. Le nombre réel de segments peut dépendre des caractères exacts, du fournisseur, de la route et de l'opérateur du destinataire. Une limite différente peut aussi s'appliquer à certains types d'expéditeurs ou à certaines destinations.",
+              "L'essentiel est que le SMS compte des unités encodées, et non simplement les caractères visibles à l'écran. Un texte qui semble court peut utiliser plus de capacité que prévu, et un seul caractère absent de l'alphabet GSM-7 peut modifier l'encodage du message entier."
+            ]
+          },
+          {
+            "heading": "GSM-7 : pourquoi un caractère visible peut coûter une ou deux unités",
+            "paragraphs": [
+              "GSM-7 est un alphabet sur sept bits utilisé pour de nombreuses lettres latines, des chiffres et des signes de ponctuation courants. Un caractère de sa table de base occupe généralement un septet. La charge utile d'un SMS étant limitée à 140 octets, 160 unités de sept bits tiennent dans un message individuel non segmenté.",
+              "GSM-7 n'est pas identique à ASCII, et tous les caractères ordinaires d'un clavier ne figurent pas dans sa table de base. Il existe aussi une table d'extension. Des caractères comme l'accent circonflexe, les accolades, les crochets, la barre oblique inversée, la barre verticale, le tilde ou le signe euro sont représentés avec un code d'échappement et occupent généralement deux septets chacun.",
+              "Un simple décompte visuel peut donc sous-estimer la longueur encodée, même si le message reste en GSM-7. Par exemple, `Use {name}` comporte dix graphèmes visibles, mais les deux accolades utilisent chacune un septet supplémentaire. Près d'une limite, l'estimation du fournisseur qui connaît l'encodage est plus utile que le nombre de caractères visibles.",
+              "Ne mémorisez pas une liste en supposant qu'elle est exhaustive pour tous les services. Vérifiez le jeu de caractères du fournisseur et contrôlez le texte final, y compris la ponctuation, les retours à la ligne et le contenu inséré par un modèle."
+            ]
+          },
+          {
+            "heading": "Pourquoi les longs messages utilisent 153 ou 67 unités par segment",
+            "paragraphs": [
+              "Un message court peut utiliser toute la charge utile pour le texte : jusqu'à 160 septets GSM-7 ou 70 unités Unicode de 16 bits. Un message plus long nécessite un en-tête de données dans chaque partie afin que le téléphone identifie les fragments et les remette dans le bon ordre. Cet en-tête prend de la place.",
+              "Dans le format courant des messages concaténés, il reste 153 septets GSM-7 ou 67 unités Unicode par segment. Ces valeurs s'appliquent à chaque partie, pas à la longueur totale de la conversation. Deux segments GSM-7 peuvent donc transporter jusqu'à 306 septets au total, tandis que deux segments Unicode peuvent transporter jusqu'à 134 unités, avant l'application des règles propres au fournisseur.",
+              "Un message GSM-7 de 161 unités est généralement envoyé en deux segments : le premier contient 153 unités et le second les huit restantes. Un message Unicode de 71 unités nécessite également plusieurs segments, calculés selon la capacité multipartite de 67 unités. Le téléphone peut afficher les parties comme un seul message, mais la livraison et la facturation peuvent tout de même être calculées par segment.",
+              "Consultez la documentation du fournisseur pour savoir comment il calcule les messages concaténés. Ne prenez pas 153 ou 67 pour une limite totale, et ne supposez pas que toutes les plateformes autorisent le même nombre de segments."
+            ]
+          },
+          {
+            "heading": "Unicode et les emojis peuvent modifier tout le message",
+            "paragraphs": [
+              "Si un message contient un caractère que le service ne peut pas encoder en GSM-7, de nombreux fournisseurs basculent tout le texte vers un encodage Unicode souvent appelé UCS-2. La valeur de référence passe alors de 160 à 70 unités pour un message individuel, et de 153 à 67 unités par segment concaténé. Une apostrophe typographique, un symbole ou un emoji peut donc affecter tous les autres caractères du brouillon.",
+              "Unicode ne revient pas à compter les symboles visibles. Certains emojis sont représentés par une paire d'unités de code UTF-16 ; une séquence liée peut inclure plusieurs points de code, des sélecteurs de variation ou des caractères de liaison sans chasse tout en apparaissant comme un seul symbole. La personne voit un graphème, mais le service peut compter plusieurs unités.",
+              "Les lettres accentuées et la ponctuation méritent aussi de l'attention : certaines figurent dans GSM-7, d'autres non. Il serait imprudent d'affirmer que chaque accent déclenche Unicode ou que chaque symbole visible vaut une seule unité. Le caractère exact et le comportement du fournisseur comptent.",
+              "Si votre plateforme propose un aperçu de l'encodage, vérifiez le texte définitif. Remplacer une apostrophe courbe par une apostrophe droite peut parfois conserver GSM-7, mais ne modifiez pas le sens du message ni les noms des personnes."
+            ]
+          },
+          {
+            "heading": "Exemples : comparez les unités, pas seulement les caractères visibles",
+            "paragraphs": [
+              "Prenons un brouillon composé uniquement de caractères GSM-7 de base utilisant une unité chacun. Le modèle courant permet jusqu'à 160 unités dans un segment. À 161 unités, le format multipartite s'applique généralement : 153 unités dans la première partie et huit dans la suivante. Le nombre visible ne suffit pas si le texte contient des caractères de la table d'extension.",
+              "Considérons ensuite `Use {name}`. Chaque accolade nécessite un échappement GSM-7 : ce modèle consomme donc deux septets de plus que son nombre de graphèmes. Il reste largement sous la limite d'un segment, mais la différence compte près d'une frontière ou lorsque le modèle ajoute plusieurs symboles.",
+              "Ajoutons enfin un emoji que le fournisseur ne peut pas encoder en GSM-7. Le message peut alors passer en Unicode, avec 70 unités comme repère pour un segment et 67 par segment concaténé. L'emoji peut occuper plusieurs unités et les lettres ordinaires du message sont désormais comptées selon les règles Unicode.",
+              "Ces exemples expliquent pourquoi deux textes de même longueur visible peuvent utiliser un nombre différent de segments SMS. Pour une campagne réelle, vérifiez le texte personnalisé exact dans le fournisseur qui l'enverra."
+            ],
+            "bullets": [
+              "Caractère de la table GSM-7 de base : généralement un septet.",
+              "Caractère de la table d'extension GSM-7 : généralement deux septets.",
+              "Caractère absent du jeu GSM-7 du fournisseur : peut faire passer tout le message en Unicode.",
+              "Emoji ou symbole lié : peut correspondre à plusieurs unités encodées."
+            ]
+          },
+          {
+            "heading": "Un compteur de caractères ne calcule pas les segments SMS",
+            "paragraphs": [
+              "Un compteur de caractères général répond à une autre question utile : combien de graphèmes le texte contient-il ? Le compteur de caractères de TextTools regroupe les symboles combinés comme une personne les perçoit, ce qui convient à de nombreuses limites de rédaction et d'interface.",
+              "Une passerelle SMS peut compter des septets GSM-7, des unités de code Unicode ou les unités propres au fournisseur. Ces mesures ne sont pas interchangeables. Le compteur peut aider à modifier un brouillon et à voir sa longueur visible, mais il ne détermine pas l'encodage SMS, ne calcule pas les segments concaténés et ne prédit pas les frais de livraison.",
+              "Utilisez l'outil pour ce qu'il mesure, puis vérifiez la longueur SMS dans la plateforme d'envoi. Si votre système de campagne propose un aperçu des segments, considérez-le comme l'estimation opérationnelle de sa route, pas comme une garantie pour tous les réseaux."
+            ]
+          },
+          {
+            "heading": "Le fournisseur, l'opérateur et la route comptent aussi",
+            "paragraphs": [
+              "Les valeurs 160/153 et 70/67 sont des repères courants, mais les règles du fournisseur peuvent prévoir des exceptions. Twilio documente une capacité par segment différente pour certains messages gratuits envoyés aux États-Unis et au Canada. Vonage décrit ses options d'encodage et sa longueur maximale ; AWS publie les limites de son service. Il faut donc consulter la plateforme réellement utilisée.",
+              "Le pays de destination, le type d'expéditeur, la prise en charge par l'opérateur et la route peuvent influencer les caractères acceptés et le nombre de segments autorisés. Un service peut aussi fixer une limite au corps de requête de son API différente de la capacité d'un segment. Le maximum accepté par une API n'est pas la limite d'un SMS individuel.",
+              "La facturation dépend souvent du nombre de segments ou de messages, mais les conditions varient. Un long message affiché dans une seule bulle peut utiliser plusieurs parties facturables. Avant une campagne importante, vérifiez le tarif, les règles régionales et le nombre maximal de segments au lieu d'estimer le coût à partir d'un éditeur de texte.",
+              "Lorsque la précision est importante, contrôlez le texte exact dans l'aperçu du fournisseur ou dans la réponse de son API, envoyez un test vers des appareils représentatifs et conservez l'estimation des segments avec la campagne."
+            ]
+          },
+          {
+            "heading": "Liste de vérification avant l'envoi",
+            "paragraphs": [
+              "Cette méthode réduit les surprises sans obliger à modifier excessivement un texte pour atteindre un chiffre familier. Le but n'est pas toujours de forcer un seul segment, mais de savoir ce que fera le texte final dans le service d'envoi."
+            ],
+            "bullets": [
+              "Rédigez le message complet, avec le lien, les instructions de désinscription, la signature et les champs de personnalisation.",
+              "Vérifiez le texte définitif dans l'aperçu d'encodage et de segments du fournisseur SMS.",
+              "Repérez les apostrophes typographiques, les tirets longs, les symboles et les emojis susceptibles de modifier l'encodage.",
+              "Pour réduire les segments, raccourcissez le texte ou retirez les symboles non essentiels sans nuire à la clarté, au consentement ni à l'accessibilité.",
+              "Vérifiez le modèle après chaque modification : le nom inséré d'une personne peut changer la longueur.",
+              "Avant un envoi important, vérifiez la destination, le type d'expéditeur, les limites du fournisseur et le tarif par segment.",
+              "Envoyez un test par la même route et examinez son affichage sur de vrais appareils."
+            ]
+          },
+          {
+            "heading": "Une note du fondateur",
+            "paragraphs": [
+              "Je préfère une estimation précise à un chiffre rassurant mais trompeur. Compter ce que voit le lecteur aide à réviser ; compter ce qu'encode un service SMS est une autre tâche. Distinguer ces mesures aide à écrire clairement et à éviter les segments inattendus."
+            ]
+          },
+          {
+            "heading": "À propos de l'auteur",
+            "paragraphs": [
+              "Rédigé par le fondateur de TextToools. Je crée des outils de texte respectueux de la vie privée, car je pense que votre texte ne devrait pas avoir à quitter votre navigateur."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Limites de caractères SMS",
+            "publisher": "AWS End User Messaging SMS",
+            "url": "https://docs.aws.amazon.com/sms-voice/latest/userguide/sms-limitations-character.html"
+          },
+          {
+            "title": "Qu'est-ce que l'encodage de caractères GSM-7 ?",
+            "publisher": "Twilio",
+            "url": "https://www.twilio.com/docs/glossary/what-is-gsm-7-character-encoding"
+          },
+          {
+            "title": "Quelle est la limite de caractères d'un SMS ?",
+            "publisher": "Twilio",
+            "url": "https://www.twilio.com/docs/glossary/what-sms-character-limit"
+          },
+          {
+            "title": "Concaténation et encodage SMS",
+            "publisher": "Vonage Messages API",
+            "url": "https://developer.vonage.com/en/messages/guides/sms/concatenation-and-encoding"
+          }
+        ]
       }
     }
   }

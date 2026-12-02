@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Limite SMS: 160 nem sempre são 160</title>
+  <desc id="desc">GSM-7 muda de 160 unidades em um segmento para 153 por segmento concatenado; Unicode muda de 70 para 67.</desc>
+  <rect width="1200" height="630" rx="36" fill="#F4F1F8"/>
+  <circle cx="1095" cy="72" r="155" fill="#E8E1F1"/>
+  <circle cx="86" cy="570" r="120" fill="#EAE5F0"/>
+  <text x="80" y="78" fill="#69558E" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">TEXTTOOOLS  /  GUIA DE TAMANHO DE SMS</text>
+  <text x="80" y="145" fill="#172033" font-family="Arial, sans-serif" font-size="42" font-weight="700">Limite SMS: 160 nem sempre são 160</text>
+  <text x="80" y="184" fill="#647084" font-family="Arial, sans-serif" font-size="21">A codificação define o limite, não apenas o texto visível.</text>
+  <rect x="80" y="220" width="500" height="235" rx="24" fill="#FFFFFF"/>
+  <rect x="620" y="220" width="500" height="235" rx="24" fill="#FFFFFF"/>
+  <text x="112" y="270" fill="#69558E" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">GSM-7</text>
+  <text x="112" y="350" fill="#172033" font-family="Arial, sans-serif" font-size="52" font-weight="700">160 -&gt; 153</text>
+  <text x="112" y="390" fill="#647084" font-family="Arial, sans-serif" font-size="18">um SMS / cada segmento concatenado</text>
+  <text x="652" y="270" fill="#69558E" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">UNICODE</text>
+  <text x="652" y="350" fill="#172033" font-family="Arial, sans-serif" font-size="52" font-weight="700">70 -&gt; 67</text>
+  <text x="652" y="390" fill="#647084" font-family="Arial, sans-serif" font-size="18">um SMS / cada segmento concatenado</text>
+  <rect x="80" y="485" width="1040" height="70" rx="20" fill="#E8E1F1"/>
+  <text x="112" y="528" fill="#493867" font-family="Arial, sans-serif" font-size="19" font-weight="600">Tamanho visível e unidades SMS são diferentes. Confira o texto com seu provedor.</text>
+</svg>

@@ -3324,6 +3324,8 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                       ? toolList.filter((tool) => tool.id === 'text-cleaner')
                     : activeBlogPost.slug === 'how-to-count-characters-including-spaces'
                       ? toolList.filter((tool) => tool.id === 'character-counter')
+                        : activeBlogPost.slug === 'sms-character-limit-explained'
+                          ? toolList.filter((tool) => tool.id === 'character-counter')
                       : activeBlogPost.slug === 'how-long-to-read-1000-words'
                         ? toolList.filter((tool) => tool.id === 'reading-time')
                         : activeBlogPost.slug === 'how-long-should-a-blog-post-be'

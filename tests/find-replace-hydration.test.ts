@@ -475,6 +475,13 @@ test('content calendar guide hydrates with its calendar and daily task list link
   )
 })
 
+test('SMS character-limit guide links to the Character Counter', async () => {
+  await assertPreRenderedRouteHydrates(
+    '/blog/sms-character-limit-explained/',
+    /href="\/tools\/character-counter\/"/,
+  )
+})
+
 test('localized calendar page hydrates with the selected language', async () => {
   await assertPreRenderedRouteHydrates(
     '/pt-br/calendar/',
