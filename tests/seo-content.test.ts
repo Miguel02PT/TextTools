@@ -2209,3 +2209,119 @@ test('Chinese word-count examples match the localized segmenter and distinguish 
     )
   }
 })
+
+test('topic sentence guide has distinct intent, substantial translations, and accurate examples', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (article: { slug: string }) => article.slug === 'how-to-write-a-topic-sentence',
+  )
+  assert.ok(post)
+  assert.equal(post.published, '2026-12-02')
+  assert.match(post.title, /topic sentence/i)
+  assert.doesNotMatch(post.title, /thesis statement|research abstract|word counter/i)
+  assert.equal(
+    parsedEnglishBlogPosts.filter(
+      (article: { slug: string }) => article.slug === 'how-to-write-a-topic-sentence',
+    ).length,
+    1,
+  )
+  assert.ok(
+    !parsedEnglishBlogPosts.some(
+      (article: { slug: string; title: string }) =>
+        article.slug !== post.slug && /topic sentence/i.test(article.title),
+    ),
+  )
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://writingcenter.unc.edu/tips-and-tools/paragraphs/'))
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://writing.wisc.edu/handbook/processandstructure/paragraphing/'))
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html'))
+
+  const localizedPosts = [
+    { post, locale: 'en' as const, image: 'blog-images/topic-sentence.svg', headline: 'Write a better topic sentence' },
+    {
+      post: parsedSpanishContent.blog.posts['how-to-write-a-topic-sentence'],
+      locale: 'es' as const,
+      image: 'blog-images/es/topic-sentence.svg',
+      headline: 'Escribe una oración temática clara',
+    },
+    {
+      post: parsedFrenchContent.blog.posts['how-to-write-a-topic-sentence'],
+      locale: 'fr' as const,
+      image: 'blog-images/topic-sentence.svg',
+      headline: 'Write a better topic sentence',
+    },
+    {
+      post: parsedPortugueseContent.blog.posts['how-to-write-a-topic-sentence'],
+      locale: 'pt-BR' as const,
+      image: 'blog-images/pt-br/topic-sentence.svg',
+      headline: 'Escreva uma frase tópica clara',
+    },
+    {
+      post: parsedChineseContent.blog.posts['how-to-write-a-topic-sentence'],
+      locale: 'zh-CN' as const,
+      image: 'blog-images/zh-cn/topic-sentence.svg',
+      headline: '写好主题句',
+    },
+  ]
+  const sourceUrls = post.sources.map(({ url }: { url: string }) => url).sort()
+
+  for (const { post: localizedPost, locale, image, headline } of localizedPosts) {
+    assert.ok(localizedPost, `${locale} translation exists`)
+    assert.ok(localizedPost.description, `${locale} description exists`)
+    assert.ok(localizedPost.summary, `${locale} summary exists`)
+    assert.ok(localizedPost.imageAlt, `${locale} image alt text exists`)
+    assert.equal(localizedPost.image, image, `${locale} artwork path`)
+    assert.equal(localizedPost.sections.length, post.sections.length, `${locale} sections align`)
+    assert.ok(localizedPost.sections.every(
+      (section: { heading: string; paragraphs: string[] }) =>
+        section.heading && section.paragraphs.length > 0,
+    ), `${locale} sections have content`)
+    assert.deepEqual(
+      localizedPost.sources.map(({ url }: { url: string }) => url).sort(),
+      sourceUrls,
+      `${locale} source links are complete`,
+    )
+    const articleText = [
+      localizedPost.title,
+      localizedPost.description,
+      localizedPost.summary,
+      ...localizedPost.sections.flatMap((section: {
+        heading: string
+        paragraphs: string[]
+        bullets?: string[]
+        paragraphsAfterBullets?: string[]
+        examples?: { text: string; explanation: string }[]
+      }) => [
+        section.heading,
+        ...section.paragraphs,
+        ...(section.bullets ?? []),
+        ...(section.paragraphsAfterBullets ?? []),
+        ...(section.examples ?? []).flatMap(({ text, explanation }) => [text, explanation]),
+      ]),
+    ].join(' ')
+    assert.ok(countWords(articleText, locale) >= 1200, `${locale} guide has substantive depth`)
+    const examples = localizedPost.sections.flatMap(
+      (section: { examples?: { text: string; count: number; unit: string }[] }) =>
+        section.examples ?? [],
+    )
+    assert.equal(examples.length, 2, `${locale} includes both before-and-after examples`)
+    assert.ok(examples.every(
+      (example: { count: number; unit: string; text: string }) =>
+        example.unit === 'sentence' && countSentences(example.text, locale) === example.count,
+    ), `${locale} example sentence counts are accurate`)
+
+    const svgPath = new URL(`../public/${localizedPost.image}`, import.meta.url)
+    const pngPath = new URL(
+      `../public/${localizedPost.image.replace(/\.svg$/i, '.png')}`,
+      import.meta.url,
+    )
+    assert.ok(existsSync(svgPath), `${locale} SVG exists`)
+    assert.match(readFileSync(svgPath, 'utf8'), new RegExp(headline))
+    assert.ok(existsSync(pngPath), `${locale} social preview exists`)
+    const png = readFileSync(pngPath)
+    assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+    assert.equal(png.readUInt32BE(16), 1200)
+    assert.equal(png.readUInt32BE(20), 630)
+  }
+})

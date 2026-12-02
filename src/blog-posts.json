@@ -1,5 +1,207 @@
 [
   {
+    "slug": "how-to-write-a-topic-sentence",
+    "published": "2026-12-02",
+    "modified": "2026-12-02",
+    "title": "How to Write a Topic Sentence: Examples and Fixes | TextToools",
+    "description": "Write a focused topic sentence that makes a clear point, guides a paragraph, and connects to your argument. Includes examples, revision steps, and common fixes.",
+    "summary": "A strong topic sentence does more than name a subject: it tells readers what the paragraph will show. Learn a practical method for drafting, testing, and revising one without forcing every paragraph into the same formula.",
+    "image": "blog-images/topic-sentence.svg",
+    "imageAlt": "A focused topic sentence guides a paragraph from one clear point through supporting details.",
+    "sections": [
+      {
+        "heading": "What a topic sentence does",
+        "paragraphs": [
+          "A topic sentence tells readers the main point a paragraph develops. It does more than announce a subject: it gives that subject a direction, a claim, a reason, a comparison, or another useful focus. The remaining sentences should help explain, support, qualify, or connect that point.",
+          "Think of it as a small promise to the reader. If a paragraph opens with a claim about why a campus garden helps students learn, readers expect the rest of the paragraph to show how the garden supports learning. A list of unrelated benefits would break that promise, even if every sentence mentioned the garden.",
+          "Topic sentences are especially useful in essays, reports, and other writing where readers need to follow an argument. They are not mandatory labels for every paragraph. A short transition, a scene in a story, or a paragraph whose point becomes clear through its ending may work without one. Use the sentence when it improves the reader’s understanding, not just to satisfy a sentence-count rule."
+        ]
+      },
+      {
+        "heading": "Topic sentence, thesis statement, and topic: three different things",
+        "paragraphs": [
+          "These terms are related, but they do different jobs. A topic is the subject area, such as campus gardens. A thesis statement presents the central claim or purpose of a whole essay. A topic sentence states the particular point one paragraph makes in support of, or in relation to, that larger purpose.",
+          "For example, an essay might argue that universities should fund campus gardens because they provide hands-on learning and strengthen food access. One body paragraph could focus on the learning claim; another could explain the food-access claim. Each paragraph’s topic sentence narrows the essay’s thesis to one manageable step.",
+          "A useful check is scale: if a sentence could guide the entire essay, it may be a thesis; if it only names a subject, it may be a topic; if it makes one focused point that a paragraph can develop, it is closer to a topic sentence. The exact wording depends on the assignment and style."
+        ]
+      },
+      {
+        "heading": "Start with the paragraph’s controlling idea",
+        "paragraphs": [
+          "Before writing a polished opening, decide what the paragraph needs to accomplish. Is it explaining a cause, interpreting evidence, comparing two cases, describing a process, or answering one part of the prompt? A sentence that names the task but not its point will be difficult to develop.",
+          "Try completing this thought in plain language: “This paragraph shows that…” The answer should be specific enough to guide the paragraph, but not so narrow that it merely repeats a detail. If the answer contains two unrelated claims joined by “and,” consider whether the paragraph has more than one job.",
+          "The controlling idea should also fit the paper’s purpose. A paragraph can be clear on its own and still feel out of place if it does not help answer the prompt or develop the thesis. Keep the larger argument nearby while you draft."
+        ]
+      },
+      {
+        "heading": "Build a focused sentence in four moves",
+        "paragraphs": [
+          "A practical topic sentence often combines the paragraph’s subject with a controlling idea: what you want to say about that subject. Add a useful boundary when the point would otherwise be too broad. This is a drafting aid, not a formula every writer must follow.",
+          "For instance, “Public libraries are useful” names a subject and offers a judgment, but it does not tell readers which use the paragraph will explain. “Public libraries give job seekers practical support by providing computer access and help with online applications” sets a clearer direction and gives the paragraph a reasonable scope.",
+          "The sentence should make a point that the paragraph can actually support. Avoid promising a survey of everything about a subject when the paragraph has room for only one reason or example. A focused claim makes the next writing decision easier: choose details that develop this point and leave the rest for another paragraph."
+        ],
+        "bullets": [
+          "Name the subject the paragraph is actually about.",
+          "State the point you want readers to understand about it.",
+          "Narrow the point to the evidence or scope this paragraph can handle.",
+          "Check that the sentence supports the assignment’s purpose or the paper’s larger claim."
+        ]
+      },
+      {
+        "heading": "A step-by-step drafting method",
+        "paragraphs": [
+          "If you are stuck, do not begin by searching for a clever opening. Work from the paragraph’s purpose and evidence. A plain, accurate sentence is a better first draft than an impressive sentence the paragraph cannot support."
+        ],
+        "bullets": [
+          "Write the paragraph’s job in a few words: explain, compare, interpret, or describe.",
+          "Choose the strongest evidence or example that can do that job.",
+          "Ask what the evidence helps you show—not just what it is about.",
+          "Draft one sentence that states that point in a direct, qualified way.",
+          "Read the next sentences and remove, move, or develop anything that does not serve the point.",
+          "Revise the opening after the paragraph is complete if the evidence changed your thinking."
+        ],
+        "paragraphsAfterBullets": [
+          "This order is useful because writing is often recursive. You may discover the paragraph’s real point only after examining a quotation, calculation, event, or example. There is no need to protect an early topic sentence if the paragraph develops a more accurate idea."
+        ]
+      },
+      {
+        "heading": "Before and after: turn a subject into a point",
+        "paragraphs": [
+          "Compare the examples below. The first names a broad subject but leaves the reader unsure what the paragraph will establish. The second makes a focused, supportable point. The detail in the second sentence also limits the paragraph to a clear reason rather than promising a complete account of public libraries."
+        ],
+        "examples": [
+          {
+            "count": 1,
+            "unit": "sentence",
+            "text": "Public libraries are important.",
+            "explanation": "This is a topic and a general judgment, but it gives the paragraph little direction. Readers cannot yet tell which role or evidence will matter."
+          },
+          {
+            "count": 1,
+            "unit": "sentence",
+            "text": "Public libraries help job seekers complete applications by offering reliable computer access and staff assistance.",
+            "explanation": "This version names a group, makes a specific claim, and points toward evidence the paragraph can explain. The paragraph should still verify and support the claim."
+          }
+        ]
+      },
+      {
+        "heading": "Develop the point with evidence and explanation",
+        "paragraphs": [
+          "A topic sentence does not prove itself. The rest of the paragraph needs relevant material: an example, a quotation, a result, a comparison, a reason, or a sequence of steps. Choose details because they help readers understand the point, not because they are available or interesting on their own.",
+          "After presenting evidence, explain what it shows and how it supports the paragraph’s claim. A quotation can be accurate yet unhelpful if the writer never interprets it. A statistic can be striking yet irrelevant if its connection to the point remains unstated. The explanation is where your reasoning becomes visible.",
+          "One useful revision test is to label each sentence’s job in the margin: point, evidence, explanation, qualification, or link. The labels do not have to appear in the final text. They help reveal whether the paragraph has support for its claim, whether evidence is followed by analysis, and whether a sentence belongs somewhere else.",
+          "The topic sentence should not claim more than the evidence can show. If one example illustrates a possibility, do not write that it proves what always happens. Use accurate limits such as “in this case,” “one reason,” or “the results suggest” when the evidence calls for them."
+        ]
+      },
+      {
+        "heading": "Where should the topic sentence go?",
+        "paragraphs": [
+          "Placing the main point near the beginning is often a clear choice, especially when readers are learning a new idea or following a formal argument. It lets them understand why the evidence matters as they encounter it. For many students, starting with the point is also a helpful drafting habit.",
+          "But the first sentence is not a universal rule. A paragraph may begin with a transition from the previous idea, necessary context, a question, or a brief scene before it states its controlling point. Experienced writers may place the main point later or let it emerge from the paragraph. What matters is that readers can identify the paragraph’s focus without unnecessary guesswork.",
+          "When revising, ask whether the placement helps readers. If they must reach the final sentence to understand why the paragraph included its evidence, move or clarify the point. If an opening claim interrupts a purposeful narrative or repeats what the previous paragraph already established, another structure may work better."
+        ]
+      },
+      {
+        "heading": "Adapt the sentence to the kind of paragraph",
+        "paragraphs": [
+          "The form of the point depends on what the paragraph is doing. An argumentative paragraph may state a reason. An analytical paragraph may make an interpretation. A comparison may identify the most meaningful similarity or difference. A process paragraph may announce a step or principle. The sentence should prepare readers for the actual development that follows."
+        ],
+        "bullets": [
+          "Argument: “The proposal would reduce delays by moving routine approvals to a weekly review.”",
+          "Analysis: “The repeated winter imagery makes the narrator’s optimism feel increasingly fragile.”",
+          "Comparison: “Both versions clarify the deadline, but the revised notice makes the required action easier to find.”",
+          "Process: “A useful first step is to remove duplicate entries before sorting the list.”",
+          "Cause and effect: “When the instructions hide the deadline, readers are more likely to miss the submission window.”"
+        ],
+        "paragraphsAfterBullets": [
+          "These are models of direction, not facts to repeat without evidence. In an academic paper, a claim about a text, process, or outcome still needs support appropriate to the task. For personal, creative, and journalistic writing, the best paragraph structure may differ; follow the audience’s expectations rather than importing an essay template automatically."
+        ]
+      },
+      {
+        "heading": "Fix common weak topic sentences",
+        "paragraphs": [
+          "A sentence can sound grammatical and still be too vague, too broad, or disconnected from the paragraph. Use the revision that solves the actual problem; adding more words is not always an improvement."
+        ],
+        "bullets": [
+          "Only a label: “Social media.” Add the paragraph’s point about the subject.",
+          "Too broad: “Exercise improves every part of life.” Narrow the claim to the evidence and context available.",
+          "A bare fact: “The survey had 240 responses.” Explain what the paragraph will show about that result.",
+          "A personal announcement: “I am going to talk about recycling.” State the useful point directly instead.",
+          "Several jobs at once: split unrelated claims so each paragraph has room to develop one main idea.",
+          "A claim with no support: qualify it, find stronger evidence, or change the paragraph’s purpose."
+        ],
+        "paragraphsAfterBullets": [
+          "Also watch for a topic sentence that is merely a transition, such as “Another thing to consider is cost.” The transition signals sequence but does not yet tell readers what the paragraph will argue about cost. Keep the signpost if it helps, then make the point explicit."
+        ]
+      },
+      {
+        "heading": "Keep the paragraph unified without forcing a rigid formula",
+        "paragraphs": [
+          "After drafting, compare each sentence with the paragraph’s controlling idea. If a detail is interesting but does not support, explain, qualify, or connect to that idea, move it to a more suitable place or remove it. If several sentences seem unrelated, the paragraph may need a narrower point—or it may contain two paragraphs’ worth of ideas.",
+          "Unity does not mean repeating the topic sentence in different words. Each sentence should add something: evidence, interpretation, context, a counterpoint, or a link to the larger argument. If the paragraph circles the same claim without developing it, look for a missing reason or example.",
+          "Paragraph length alone cannot diagnose the problem. A short paragraph may make one point effectively; a long paragraph may be coherent when its evidence and reasoning need room. If a paragraph feels difficult to follow, inspect its ideas and sentence functions before cutting it to an arbitrary number of lines."
+        ]
+      },
+      {
+        "heading": "Use a reverse outline to revise a full draft",
+        "paragraphs": [
+          "A reverse outline is a quick way to check whether the paragraphs work together. After drafting, write a short note beside each paragraph that states its actual point—not what you intended it to say. Then read only those notes in order.",
+          "Look for a paragraph whose note is hard to write, repeats the one before it, or does not help answer the paper’s main question. Those are signals to clarify, combine, divide, move, or remove material. If several paragraphs have the same note, they may need distinct roles or a more precise sequence.",
+          "Next, compare each note with its paragraph’s topic sentence. If the note describes a different idea, revise the opening to match the paragraph that now exists, or revise the paragraph so it develops the intended claim. This check is more reliable than polishing the first sentence in isolation."
+        ],
+        "bullets": [
+          "Write one plain-language point for every paragraph.",
+          "Check whether each point advances the paper’s purpose.",
+          "Reorder or divide paragraphs when the sequence or focus is unclear.",
+          "Rewrite topic sentences only after deciding what each paragraph should do."
+        ]
+      },
+      {
+        "heading": "A short template and final check",
+        "paragraphs": [
+          "When a blank page feels difficult, use this flexible prompt: “Although [relevant context], [subject] [specific point], because [reason or boundary].” Delete the bracketed scaffolding once you have a clear sentence. Not every paragraph needs a contrast, a “because,” or the same grammatical pattern.",
+          "Before keeping the sentence, read the whole paragraph and ask whether its evidence earns the claim. If it does not, change the sentence, the evidence, or the paragraph’s job. A topic sentence is a guide for reasoning, not a decoration placed above a collection of unrelated facts."
+        ],
+        "bullets": [
+          "Does the sentence make a point rather than only name a subject?",
+          "Can this paragraph support the point with the evidence it contains?",
+          "Do the body sentences explain how the evidence matters?",
+          "Does the point fit the paper’s purpose and connect to the surrounding paragraphs?",
+          "Is the placement clear for this reader and this kind of writing?"
+        ]
+      },
+      {
+        "heading": "A note from the founder",
+        "paragraphs": [
+          "When I revise a difficult paragraph, I try to name its point in ordinary language before I make the wording elegant. That small pause often shows whether I have one idea to develop or several ideas competing for space. The best opening is the one that helps a reader follow the paragraph—not the one that follows a rigid recipe."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. I build straightforward, privacy-respecting text tools for people who write, study, teach, and work with words."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Paragraphs",
+        "publisher": "UNC Writing Center",
+        "url": "https://writingcenter.unc.edu/tips-and-tools/paragraphs/"
+      },
+      {
+        "title": "Improve Your Paper by Writing Structured Paragraphs",
+        "publisher": "University of Wisconsin–Madison Writing Center",
+        "url": "https://writing.wisc.edu/handbook/processandstructure/paragraphing/"
+      },
+      {
+        "title": "On Paragraphs",
+        "publisher": "Purdue Online Writing Lab",
+        "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html"
+      }
+    ]
+  },
+  {
     "slug": "how-to-create-content-calendar",
     "published": "2026-12-01",
     "modified": "2026-12-01",

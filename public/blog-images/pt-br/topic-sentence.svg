@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Escreva uma frase tópica clara</title>
+  <desc id="desc">Uma ideia principal clara orienta o parágrafo e se conecta aos detalhes que a sustentam.</desc>
+  <rect width="1200" height="630" rx="36" fill="#F4F1F8"/>
+  <circle cx="1090" cy="548" r="170" fill="#E8E1F1"/>
+  <circle cx="86" cy="95" r="110" fill="#EAE5F0"/>
+  <text x="80" y="86" fill="#69558E" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">TEXTTOOOLS  /  GUIA DE ESCRITA</text>
+  <text x="80" y="162" fill="#172033" font-family="Arial, sans-serif" font-size="48" font-weight="700">Escreva uma frase tópica clara</text>
+  <text x="80" y="205" fill="#647084" font-family="Arial, sans-serif" font-size="21">Uma ideia definida. Evidências relevantes. Um parágrafo coeso.</text>
+  <rect x="80" y="250" width="1040" height="270" rx="24" fill="#FFFFFF"/>
+  <rect x="124" y="295" width="952" height="64" rx="14" fill="#F1ECF7"/>
+  <circle cx="158" cy="327" r="12" fill="#69558E"/>
+  <text x="190" y="334" fill="#4F3E6F" font-family="Arial, sans-serif" font-size="23" font-weight="700">IDEIA PRINCIPAL DO PARÁGRAFO</text>
+  <circle cx="158" cy="398" r="7" fill="#B7A9CA"/>
+  <rect x="184" y="392" width="760" height="12" rx="6" fill="#D9D3E1"/>
+  <circle cx="158" cy="444" r="7" fill="#B7A9CA"/>
+  <rect x="184" y="438" width="820" height="12" rx="6" fill="#D9D3E1"/>
+  <circle cx="158" cy="490" r="7" fill="#B7A9CA"/>
+  <rect x="184" y="484" width="690" height="12" rx="6" fill="#D9D3E1"/>
+  <text x="80" y="570" fill="#647084" font-family="Arial, sans-serif" font-size="19">Apresente um ponto e mostre por que ele importa.</text>
+</svg>
