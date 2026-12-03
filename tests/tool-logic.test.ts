@@ -40,6 +40,14 @@ test('word counter handles empty, whitespace, Unicode, and CJK input', () => {
   assert.equal(countWords('你好世界', 'zh-CN'), 2)
 })
 
+test('reading-time estimates respond to the selected words-per-minute speed', () => {
+  const sample = 'word '.repeat(500)
+
+  assert.equal(computeMetrics(sample, 'en', 150).readingSeconds, 200)
+  assert.equal(computeMetrics(sample, 'en', 200).readingSeconds, 150)
+  assert.equal(computeMetrics(sample, 'en', 300).readingSeconds, 100)
+})
+
 test('sentence counter counts sentences rather than punctuation fragments', () => {
   assert.equal(countSentences('Hello, world!\nNew line. 🙂'), 2)
   assert.equal(countSentences('One. Two? Three!'), 3)

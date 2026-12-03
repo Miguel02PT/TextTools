@@ -675,8 +675,9 @@
   {
     "slug": "how-to-write-a-meeting-agenda",
     "published": "2026-11-20",
-    "title": "How to Write a Meeting Agenda People Can Prepare For | TextToools",
-    "description": "Plan a useful meeting agenda with a clear outcome, decision-ready topics, realistic time blocks, and preparation notes. Includes a 45-minute example.",
+    "modified": "2026-12-03",
+    "title": "How to Write a Meeting Agenda (Free Template + Example) | TextToools",
+    "description": "Create a meeting agenda that helps people prepare with a clear outcome, decision-ready topics, realistic time blocks, and a free printable template.",
     "summary": "A useful meeting agenda tells people why they are meeting, what each item needs, who should prepare, and how the group will use its time.",
     "image": "blog-images/meeting-agenda.svg",
     "imageAlt": "A meeting agenda connects a clear outcome to timed topics, preparation, and a decision.",
@@ -767,7 +768,8 @@
         "paragraphs": [
           "Use a descriptive meeting title and include the date, start and end time with time zone when relevant, location or access link, and contact for questions. Keep the document easy to scan: use headings, short item names, readable links, and a consistent format for time, lead, preparation, and requested outcome.",
           "Use the normal channel and give participants enough notice for the meeting's purpose and complexity. A recurring operational check-in may need a lightweight agenda shared shortly beforehand; a formal review may require earlier circulation and specific supporting papers. The right lead time depends on the organization's rules and the preparation asked of participants.",
-          "If the agenda or papers include sensitive information, follow the organization's approved access and distribution process. Do not attach confidential material to a broad invite by default. For formal meetings, confirm whether items need a public or confidential label and how the record may be shared."
+          "If the agenda or papers include sensitive information, follow the organization's approved access and distribution process. Do not attach confidential material to a broad invite by default. For formal meetings, confirm whether items need a public or confidential label and how the record may be shared.",
+          "For a quick starting point, use the free one-page printable agenda template above. It leaves space for the meeting outcome, preparation, time, lead, and expected result; adapt or remove fields to match your group's process."
         ]
       },
       {
@@ -2103,6 +2105,7 @@
   {
     "slug": "keyword-density-guide",
     "published": "2026-10-18",
+    "modified": "2026-12-03",
     "title": "Keyword Density: How to Calculate It Without Over-Optimizing | TextToools",
     "description": "Learn how keyword density is calculated, what a frequency checker can and cannot tell you, and how to edit repeated terms for readers.",
     "summary": "Divide a term's occurrences by the passage's total word count to calculate keyword density. Use the percentage to review repetition, not as a ranking target.",
@@ -2164,7 +2167,9 @@
         "paragraphs": [
           "There is no universal percentage that guarantees visibility or a higher search position. A term may appear often because it is the precise subject of a useful page; forcing it into every paragraph can make the writing repetitive or unnatural.",
           "Google's spam policies describe keyword stuffing as filling a page with keywords or numbers to manipulate rankings, often in ways that sound unnatural. The practical lesson is not to avoid relevant terms, but to use them where they help readers understand the page.",
-          "Search systems consider more than a raw repetition count. A density checker cannot determine whether a page satisfies a searcher's need, is accurate, or is more useful than another result. Treat any fixed percentage target as an editing choice, not a ranking rule."
+          "Search systems consider more than a raw repetition count. A density checker cannot determine whether a page satisfies a searcher's need, is accurate, or is more useful than another result. Treat any fixed percentage target as an editing choice, not a ranking rule.",
+          "Checked on December 3, 2026, Google Search Central's SEO Starter Guide recommends using words people use to find a page in clear, prominent places such as its title and main heading. Google's spam policy focuses on whether repetition is used to manipulate rankings and sounds unnatural or out of context; it does not give writers a keyword-density percentage to target.",
+          "For an update, review the page title and headings for accuracy, make sure the page answers its intended reader question, and remove wording that exists only to raise a count. Use Search Console to assess the page's actual queries and results over time; a frequency percentage by itself is not evidence that a page is performing well or poorly."
         ]
       },
       {
@@ -2208,6 +2213,11 @@
         "title": "Spam policies for Google web search",
         "publisher": "Google Search Central",
         "url": "https://developers.google.com/search/docs/essentials/spam-policies#keyword-stuffing"
+      },
+      {
+        "title": "SEO Starter Guide",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
       },
       {
         "title": "Creating helpful, reliable, people-first content",
@@ -3389,7 +3399,7 @@
   {
     "slug": "how-to-write-meeting-minutes",
     "published": "2026-11-10",
-    "modified": "2026-12-02",
+    "modified": "2026-12-03",
     "title": "How to Write Meeting Minutes (Free Template + Examples) | TextToools",
     "description": "Write clear meeting minutes with free editable templates, a completed example, guidance for recording decisions and action items, and a practical review checklist.",
     "summary": "Good meeting minutes record the decisions and actions people need to refer to later—not a transcript of every comment. Use this step-by-step guide and reusable template.",
@@ -3543,9 +3553,9 @@
   {
     "slug": "how-to-write-project-status-report",
     "published": "2026-11-11",
-    "modified": "2026-12-01",
-    "title": "How to Write a Project Status Report (With a Simple Template) | TextToools",
-    "description": "Write a clear project status report with a concise summary, milestone progress, risks, owners, and specific next steps.",
+    "modified": "2026-12-03",
+    "title": "How to Write a Project Status Report (Free Template + Example) | TextToools",
+    "description": "Write a clear project status report with a free editable template, a filled example, a practical checklist, milestone progress, risks, and next steps.",
     "summary": "A useful project status report gives stakeholders a dated snapshot of where the work stands, what changed, what could affect the plan, and what needs to happen next.",
     "image": "blog-images/project-status-report.svg",
     "imageAlt": "A project update shows its current status, a delivery risk, an owner, and a concrete next step.",
@@ -3629,6 +3639,16 @@
         "paragraphs": [
           "Before sending, verify names, dates, milestones, figures, and status against the team's current plan. Make sure a risk has not silently become an issue, a completed activity is not being presented as a delivered outcome, and each next step has an owner where one has been agreed.",
           "Share the update where stakeholders can find the latest version, and keep the reporting rhythm consistent. A clear, timely note can reduce routine status meetings, but it should not replace a conversation when a decision, escalation, or sensitive issue needs discussion."
+        ],
+        "bullets": [
+          "The project name, report date, reporting period, and source of current status are clear.",
+          "The status label matches the team's agreed definitions and is supported by dated evidence.",
+          "Milestones show the current forecast beside the relevant baseline or target.",
+          "Risks are distinguished from active issues, with impact and mitigation stated.",
+          "Each agreed follow-up has an owner and date; unknown details are marked for confirmation.",
+          "A requested decision names the decision-maker and the date it is needed.",
+          "Figures have a clear scope, denominator, and reporting date.",
+          "The report contains no confidential details or access links beyond the intended audience."
         ]
       },
       {

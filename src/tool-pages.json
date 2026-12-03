@@ -407,7 +407,8 @@
       {
         "heading": "Choose a reading speed",
         "paragraphs": [
-          "The default is 200 words per minute, and the slider ranges from 100 to 500. Reading speed varies with familiarity, language, text difficulty, accessibility needs, and whether someone is reading silently or aloud. Treat this as a planning estimate, not a promise."
+          "The default is 200 words per minute, and the slider ranges from 100 to 500. Quick choices of 150, 200, and 300 words per minute make it easier to compare a slower, default, or faster estimate; the slider remains available for a custom pace. For 500 words, those settings produce about 3 minutes 20 seconds, 2 minutes 30 seconds, and 1 minute 40 seconds respectively.",
+          "Reading speed varies with familiarity, language, text difficulty, accessibility needs, and whether someone is reading silently or aloud. These preset values are convenient scenarios, not claims about every reader. For a speech or presentation, read it aloud and time a rehearsal instead of relying on a silent-reading estimate."
         ],
         "bullets": [
           "Use a slower setting for dense or technical material.",
@@ -425,7 +426,7 @@
     "faqs": [
       {
         "question": "What is the default reading speed?",
-        "answer": "The default is 200 words per minute. You can move the slider from 100 to 500 words per minute."
+        "answer": "The default is 200 words per minute. Choose 150, 200, or 300 wpm for a quick comparison, or move the slider anywhere from 100 to 500 wpm. Use a slower estimate for dense material and adjust it to the reader and context."
       },
       {
         "question": "Is this estimate accurate for every reader?",

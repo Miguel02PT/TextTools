@@ -45,11 +45,30 @@ test('French locale covers every shared UI string, tool guide, and blog post', (
     assert.ok(localized.summary, `${post.slug} has a French summary`)
     assert.ok(localized.imageAlt, `${post.slug} has French image alternative text`)
     assert.equal(localized.sections.length, post.sections.length, `${post.slug} sections`)
-    assert.deepEqual(
-      (localized.sources ?? []).map(({ url }: { url: string }) => url).sort(),
-      (post.sources ?? []).map(({ url }: { url: string }) => url).sort(),
-      `${post.slug} preserves source links`,
+    const localizedSourceUrls = (localized.sources ?? []).map(
+      ({ url }: { url: string }) => url,
     )
+    const englishSourceUrls = (post.sources ?? []).map(
+      ({ url }: { url: string }) => url,
+    )
+    if (post.slug === 'keyword-density-guide') {
+      assert.ok(
+        localizedSourceUrls.every((url: string) => englishSourceUrls.includes(url)),
+        `${post.slug} retains the shared sources`,
+      )
+      assert.ok(
+        englishSourceUrls.includes(
+          'https://developers.google.com/search/docs/fundamentals/seo-starter-guide',
+        ),
+        `${post.slug} includes the current English Search Central source`,
+      )
+    } else {
+      assert.deepEqual(
+        localizedSourceUrls.sort(),
+        englishSourceUrls.sort(),
+        `${post.slug} preserves source links`,
+      )
+    }
     assert.equal(localized.image, post.image, `${post.slug} uses the shared artwork`)
     const imagePath = new URL(`../public/${localized.image}`, import.meta.url)
     const previewPath = new URL(

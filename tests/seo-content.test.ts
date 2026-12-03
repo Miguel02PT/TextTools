@@ -24,6 +24,9 @@ const inlineThemeScript = appHtml.match(/<script>([\s\S]*?)<\/script>/)?.[1]
 const englishToolGuides = JSON.parse(
   readFileSync(new URL('../src/tool-pages.json', import.meta.url), 'utf8'),
 )
+const readingTimeGuide = englishToolGuides.find(
+  (guide: { id: string }) => guide.id === 'reading-time',
+)
 const viteConfig = readFileSync(new URL('../vite.config.ts', import.meta.url), 'utf8')
 const seoGenerator = readFileSync(
   new URL('../scripts/generate-seo-pages.mjs', import.meta.url),
@@ -140,7 +143,7 @@ test('meeting minutes guide has a distinct intent, usable template, and complete
   ].sort()
 
   assert.ok(meetingMinutesPost)
-  assert.equal(meetingMinutesPost.modified, '2026-12-02')
+  assert.equal(meetingMinutesPost.modified, '2026-12-03')
   assert.match(meetingMinutesPost.title, /Free Template \+ Examples/)
   assert.match(meetingMinutesPost.description, /free editable templates/i)
   assert.equal(
@@ -229,6 +232,9 @@ test('meeting agenda guide focuses on preparation and has complete localized pre
   assert.ok(meetingAgendaPost)
   assert.ok(meetingMinutesPost)
   assert.equal(meetingAgendaPost.published, '2026-11-20')
+  assert.equal(meetingAgendaPost.modified, '2026-12-03')
+  assert.match(meetingAgendaPost.title, /Free Template \+ Example/)
+  assert.match(meetingAgendaPost.description, /free printable template/i)
   assert.equal(
     parsedEnglishBlogPosts.filter(
       (post: { slug: string }) => post.slug === 'how-to-write-a-meeting-agenda',
@@ -296,6 +302,7 @@ test('project status report guide is distinct, actionable, and complete in all l
 
   assert.ok(projectStatusReportPost)
   assert.equal(projectStatusReportPost.published, '2026-11-11')
+  assert.equal(projectStatusReportPost.modified, '2026-12-03')
   assert.equal(
     parsedEnglishBlogPosts.filter(
       (post: { slug: string }) => post.slug === 'how-to-write-project-status-report',
@@ -303,9 +310,15 @@ test('project status report guide is distinct, actionable, and complete in all l
     1,
   )
   assert.match(projectStatusReportPost.title, /project status report/i)
+  assert.match(projectStatusReportPost.title, /Free Template \+ Example/)
   assert.doesNotMatch(projectStatusReportPost.title, /meeting minutes|prioritize tasks|daily to-do list/i)
   assert.equal(projectStatusReportPost.sections.length, 10)
   assert.equal(projectStatusReportPost.sections[5].bullets.length, 8)
+  const reviewChecklist = projectStatusReportPost.sections.find(
+    (section: { heading: string }) => /check the report before sharing it/i.test(section.heading),
+  )
+  assert.ok(reviewChecklist)
+  assert.equal(reviewChecklist.bullets.length, 8)
   assert.match(projectStatusReportPost.sections[2].paragraphs.join(' '), /on track, at risk, or off track/)
   assert.match(projectStatusReportPost.sections[4].paragraphs.join(' '), /owner.*target date/i)
   const completedExample = projectStatusReportPost.sections.find(
@@ -1889,6 +1902,7 @@ test('average sentence length examples match each locale word and sentence count
 
 test('keyword density guide meets the editorial depth standard for its calculation intent', () => {
   assert.ok(keywordDensityGuidePost)
+  assert.equal(keywordDensityGuidePost.modified, '2026-12-03')
   const articleText = [
     keywordDensityGuidePost.title,
     keywordDensityGuidePost.description,
@@ -1915,6 +1929,62 @@ test('keyword density guide meets the editorial depth standard for its calculati
   assert.ok(headings.includes('Worked example: compare drafts consistently'))
   assert.ok(headings.includes('Define what counts as an occurrence'))
   assert.ok(headings.includes('Turn a percentage into a useful edit'))
+  const idealDensitySection = keywordDensityGuidePost.sections.find(
+    (section: { heading: string }) => section.heading === 'Is there an ideal keyword density?',
+  )
+  assert.ok(idealDensitySection)
+  assert.match(idealDensitySection.paragraphs.join(' '), /Checked on December 3, 2026/)
+  assert.ok(keywordDensityGuidePost.sources.some(
+    ({ url }: { url: string }) =>
+      url === 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide',
+  ))
+  assert.match(
+    keywordDensityGuidePost.sections.find(
+      (section: { heading: string }) => section.heading === 'Is there an ideal keyword density?',
+    ).paragraphs.join(' '),
+    /does not give writers a keyword-density percentage to target/i,
+  )
+})
+
+test('reading time guide explains the selectable estimates without promising an exact pace', () => {
+  assert.ok(readingTimeGuide)
+  const speedSection = readingTimeGuide.sections.find(
+    (section: { heading: string }) => section.heading === 'Choose a reading speed',
+  )
+  assert.ok(speedSection)
+  assert.match(speedSection.paragraphs.join(' '), /150, 200, and 300 words per minute/)
+  assert.match(speedSection.paragraphs.join(' '), /3 minutes 20 seconds/)
+  assert.match(speedSection.paragraphs.join(' '), /not claims about every reader/)
+  assert.match(
+    readingTimeGuide.faqs.find(
+      ({ question }: { question: string }) => question === 'What is the default reading speed?',
+    ).answer,
+    /Use a slower estimate for dense material/,
+  )
+})
+
+test('English meeting and project guides link to useful downloadable templates', () => {
+  assert.ok(existsSync(new URL('../public/downloads/meeting-agenda-template.pdf', import.meta.url)))
+  assert.ok(existsSync(new URL('../public/downloads/project-status-report-template.docx', import.meta.url)))
+
+  const agendaPdf = readFileSync(new URL('../public/downloads/meeting-agenda-template.pdf', import.meta.url))
+  assert.equal(agendaPdf.subarray(0, 5).toString('ascii'), '%PDF-')
+  assert.ok(agendaPdf.subarray(-20).includes(Buffer.from('%%EOF')))
+
+  const statusTemplate = readFileSync(
+    new URL('../public/downloads/project-status-report-template.docx', import.meta.url),
+  )
+  assert.equal(statusTemplate.subarray(0, 4).toString('hex'), '504b0304')
+
+  const video = readFileSync(
+    new URL('../public/videos/meeting-minutes-workflow.webm', import.meta.url),
+  )
+  assert.equal(video.subarray(0, 4).toString('hex'), '1a45dfa3')
+  assert.ok(existsSync(new URL('../public/videos/meeting-minutes-workflow-poster.png', import.meta.url)))
+  assert.match(
+    readFileSync(new URL('../public/videos/meeting-minutes-workflow-en.vtt', import.meta.url), 'utf8'),
+    /^WEBVTT/m,
+  )
 })
 
 test('keyword density examples match the localized checker and explain its limits', () => {

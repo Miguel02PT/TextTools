@@ -387,6 +387,20 @@ const toolGuides: ToolGuide[] = importedToolGuides
 const blogPosts: BlogPost[] = [...importedBlogPosts].sort((left, right) =>
   right.published.localeCompare(left.published),
 )
+const englishGuideLinks: Record<string, { slug: string; title: string }[]> = {
+  'how-to-write-meeting-minutes': [
+    { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
+    { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
+  ],
+  'how-to-write-a-meeting-agenda': [
+    { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
+    { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
+  ],
+  'how-to-write-project-status-report': [
+    { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
+    { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
+  ],
+}
 const informationPages = [
   { slug: 'faq', title: 'Frequently asked questions', label: 'FAQ' },
   { slug: 'about', title: 'About TextToools', label: 'About us' },
@@ -1683,18 +1697,50 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
 
       case 'reading-time':
         return (
-          <label className="space-y-3 text-sm font-medium text-slate-700">
-            {localeText?.readingSpeed ?? 'Reading speed'}: {readingSpeed} {isChineseLocale ? '字/分钟' : localeText?.wordsPerMinute ?? 'wpm'}
-            <input
-              type="range"
-              min={isChineseLocale ? 100 : 100}
-              max={isChineseLocale ? 1200 : 500}
-              step={isChineseLocale ? 50 : 10}
-              value={readingSpeed}
-              onChange={(event) => setReadingSpeed(Number(event.target.value))}
-              className="w-full accent-slate-900"
-            />
-          </label>
+          <div className="space-y-3">
+            <label className="block space-y-2 text-sm font-medium text-slate-700">
+              <span className="flex flex-wrap items-baseline justify-between gap-2">
+                <span>{localeText?.readingSpeed ?? 'Reading speed'}</span>
+                <output className="font-semibold text-slate-900">
+                  {readingSpeed} {isChineseLocale ? '字/分钟' : localeText?.wordsPerMinute ?? 'wpm'}
+                </output>
+              </span>
+              <input
+                type="range"
+                min={100}
+                max={isChineseLocale ? 1200 : 500}
+                step={isChineseLocale ? 50 : 10}
+                value={readingSpeed}
+                onChange={(event) => setReadingSpeed(Number(event.target.value))}
+                aria-label={isChineseLocale ? '阅读速度' : 'Reading speed in words per minute'}
+                className="min-h-11 w-full accent-slate-900"
+              />
+            </label>
+            {locale === 'en' ? (
+              <div
+                role="group"
+                aria-label="Quick reading speed choices"
+                className="grid grid-cols-3 gap-2"
+              >
+                {[
+                  { label: 'Slow', speed: 150 },
+                  { label: 'Default', speed: 200 },
+                  { label: 'Fast', speed: 300 },
+                ].map(({ label, speed }) => (
+                  <button
+                    key={speed}
+                    type="button"
+                    aria-pressed={readingSpeed === speed}
+                    onClick={() => setReadingSpeed(speed)}
+                    className="flex min-h-11 min-w-0 flex-col items-center justify-center rounded-lg border border-slate-300 px-2 py-1 text-xs font-medium text-slate-700 transition hover:border-slate-500 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 sm:flex-row sm:gap-1.5 sm:text-sm"
+                  >
+                    <span>{label}</span>
+                    <span className="text-slate-500">{speed} wpm</span>
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
         )
 
       case 'text-cleaner':
@@ -1991,6 +2037,38 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                     : '继续使用英文'}
             </button>
           </div>
+        </aside>
+      ) : null}
+      {locale === 'en' && activeTool === 'reading-time' ? (
+        <aside className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <h2 className="text-lg font-semibold tracking-tight text-slate-900">
+            Estimate the reading time for a meeting record
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600">
+            Paste your draft to compare estimates at a few reading speeds. If you are preparing the record itself, the meeting minutes guide covers decisions, owners, and follow-up dates.
+          </p>
+          <a
+            href={localizedHref('blog/how-to-write-meeting-minutes/')}
+            className="mt-3 inline-flex min-h-11 items-center font-semibold text-slate-800 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+          >
+            Read the meeting minutes guide
+          </a>
+        </aside>
+      ) : null}
+      {locale === 'en' && activeTool === 'keyword-density' ? (
+        <aside className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <h2 className="text-lg font-semibold tracking-tight text-slate-900">
+            Use frequency as an editing signal, not a ranking target
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600">
+            The guide explains the calculation, the checker’s limits, and why there is no universal percentage to aim for.
+          </p>
+          <a
+            href={localizedHref('blog/keyword-density-guide/')}
+            className="mt-3 inline-flex min-h-11 items-center font-semibold text-slate-800 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+          >
+            Read the keyword density guide
+          </a>
         </aside>
       ) : null}
 
@@ -2719,7 +2797,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
               {activeTool === 'reading-time' ? (
                 <div className="rounded-2xl bg-slate-50 p-4">
                   <p className="text-sm text-slate-500">{isChineseLocale ? '预计阅读时间' : localeText?.estimatedReadingTime ?? 'Estimated reading time'}</p>
-                  <p className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
+                  <p aria-live="polite" aria-atomic="true" className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
                     {formatReadingTime(metrics.words, metrics.readingSeconds, locale)}
                   </p>
                   <p className="mt-1 text-sm text-slate-500">
@@ -3248,6 +3326,74 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
               />
             </figure>
             {locale === 'en' && activeBlogPost.slug === 'how-to-write-meeting-minutes' ? (
+              <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+                <h2 className="text-xl font-semibold tracking-tight text-slate-900">
+                  Watch: turn rough notes into clear minutes
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  This silent, fictional example separates a meeting outcome from its follow-up and shows what to record when no due date was agreed.
+                </p>
+                <video
+                  className="mt-4 aspect-video w-full rounded-xl bg-slate-950"
+                  controls
+                  preload="none"
+                  poster={`${basePath}videos/meeting-minutes-workflow-poster.png`}
+                  aria-label="Animated example of recording a meeting decision and follow-up action"
+                >
+                  <source
+                    src={`${basePath}videos/meeting-minutes-workflow.webm`}
+                    type="video/webm"
+                  />
+                  <track
+                    kind="captions"
+                    src={`${basePath}videos/meeting-minutes-workflow-en.vtt`}
+                    srcLang="en"
+                    label="English"
+                    default
+                  />
+                  Your browser does not support embedded video. Read the text version below.
+                </video>
+                <details className="mt-4 rounded-xl bg-slate-50 px-4 py-3">
+                  <summary className="cursor-pointer font-medium text-slate-800">
+                    Read the video text version
+                  </summary>
+                  <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-6 text-slate-600">
+                    <li>Record that no launch date was approved.</li>
+                    <li>Write the follow-up as a separate action: confirm the access test with QA.</li>
+                    <li>Name Jordan as the owner and mark the due date as to be confirmed.</li>
+                  </ol>
+                </details>
+              </section>
+            ) : null}
+            {locale === 'en' && activeBlogPost.slug === 'how-to-write-a-meeting-agenda' ? (
+              <nav
+                aria-label="Free meeting agenda template"
+                className="flex flex-wrap gap-3 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+              >
+                <a
+                  href={`${basePath}downloads/meeting-agenda-template.pdf`}
+                  download
+                  className={meetingTemplateDownloadClassName}
+                >
+                  Download the free agenda template (PDF)
+                </a>
+              </nav>
+            ) : null}
+            {locale === 'en' && activeBlogPost.slug === 'how-to-write-project-status-report' ? (
+              <nav
+                aria-label="Free project status report template"
+                className="flex flex-wrap gap-3 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+              >
+                <a
+                  href={`${basePath}downloads/project-status-report-template.docx`}
+                  download
+                  className={meetingTemplateDownloadClassName}
+                >
+                  Download the free editable report template (.docx)
+                </a>
+              </nav>
+            ) : null}
+            {locale === 'en' && activeBlogPost.slug === 'how-to-write-meeting-minutes' ? (
               <nav
                 aria-label="Free meeting minutes templates"
                 className="flex flex-wrap gap-3 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
@@ -3358,6 +3504,27 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                 </ul>
               </section>
             ) : null}
+            {locale === 'en' && englishGuideLinks[activeBlogPost.slug]?.length ? (
+              <nav
+                aria-label="Related workplace writing guides"
+                className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+              >
+                <h2 className="font-semibold text-slate-900">
+                  Continue with a related workplace writing guide
+                </h2>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  {englishGuideLinks[activeBlogPost.slug].map(({ slug, title }) => (
+                    <a
+                      key={slug}
+                      href={localizedHref(`blog/${slug}/`)}
+                      className="rounded-full border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 hover:border-slate-400"
+                    >
+                      {title}
+                    </a>
+                  ))}
+                </div>
+              </nav>
+            ) : null}
             <nav aria-label={copy('Related tools', '相关工具')} className="rounded-2xl border border-slate-200 bg-white p-5">
               <h2 className="font-semibold text-slate-900">
                 {copy('Use a related text tool', '继续使用文本工具')}
@@ -3367,7 +3534,11 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                       activeBlogPost.slug === 'what-does-lorem-ipsum-mean'
                         ? toolList.filter((tool) => tool.id === 'lorem-ipsum')
                         : activeBlogPost.slug === 'how-to-write-meeting-minutes' && locale === 'en'
-                          ? toolList.filter((tool) => tool.id === 'daily-todo-list')
+                          ? toolList.filter(
+                              (tool) => tool.id === 'daily-todo-list' || tool.id === 'reading-time',
+                            )
+                        : activeBlogPost.slug === 'keyword-density-guide' && locale === 'en'
+                          ? toolList.filter((tool) => tool.id === 'keyword-density')
                         : activeBlogPost.slug === 'microsoft-word-character-count'
                         ? toolList.filter((tool) => tool.id === 'character-counter')
                         : activeBlogPost.slug === 'how-to-change-text-case'

@@ -16,6 +16,7 @@ async function assertPreRenderedRouteHydrates(
   verifyAllToolsPage = false,
   verifyCalendar = false,
   verifyContentCalendar = false,
+  verifyReadingTime = false,
 ) {
   const vite = await createServer({
     configFile: join(process.cwd(), 'vite.config.ts'),
@@ -147,6 +148,41 @@ async function assertPreRenderedRouteHydrates(
         'All tools',
       )
       assert.ok(dom.window.document.querySelectorAll('main a[href^="/tools/"]').length >= 14)
+    }
+    if (verifyReadingTime) {
+      const speedGroup = dom.window.document.querySelector(
+        '[aria-label="Quick reading speed choices"]',
+      )
+      const fastButton = [...(speedGroup?.querySelectorAll('button') ?? [])].find(
+        (button) => button.textContent?.includes('Fast'),
+      )
+      const slider = dom.window.document.querySelector<HTMLInputElement>(
+        'input[aria-label="Reading speed in words per minute"]',
+      )
+      const editor = dom.window.document.querySelector<HTMLTextAreaElement>('#tool-input')
+      assert.ok(speedGroup)
+      assert.ok(fastButton)
+      assert.ok(slider)
+      assert.ok(editor)
+
+      const setter = Object.getOwnPropertyDescriptor(
+        Object.getPrototypeOf(editor),
+        'value',
+      )?.set
+      setter?.call(editor, Array.from({ length: 500 }, () => 'word').join(' '))
+      await act(async () => editor.dispatchEvent(new dom!.window.Event('input', { bubbles: true })))
+      assert.equal(
+        dom.window.document.querySelector('main p[aria-atomic="true"]')?.textContent?.trim(),
+        '2 min 30 sec',
+      )
+
+      await act(async () => fastButton.click())
+      assert.equal(slider.value, '300')
+      assert.equal(fastButton.getAttribute('aria-pressed'), 'true')
+      assert.equal(
+        dom.window.document.querySelector('main p[aria-atomic="true"]')?.textContent?.trim(),
+        '1 min 40 sec',
+      )
     }
     if (verifyCalendar) {
       await act(async () => {
@@ -449,6 +485,40 @@ test('pre-rendered JSON formatter route hydrates without React mismatch', async 
   )
 })
 
+test('reading-time page hydrates, exposes quick speed controls, and recalculates the result', async () => {
+  await assertPreRenderedRouteHydrates(
+    '/tools/reading-time/',
+    /Quick reading speed choices/,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+  )
+})
+
+test('English workplace writing pages link their free templates and related guides', async () => {
+  await assertPreRenderedRouteHydrates(
+    '/blog/how-to-write-meeting-minutes/',
+    /meeting-minutes-workflow\.webm[\s\S]*meeting-minutes-template\.docx[\s\S]*how-to-write-a-meeting-agenda/,
+  )
+  await assertPreRenderedRouteHydrates(
+    '/blog/how-to-write-a-meeting-agenda/',
+    /meeting-agenda-template\.pdf[\s\S]*how-to-write-project-status-report/,
+  )
+  await assertPreRenderedRouteHydrates(
+    '/blog/how-to-write-project-status-report/',
+    /project-status-report-template\.docx[\s\S]*how-to-write-meeting-minutes/,
+  )
+  await assertPreRenderedRouteHydrates(
+    '/tools/keyword-density/',
+    /Read the keyword density guide/,
+  )
+})
+
 test('pre-rendered route synchronizes the dark theme after hydration', async () => {
   await assertPreRenderedRouteHydrates('/', undefined, true)
 })
@@ -478,7 +548,7 @@ test('content calendar guide hydrates with its calendar and daily task list link
 test('meeting minutes guide renders its outline, worked examples, and downloadable templates', async () => {
   await assertPreRenderedRouteHydrates(
     '/blog/how-to-write-meeting-minutes/',
-    /(?=[\s\S]*Meeting: \[name or group\])(?=[\s\S]*deadline not agreed)(?=[\s\S]*href="\/downloads\/meeting-minutes-template\.docx")(?=[\s\S]*href="\/downloads\/meeting-action-tracker-template\.docx")/,
+    /(?=[\s\S]*Meeting: \[name or group\])(?=[\s\S]*deadline not agreed)(?=[\s\S]*href="\/downloads\/meeting-minutes-template\.docx")(?=[\s\S]*href="\/downloads\/meeting-action-tracker-template\.docx")(?=[\s\S]*href="\/tools\/reading-time\/")/,
   )
 })
 
