@@ -140,6 +140,9 @@ test('meeting minutes guide has a distinct intent, usable template, and complete
   ].sort()
 
   assert.ok(meetingMinutesPost)
+  assert.equal(meetingMinutesPost.modified, '2026-12-02')
+  assert.match(meetingMinutesPost.title, /Free Template \+ Examples/)
+  assert.match(meetingMinutesPost.description, /free editable templates/i)
   assert.equal(
     parsedEnglishBlogPosts.filter(
       (post: { slug: string }) => post.slug === 'how-to-write-meeting-minutes',
@@ -161,6 +164,18 @@ test('meeting minutes guide has a distinct intent, usable template, and complete
   )
   assert.ok(completedExample)
   assert.match(completedExample.paragraphs.join(' '), /fictional/i)
+  assert.equal(completedExample.bullets.length, 10)
+  assert.match(
+    completedExample.paragraphsAfterBullets.join(' '),
+    /Due date: to be confirmed/,
+  )
+  for (const file of [
+    '../public/downloads/meeting-minutes-template.docx',
+    '../public/downloads/meeting-action-tracker-template.docx',
+  ]) {
+    const template = readFileSync(new URL(file, import.meta.url))
+    assert.equal(template.subarray(0, 4).toString('hex'), '504b0304')
+  }
   const articleText = [
     meetingMinutesPost.title,
     meetingMinutesPost.description,

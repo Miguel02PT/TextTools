@@ -152,6 +152,8 @@ type LocalizedToolGuide = Omit<ToolGuide, 'id'> & {
 type BlogSection = {
   heading: string
   paragraphs: string[]
+  bullets?: string[]
+  paragraphsAfterBullets?: string[]
   examples?: {
     text: string
     count: number
@@ -1177,6 +1179,8 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
     </div>
   )
   const activeToolName = getToolName(activeToolInfo)
+  const meetingTemplateDownloadClassName =
+    'inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2'
 
   const toggleTheme = () => {
     const nextIsDark = !isDarkMode
@@ -2833,6 +2837,23 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
               ))}
             </div>
 
+            {locale === 'en' && activeTool === 'daily-todo-list' ? (
+              <aside className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+                <h2 className="text-lg font-semibold tracking-tight text-slate-900">
+                  Turn meeting decisions into follow-up tasks
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  Clear minutes make it easier to carry owners and next steps into your daily task list.
+                </p>
+                <a
+                  href={localizedHref('blog/how-to-write-meeting-minutes/')}
+                  className="mt-3 inline-flex min-h-11 items-center font-semibold text-slate-800 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+                >
+                  Read the meeting minutes guide
+                </a>
+              </aside>
+            ) : null}
+
             <section id="other-tools" className="space-y-4 pt-4">
               <div>
                 <h2 className="text-xl font-semibold tracking-tight text-slate-900">
@@ -3226,6 +3247,27 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                 className="aspect-[1200/630] w-full object-cover"
               />
             </figure>
+            {locale === 'en' && activeBlogPost.slug === 'how-to-write-meeting-minutes' ? (
+              <nav
+                aria-label="Free meeting minutes templates"
+                className="flex flex-wrap gap-3 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+              >
+                  <a
+                    href={`${basePath}downloads/meeting-minutes-template.docx`}
+                    download
+                    className={meetingTemplateDownloadClassName}
+                  >
+                    Free minutes template (.docx)
+                  </a>
+                  <a
+                    href={`${basePath}downloads/meeting-action-tracker-template.docx`}
+                    download
+                    className={meetingTemplateDownloadClassName}
+                  >
+                    Action tracker (.docx)
+                  </a>
+              </nav>
+            ) : null}
             <div className="space-y-4">
               {localizedBlogPost.sections.map((section) => (
                 <section
@@ -3238,6 +3280,18 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                   <div className="mt-3 space-y-3 text-sm leading-7 text-slate-600">
                     {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                   </div>
+                  {section.bullets?.length ? (
+                    <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600">
+                      {section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                    </ul>
+                  ) : null}
+                  {section.paragraphsAfterBullets?.length ? (
+                    <div className="mt-4 space-y-3 text-sm leading-7 text-slate-600">
+                      {section.paragraphsAfterBullets.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
+                  ) : null}
                   {section.examples ? (
                     <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                       {section.examples.map((example) => (
@@ -3312,6 +3366,8 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                 {(
                       activeBlogPost.slug === 'what-does-lorem-ipsum-mean'
                         ? toolList.filter((tool) => tool.id === 'lorem-ipsum')
+                        : activeBlogPost.slug === 'how-to-write-meeting-minutes' && locale === 'en'
+                          ? toolList.filter((tool) => tool.id === 'daily-todo-list')
                         : activeBlogPost.slug === 'microsoft-word-character-count'
                         ? toolList.filter((tool) => tool.id === 'character-counter')
                         : activeBlogPost.slug === 'how-to-change-text-case'

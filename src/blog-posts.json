@@ -3389,9 +3389,9 @@
   {
     "slug": "how-to-write-meeting-minutes",
     "published": "2026-11-10",
-    "modified": "2026-12-01",
-    "title": "How to Write Meeting Minutes: A Practical Guide and Template | TextToools",
-    "description": "Learn what to include in meeting minutes, how to record decisions and action items, and use a simple template to prepare a clear, neutral record.",
+    "modified": "2026-12-02",
+    "title": "How to Write Meeting Minutes (Free Template + Examples) | TextToools",
+    "description": "Write clear meeting minutes with free editable templates, a completed example, guidance for recording decisions and action items, and a practical review checklist.",
     "summary": "Good meeting minutes record the decisions and actions people need to refer to later—not a transcript of every comment. Use this step-by-step guide and reusable template.",
     "image": "blog-images/meeting-minutes.svg",
     "imageAlt": "A meeting record organized around decisions, assigned actions, and a follow-up date.",
@@ -3464,6 +3464,9 @@
           "Action | owner | due date: Review billing steps | Sam Patel | 14 November; verify links | Jordan Lee | 16 November; approve publication | Maya Chen | 17 November.",
           "Next meeting: 20 November 2026; review the first week's support questions.",
           "Approval status: Draft for chair review."
+        ],
+        "paragraphsAfterBullets": [
+          "A second fictional item shows what to do when the notes do not contain a complete commitment. Rough notes say, “access test is inconsistent; no launch decision; Jordan to ask QA; deadline not agreed.” A clear record could read: “Decision: no launch date approved. Action: Jordan to confirm the access-test result with QA. Due date: to be confirmed.” This separates the decision from the follow-up without inventing a deadline."
         ]
       },
       {

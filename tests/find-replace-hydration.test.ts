@@ -475,6 +475,20 @@ test('content calendar guide hydrates with its calendar and daily task list link
   )
 })
 
+test('meeting minutes guide renders its outline, worked examples, and downloadable templates', async () => {
+  await assertPreRenderedRouteHydrates(
+    '/blog/how-to-write-meeting-minutes/',
+    /(?=[\s\S]*Meeting: \[name or group\])(?=[\s\S]*deadline not agreed)(?=[\s\S]*href="\/downloads\/meeting-minutes-template\.docx")(?=[\s\S]*href="\/downloads\/meeting-action-tracker-template\.docx")/,
+  )
+})
+
+test('daily task list links back to the English meeting minutes guide', async () => {
+  await assertPreRenderedRouteHydrates(
+    '/tools/daily-todo-list/',
+    /href="\/blog\/how-to-write-meeting-minutes\/"/,
+  )
+})
+
 test('SMS character-limit guide links to the Character Counter', async () => {
   await assertPreRenderedRouteHydrates(
     '/blog/sms-character-limit-explained/',
