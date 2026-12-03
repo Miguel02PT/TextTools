@@ -228,6 +228,13 @@ export function getBlogPageCount(postCount: number) {
   return Math.max(1, Math.ceil(postCount / BLOG_POSTS_PER_PAGE))
 }
 
+export function getBlogPostsForLocale<T extends { englishOnly?: boolean }>(
+  posts: T[],
+  locale: Locale,
+) {
+  return locale === 'en' ? posts : posts.filter((post) => !post.englishOnly)
+}
+
 export function getBlogPagePath(page: number) {
   return page <= 1 ? 'blog/' : `blog/page/${Math.trunc(page)}/`
 }

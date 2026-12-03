@@ -514,6 +514,11 @@ test('English workplace writing pages link their free templates and related guid
     /project-status-report-template\.docx[\s\S]*how-to-write-meeting-minutes/,
   )
   await assertPreRenderedRouteHydrates(
+    '/blog/project-decision-log-template/',
+    /project-decision-log-template\.csv[\s\S]*how-to-write-meeting-minutes/,
+  )
+  await assertPreRenderedRouteHydrates('/fr/blog/project-decision-log-template/', /404/)
+  await assertPreRenderedRouteHydrates(
     '/tools/keyword-density/',
     /Read the keyword density guide/,
   )

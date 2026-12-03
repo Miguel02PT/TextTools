@@ -47,6 +47,7 @@ import {
   getToolOutputContent,
   BLOG_POSTS_PER_PAGE,
   getBlogPageCount,
+  getBlogPostsForLocale,
   getBlogPaginationItems,
   getBlogPagePath,
   getLocalDateInputValue,
@@ -165,6 +166,7 @@ type BlogPost = {
   slug: string
   published: string
   modified?: string
+  englishOnly?: boolean
   title: string
   description: string
   summary: string
@@ -391,14 +393,22 @@ const englishGuideLinks: Record<string, { slug: string; title: string }[]> = {
   'how-to-write-meeting-minutes': [
     { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
     { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
+    { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
   ],
   'how-to-write-a-meeting-agenda': [
     { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
     { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
+    { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
   ],
   'how-to-write-project-status-report': [
     { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
     { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
+    { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
+  ],
+  'project-decision-log-template': [
+    { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
+    { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
+    { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
   ],
 }
 const informationPages = [
@@ -751,11 +761,17 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
   const relativePath = localePrefix
     ? pathWithinBase.slice(localePrefix.slice(0, -1).length).replace(/^\/+/, '')
     : pathWithinBase
+  const routeBlogSlug = relativePath.match(/^blog\/([^/]+)\/?$/)?.[1]
+  const requestedBlogPost = routeBlogSlug
+    ? blogPosts.find((post) => post.slug === routeBlogSlug)
+    : undefined
+  const isEnglishOnlyBlogPost = Boolean(requestedBlogPost?.englishOnly)
+  const availableBlogPosts = getBlogPostsForLocale(blogPosts, locale)
   const routeKind = resolveRouteKind(
     relativePath,
     toolList.map((tool) => tool.id),
     informationPages.map((page) => page.slug),
-    blogPosts.map((post) => post.slug),
+    availableBlogPosts.map((post) => post.slug),
   )
   const isHomePage = relativePath === '' || relativePath === '/'
   const isAllToolsPage = routeKind === 'all-tools'
@@ -770,10 +786,18 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
     localizedCopy(locale, english, chineseText, localizedContent)
   const localizedHref = (path = '') => `${basePath}${localePrefix}${path}`
   const englishLanguageHref = `${basePath}${relativePath}`
-  const chineseLanguageHref = `${basePath}zh-cn/${relativePath}`
-  const spanishLanguageHref = `${basePath}es/${relativePath}`
-  const portugueseLanguageHref = `${basePath}pt-br/${relativePath}`
-  const frenchLanguageHref = `${basePath}fr/${relativePath}`
+  const chineseLanguageHref = isEnglishOnlyBlogPost
+    ? `${basePath}zh-cn/blog/`
+    : `${basePath}zh-cn/${relativePath}`
+  const spanishLanguageHref = isEnglishOnlyBlogPost
+    ? `${basePath}es/blog/`
+    : `${basePath}es/${relativePath}`
+  const portugueseLanguageHref = isEnglishOnlyBlogPost
+    ? `${basePath}pt-br/blog/`
+    : `${basePath}pt-br/${relativePath}`
+  const frenchLanguageHref = isEnglishOnlyBlogPost
+    ? `${basePath}fr/blog/`
+    : `${basePath}fr/${relativePath}`
   const languageOptions: { locale: Locale; href: string; label: string }[] = [
     { locale: 'en', href: englishLanguageHref, label: 'English' },
     { locale: 'zh-CN', href: chineseLanguageHref, label: '简体中文' },
@@ -796,13 +820,12 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
     : undefined
   const routePageSlug = relativePath.match(/^(faq|about|privacy|terms|contact|report-bug)\/?$/)?.[1]
   const activeInformationPage = informationPages.find((page) => page.slug === routePageSlug)
-  const routeBlogSlug = relativePath.match(/^blog\/([^/]+)\/?$/)?.[1]
   const activeBlogPost = routeBlogSlug
-    ? blogPosts.find((post) => post.slug === routeBlogSlug)
+    ? availableBlogPosts.find((post) => post.slug === routeBlogSlug)
     : undefined
   const requestedBlogPage = relativePath.match(/^blog\/page\/(\d+)\/?$/)?.[1]
   const currentBlogPage = requestedBlogPage ? Number(requestedBlogPage) : 1
-  const blogPageCount = getBlogPageCount(blogPosts.length)
+  const blogPageCount = getBlogPageCount(availableBlogPosts.length)
   const isBlogIndex = routeKind === 'blog-index'
   const localizedBlogPost =
     locale !== 'en' && activeBlogPost
@@ -817,7 +840,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                 : localizedContent?.blog.posts[activeBlogPost.slug]),
         }
       : activeBlogPost
-  const localizedBlogPosts = blogPosts.map((post) => ({
+  const localizedBlogPosts = availableBlogPosts.map((post) => ({
     ...post,
     ...(isChineseLocale
       ? localizedContent?.blog.posts[post.slug]
@@ -839,8 +862,8 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
     localeText?.blogShowingPosts ?? 'Showing {start}–{end} of {total} guides'
   const blogSummary = blogSummaryTemplate
     .replace('{start}', String(blogPageStart + 1))
-    .replace('{end}', String(Math.min(blogPageStart + blogPagePosts.length, blogPosts.length)))
-    .replace('{total}', String(blogPosts.length))
+    .replace('{end}', String(Math.min(blogPageStart + blogPagePosts.length, localizedBlogPosts.length)))
+    .replace('{total}', String(localizedBlogPosts.length))
   const [activeTool] = useState<ToolId>(routeTool?.id ?? 'word-counter')
   const [isToolMenuOpen, setIsToolMenuOpen] = useState(false)
   const [toolMenuLeft, setToolMenuLeft] = useState(8)
@@ -3414,6 +3437,20 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                   </a>
               </nav>
             ) : null}
+            {locale === 'en' && activeBlogPost.slug === 'project-decision-log-template' ? (
+              <nav
+                aria-label="Free project decision log template"
+                className="flex flex-wrap gap-3 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+              >
+                <a
+                  href={`${basePath}downloads/project-decision-log-template.csv`}
+                  download
+                  className={meetingTemplateDownloadClassName}
+                >
+                  Download the free project decision log template (.csv)
+                </a>
+              </nav>
+            ) : null}
             <div className="space-y-4">
               {localizedBlogPost.sections.map((section) => (
                 <section
@@ -3537,6 +3574,8 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                           ? toolList.filter(
                               (tool) => tool.id === 'daily-todo-list' || tool.id === 'reading-time',
                             )
+                          : activeBlogPost.slug === 'project-decision-log-template' && locale === 'en'
+                            ? toolList.filter((tool) => tool.id === 'daily-todo-list')
                         : activeBlogPost.slug === 'keyword-density-guide' && locale === 'en'
                           ? toolList.filter((tool) => tool.id === 'keyword-density')
                         : activeBlogPost.slug === 'microsoft-word-character-count'

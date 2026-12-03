@@ -128,6 +128,53 @@ test('task prioritization article and daily task list target complementary searc
   assert.ok(taskPrioritizationPost.sections.length >= 6)
 })
 
+test('project decision log guide has distinct intent, substantive depth, and a usable template', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) => candidate.slug === 'project-decision-log-template',
+  )
+  assert.ok(post)
+  assert.equal(post.englishOnly, true)
+  assert.match(post.title, /project decision log template/i)
+  assert.doesNotMatch(post.title, /meeting minutes|status report/i)
+  assert.ok(
+    post.sections.some((section: { heading: string }) => /worked example/i.test(section.heading)),
+  )
+  const articleText = [
+    post.title,
+    post.description,
+    post.summary,
+    ...post.sections.flatMap((section: {
+      heading: string
+      paragraphs: string[]
+      bullets?: string[]
+      paragraphsAfterBullets?: string[]
+    }) => [
+      section.heading,
+      ...section.paragraphs,
+      ...(section.bullets ?? []),
+      ...(section.paragraphsAfterBullets ?? []),
+    ]),
+  ].join(' ')
+  assert.ok(countWords(articleText, 'en') >= 1200)
+  assert.equal(post.sources.length, 2)
+
+  const svgPath = new URL(`../public/${post.image}`, import.meta.url)
+  assert.ok(existsSync(svgPath))
+  assert.match(readFileSync(svgPath, 'utf8'), /PROJECT[\s\S]*DECISION LOG/)
+  const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.equal(png.readUInt32BE(16), 1200)
+  assert.equal(png.readUInt32BE(20), 630)
+
+  const csv = readFileSync(
+    new URL('../public/downloads/project-decision-log-template.csv', import.meta.url),
+    'utf8',
+  )
+  assert.match(csv, /Decision authority/)
+  assert.match(csv, /Rationale and evidence/)
+  assert.match(csv, /Action owner/)
+})
+
 test('meeting minutes guide has a distinct intent, usable template, and complete translations', () => {
   const localizedPosts = [
     meetingMinutesPost,
@@ -1259,6 +1306,8 @@ test('every English article has localized Chinese, Spanish, and Portuguese image
   assert.ok(parsedEnglishBlogPosts.length > 0)
 
   for (const post of parsedEnglishBlogPosts) {
+    if (post.englishOnly) continue
+
     const localizedPost = parsedChineseContent.blog.posts[post.slug]
     const spanishPost = parsedSpanishContent.blog.posts[post.slug]
     const portuguesePost = parsedPortugueseContent.blog.posts[post.slug]

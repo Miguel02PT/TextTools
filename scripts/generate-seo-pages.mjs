@@ -79,8 +79,10 @@ const vite = await createServer({
   appType: 'custom',
 })
 const { default: App } = await vite.ssrLoadModule('/src/App.tsx')
-const { getBlogPageCount } = await vite.ssrLoadModule('/src/tool-logic.ts')
+const { getBlogPageCount, getBlogPostsForLocale } = await vite.ssrLoadModule('/src/tool-logic.ts')
 const blogPageCount = getBlogPageCount(blogPosts.length)
+const getBlogPageCountForLocale = (locale) =>
+  getBlogPageCount(getBlogPostsForLocale(blogPosts, locale).length)
 
 function localizedUrls(relativePath) {
   return {
@@ -814,6 +816,7 @@ for (const locale of ['en', 'zh-CN', 'es', 'pt-BR', 'fr']) {
 for (let page = 2; page <= blogPageCount; page += 1) {
   const localizedPath = `blog/page/${page}/`
   for (const locale of ['en', 'zh-CN', 'es', 'pt-BR', 'fr']) {
+    if (page > getBlogPageCountForLocale(locale)) continue
     const localizedContent =
       locale === 'zh-CN'
         ? chinese
@@ -832,7 +835,7 @@ for (let page = 2; page <= blogPageCount; page += 1) {
       localizedContent?.site.blogPaginationTitle ?? 'Page {page} of {total}'
     const pageTitle = pageTitleTemplate
       .replace('{page}', String(page))
-      .replace('{total}', String(blogPageCount))
+      .replace('{total}', String(getBlogPageCountForLocale(locale)))
     const blogTitle = localizedContent?.blog.title ?? 'TextToools Blog'
     const description =
       localizedContent?.blog.description ??
@@ -876,7 +879,8 @@ for (let page = 2; page <= blogPageCount; page += 1) {
 }
 
 for (const post of blogPosts) {
-  for (const locale of ['en', 'zh-CN', 'es', 'pt-BR', 'fr']) {
+  const postLocales = post.englishOnly ? ['en'] : ['en', 'zh-CN', 'es', 'pt-BR', 'fr']
+  for (const locale of postLocales) {
     const localizedPost =
       locale === 'en'
         ? post
@@ -943,7 +947,9 @@ for (const post of blogPosts) {
         imageAlt: localizedPost.imageAlt,
         routePath: new URL(canonicalUrl).pathname,
         locale,
-        alternates: localizedAlternates(localizedPath),
+        alternates: post.englishOnly
+          ? [{ language: 'en', url: canonicalUrl }]
+          : localizedAlternates(localizedPath),
       }),
       'utf8',
     )
@@ -974,21 +980,34 @@ const urls = [
   blogIndexUrls.ptBR,
   blogIndexUrls.fr,
   ...Array.from({ length: Math.max(0, blogPageCount - 1) }, (_, index) => index + 2).flatMap(
-    (page) => [
-      `${siteBase}blog/page/${page}/`,
-      `${siteBase}zh-cn/blog/page/${page}/`,
-      `${siteBase}es/blog/page/${page}/`,
-      `${siteBase}pt-br/blog/page/${page}/`,
-      `${siteBase}fr/blog/page/${page}/`,
-    ],
+    (page) =>
+      ['en', 'zh-CN', 'es', 'pt-BR', 'fr']
+        .filter((locale) => page <= getBlogPageCountForLocale(locale))
+        .map((locale) => {
+          const prefix =
+            locale === 'en'
+              ? ''
+              : locale === 'zh-CN'
+                ? 'zh-cn/'
+                : locale === 'pt-BR'
+                  ? 'pt-br/'
+                  : `${locale.toLowerCase()}/`
+          return `${siteBase}${prefix}blog/page/${page}/`
+        }),
   ),
-  ...blogPosts.flatMap((post) => [
-    `${siteBase}blog/${post.slug}/`,
-    `${siteBase}zh-cn/blog/${post.slug}/`,
-    `${siteBase}es/blog/${post.slug}/`,
-    `${siteBase}pt-br/blog/${post.slug}/`,
-    `${siteBase}fr/blog/${post.slug}/`,
-  ]),
+  ...['en', 'zh-CN', 'es', 'pt-BR', 'fr'].flatMap((locale) => {
+    const prefix =
+      locale === 'en'
+        ? ''
+        : locale === 'zh-CN'
+          ? 'zh-cn/'
+          : locale === 'pt-BR'
+            ? 'pt-br/'
+            : `${locale.toLowerCase()}/`
+    return getBlogPostsForLocale(blogPosts, locale).map(
+      (post) => `${siteBase}${prefix}blog/${post.slug}/`,
+    )
+  }),
 ]
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${escapeHtml(url)}</loc></url>`).join('\n')}\n</urlset>\n`
 await writeFile(path.join(outputRoot, 'sitemap.xml'), sitemap, 'utf8')

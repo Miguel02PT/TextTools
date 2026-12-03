@@ -4164,5 +4164,172 @@
         "url": "https://developer.vonage.com/en/messages/guides/sms/concatenation-and-encoding"
       }
     ]
+  },
+  {
+    "slug": "project-decision-log-template",
+    "published": "2026-12-03",
+    "englishOnly": true,
+    "title": "Project Decision Log Template: Free CSV + Examples | TextToools",
+    "description": "Download a free project decision log template. Record the decision, authority, rationale, impact, and follow-up without turning meeting minutes into a project register.",
+    "summary": "A project decision log makes important choices, reasons, authority, and follow-up easy to find. Use the free CSV template and worked example to start a clear, lightweight record.",
+    "image": "blog-images/project-decision-log.svg",
+    "imageAlt": "A project decision log links the decision, its rationale, an owner, and the next action.",
+    "sections": [
+      {
+        "heading": "What a project decision log is—and what it is not",
+        "paragraphs": [
+          "A project decision log is a shared, searchable record of significant choices made during a project. Each entry answers a small set of practical questions: what needed a decision, what was chosen, who had authority to choose, why that option made sense, when the choice was made, and what must happen next. It is useful when a team needs to explain a choice weeks later, onboard someone new, check an assumption, or avoid reopening a settled question without new evidence.",
+          "The log is not a transcript of every discussion or a list of every minor task. Capture decisions that shape scope, schedule, budget, quality, risk, responsibilities, or the way a team will work. Routine choices that are easy to reverse and affect only one person may not need a formal entry. A short threshold agreed by the team—such as recording decisions that affect a milestone or another team—keeps the register useful rather than bureaucratic.",
+          "A decision log also does not grant approval. It records an outcome made by the person or group with the right authority. If a team is still comparing options, the entry should say that the decision is open, name who will decide, and show when it is due. Writing down an unapproved proposal as though it were settled can create costly confusion."
+        ]
+      },
+      {
+        "heading": "Download the free project decision log template",
+        "paragraphs": [
+          "The CSV template is a simple starting point for a spreadsheet or shared register. It includes columns for the decision ID, question, owner, decision authority, options, status, outcome, rationale, impact, follow-up, review date, and any earlier decision it replaces. Open it in a spreadsheet, rename the fields to fit your process, and keep the working copy in a place the project team is allowed to access.",
+          "Start with one row per decision, not one row per meeting. A single meeting can produce several decisions, and one decision can take more than one meeting to reach. Keep the decision itself distinct from the actions required to implement it; an action can have its own owner and due date while remaining linked to the decision that created it."
+        ],
+        "bullets": [
+          "Use the example in this guide to see how a concise entry can preserve enough context without copying a whole discussion.",
+          "Do not put confidential or personal information in a broadly shared register; link to a permission-controlled record when necessary.",
+          "Agree who maintains the log and who may approve decisions before relying on it as the project record."
+        ]
+      },
+      {
+        "heading": "Fields that make a decision understandable later",
+        "paragraphs": [
+          "A useful log contains enough information to reconstruct the choice, but it does not need a long essay for every row. Use consistent fields so a reader can scan, filter, and compare entries. The people and approval rules differ by organization, so treat this list as a practical baseline rather than a universal governance standard."
+        ],
+        "bullets": [
+          "Decision ID and project: Give each entry a short, stable identifier such as D-014. Keep it even if the decision is later superseded, so meeting notes, actions, and links can refer to the same item.",
+          "Decision needed and date opened: State the question in neutral terms and record when it entered the register. A useful prompt is “Should we pilot the customer portal with a small group before wider release?” rather than “Portal problem.”",
+          "Decision owner and decision authority: Name the person coordinating the entry separately from the person or group authorized to approve it. A coordinator can gather evidence and update the row without being the approver.",
+          "Contributors and people to inform: Record whose expertise or agreement is needed, and who should learn about the outcome. Keep this proportionate; a small decision may need only one accountable approver and a few contributors.",
+          "Options considered: List realistic alternatives, including “do nothing,” defer, or run a limited pilot when those are genuine choices. Briefly note the important trade-off for each option instead of making the selected option look inevitable.",
+          "Status, outcome, and decision date: Use a consistent state such as Open, Ready for decision, Approved, Rejected, Deferred, or Superseded. Record the actual date of the decision and state the outcome in one direct sentence.",
+          "Rationale and evidence: Explain the main reason for the choice and point to relevant estimates, tests, requirements, or risk assessments. A reader should be able to follow the reasoning without relying on someone’s memory.",
+          "Impact, conditions, and residual risk: Note important effects on scope, time, cost, quality, dependencies, or users. Record any condition that must be met and any uncertainty that remains; approval does not mean every risk has disappeared.",
+          "Follow-up action, owner, and due date: Turn implementation into specific actions. Name one accountable owner for each action, agree a realistic date, and track action progress separately from the status of the decision itself.",
+          "Review date, superseded decision, and source link: Set a review date only when a new fact or changing condition could make the choice stale. Link the entry to the previous decision it replaces and to the underlying evidence, without copying restricted material."
+        ]
+      },
+      {
+        "heading": "How to create and maintain the log",
+        "paragraphs": [
+          "Decide what qualifies before the first entry. A team might log every choice requiring sponsor approval, any change to an agreed baseline, or any decision that affects another team. The point is not to capture every preference; it is to preserve choices that someone may need to understand, verify, implement, or revisit.",
+          "Give the register a clear home and a named maintainer. The maintainer keeps the fields consistent, checks that links work, and follows up on missing details. That role should not silently turn into approval authority. Make the access level, review process, and record-retention expectations match your organization's policies, especially for regulated, contractual, or sensitive work.",
+          "When a decision is raised, create an entry while the question is fresh. Write the question, identify the decision-maker, set a target date, and describe what information is missing. If the answer depends on cost, delivery, security, accessibility, or another specialist assessment, name the contributor and the evidence needed. Mark the entry Open rather than filling the outcome with a guess.",
+          "When the authorized person decides, record the exact outcome, decision date, concise rationale, conditions, and any follow-up. If the decision happens in a meeting, the meeting record can capture the discussion and formal outcome; the decision log should capture the durable project-level choice. Ask the decision-maker to confirm ambiguous wording instead of interpreting silence as approval.",
+          "Afterward, check that actions have owners and dates, tell the affected people, and link any updated plan or requirement. At a regular project review, look for overdue decisions, decisions made outside agreed authority, unresolved conditions, and entries whose assumptions have changed. If nothing has changed, do not reopen a decision simply because a new participant prefers another option; ask what new evidence would justify a review."
+        ],
+        "bullets": [
+          "Before the decision: define the question, authority, options, evidence, and deadline.",
+          "At the decision: record the outcome, rationale, date, conditions, and required follow-up.",
+          "After the decision: communicate it, update affected project records, and review only when a trigger or new evidence warrants it."
+        ]
+      },
+      {
+        "heading": "Worked example: choosing a staged customer-portal launch",
+        "paragraphs": [
+          "The following fictional example shows how a short entry can document a real choice without pretending that one outcome fits every project. A team has a customer portal ready for release, but support capacity and a new access-control process have not yet been tested with a large group."
+        ],
+        "bullets": [
+          "ID and question: D-014 — Should the portal launch to every customer at once, or begin with a small pilot?",
+          "Decision authority: Product sponsor. Decision owner: product manager, who coordinates the assessment and maintains the record.",
+          "Options: (1) launch to all customers; (2) pilot with eight volunteer accounts for 30 days; (3) delay release until the next quarter.",
+          "Evidence and trade-offs: A full launch reaches customers sooner but increases support and access-control exposure. A pilot delays broad availability but tests onboarding and support demand with less impact. A delay avoids immediate exposure but postpones feedback and benefits.",
+          "Outcome: Approved — run the 30-day pilot with eight accounts before considering a wider release.",
+          "Rationale: The sponsor selected the pilot because the remaining uncertainty is about support demand and account permissions, and a limited cohort makes those issues easier to observe and contain.",
+          "Conditions and review trigger: Security must complete the access review before invitations are sent. Review the rollout decision after 30 days, or earlier if the pilot reveals a serious access or service issue.",
+          "Actions: Security lead — complete the access review by December 8; product manager — confirm the eight accounts by December 10; support lead — summarize recurring issues each week.",
+          "Record status: Approved. The actions remain In progress until their owners complete them; that does not make the decision itself Open again."
+        ],
+        "paragraphsAfterBullets": [
+          "The entry preserves who approved the approach, the rejected alternatives, the reason for choosing a pilot, and the conditions for the next step. A separate action tracker can hold detailed task updates. The decision log stays concise and points to those updates instead of growing into a second project plan."
+        ]
+      },
+      {
+        "heading": "Use clear statuses and preserve changed decisions",
+        "paragraphs": [
+          "Status labels should tell readers where the decision stands, not how busy the team is. Choose a small vocabulary and define it once. For example, Open means the question is being developed; Ready for decision means the evidence and recommendation are prepared; Approved and Rejected mean the authorized party has decided; Deferred means a decision is intentionally postponed with a reason and a new target date. Keep the action status in the action tracker.",
+          "When circumstances change, do not quietly overwrite the old outcome. Create a new entry or version, link it to the earlier decision, and mark the earlier item Superseded. Record what changed, who authorized the new choice, when it took effect, and which work or assumptions need updating. Preserving the history helps a future reader distinguish a deliberate change from a contradiction or an undocumented exception.",
+          "A decision may also be approved with conditions. Make those conditions visible and assign any work needed to satisfy them. If a condition is not met, escalate through the agreed governance process rather than treating the approval as unconditional. If the decision is deferred, record what information or event will allow it to move forward; otherwise a deferred item can disappear into a list of unresolved questions."
+        ]
+      },
+      {
+        "heading": "Common decision-log mistakes to avoid",
+        "paragraphs": [
+          "The best register is not the one with the most columns. It is the one the team can keep accurate and readers can use. Avoid these habits when adapting the template:"
+        ],
+        "bullets": [
+          "Writing “discussed” instead of a decision: Discussion is not an outcome. State what was approved, rejected, deferred, or left open.",
+          "Naming an owner but not an approver: The person updating the spreadsheet may not have authority to commit budget, scope, or another team's work.",
+          "Recording only the winning option: Without the relevant alternatives and trade-offs, the rationale can look arbitrary later.",
+          "Using vague reasoning: “Best option” or “the team agreed” does not explain the evidence or constraint that mattered.",
+          "Mixing decision status with task status: A decision can remain approved while implementation actions are late; show those states separately.",
+          "Treating a decision log as meeting minutes: Copying every conversation makes the register hard to scan and creates competing records. Link the minutes when fuller context is useful.",
+          "Overwriting a decision that changed: Keep the earlier entry and connect the replacement so the project history remains auditable.",
+          "Recording sensitive details in an open register: Store only what the intended readers may see and link securely to restricted evidence."
+        ],
+        "paragraphsAfterBullets": [
+          "For high-impact choices, ask an independent reader to review the entry. Could they identify who decided, what changed, why, and what happens next without contacting the original participants? If not, add the missing context—not a full transcript."
+        ]
+      },
+      {
+        "heading": "How the log fits with minutes, agendas, and status reports",
+        "paragraphs": [
+          "These project documents answer different questions. A meeting agenda helps people prepare for a conversation and frames the decision that may be needed. Meeting minutes record what happened in a particular meeting, including decisions and actions. A decision log carries the important choice forward as a searchable project record, even when it took several conversations to reach. A project status report gives stakeholders a dated snapshot of progress, risks, and next steps.",
+          "Use links between the records rather than copying all their content into each other. An agenda item can point to decision D-014; the minutes can note that the sponsor approved the pilot; the decision entry can link to the approved minutes and the access review; a later status report can summarize the pilot's progress. This leaves one clear home for the decision and avoids conflicting versions.",
+          "TextTools' guides to writing a meeting agenda, recording meeting minutes, and preparing a project status report cover those companion documents. They can help a team make the discussion productive, capture what was agreed, and communicate the current project picture without turning this log into a substitute for all three."
+        ]
+      },
+      {
+        "heading": "A quick review checklist",
+        "paragraphs": [
+          "Before sharing an entry, check that the decision is explicit, the approval is genuine, and the record is useful to someone who was not in the room. Keep this checklist close to the template:"
+        ],
+        "bullets": [
+          "Is the question specific, and is the decision status current?",
+          "Is the person or group with decision authority named?",
+          "Does the outcome state what was actually approved, rejected, or deferred?",
+          "Does the rationale explain the most important evidence and trade-off?",
+          "Are the impact, conditions, and remaining risks visible?",
+          "Does each follow-up have one accountable owner and a date?",
+          "Are related minutes, plans, assessments, and superseded decisions linked?",
+          "Can everyone with access to the register safely see the information in it?"
+        ],
+        "paragraphsAfterBullets": [
+          "A decision log earns its place when it makes consequential choices easier to understand and act on. Begin with a few decisions, keep each entry short, and adjust the fields only when the team can explain what problem the change solves. A simple, trusted record is more valuable than an elaborate template that nobody maintains."
+        ]
+      },
+      {
+        "heading": "Frequently asked questions",
+        "paragraphs": [
+          "How is a decision log different from a decision register? In everyday project work, the terms are often used for the same kind of record. Your organization may define them differently, so follow its terminology and governance policy.",
+          "Should every project decision be logged? No. Agree a threshold and capture choices that affect commitments, risks, dependencies, scope, or other people. Logging every minor preference makes the important entries harder to find.",
+          "Who owns the decision log? A project manager, coordinator, or team member can maintain it, but the decision-maker remains accountable for approval. Separate the administrative owner from the authority to decide.",
+          "Can I keep a decision log in a spreadsheet? Yes, if the team can access it, maintain version history, and follow its recordkeeping and security rules. A shared document or project platform can also work; choose a dependable source of truth rather than duplicating the same register in several places.",
+          "When should an approved decision be reviewed? Review it when a stated trigger occurs, such as a changed assumption, a failed pilot, a new risk, or an impact beyond the approved tolerance. A scheduled review can help on volatile projects, but do not reopen settled choices without a reason."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. I build privacy-respecting text tools because I believe your text should not have to leave your browser."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "DACI: Decision documentation template",
+        "publisher": "Atlassian",
+        "url": "https://www.atlassian.com/software/confluence/templates/decision"
+      },
+      {
+        "title": "Chapter 22: Change control",
+        "publisher": "Government Project Delivery — The Teal Book",
+        "url": "https://projectdelivery.gov.uk/teal-book/home/part-e-planning-and-control/chapter-22-change-control/"
+      }
+    ]
   }
 ]

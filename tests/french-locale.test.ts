@@ -22,7 +22,10 @@ test('French locale covers every shared UI string, tool guide, and blog post', (
   )
   assert.deepEqual(
     Object.keys(french.blog.posts).sort(),
-    englishPosts.map(({ slug }: { slug: string }) => slug).sort(),
+    englishPosts
+      .filter((post: { englishOnly?: boolean }) => !post.englishOnly)
+      .map(({ slug }: { slug: string }) => slug)
+      .sort(),
   )
   assert.ok(french.blog.title)
   assert.ok(french.blog.description)
@@ -38,7 +41,9 @@ test('French locale covers every shared UI string, tool guide, and blog post', (
     assert.equal(guide.faqs.length, tool.faqs.length, `${tool.id} FAQs`)
   }
 
-  for (const post of englishPosts) {
+  for (const post of englishPosts.filter(
+    (candidate: { englishOnly?: boolean }) => !candidate.englishOnly,
+  )) {
     const localized = french.blog.posts[post.slug]
     assert.ok(localized.title, `${post.slug} has a French title`)
     assert.ok(localized.description, `${post.slug} has a French description`)

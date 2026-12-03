@@ -10,6 +10,7 @@ import {
   countWords,
   formatJsonText,
   getBlogPageCount,
+  getBlogPostsForLocale,
   getBlogPaginationItems,
   getBlogPagePath,
   formatReadingTime,
@@ -392,4 +393,10 @@ test('blog pagination keeps ten posts per page and collapses distant page number
   assert.deepEqual(getBlogPaginationItems(1, 56), [1, 2, 3, 4, 5, 'ellipsis', 56])
   assert.deepEqual(getBlogPaginationItems(5, 56), [1, 'ellipsis', 4, 5, 6, 'ellipsis', 56])
   assert.deepEqual(getBlogPaginationItems(56, 56), [1, 'ellipsis', 52, 53, 54, 55, 56])
+})
+
+test('English-only blog posts are omitted from other locale indexes', () => {
+  const posts = [{ slug: 'translated' }, { slug: 'english-only', englishOnly: true }]
+  assert.deepEqual(getBlogPostsForLocale(posts, 'en'), posts)
+  assert.deepEqual(getBlogPostsForLocale(posts, 'fr'), [posts[0]])
 })
