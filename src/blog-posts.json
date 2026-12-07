@@ -4331,5 +4331,172 @@
         "url": "https://projectdelivery.gov.uk/teal-book/home/part-e-planning-and-control/chapter-22-change-control/"
       }
     ]
+  },
+  {
+    "slug": "how-to-write-project-handover-document",
+    "published": "2026-12-07",
+    "englishOnly": true,
+    "title": "Project Handover Document: Free Editable Template + Checklist | TextToools",
+    "description": "Create a clear project handover with a free editable template. Transfer ownership, open work, risks, key contacts, files, access, and the next steps without relying on memory.",
+    "summary": "A useful project handover gives the next owner enough context to continue safely: what is complete, what remains, who is responsible, where the source files live, and how the transfer is accepted.",
+    "image": "blog-images/project-handover-document.svg",
+    "imageAlt": "A project handover transfers current status, open actions, risks, and ownership to the next team.",
+    "sections": [
+      {
+        "heading": "What a project handover document is for",
+        "paragraphs": [
+          "A project handover document transfers the practical context and responsibility another person or team needs to continue work. It should let the incoming owner answer the questions they will face first: What is this project meant to deliver? What is its current state? What still needs attention? Which commitments, risks, deadlines, and decisions matter? Where are the approved records? Who can explain the details? A good handover gives them a dependable starting point rather than a pile of files and a vague promise to call if anything goes wrong.",
+          "Handover can mean more than one situation. A project lead may be replaced while delivery continues; a workstream may move to another team; or finished project outputs may pass to an operations or support team. The details differ, but each handover needs a clear receiving owner, an agreed scope of responsibility, current information, and confirmation that the receiving side can take over. If the work is regulated, contractual, safety-critical, or subject to formal governance, follow the applicable process and approved records.",
+          "A handover is not the same as a project status report, meeting minutes, or decision log. A status report is a dated snapshot for stakeholders. Minutes record what happened at a particular meeting. A decision log preserves significant choices and their rationale. The handover is the practical transfer package: it points to those records and explains what the next owner needs to do with them."
+        ]
+      },
+      {
+        "heading": "Download the free editable handover template",
+        "paragraphs": [
+          "Use the Word template as a working outline, not as a compliance standard. It includes a transfer summary, current status, deliverables, open actions, risks and issues, decisions and dependencies, key contacts, records and access, upcoming milestones, support arrangements, and a receiving-owner acceptance section. Remove fields that do not apply and add any approvals, security checks, or retention requirements your organization requires.",
+          "The template is intentionally structured so that the handover can point to authoritative records instead of copying them all. Add a link to the current plan or decision log, name the location of the approved files, and check that the receiving owner can open them. For sensitive information, follow the approved access process rather than placing credentials or restricted details into a broadly shared document.",
+          "Keep the handover proportionate to the risk. A small, low-risk work item may need a concise page and a short conversation. A complex service transition may require separate operational instructions, training, formal approvals, support coverage, and a planned period of joint working. Use the template to identify what is needed, then create or link the specialist material."
+        ]
+      },
+      {
+        "heading": "Information to include in a project handover",
+        "paragraphs": [
+          "Write for the people taking responsibility, not only for the people who delivered the work. Use direct language, define unfamiliar terms, show actual dates and owners, and identify the source of important claims. A reader who was not part of the project should be able to tell what is known, what is still uncertain, and what they are expected to do."
+        ],
+        "bullets": [
+          "Purpose and scope: Summarize the intended outcome, what is included and excluded, and the acceptance criteria. Link to the approved brief or business case rather than rewriting the complete history.",
+          "Handover boundaries: State what responsibility is moving, who is handing it over, who is receiving it, when the change takes effect, and what stays with the current team or sponsor.",
+          "Current status and deliverables: Mark each important output as accepted, in progress, blocked, or not started. For partially complete work, explain the remaining work and the evidence needed to consider it done.",
+          "Open actions and commitments: List the next step, one accountable owner, due date, and any dependency. Include pending approvals, supplier commitments, stakeholder promises, and recurring tasks when they transfer.",
+          "Risks, issues, and assumptions: Describe the possible effect, current response, escalation trigger, and new owner. Separate a known issue from a possible risk, and identify assumptions that have not yet been verified.",
+          "Decisions and constraints: Link to the decision log or approved record for choices that shape the work. Highlight conditions, funding or schedule constraints, change requests, and decisions that are still waiting for the right authority.",
+          "People and relationships: Name key stakeholders, their role, preferred contact route, and the context the next owner needs before speaking with them. Share only information that is appropriate for the intended audience.",
+          "Files, systems, and access: Point to the authoritative plan, working files, requirements, contracts, test results, support procedures, and repositories. Confirm access through approved account management; never share passwords in the handover.",
+          "Milestones and immediate priorities: Put the next deadlines in date order and identify what should happen in the first day, week, or reporting cycle. Include meeting cadence and upcoming reviews if the new owner will inherit them.",
+          "Support and acceptance: State how long the outgoing team will be available, what questions or defects it will handle, who escalates an issue, and how the receiving owner confirms readiness or records exceptions."
+        ]
+      },
+      {
+        "heading": "How to prepare the handover step by step",
+        "paragraphs": [
+          "Start early enough to discover gaps. When the transfer is planned, identify the receiving owner and agree what they will be responsible for before the last day of the current lead. For a transfer into operations, involve the people who will support and use the outcome while requirements and documentation can still be improved. Handover works better as a transition with checkpoints than as a document dropped into a shared folder at the end.",
+          "First, define the transfer. Name the scope, effective date, decision authority, receiving person or group, and any responsibility that remains with the project team. If one person will coordinate the transfer but someone else must approve it, record those roles separately. A title like “handover owner” can otherwise leave everyone assuming that somebody else has accepted the work.",
+          "Next, gather the current source records and verify them with their owners. Check the latest plan, milestones, budget or resource constraints, deliverables, open risks, action list, decisions, dependencies, and external commitments. Mark stale or unverified information honestly. If the handover reveals a missing decision, unresolved issue, or unowned task, raise it rather than smoothing it over in the summary.",
+          "Then prepare a short, prioritized narrative. Lead with what the incoming owner needs to know now, such as a deadline tomorrow, a decision awaiting approval, or a risk that could stop delivery. Place background and links afterward. Avoid dumping every email and file into the document; identify the authoritative location and explain what each important record is for.",
+          "Walk through the material with the receiving owner. Ask them to locate a key file, explain the next milestone, identify who owns the most urgent action, and describe how to raise a blocker. This practical check can expose missing permissions, unclear terminology, and undocumented workarounds. The goal is not to test or blame the recipient; it is to make the handover understandable while the outgoing owner can still clarify it.",
+          "Finally, agree acceptance and support. Record what has transferred, what remains an exception, which actions still belong to the outgoing team, and when temporary support ends. Update the team directory, project tools, escalation route, and relevant stakeholder messages so people know where to go after the transition. Do not equate opening a document with accepting accountability."
+        ],
+        "bullets": [
+          "Agree the scope, people, authority, effective date, and acceptance criteria.",
+          "Verify the current records, access, open work, risks, decisions, and commitments.",
+          "Explain the immediate priorities and walk the next owner through key materials.",
+          "Record acceptance, exceptions, support arrangements, and communication steps."
+        ]
+      },
+      {
+        "heading": "Worked example: a project lead changes mid-delivery",
+        "paragraphs": [
+          "Consider a fictional internal project that is preparing a new customer help center. The project lead is moving to another role two weeks before a planned pilot. The work is not complete, so describing the project as “handed over” without clarifying ownership would put the launch at risk."
+        ],
+        "bullets": [
+          "Transfer: Jordan Lee hands day-to-day project coordination to Priya Shah on 14 December. The sponsor retains authority over launch scope and budget.",
+          "Current position: The help-center draft is approved for pilot; the account-access review is open; the search analytics setup is complete and linked in the project workspace.",
+          "Immediate priorities: Priya confirms the access-review owner by 9 December, checks the pilot content with support by 11 December, and brings the launch recommendation to the sponsor on 12 December.",
+          "Risk: If the access review identifies a permission issue, invitations must wait. The security lead owns the review; Priya owns escalation and communicates any schedule effect.",
+          "Unresolved decision: The sponsor has not approved the full launch date. Decision D-021 in the project decision log records the question, options, and target approval date.",
+          "Contacts and records: The support manager is the pilot contact; the approved project plan, meeting minutes, and test evidence are linked in the workspace. Priya has verified access.",
+          "Acceptance and support: Priya confirms that the open actions, risks, and next review are understood. Jordan remains available for one week to answer historical questions but no longer approves new scope."
+        ],
+        "paragraphsAfterBullets": [
+          "The example avoids turning the handover into another status report. It gives the new lead a concise orientation, makes responsibility explicit, and points to the records where fuller detail lives. If the pilot were moving to an operations team instead, the handover would also need service ownership, support coverage, operating procedures, training, access, and readiness acceptance."
+        ]
+      },
+      {
+        "heading": "A practical handover checklist",
+        "paragraphs": [
+          "Use this checklist before the outgoing owner steps away. Tailor it to the receiving team's role, the project's risk, and your organization's required approvals."
+        ],
+        "bullets": [
+          "Is the incoming owner named, and do they understand the exact scope and effective date?",
+          "Are the current status, deliverables, acceptance criteria, and next milestones accurate?",
+          "Does every open action have one accountable owner and a realistic due date?",
+          "Are significant risks, issues, dependencies, assumptions, and escalation triggers visible?",
+          "Are pending decisions identified with the right decision-maker and target date?",
+          "Can the recipient locate and access the approved files and systems they need?",
+          "Are important stakeholder, supplier, or support commitments included?",
+          "Has the recipient had a chance to ask questions and confirm readiness?",
+          "Are exceptions, temporary support, and the end of the transition period recorded?",
+          "Have the affected people been told who owns the work after the handover?"
+        ],
+        "paragraphsAfterBullets": [
+          "For a transition into operational use, add any relevant readiness checks for support, maintenance, monitoring, training, continuity, security, and service ownership. These should be agreed with the receiving function rather than assumed by the project team."
+        ]
+      },
+      {
+        "heading": "Mistakes that make handovers unreliable",
+        "paragraphs": [
+          "A polished document cannot compensate for unclear ownership or inaccurate project records. Watch for common problems that leave the receiving person with a file but no practical ability to continue."
+        ],
+        "bullets": [
+          "Waiting until the last day: Late preparation leaves no time to fix missing access, incomplete documentation, or unassigned work.",
+          "Writing for the outgoing owner: Acronyms, shorthand, and unstated history are hard to use if the recipient was not involved in the project.",
+          "Confusing progress with completion: A task marked “nearly done” still needs a defined remaining step, owner, and evidence of acceptance.",
+          "Hiding risk to make the transfer look finished: State what is uncertain, who owns the response, and when the issue should be escalated.",
+          "Transferring files but not responsibility: Confirm the recipient's authority, capacity, access, and acceptance instead of assuming that a shared link completed the handover.",
+          "Copying every record into one document: Duplicate content goes stale. Link to controlled, authoritative sources and include only the summary needed to act.",
+          "Putting secrets in the template: Do not include passwords, authentication codes, or unrestricted personal information. Use approved access controls and secure transfer procedures.",
+          "Treating handover as a single date: A complex transition may need staged training, a joint working period, and a defined support window."
+        ],
+        "paragraphsAfterBullets": [
+          "The Association for Project Management describes handover as a transition process, emphasizing user involvement, useful documentation, knowledge transfer, and practical preparation. For operational handovers, the UK Government's Teal Book similarly describes clear accountability and ensuring operating procedures, manuals, training, and systems are ready before responsibility moves. The depth of those activities should match the project and its governance."
+        ]
+      },
+      {
+        "heading": "How handovers connect to minutes, status reports, and decision logs",
+        "paragraphs": [
+          "Keep each document focused. A meeting agenda tells participants what a meeting should accomplish; minutes record the discussion outcome and actions. A project status report gives stakeholders a dated view of progress, risks, and next steps. A decision log preserves the reason and authority behind important choices. The handover uses those records to orient a new owner and transfer work, rather than trying to replace them.",
+          "For example, the handover can say that decision D-021 is awaiting sponsor approval and link to its entry. It can name an action from the latest minutes and point to the approved project plan for milestones. This makes the transfer easier to scan and reduces the chance that copied details drift away from their source.",
+          "TextTools' practical guides to meeting agendas, meeting minutes, project status reports, and project decision logs cover those companion documents. Use the format that answers the reader's question, and connect related records with clear links."
+        ]
+      },
+      {
+        "heading": "Frequently asked questions",
+        "paragraphs": [
+          "What is included in a project handover document? Usually a purpose and scope summary, current status, deliverables, open actions, risks, key decisions, dependencies, important contacts, links to records, upcoming milestones, and receiving-owner acceptance. Add operational support and readiness details when a service or product is moving into ongoing use.",
+          "Who writes the handover document? The outgoing owner usually coordinates it because they know the current work, but action owners should verify their own items and the receiving owner should review and accept the transfer. The person who writes the document is not automatically authorized to approve every decision.",
+          "When should a project handover happen? Plan it as soon as a role change or operational transition is known. Start early enough to transfer knowledge, confirm access, and correct gaps. For a low-risk transfer, a concise document and conversation may be sufficient; higher-risk transitions may need staged reviews and formal acceptance.",
+          "Is a project handover the same as a project closure report? No. A closure report records completion, outcomes, and lessons. A handover transfers responsibility and information to someone continuing the work or operating its outputs. A project can be handed to another lead without closing, and a project can close only after its ongoing obligations have been assigned.",
+          "Can I use a spreadsheet instead of a Word template? Yes. Use whichever format the team can maintain and the recipient can access. A spreadsheet can work well for actions and risks; a Word document may be more useful for context and acceptance. Keep one agreed source of truth and link supporting records."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. I build privacy-respecting text tools because I believe your text should not have to leave your browser."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Project handover",
+        "publisher": "Association for Project Management",
+        "url": "https://www.apm.org.uk/resources/find-a-resource/project-handover/"
+      },
+      {
+        "title": "12 factors for the successful handover of projects",
+        "publisher": "Association for Project Management",
+        "url": "https://www.apm.org.uk/resources/find-a-resource/project-handover/12-factors-for-the-successful-handover-of-projects/"
+      },
+      {
+        "title": "Chapter 36: Transition into use",
+        "publisher": "Government Project Delivery — The Teal Book",
+        "url": "https://projectdelivery.gov.uk/teal-book/home/part-f-solution-delivery/chapter-36-transition-into-use/"
+      },
+      {
+        "title": "Contract Handover Guideline",
+        "publisher": "Government of Western Australia",
+        "url": "https://www.wa.gov.au/government/multi-step-guides/Procurement%20Guidelines/Contract%20Management%20Guidelines/contract-handover-guideline"
+      }
+    ]
   }
 ]

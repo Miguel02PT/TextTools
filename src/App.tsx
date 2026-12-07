@@ -394,21 +394,30 @@ const englishGuideLinks: Record<string, { slug: string; title: string }[]> = {
     { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
     { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
     { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
+    { slug: 'how-to-write-project-handover-document', title: 'How to Write a Project Handover Document' },
   ],
   'how-to-write-a-meeting-agenda': [
     { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
     { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
     { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
+    { slug: 'how-to-write-project-handover-document', title: 'How to Write a Project Handover Document' },
   ],
   'how-to-write-project-status-report': [
     { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
     { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
     { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
+    { slug: 'how-to-write-project-handover-document', title: 'How to Write a Project Handover Document' },
   ],
   'project-decision-log-template': [
     { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
     { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
     { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
+    { slug: 'how-to-write-project-handover-document', title: 'How to Write a Project Handover Document' },
+  ],
+  'how-to-write-project-handover-document': [
+    { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
+    { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
+    { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
   ],
 }
 const informationPages = [
@@ -3451,6 +3460,20 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                 </a>
               </nav>
             ) : null}
+            {locale === 'en' && activeBlogPost.slug === 'how-to-write-project-handover-document' ? (
+              <nav
+                aria-label="Free project handover template"
+                className="flex flex-wrap gap-3 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+              >
+                <a
+                  href={`${basePath}downloads/project-handover-template.docx`}
+                  download
+                  className={meetingTemplateDownloadClassName}
+                >
+                  Download the free editable project handover template (.docx)
+                </a>
+              </nav>
+            ) : null}
             <div className="space-y-4">
               {localizedBlogPost.sections.map((section) => (
                 <section
@@ -3575,6 +3598,8 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                               (tool) => tool.id === 'daily-todo-list' || tool.id === 'reading-time',
                             )
                           : activeBlogPost.slug === 'project-decision-log-template' && locale === 'en'
+                            ? toolList.filter((tool) => tool.id === 'daily-todo-list')
+                          : activeBlogPost.slug === 'how-to-write-project-handover-document' && locale === 'en'
                             ? toolList.filter((tool) => tool.id === 'daily-todo-list')
                         : activeBlogPost.slug === 'keyword-density-guide' && locale === 'en'
                           ? toolList.filter((tool) => tool.id === 'keyword-density')

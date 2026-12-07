@@ -175,6 +175,51 @@ test('project decision log guide has distinct intent, substantive depth, and a u
   assert.match(csv, /Action owner/)
 })
 
+test('project handover guide has a distinct intent, detailed checklist, and editable template', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) =>
+      candidate.slug === 'how-to-write-project-handover-document',
+  )
+  assert.ok(post)
+  assert.equal(post.englishOnly, true)
+  assert.match(post.title, /project handover document/i)
+  assert.doesNotMatch(post.title, /meeting minutes|status report|decision log/i)
+  assert.equal(post.sources.length, 4)
+  const articleText = [
+    post.title,
+    post.description,
+    post.summary,
+    ...post.sections.flatMap((section: {
+      heading: string
+      paragraphs: string[]
+      bullets?: string[]
+      paragraphsAfterBullets?: string[]
+    }) => [
+      section.heading,
+      ...section.paragraphs,
+      ...(section.bullets ?? []),
+      ...(section.paragraphsAfterBullets ?? []),
+    ]),
+  ].join(' ')
+  assert.ok(countWords(articleText, 'en') >= 1200)
+  assert.ok(post.sections.some((section: { heading: string }) => /worked example/i.test(section.heading)))
+  assert.ok(post.sections.some((section: { heading: string }) => /checklist/i.test(section.heading)))
+
+  const svgPath = new URL(`../public/${post.image}`, import.meta.url)
+  assert.ok(existsSync(svgPath))
+  assert.match(readFileSync(svgPath, 'utf8'), /PROJECT[\s\S]*HANDOVER/)
+  const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.equal(png.readUInt32BE(16), 1200)
+  assert.equal(png.readUInt32BE(20), 630)
+
+  const template = readFileSync(
+    new URL('../public/downloads/project-handover-template.docx', import.meta.url),
+  )
+  assert.equal(template.subarray(0, 4).toString('hex'), '504b0304')
+  assert.ok(template.length > 5000)
+})
+
 test('meeting minutes guide has a distinct intent, usable template, and complete translations', () => {
   const localizedPosts = [
     meetingMinutesPost,
