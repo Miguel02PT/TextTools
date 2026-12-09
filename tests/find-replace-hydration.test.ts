@@ -524,6 +524,11 @@ test('English workplace writing pages link their free templates and related guid
   )
   await assertPreRenderedRouteHydrates('/fr/blog/how-to-write-project-handover-document/', /404/)
   await assertPreRenderedRouteHydrates(
+    '/blog/project-risk-register-template/',
+    /project-risk-register-template\.csv[\s\S]*how-to-write-project-status-report/,
+  )
+  await assertPreRenderedRouteHydrates('/fr/blog/project-risk-register-template/', /404/)
+  await assertPreRenderedRouteHydrates(
     '/tools/keyword-density/',
     /Read the keyword density guide/,
   )

@@ -4498,5 +4498,179 @@
         "url": "https://www.wa.gov.au/government/multi-step-guides/Procurement%20Guidelines/Contract%20Management%20Guidelines/contract-handover-guideline"
       }
     ]
+  },
+  {
+    "slug": "project-risk-register-template",
+    "published": "2026-12-09",
+    "englishOnly": true,
+    "title": "Project Risk Register Template: Free CSV + Worked Example | TextToools",
+    "description": "Download a free project risk register template and learn how to write clear cause-event-effect risks, assign owners, plan responses, and review residual exposure.",
+    "summary": "A useful risk register turns uncertainty into clear, owned next steps. Use this free CSV template and worked example to record causes, possible events, impacts, responses, and review triggers.",
+    "image": "blog-images/project-risk-register.svg",
+    "imageAlt": "A project risk register connects uncertainty to an owner, response, and review date.",
+    "sections": [
+      {
+        "heading": "What a project risk register is for",
+        "paragraphs": [
+          "A project risk register is a shared record of uncertainties that could affect a project's objectives. It helps a team describe what might happen, understand the possible effect, decide how to respond, assign responsibility, and check whether the response is working. It is not a forecast that every risk will happen or a promise that every uncertainty can be removed. Its value is making important unknowns visible early enough for people with the right authority to act.",
+          "The register is most useful when it reflects the project's actual decisions and work. An entry should connect to an objective such as a delivery date, service quality, safety, cost, scope, or intended benefit. It should also distinguish a possible future event from a problem that has already occurred. Once something has happened, manage it as an issue while retaining a link to the risk that predicted it, if relevant.",
+          "A risk register is not a project status report, meeting-minutes document, or decision log. A status report summarizes the current state at a point in time. Minutes record what happened in a particular meeting. A decision log preserves significant choices and their reasoning. A risk register focuses on uncertainty, response, ownership, and change over time; the other records can link to it without duplicating every detail."
+        ]
+      },
+      {
+        "heading": "Download the free project risk register template",
+        "paragraphs": [
+          "The CSV template opens in common spreadsheet applications and includes a fictional example row you can replace. Its fields cover the risk ID, affected objective, category, cause-event-effect statement, early warning, existing controls, current likelihood and impact, optional score, response, risk owner, action owner, due date, target residual ratings, status, next review, and related record.",
+          "The example is intentionally modest: an access review may finish later than planned, which could delay a pilot launch. The row separates the risk owner, who is accountable for monitoring the uncertainty, from the action owner, who completes a specific mitigation task. Replace the sample ratings with your team's own definitions; a score is only useful when everyone understands the scale.",
+          "Start with the columns your team will maintain. A small project may not need numerical scoring, a separate opportunity category, or several owner fields. A complex or regulated project may need a formally approved risk framework, escalation thresholds, assurance evidence, or links to a controlled risk-management system. The CSV is a practical starting point, not a substitute for your organization's required process."
+        ],
+        "bullets": [
+          "Keep one stable ID per risk so minutes, plans, actions, and status updates can refer to it.",
+          "Use one row per distinct uncertainty; split risks that need different owners or responses.",
+          "Store sensitive information and detailed evidence only in approved locations with appropriate access."
+        ]
+      },
+      {
+        "heading": "Write risks as cause, uncertain event, and effect",
+        "paragraphs": [
+          "A risk statement is easier to assess when it separates three parts: a present cause or condition, an uncertain future event, and the effect that event could have on an objective. This structure helps teams avoid vague entries such as “staffing,” “vendor,” or “testing,” which name a topic but do not say what could happen or why it matters.",
+          "Use a sentence frame such as: “Because [cause], [uncertain event] may occur, which could [effect on an objective].” For example: “Because the access review depends on an external security team with limited availability, approval may arrive after the planned pilot date, which could delay customer feedback and require a revised launch decision.” The cause is something the team can investigate now; the event is not certain; the effect explains why the uncertainty matters.",
+          "Avoid writing a risk as though it has already happened. “The supplier missed the delivery date” is an issue to manage. “Because the supplier's test environment is not yet available, the integration test may start late, which could reduce the time available for fixes” is a risk. If the delay occurs, update the issue and the linked risk so the register reflects reality instead of keeping a stale future-tense statement."
+        ],
+        "bullets": [
+          "Cause: What current fact, dependency, assumption, or condition creates uncertainty?",
+          "Event: What might or might not happen? Avoid presenting a possibility as certain.",
+          "Effect: Which objective could change, and in what practical way?"
+        ]
+      },
+      {
+        "heading": "Fields to include and who owns what",
+        "paragraphs": [
+          "A useful register contains enough information to decide and follow through, without turning into a duplicate project plan. Use consistent labels, stable IDs, actual dates, and links to the best source. Agree the responsibilities before a review meeting: a named risk owner can coordinate the response, while one or more action owners perform specific tasks."
+        ],
+        "bullets": [
+          "Risk ID, objective, and category: Make the item easy to find and show what it could affect. Categories such as schedule, cost, delivery, people, supplier, security, or quality are useful only if the team applies them consistently.",
+          "Risk statement and evidence: Record the cause, possible event, and effect in plain language. Link to evidence or assumptions that explain why the uncertainty is credible.",
+          "Early warning or trigger: Note a sign that the risk is becoming more likely or an event that requires action. A trigger should be observable, not a vague instruction to “monitor closely.”",
+          "Existing controls: Describe what is already in place before proposing new work. A control might reduce likelihood, reduce impact, or help detect a change early; do not treat a planned action as an existing control.",
+          "Likelihood and impact: Use the definitions agreed for this project or organization. State the time horizon and the objective being assessed when a simple number could be misunderstood.",
+          "Response and action: Name the chosen approach and the specific work that implements it. Record what will be done, by whom, by when, and where completion will be confirmed.",
+          "Risk owner and action owner: The risk owner is accountable for understanding and monitoring the risk and coordinating its response. An action owner is responsible for a named task. One person can hold both roles, but the roles should not be assumed to be identical.",
+          "Residual assessment and status: Record the expected remaining exposure after the response, using the same definitions as the initial assessment. Keep risk status distinct from action status: a mitigation task can be complete while the risk remains active.",
+          "Next review and escalation: Set a date or event that will prompt reassessment. State when the owner must escalate, especially if exposure exceeds an agreed tolerance or the response needs approval."
+        ]
+      },
+      {
+        "heading": "Assess likelihood and impact without false precision",
+        "paragraphs": [
+          "A simple likelihood-and-impact matrix can help a team decide which items need attention first, but the numbers are not objective measurements unless the project has defined them carefully. Agree what “unlikely,” “possible,” or “likely” means for the time period and context. Define impact against outcomes that matter, such as a milestone, budget limit, service level, user group, or safety requirement. A score of 12 is not automatically more meaningful than a well-supported explanation of the risk.",
+          "If your team uses a five-by-five scale, document the meaning of each level and the treatment or escalation attached to each band. Multiplying likelihood by impact can create a sortable indicator, but different combinations may produce the same product while needing different responses. A low-probability event with severe consequences may deserve attention even if its product score looks moderate. Apply governance thresholds and specialist judgment instead of letting arithmetic make the decision.",
+          "Separate current exposure from expected residual exposure. Current ratings describe the risk with controls that are already operating. A target residual rating describes what the team expects after planned responses are completed; it is not proof that the risk has reduced. Reassess using evidence after the response, and record remaining uncertainty or contingency. If the response is not yet approved or finished, make that clear.",
+          "Scoring also has limits when several risks interact or when an event could affect multiple objectives. Note significant dependencies and look for combined effects during review. A register is a decision aid, not a replacement for quantitative analysis, safety assessment, professional advice, or a formally required risk process."
+        ]
+      },
+      {
+        "heading": "Choose a proportionate response",
+        "paragraphs": [
+          "For a threat, a team may avoid the source of uncertainty, reduce its likelihood, reduce its impact, share or transfer part of the exposure, or accept and monitor it. These labels are not interchangeable, and transfer does not mean the project's consequences disappear. A contract, insurance policy, contingency, or external provider may change who carries part of the exposure, but the team should still understand what remains and what it must monitor.",
+          "An opportunity is uncertainty that could create a beneficial effect. Depending on the context, a team may seek to make it happen, increase its likelihood or benefit, share it with a partner, or accept it without extra action. Make clear whether an entry is a threat or opportunity; one ambiguous sentence should not hide two different outcomes that require different owners and plans.",
+          "Choose a response that is proportionate to the exposure and realistic for the team to implement. Consider its cost, timing, dependencies, and possible side effects on other risks. If a response changes the plan, budget, scope, or commitment, obtain the approval required by the project's governance. Add approved actions to the schedule or action tracker, then assess the expected remaining exposure and any new risks the response creates."
+        ]
+      },
+      {
+        "heading": "Worked example: a late access review could delay a pilot",
+        "paragraphs": [
+          "The following fictional entry shows how the parts fit together. The project is preparing a limited customer portal pilot; invitations cannot be sent until the account permissions have been reviewed."
+        ],
+        "bullets": [
+          "ID and objective: R-07 — protect the planned pilot date while meeting the project's access requirements.",
+          "Cause-event-effect: Because the security team's review queue is full, the access review may finish after the pilot preparation deadline, which could delay invitations and reduce the time available to gather customer feedback.",
+          "Early warning: No reviewer is assigned by the agreed checkpoint, or the review has not started five working days before invitations are due.",
+          "Existing control: The project plan includes an access-review checkpoint, and a draft permissions list is ready for review.",
+          "Likelihood and impact: The team labels the current likelihood Possible and impact Moderate under its own illustrative scale; it records what those labels mean rather than treating them as universal categories.",
+          "Response: Reduce the chance of delay by booking a review slot early and asking the security lead to confirm a delegate if the assigned reviewer is unavailable.",
+          "Owners and due dates: Risk owner — project lead; action owner — security coordinator; confirm reviewer by 9 December and review progress at the next project checkpoint.",
+          "Target residual and trigger: The team expects a lower likelihood after the review slot is confirmed, but will reassess using evidence. If approval is not complete by the decision deadline, escalate to the sponsor before sending invitations."
+        ],
+        "paragraphsAfterBullets": [
+          "The entry does not say that the review will be late; it explains an uncertainty and a response. It also does not promise that scheduling a meeting removes the risk. The owner will need to check whether the review actually happens, whether its findings require changes, and whether the remaining exposure is acceptable to the authorized decision-maker."
+        ]
+      },
+      {
+        "heading": "Review the register and keep it useful",
+        "paragraphs": [
+          "Set a review rhythm that matches how quickly the project and its risks can change. A weekly review may be appropriate during a critical launch; a stable phase may need a lighter cadence. Reassess important items when a trigger occurs, a major assumption changes, a milestone passes, or new evidence appears. Update the date and source of the assessment so readers know whether an entry is current.",
+          "During each review, ask whether the risk still exists, whether its cause or effect changed, whether the controls are working, whether the response actions are on track, and whether the risk should be escalated, closed, or linked to an issue. Close a risk only when the uncertainty no longer needs active management under the team's agreed criteria; retain the record when project policy requires a history.",
+          "Keep the register focused. Merge duplicate statements only after checking that they share the same cause, owner, and response. Split an entry when different objectives need different owners or actions. If the risk happens, create or update an issue record and link it back. If a response requires an approval, capture that outcome in the decision record and keep the risk entry current."
+        ],
+        "bullets": [
+          "Review triggers and owners, not just color-coded ratings.",
+          "Confirm that actions have dates, owners, and evidence of completion.",
+          "Escalate exposure that exceeds the agreed tolerance or authority.",
+          "Record changes in assessment and why the team's view changed."
+        ]
+      },
+      {
+        "heading": "Common risk-register mistakes to avoid",
+        "paragraphs": [
+          "A register becomes paperwork when the team records labels but does not use them to manage uncertainty. Avoid these common traps:"
+        ],
+        "bullets": [
+          "Vague topics instead of risk statements: “Testing” is not a possible event. Explain the cause, what might happen, and the objective that could be affected.",
+          "Mixing an issue with a risk: If the event has already happened, manage the current problem as an issue and keep the risk record linked if future uncertainty remains.",
+          "Giving the risk to a group with no named owner: Identify one person accountable for monitoring and coordinating the response, with authority or access to manage it.",
+          "Writing “monitor” as the whole response: Name the signal, who checks it, how often, and what action follows if it crosses a threshold.",
+          "Treating a score as certainty: Explain the scale, assumptions, time horizon, and impact. Use the rating to support judgment, not replace it.",
+          "Confusing action completion with risk closure: A task can be done while the uncertainty remains. Reassess the exposure and retain monitoring if needed.",
+          "Ignoring opportunities: If the project's process includes opportunities, record beneficial uncertainty with clear owners and actions instead of only listing threats.",
+          "Copying the register into every report: Summarize the items stakeholders need and link to the maintained register so the source remains authoritative."
+        ],
+        "paragraphsAfterBullets": [
+          "A quick quality check is to ask someone who did not write the entry to explain what could happen, why it matters, who owns the response, and what would trigger the next action. If they cannot, improve the wording before adding more columns."
+        ]
+      },
+      {
+        "heading": "How a risk register fits with project reports and logs",
+        "paragraphs": [
+          "The register works best alongside the project's other records. A project status report can summarize the highest exposure, changed risks, and decisions needed for the reporting period. Meeting minutes can record that the team reviewed R-07 and assigned an action. A decision log can preserve the sponsor's approval of a contingency or a change to the launch date. A handover document can transfer active risks and their owners to a new project lead or operations team.",
+          "Link records by stable IDs rather than copying all the details into each one. The register remains the home for risk analysis and response; the report, minutes, decision log, and handover each answer their own audience's question. That separation reduces stale copies and helps a new reader follow the source of a commitment.",
+          "TextTools' project status report, decision log, meeting minutes, and handover guides cover those companion documents. A shared, clearly written record makes it easier to communicate uncertainty without making a risk look like a guaranteed failure or a completed task."
+        ]
+      },
+      {
+        "heading": "Frequently asked questions",
+        "paragraphs": [
+          "What is the difference between a risk register and a risk log? Teams often use the terms for similar records, but an organization may define them differently. Use the name and fields required by your project governance.",
+          "How many risks should a project register contain? There is no useful universal target. Record material uncertainties that need visibility or action, and avoid padding the list with vague or duplicate entries.",
+          "Who owns a project risk? A named risk owner is accountable for monitoring the uncertainty and coordinating its response. Action owners complete specific tasks. A sponsor or governance group may still need to approve a response or accept exposure outside the owner's authority.",
+          "Should a risk register use a 5x5 matrix? Only if it helps the team make consistent decisions and the scales are defined. A matrix is not mandatory for every project, and numerical products can hide differences between likelihood, consequence, and context.",
+          "When should a risk be closed? Follow the project's criteria. Close or archive an item when it no longer needs active management, has occurred and is now handled as an issue, or its conditions have changed enough that the entry is no longer relevant. Preserve any history required by policy.",
+          "Can I use a spreadsheet as a risk register? Yes, if it is accessible to the right people, has a clear owner, and is maintained as the agreed source of truth. Use a more controlled system when your project's complexity, security, or governance requires it."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. I build privacy-respecting text tools because I believe your text should not have to leave your browser."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Chapter 20: Risk management",
+        "publisher": "Government Project Delivery — The Teal Book",
+        "url": "https://projectdelivery.gov.uk/teal-book/home/part-e-planning-and-control/chapter-20-risk-management/"
+      },
+      {
+        "title": "What is risk management?",
+        "publisher": "Association for Project Management",
+        "url": "https://www.apm.org.uk/resources/what-is-project-management/what-is-risk-management/?iframeView=true"
+      },
+      {
+        "title": "Risk Management Essentials: Risk Register Template",
+        "publisher": "Canada School of Public Service",
+        "url": "https://www.csps-efpc.gc.ca/tools/jobaids/risk-management-essentials/risk-register-eng.aspx"
+      }
+    ]
   }
 ]

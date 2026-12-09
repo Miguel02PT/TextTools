@@ -220,6 +220,52 @@ test('project handover guide has a distinct intent, detailed checklist, and edit
   assert.ok(template.length > 5000)
 })
 
+test('project risk register guide has a distinct intent, sourced example, and usable CSV', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) => candidate.slug === 'project-risk-register-template',
+  )
+  assert.ok(post)
+  assert.equal(post.englishOnly, true)
+  assert.match(post.title, /project risk register template/i)
+  assert.doesNotMatch(post.title, /decision log|status report|meeting minutes/i)
+  assert.equal(post.sources.length, 3)
+  assert.ok(post.sections.some((section: { heading: string }) => /worked example/i.test(section.heading)))
+  const articleText = [
+    post.title,
+    post.description,
+    post.summary,
+    ...post.sections.flatMap((section: {
+      heading: string
+      paragraphs: string[]
+      bullets?: string[]
+      paragraphsAfterBullets?: string[]
+    }) => [
+      section.heading,
+      ...section.paragraphs,
+      ...(section.bullets ?? []),
+      ...(section.paragraphsAfterBullets ?? []),
+    ]),
+  ].join(' ')
+  assert.ok(countWords(articleText, 'en') >= 1200)
+
+  const svgPath = new URL(`../public/${post.image}`, import.meta.url)
+  assert.ok(existsSync(svgPath))
+  assert.match(readFileSync(svgPath, 'utf8'), /PROJECT[\s\S]*RISK REGISTER/)
+  const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.equal(png.readUInt32BE(16), 1200)
+  assert.equal(png.readUInt32BE(20), 630)
+
+  const csv = readFileSync(
+    new URL('../public/downloads/project-risk-register-template.csv', import.meta.url),
+    'utf8',
+  )
+  assert.match(csv, /Risk statement \(cause-event-effect\)/)
+  assert.match(csv, /Risk owner,Action owner,Action due date/)
+  assert.match(csv, /Target residual likelihood/)
+  assert.match(csv, /Fictional example/)
+})
+
 test('meeting minutes guide has a distinct intent, usable template, and complete translations', () => {
   const localizedPosts = [
     meetingMinutesPost,

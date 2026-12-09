@@ -407,17 +407,25 @@ const englishGuideLinks: Record<string, { slug: string; title: string }[]> = {
     { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
     { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
     { slug: 'how-to-write-project-handover-document', title: 'How to Write a Project Handover Document' },
+    { slug: 'project-risk-register-template', title: 'Project Risk Register Template' },
   ],
   'project-decision-log-template': [
     { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
     { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
     { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
     { slug: 'how-to-write-project-handover-document', title: 'How to Write a Project Handover Document' },
+    { slug: 'project-risk-register-template', title: 'Project Risk Register Template' },
   ],
   'how-to-write-project-handover-document': [
     { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
     { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
     { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
+    { slug: 'project-risk-register-template', title: 'Project Risk Register Template' },
+  ],
+  'project-risk-register-template': [
+    { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
+    { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
+    { slug: 'how-to-write-project-handover-document', title: 'How to Write a Project Handover Document' },
   ],
 }
 const informationPages = [
@@ -3474,6 +3482,20 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                 </a>
               </nav>
             ) : null}
+            {locale === 'en' && activeBlogPost.slug === 'project-risk-register-template' ? (
+              <nav
+                aria-label="Free project risk register template"
+                className="flex flex-wrap gap-3 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+              >
+                <a
+                  href={`${basePath}downloads/project-risk-register-template.csv`}
+                  download
+                  className={meetingTemplateDownloadClassName}
+                >
+                  Download the free project risk register template (.csv)
+                </a>
+              </nav>
+            ) : null}
             <div className="space-y-4">
               {localizedBlogPost.sections.map((section) => (
                 <section
@@ -3600,6 +3622,8 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                           : activeBlogPost.slug === 'project-decision-log-template' && locale === 'en'
                             ? toolList.filter((tool) => tool.id === 'daily-todo-list')
                           : activeBlogPost.slug === 'how-to-write-project-handover-document' && locale === 'en'
+                            ? toolList.filter((tool) => tool.id === 'daily-todo-list')
+                          : activeBlogPost.slug === 'project-risk-register-template' && locale === 'en'
                             ? toolList.filter((tool) => tool.id === 'daily-todo-list')
                         : activeBlogPost.slug === 'keyword-density-guide' && locale === 'en'
                           ? toolList.filter((tool) => tool.id === 'keyword-density')
