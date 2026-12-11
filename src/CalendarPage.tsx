@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { FormEvent } from 'react'
+import type { FormEvent, KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { CalendarDays, ChevronLeft, ChevronRight, Plus, Repeat, Trash2, X } from 'lucide-react'
 import {
   BROWSER_NOTEPAD_STORAGE_KEY,
@@ -75,6 +75,8 @@ const calendarCopy = {
     noteContentLabel: 'Note content',
     breadcrumb: 'Breadcrumb',
     viewLabel: 'Calendar view',
+    monthKeyboardHint: 'Use the arrow keys to select a date. The new event button follows the selected date.',
+    scrollHint: 'Scroll horizontally to see all days.',
     previous: 'Previous period',
     next: 'Next period',
     today: 'Today',
@@ -141,6 +143,8 @@ const calendarCopy = {
     noteContentLabel: 'Conteúdo da nota',
     breadcrumb: 'Navegação estrutural',
     viewLabel: 'Visualização do calendário',
+    monthKeyboardHint: 'Use as setas para selecionar uma data. O botão de novo evento vem depois da data selecionada.',
+    scrollHint: 'Role horizontalmente para ver todos os dias.',
     previous: 'Período anterior',
     next: 'Próximo período',
     today: 'Hoje',
@@ -207,6 +211,8 @@ const calendarCopy = {
     noteContentLabel: 'Contenido de la nota',
     breadcrumb: 'Ruta de navegación',
     viewLabel: 'Vista del calendario',
+    monthKeyboardHint: 'Usa las flechas para seleccionar una fecha. El botón de nuevo evento sigue a la fecha seleccionada.',
+    scrollHint: 'Desplázate horizontalmente para ver todos los días.',
     previous: 'Periodo anterior',
     next: 'Periodo siguiente',
     today: 'Hoy',
@@ -273,6 +279,8 @@ const calendarCopy = {
     noteContentLabel: 'Contenu de la note',
     breadcrumb: 'Fil d’Ariane',
     viewLabel: 'Vue du calendrier',
+    monthKeyboardHint: 'Utilisez les flèches pour sélectionner une date. Le bouton de nouvel événement suit la date sélectionnée.',
+    scrollHint: 'Faites défiler horizontalement pour voir tous les jours.',
     previous: 'Période précédente',
     next: 'Période suivante',
     today: 'Aujourd’hui',
@@ -339,6 +347,8 @@ const calendarCopy = {
     noteContentLabel: '笔记内容',
     breadcrumb: '面包屑导航',
     viewLabel: '日历视图',
+    monthKeyboardHint: '使用方向键选择日期。新建日程按钮位于所选日期之后。',
+    scrollHint: '水平滚动以查看所有日期。',
     previous: '上一周期',
     next: '下一周期',
     today: '今天',
@@ -459,6 +469,15 @@ export default function CalendarPage({
   const editorRef = useRef<HTMLElement>(null)
   const editorOpenerRef = useRef<HTMLElement | null>(null)
   const newEventButtonRef = useRef<HTMLButtonElement>(null)
+  const selectedMonthDateRef = useRef<HTMLButtonElement>(null)
+  const focusSelectedMonthDateRef = useRef(false)
+
+  useEffect(() => {
+    if (view === 'month' && focusSelectedMonthDateRef.current) {
+      focusSelectedMonthDateRef.current = false
+      selectedMonthDateRef.current?.focus()
+    }
+  }, [selectedDate, view])
 
   useEffect(() => {
     if (!isEditorOpen) return
@@ -731,6 +750,20 @@ export default function CalendarPage({
     setSelectedDate((current) => shiftCalendarDate(current, view, direction))
   }
 
+  function navigateMonthDate(event: ReactKeyboardEvent<HTMLButtonElement>, date: Date) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    const offset = event.key === 'ArrowLeft' ? -1
+      : event.key === 'ArrowRight' ? 1
+        : event.key === 'ArrowUp' ? -7
+          : event.key === 'ArrowDown' ? 7 : 0
+    if (!offset) return
+    event.preventDefault()
+    const nextDate = new Date(date)
+    nextDate.setDate(nextDate.getDate() + offset)
+    focusSelectedMonthDateRef.current = true
+    setSelectedDate(nextDate)
+  }
+
   function getEvents(date: Date) {
     const key = getCalendarDateKey(date)
     return orderedEvents.flatMap((event) => {
@@ -928,8 +961,17 @@ export default function CalendarPage({
         </div>
 
         {view === 'month' ? (
+          <p id="calendar-month-keyboard-hint" className="px-4 pb-2 text-xs text-slate-600">
+            {text.monthKeyboardHint}
+          </p>
+        ) : null}
+        {view === 'month' || view === 'week' ? (
+          <p className="px-4 pb-2 text-xs text-slate-600 sm:hidden">{text.scrollHint}</p>
+        ) : null}
+
+        {view === 'month' ? (
           <div className="overflow-x-auto">
-            <div className="min-w-[700px]">
+            <div className="min-w-[560px] sm:min-w-[700px]">
               <div className="grid grid-cols-7 border-b border-slate-200">
                 {weekdays.map((weekday, index) => (
                   <div key={`${weekday}-${index}`} className="px-3 py-2 text-center text-xs font-semibold uppercase text-slate-500">
@@ -947,9 +989,13 @@ export default function CalendarPage({
                     <div key={key} className={`min-h-28 border-b border-r border-slate-100 p-2 ${isCurrentMonth ? '' : 'bg-slate-50/70'}`}>
                       <div className="flex items-center justify-between gap-1">
                         <button
+                          ref={isSelected ? selectedMonthDateRef : undefined}
                           type="button"
                           onClick={() => setSelectedDate(date)}
+                          onKeyDown={(event) => navigateMonthDate(event, date)}
+                          tabIndex={isSelected ? 0 : -1}
                           aria-label={new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(date)}
+                          aria-describedby="calendar-month-keyboard-hint"
                           aria-current={isToday ? 'date' : undefined}
                           aria-pressed={isSelected}
                           className={`flex h-7 min-w-7 items-center justify-center rounded-full px-1 text-sm ${focusRingClasses} ${
@@ -961,6 +1007,7 @@ export default function CalendarPage({
                         <button
                           type="button"
                           onClick={(event) => openNewEvent(date, event.currentTarget)}
+                          tabIndex={isSelected ? 0 : -1}
                           disabled={!eventsLoaded || storageError}
                           aria-label={`${text.addEvent}: ${new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(date)}`}
                           className={`flex h-6 w-6 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-40 ${focusRingClasses}`}
@@ -981,7 +1028,7 @@ export default function CalendarPage({
 
         {view === 'week' ? (
           <div className="overflow-x-auto">
-            <div className="grid min-w-[700px] grid-cols-7 divide-x divide-slate-100">
+            <div className="grid min-w-[560px] grid-cols-7 divide-x divide-slate-100 sm:min-w-[700px]">
               {weekDates.map((date, index) => {
                 const key = getCalendarDateKey(date)
                 const isToday = key === todayKey

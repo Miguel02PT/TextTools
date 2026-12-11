@@ -29,7 +29,6 @@ import {
   X,
 } from 'lucide-react'
 import importedToolGuides from './tool-pages.json'
-import importedBlogPosts from './blog-posts.json'
 import CalendarPage from './CalendarPage'
 import { getBrowserLocaleSuggestion } from './browser-language'
 import { createGoogleAnalyticsCommand } from './google-analytics'
@@ -163,7 +162,7 @@ type BlogSection = {
     unit?: string
   }[]
 }
-type BlogPost = {
+export type BlogPost = {
   slug: string
   published: string
   modified?: string
@@ -387,9 +386,6 @@ const categories = ['All', 'Writing', 'Text Cleaning', 'Text Formatting', 'Text 
 const HOME_FEATURED_TOOL_COUNT = 14
 const currentYear = new Date().getFullYear()
 const toolGuides: ToolGuide[] = importedToolGuides
-const blogPosts: BlogPost[] = [...importedBlogPosts].sort((left, right) =>
-  right.published.localeCompare(left.published),
-)
 const englishGuideLinks: Record<string, { slug: string; title: string }[]> = {
   'how-to-write-meeting-minutes': [
     { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
@@ -763,7 +759,10 @@ function FeedbackForm({
   )
 }
 
-function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
+function App({ localizedContent, blogPosts }: {
+  localizedContent?: LocalizedContent
+  blogPosts: readonly BlogPost[]
+}) {
   const basePath = import.meta.env.BASE_URL
   const pathWithinBase = window.location.pathname.startsWith(basePath)
     ? window.location.pathname.slice(basePath.length)
@@ -791,12 +790,15 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
   const relativePath = localePrefix
     ? pathWithinBase.slice(localePrefix.slice(0, -1).length).replace(/^\/+/, '')
     : pathWithinBase
+  const sortedBlogPosts = useMemo(() => [...blogPosts].sort((left, right) =>
+    right.published.localeCompare(left.published),
+  ), [blogPosts])
   const routeBlogSlug = relativePath.match(/^blog\/([^/]+)\/?$/)?.[1]
   const requestedBlogPost = routeBlogSlug
-    ? blogPosts.find((post) => post.slug === routeBlogSlug)
+    ? sortedBlogPosts.find((post) => post.slug === routeBlogSlug)
     : undefined
   const isEnglishOnlyBlogPost = Boolean(requestedBlogPost?.englishOnly)
-  const availableBlogPosts = getBlogPostsForLocale(blogPosts, locale)
+  const availableBlogPosts = getBlogPostsForLocale(sortedBlogPosts, locale)
   const routeKind = resolveRouteKind(
     relativePath,
     toolList.map((tool) => tool.id),

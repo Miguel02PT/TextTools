@@ -38,14 +38,15 @@ async function assertPreRenderedRouteHydrates(
 
   try {
     const { default: App } = await vite.ssrLoadModule('/src/App.tsx')
-    const { loadLocalizedContent } = await vite.ssrLoadModule('/src/locale-data.ts')
+    const { loadBlogPosts, loadLocalizedContent } = await vite.ssrLoadModule('/src/locale-data.ts')
     const localizedContent = await loadLocalizedContent(pathname, '/')
+    const blogPosts = await loadBlogPosts(pathname, '/')
     Object.defineProperty(globalThis, 'window', {
       configurable: true,
       value: { location: { pathname } },
     })
     const html = renderToString(
-      createElement(StrictMode, null, createElement(App, { localizedContent })),
+      createElement(StrictMode, null, createElement(App, { localizedContent, blogPosts })),
     )
     if (expectedContent) assert.match(html, expectedContent)
 
@@ -121,7 +122,7 @@ async function assertPreRenderedRouteHydrates(
     await act(async () => {
       root = hydrateRoot(
         dom!.window.document.getElementById('root')!,
-        createElement(StrictMode, null, createElement(App, { localizedContent })),
+        createElement(StrictMode, null, createElement(App, { localizedContent, blogPosts })),
       )
     })
 
@@ -331,6 +332,44 @@ async function assertPreRenderedRouteHydrates(
       await act(async () => nextDateButton.click())
       assert.equal(nextDateButton.getAttribute('aria-pressed'), 'true')
       assert.equal(currentDateButton.getAttribute('aria-pressed'), 'false')
+      assert.equal(nextDateButton.tabIndex, 0)
+      assert.equal(currentDateButton.tabIndex, -1)
+      assert.equal(nextDateButton.nextElementSibling?.getAttribute('tabindex'), '0')
+      assert.equal(currentDateButton.nextElementSibling?.getAttribute('tabindex'), '-1')
+      nextDateButton.focus()
+      await act(async () => nextDateButton.dispatchEvent(
+        new dom!.window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }),
+      ))
+      const followingWeek = new Date(nextDate)
+      followingWeek.setDate(followingWeek.getDate() + 7)
+      const findDateButton = (date: Date) => [...dom!.window.document.querySelectorAll<HTMLButtonElement>('button[aria-label]')]
+        .find((button) => button.getAttribute('aria-label') === new Intl.DateTimeFormat('en', { dateStyle: 'full' }).format(date))
+      const followingWeekButton = findDateButton(followingWeek)
+      assert.ok(followingWeekButton)
+      assert.equal(dom.window.document.activeElement, followingWeekButton)
+      assert.equal(followingWeekButton.getAttribute('aria-pressed'), 'true')
+      assert.equal(followingWeekButton.nextElementSibling?.getAttribute('tabindex'), '0')
+      const lastDay = new Date(followingWeek.getFullYear(), followingWeek.getMonth() + 1, 0)
+      const lastDayButton = findDateButton(lastDay)
+      assert.ok(lastDayButton)
+      await act(async () => lastDayButton.click())
+      lastDayButton.focus()
+      await act(async () => lastDayButton.dispatchEvent(
+        new dom!.window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }),
+      ))
+      const nextMonth = new Date(lastDay)
+      nextMonth.setDate(nextMonth.getDate() + 1)
+      const nextMonthButton = findDateButton(nextMonth)
+      assert.ok(nextMonthButton)
+      assert.equal(dom.window.document.activeElement, nextMonthButton)
+      assert.equal(nextMonthButton.getAttribute('aria-pressed'), 'true')
+      const todayButton = [...dom.window.document.querySelectorAll<HTMLButtonElement>('button')]
+        .find((button) => button.textContent?.trim() === 'Today')
+      assert.ok(todayButton)
+      await act(async () => todayButton.click())
+      const restoredNextDateButton = findDateButton(nextDate)
+      assert.ok(restoredNextDateButton)
+      await act(async () => restoredNextDateButton.click())
       assert.equal(dom.window.document.querySelector('main h1')?.textContent, 'Calendar')
       assert.match(dom.window.document.querySelector('main')?.textContent ?? '', /Read the assignment brief/)
       await act(async () => {
@@ -697,7 +736,7 @@ test('article recommendations point to relevant tools in every locale', async ()
 
   try {
     const { default: App } = await vite.ssrLoadModule('/src/App.tsx')
-    const { loadLocalizedContent } = await vite.ssrLoadModule('/src/locale-data.ts')
+    const { loadBlogPosts, loadLocalizedContent } = await vite.ssrLoadModule('/src/locale-data.ts')
     const articles = [
       ['youtube-description-character-limit', 'character-counter'],
       ['instagram-caption-character-limit', 'character-counter'],
@@ -710,11 +749,12 @@ test('article recommendations point to relevant tools in every locale', async ()
       for (const [slug, tool] of articles) {
         const pathname = `${prefix}/blog/${slug}/`
         const localizedContent = await loadLocalizedContent(pathname, '/')
+        const blogPosts = await loadBlogPosts(pathname, '/')
         Object.defineProperty(globalThis, 'window', {
           configurable: true,
           value: { location: { pathname } },
         })
-        const html = renderToString(createElement(App, { localizedContent }))
+        const html = renderToString(createElement(App, { localizedContent, blogPosts }))
         const dom = new JSDOM(html)
         const navs = dom.window.document.querySelectorAll('article nav')
         const relatedTools = navs[navs.length - 1]

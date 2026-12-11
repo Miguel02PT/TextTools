@@ -1,19 +1,20 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
-import { loadLocalizedContent } from './locale-data'
+import { loadBlogPosts, loadLocalizedContent } from './locale-data'
 import { showStartupError } from './startup-error'
 
 const root = document.getElementById('root')!
 
 async function renderApp() {
-  const [{ default: App }, localizedContent] = await Promise.all([
+  const [{ default: App }, localizedContent, blogPosts] = await Promise.all([
     import('./App.tsx'),
     loadLocalizedContent(window.location.pathname, import.meta.env.BASE_URL),
+    loadBlogPosts(window.location.pathname, import.meta.env.BASE_URL),
   ])
   const app = (
     <StrictMode>
-      <App localizedContent={localizedContent} />
+      <App localizedContent={localizedContent} blogPosts={blogPosts} />
     </StrictMode>
   )
 

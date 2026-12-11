@@ -1,5 +1,5 @@
 import type { Locale } from './tool-logic'
-import type { LocalizedContent } from './App'
+import type { BlogPost, LocalizedContent } from './App'
 
 type TranslatedLocale = Exclude<Locale, 'en'>
 
@@ -30,4 +30,13 @@ export async function loadLocalizedContent(
     default:
       return undefined
   }
+}
+
+export async function loadBlogPosts(pathname: string, basePath: string): Promise<BlogPost[]> {
+  const pathWithinBase = pathname.startsWith(basePath)
+    ? pathname.slice(basePath.length)
+    : pathname.replace(/^\/+/, '')
+  const relativePath = pathWithinBase.replace(/^(?:zh-cn|es|pt-br|fr)(?:\/|$)/, '')
+  if (!/^blog(?:\/|$)/.test(relativePath)) return []
+  return (await import('./blog-posts.json')).default
 }
