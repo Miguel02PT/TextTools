@@ -398,6 +398,7 @@ const englishGuideLinks: Record<string, { slug: string; title: string }[]> = {
     { slug: 'how-to-write-project-handover-document', title: 'How to Write a Project Handover Document' },
   ],
   'how-to-write-a-meeting-agenda': [
+    { slug: 'how-to-write-a-meeting-request-email', title: 'How to Write a Meeting Request Email' },
     { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
     { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
     { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
@@ -407,6 +408,11 @@ const englishGuideLinks: Record<string, { slug: string; title: string }[]> = {
     { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
     { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
     { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
+  ],
+  'how-to-write-a-meeting-request-email': [
+    { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
+    { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
+    { slug: 'how-to-write-follow-up-email', title: 'How to Write a Follow-Up Email' },
   ],
   'how-to-write-project-status-report': [
     { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
@@ -3638,8 +3644,14 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                             ? toolList.filter((tool) => tool.id === 'daily-todo-list')
                           : activeBlogPost.slug === 'how-to-write-meeting-action-items' && locale === 'en'
                             ? toolList.filter((tool) => tool.id === 'daily-todo-list')
-                        : activeBlogPost.slug === 'keyword-density-guide' && locale === 'en'
+                        : activeBlogPost.slug === 'keyword-density-guide'
                           ? toolList.filter((tool) => tool.id === 'keyword-density')
+                        : activeBlogPost.slug === 'youtube-description-character-limit' ||
+                          activeBlogPost.slug === 'instagram-caption-character-limit' ||
+                          activeBlogPost.slug === 'how-to-count-characters-in-excel'
+                          ? toolList.filter((tool) => tool.id === 'character-counter')
+                        : activeBlogPost.slug === 'how-to-compare-document-versions'
+                          ? toolList.filter((tool) => tool.id === 'text-diff')
                         : activeBlogPost.slug === 'microsoft-word-character-count'
                         ? toolList.filter((tool) => tool.id === 'character-counter')
                         : activeBlogPost.slug === 'how-to-change-text-case'

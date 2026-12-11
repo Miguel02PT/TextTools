@@ -602,6 +602,69 @@ test('English workplace writing pages link their free templates and related guid
   )
 })
 
+test('article recommendations point to relevant tools in every locale', async () => {
+  const vite = await createServer({
+    configFile: join(process.cwd(), 'vite.config.ts'),
+    mode: 'production',
+    server: { middlewareMode: true, hmr: false },
+    appType: 'custom',
+  })
+  const priorWindow = Object.getOwnPropertyDescriptor(globalThis, 'window')
+
+  try {
+    const { default: App } = await vite.ssrLoadModule('/src/App.tsx')
+    const { loadLocalizedContent } = await vite.ssrLoadModule('/src/locale-data.ts')
+    const articles = [
+      ['youtube-description-character-limit', 'character-counter'],
+      ['instagram-caption-character-limit', 'character-counter'],
+      ['how-to-count-characters-in-excel', 'character-counter'],
+      ['how-to-compare-document-versions', 'text-diff'],
+      ['keyword-density-guide', 'keyword-density'],
+    ]
+
+    for (const prefix of ['', '/es', '/fr', '/pt-br', '/zh-cn']) {
+      for (const [slug, tool] of articles) {
+        const pathname = `${prefix}/blog/${slug}/`
+        const localizedContent = await loadLocalizedContent(pathname, '/')
+        Object.defineProperty(globalThis, 'window', {
+          configurable: true,
+          value: { location: { pathname } },
+        })
+        const html = renderToString(createElement(App, { localizedContent }))
+        const dom = new JSDOM(html)
+        const navs = dom.window.document.querySelectorAll('article nav')
+        const relatedTools = navs[navs.length - 1]
+        assert.ok(relatedTools, `${pathname} has related tools navigation`)
+        assert.ok(
+          relatedTools.querySelector(`a[href="${prefix}/tools/${tool}/"]`),
+          `${pathname} links to the relevant localized tool`,
+        )
+        assert.equal(
+          relatedTools.querySelector(`a[href="${prefix}/tools/word-counter/"]`),
+          null,
+          `${pathname} does not recommend the unrelated default tool`,
+        )
+        dom.window.close()
+      }
+    }
+  } finally {
+    if (priorWindow) Object.defineProperty(globalThis, 'window', priorWindow)
+    else Reflect.deleteProperty(globalThis, 'window')
+    await vite.close()
+  }
+})
+
+test('meeting request guide connects to related English guides', async () => {
+  await assertPreRenderedRouteHydrates(
+    '/blog/how-to-write-a-meeting-request-email/',
+    /blog\/how-to-write-a-meeting-agenda\/[\s\S]*blog\/how-to-write-meeting-minutes\/[\s\S]*blog\/how-to-write-follow-up-email\//,
+  )
+  await assertPreRenderedRouteHydrates(
+    '/blog/how-to-write-a-meeting-agenda/',
+    /blog\/how-to-write-a-meeting-request-email\//,
+  )
+})
+
 test('pre-rendered route synchronizes the dark theme after hydration', async () => {
   await assertPreRenderedRouteHydrates('/', undefined, true)
 })
