@@ -2467,11 +2467,11 @@ function App({ localizedContent, blogPosts }: {
                                   )
                                 })}
                             </div>
-                          ) : (
+                          ) : !notepadStorageError ? (
                             <p className="rounded-xl border border-dashed border-slate-200 px-4 py-10 text-center text-sm text-slate-500">
                               {localeText?.notepadEmpty ?? 'No notes yet. Create your first note.'}
                             </p>
-                          )}
+                          ) : null}
                         </>
                       )}
                       {notepadLoaded ? (
@@ -2587,7 +2587,7 @@ function App({ localizedContent, blogPosts }: {
                       >
                         {notepadStorageError
                           ? localeText?.notepadSaveError ??
-                            'This browser could not save your notes. Copy or download them before leaving.'
+                            'This browser could not load or save your notes. Copy or download any open note before leaving.'
                           : activeNotepadNote || notepadDraftTitle
                             ? localeText?.notepadStorageNotice ??
                               'Notes are saved automatically in this browser and on this device only.'
@@ -2695,7 +2695,7 @@ function App({ localizedContent, blogPosts }: {
                           ))}
                         </ul>
                       ) : null}
-                      {todoSelectedDate && (todoItemsByDate[todoSelectedDate] ?? []).length === 0 ? (
+                      {todoSelectedDate && !todoStorageError && (todoItemsByDate[todoSelectedDate] ?? []).length === 0 ? (
                         <p className="rounded-xl border border-dashed border-slate-200 px-4 py-8 text-center text-sm text-slate-500">
                           {localeText?.todoEmptyDay ?? 'No tasks for this day yet.'}
                         </p>

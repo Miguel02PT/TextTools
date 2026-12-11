@@ -19,6 +19,7 @@ async function assertPreRenderedRouteHydrates(
   verifyContentCalendar = false,
   verifyReadingTime = false,
   verifyConsent?: 'accepted' | 'rejected' | 'new' | 'invalid',
+  failedStorageRead?: 'notepad' | 'todo' | 'calendar',
 ) {
   const vite = await createServer({
     configFile: join(process.cwd(), 'vite.config.ts'),
@@ -34,6 +35,7 @@ async function assertPreRenderedRouteHydrates(
   const priorConsoleError = console.error
   let dom: JSDOM | undefined
   let root: ReturnType<typeof import('react-dom/client').hydrateRoot> | undefined
+  let storageBeforeFailure: { key: string; value: string; read: (key: string) => string | null } | undefined
   const errors: string[] = []
 
   try {
@@ -108,6 +110,29 @@ async function assertPreRenderedRouteHydrates(
         }),
       )
     }
+    if (failedStorageRead) {
+      const key = failedStorageRead === 'notepad' ? 'texttools-browser-notepad'
+        : failedStorageRead === 'todo' ? 'texttools-daily-todo-lists'
+          : 'texttools-calendar-events'
+      const value = failedStorageRead === 'notepad'
+        ? '{"format":"texttools-browser-notes","version":1,"notes":[]}'
+        : failedStorageRead === 'todo'
+          ? '{"2026-01-01":[{"id":"one","text":"Saved task","completed":false}]}'
+          : '{"format":"texttools-calendar-events","version":1,"events":[]}'
+      dom.window.localStorage.setItem(key, value)
+      const storage = dom.window.localStorage
+      const prototype = dom.window.Storage.prototype
+      const originalGetItem = prototype.getItem
+      storageBeforeFailure = { key, value, read: (itemKey) => originalGetItem.call(storage, itemKey) }
+      Object.defineProperty(prototype, 'getItem', {
+        configurable: true,
+        writable: true,
+        value(this: Storage, itemKey: string) {
+          if (itemKey === key) throw new DOMException('Storage unavailable', 'SecurityError')
+          return originalGetItem.call(this, itemKey)
+        },
+      })
+    }
     Object.defineProperty(globalThis, 'window', { configurable: true, value: dom.window })
     Object.defineProperty(globalThis, 'document', { configurable: true, value: dom.window.document })
     Object.defineProperty(globalThis, 'navigator', { configurable: true, value: dom.window.navigator })
@@ -127,6 +152,29 @@ async function assertPreRenderedRouteHydrates(
     })
 
     assert.equal(errors.some((message) => /hydration|#418|didn't match/i.test(message)), false, errors.join('\n'))
+    if (failedStorageRead) {
+      await act(async () => {
+        await new Promise((resolve) => dom!.window.setTimeout(resolve, 30))
+      })
+      assert.ok(dom.window.document.querySelector('[role="alert"]'))
+      const mainText = dom.window.document.querySelector('main')?.textContent ?? ''
+      if (failedStorageRead === 'notepad') {
+        assert.doesNotMatch(mainText, /No notes yet\. Create your first note\./)
+        assert.match(mainText, /could not load or save your notes/i)
+      } else if (failedStorageRead === 'todo') {
+        assert.doesNotMatch(mainText, /No tasks for this day yet\./)
+      } else {
+        for (const viewName of ['Day', 'Week', 'Year']) {
+          const button = [...dom.window.document.querySelectorAll<HTMLButtonElement>('button')]
+            .find((item) => item.textContent?.trim() === viewName)
+          assert.ok(button)
+          await act(async () => button.click())
+          assert.doesNotMatch(dom.window.document.querySelector('main')?.textContent ?? '', /No events for this day yet\.|0 events/)
+        }
+      }
+      assert.ok(storageBeforeFailure)
+      assert.equal(storageBeforeFailure.read(storageBeforeFailure.key), storageBeforeFailure.value)
+    }
     if (verifyConsent) {
       const saved = verifyConsent === 'accepted' || verifyConsent === 'rejected'
       assert.equal(dom.window.document.documentElement.classList.contains('analytics-consent-saved'), false)
@@ -486,6 +534,43 @@ async function assertPreRenderedRouteHydrates(
       assert.ok(endDateButton)
       assert.match(endDateButton.parentElement?.parentElement?.textContent ?? '', /Test calendar event/)
       assert.equal(dom.window.document.querySelector('[role="dialog"]'), null)
+
+      const savedBeforeFailure = dom.window.localStorage.getItem('texttools-calendar-events')
+      await act(async () => createButton.click())
+      const retryDialog = dom.window.document.querySelector('[role="dialog"]')
+      assert.ok(retryDialog)
+      const retryTitle = retryDialog.querySelector<HTMLInputElement>('input:not([type="date"]):not([type="time"])')
+      const retrySubmit = [...retryDialog.querySelectorAll('button')].find(
+        (button) => button.textContent?.includes('Save event'),
+      )
+      assert.ok(retryTitle)
+      assert.ok(retrySubmit)
+      await act(async () => changeValue(retryTitle, 'Unsaved event'))
+      const storagePrototype = dom.window.Storage.prototype
+      const originalSetItem = Object.getOwnPropertyDescriptor(storagePrototype, 'setItem')
+      assert.ok(originalSetItem)
+      Object.defineProperty(storagePrototype, 'setItem', {
+        ...originalSetItem,
+        value() {
+          throw new dom!.window.DOMException('Quota exceeded', 'QuotaExceededError')
+        },
+      })
+      try {
+        await act(async () => retrySubmit.click())
+        const alert = retryDialog.querySelector('[role="alert"]')
+        assert.ok(alert)
+        assert.match(alert.textContent ?? '', /changes were not saved/i)
+        assert.equal(dom.window.document.activeElement, alert)
+        assert.equal(retryTitle.value, 'Unsaved event')
+        assert.equal(dom.window.localStorage.getItem('texttools-calendar-events'), savedBeforeFailure)
+      } finally {
+        Object.defineProperty(storagePrototype, 'setItem', originalSetItem)
+      }
+      await act(async () => retrySubmit.click())
+      assert.equal(dom.window.document.querySelector('[role="dialog"]'), null)
+      const retried = JSON.parse(dom.window.localStorage.getItem('texttools-calendar-events') ?? '{}')
+      assert.equal(retried.events.length, 2)
+      assert.equal(retried.events[1].title, 'Unsaved event')
     }
     if (verifyContentCalendar) {
       assert.equal(
@@ -849,6 +934,18 @@ test('all-tools menu remains open while the pointer moves away from the navigati
 
 test('pre-rendered daily todo list route hydrates without React mismatch', async () => {
   await assertPreRenderedRouteHydrates('/tools/daily-todo-list/')
+})
+
+test('storage read failures do not show false empty states or overwrite saved data', async () => {
+  for (const [pathname, storage] of [
+    ['/tools/browser-notepad/', 'notepad'],
+    ['/tools/daily-todo-list/', 'todo'],
+    ['/calendar/', 'calendar'],
+  ] as const) {
+    await assertPreRenderedRouteHydrates(
+      pathname, undefined, false, false, false, false, false, false, false, false, undefined, storage,
+    )
+  }
 })
 
 test('browser notepad migrates, edits, and saves multiple notes', async () => {

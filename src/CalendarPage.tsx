@@ -64,6 +64,7 @@ const calendarCopy = {
     intro: 'Plan your day, week, and month in one place.',
     storageNotice: 'Your events and notes are saved only in this browser and on this device. They are not synced or uploaded.',
     storageError: 'This browser could not load or save your calendar. Your existing data was left untouched.',
+    eventSaveError: 'Your changes were not saved. The event remains open; try again or copy its details before closing.',
     todoStorageError: 'Daily task lists could not be loaded, so they are not shown on the calendar.',
     notesHeading: 'Notes',
     notesLoading: 'Loading notes…',
@@ -132,6 +133,7 @@ const calendarCopy = {
     intro: 'Organize seu dia, sua semana e seu mês em um só lugar.',
     storageNotice: 'Seus eventos e notas ficam salvos somente neste navegador e dispositivo. Eles não são enviados nem sincronizados.',
     storageError: 'Este navegador não conseguiu carregar ou salvar seu calendário. Os dados existentes foram mantidos.',
+    eventSaveError: 'As alterações não foram salvas. O evento continua aberto; tente novamente ou copie os detalhes antes de fechar.',
     todoStorageError: 'Não foi possível carregar as listas de tarefas diárias; por isso, elas não aparecem no calendário.',
     notesHeading: 'Notas',
     notesLoading: 'Carregando notas…',
@@ -200,6 +202,7 @@ const calendarCopy = {
     intro: 'Organiza tu día, semana y mes en un solo lugar.',
     storageNotice: 'Tus eventos y notas se guardan solo en este navegador y dispositivo. No se envían ni se sincronizan.',
     storageError: 'Este navegador no pudo cargar o guardar tu calendario. Los datos existentes se conservaron.',
+    eventSaveError: 'Los cambios no se guardaron. El evento sigue abierto; inténtalo de nuevo o copia sus detalles antes de cerrar.',
     todoStorageError: 'No se pudieron cargar las listas de tareas diarias, por lo que no aparecen en el calendario.',
     notesHeading: 'Notas',
     notesLoading: 'Cargando notas…',
@@ -268,6 +271,7 @@ const calendarCopy = {
     intro: 'Organisez votre journée, votre semaine et votre mois au même endroit.',
     storageNotice: 'Vos événements et notes sont enregistrés uniquement dans ce navigateur et sur cet appareil. Ils ne sont ni envoyés ni synchronisés.',
     storageError: 'Ce navigateur n’a pas pu charger ou enregistrer votre calendrier. Les données existantes ont été conservées.',
+    eventSaveError: 'Les modifications n’ont pas été enregistrées. L’événement reste ouvert ; réessayez ou copiez ses détails avant de fermer.',
     todoStorageError: 'Les listes de tâches quotidiennes n’ont pas pu être chargées et ne s’affichent donc pas dans le calendrier.',
     notesHeading: 'Notes',
     notesLoading: 'Chargement des notes…',
@@ -336,6 +340,7 @@ const calendarCopy = {
     intro: '在一个地方安排每天、每周和每月的日程。',
     storageNotice: '日程和笔记仅保存在此浏览器和设备中，不会上传或同步。',
     storageError: '此浏览器无法读取或保存日历，现有数据未被覆盖。',
+    eventSaveError: '更改未保存。日程仍处于打开状态；请重试或在关闭前复制详情。',
     todoStorageError: '无法加载每日任务清单，因此任务不会显示在日历中。',
     notesHeading: '笔记',
     notesLoading: '正在加载笔记…',
@@ -467,6 +472,7 @@ export default function CalendarPage({
   const [draft, setDraft] = useState<EventDraft>(() => getDefaultDraft(new Date()))
   const [validationMessage, setValidationMessage] = useState('')
   const editorRef = useRef<HTMLElement>(null)
+  const eventSaveErrorRef = useRef<HTMLParagraphElement>(null)
   const editorOpenerRef = useRef<HTMLElement | null>(null)
   const newEventButtonRef = useRef<HTMLButtonElement>(null)
   const selectedMonthDateRef = useRef<HTMLButtonElement>(null)
@@ -478,6 +484,10 @@ export default function CalendarPage({
       selectedMonthDateRef.current?.focus()
     }
   }, [selectedDate, view])
+
+  useEffect(() => {
+    if (isEditorOpen && storageError) eventSaveErrorRef.current?.focus()
+  }, [isEditorOpen, storageError])
 
   useEffect(() => {
     if (!isEditorOpen) return
@@ -858,7 +868,9 @@ export default function CalendarPage({
   function renderDateEvents(date: Date, compact = false) {
     const items = getCalendarItems(date)
     if (!items.length) {
-      return <p className="mt-3 text-xs text-slate-400">{text.noEvents}</p>
+      return storageError || todoStorageError
+        ? null
+        : <p className="mt-3 text-xs text-slate-400">{text.noEvents}</p>
     }
     return (
       <div className={compact ? 'mt-1 space-y-1' : 'space-y-2'}>
@@ -888,7 +900,7 @@ export default function CalendarPage({
         <p className="mt-2 text-sm leading-6 text-slate-500">{text.storageNotice}</p>
       </header>
 
-      {storageError ? (
+      {storageError && !isEditorOpen ? (
         <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
           {text.storageError}
         </p>
@@ -1010,7 +1022,7 @@ export default function CalendarPage({
                           tabIndex={isSelected ? 0 : -1}
                           disabled={!eventsLoaded || storageError}
                           aria-label={`${text.addEvent}: ${new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(date)}`}
-                          className={`flex h-6 w-6 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-40 ${focusRingClasses}`}
+                          className={`flex h-7 w-7 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-40 ${focusRingClasses}`}
                         >
                           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -1054,7 +1066,7 @@ export default function CalendarPage({
                       type="button"
                       onClick={(event) => openNewEvent(date, event.currentTarget)}
                       disabled={!eventsLoaded || storageError}
-                      className={`mt-2 flex w-full items-center justify-center rounded-md border border-dashed border-slate-200 py-1 text-slate-400 hover:border-slate-400 hover:text-slate-700 disabled:opacity-40 ${focusRingClasses}`}
+                      className={`mt-2 flex w-full items-center justify-center rounded-md border border-dashed border-slate-200 py-2 text-slate-400 hover:border-slate-400 hover:text-slate-700 disabled:opacity-40 ${focusRingClasses}`}
                       aria-label={`${text.addEvent}: ${new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(date)}`}
                     >
                       <Plus className="h-4 w-4" aria-hidden="true" />
@@ -1107,18 +1119,18 @@ export default function CalendarPage({
                             : text.allDay}
                     </span>
                     <span className="min-w-0 flex-1 border-l-2 border-current pl-4">
-                      <span className="block font-semibold">
+                      <span className="block break-words font-semibold">
                         {item.event.title}
                         {item.event.recurrence ? <Repeat className="ml-1 inline h-3 w-3" aria-hidden="true" /> : null}
                       </span>
-                      {item.event.description ? <span className="mt-1 block whitespace-pre-wrap text-sm">{item.event.description}</span> : null}
+                      {item.event.description ? <span className="mt-1 block whitespace-pre-wrap break-words text-sm">{item.event.description}</span> : null}
                     </span>
                   </button>
                 ))}
               </div>
-            ) : (
+            ) : !storageError && !todoStorageError ? (
               <p className="py-12 text-center text-sm text-slate-500">{text.noEvents}</p>
-            )}
+            ) : null}
           </section>
         ) : null}
 
@@ -1138,13 +1150,17 @@ export default function CalendarPage({
                     setSelectedDate(firstDay)
                     setView('month')
                   }}
-                  aria-label={`${monthName}, ${eventCount} ${text.monthEvents}`}
+                  aria-label={storageError || todoStorageError
+                    ? monthName
+                    : `${monthName}, ${eventCount} ${text.monthEvents}`}
                   className={`rounded-xl border border-slate-200 p-4 text-left transition hover:border-slate-400 hover:bg-slate-50 ${focusRingClasses}`}
                 >
                   <span className="font-semibold capitalize text-slate-900">{monthName}</span>
-                  <span className="mt-1 block text-sm text-slate-500">
-                    {eventCount} {text.monthEvents}
-                  </span>
+                  {!storageError && !todoStorageError ? (
+                    <span className="mt-1 block text-sm text-slate-500">
+                      {eventCount} {text.monthEvents}
+                    </span>
+                  ) : null}
                   <span aria-hidden="true" className="mt-3 grid grid-cols-7 gap-1 text-center text-[11px] text-slate-500">
                     {days.map((date) => (
                       <span
@@ -1441,6 +1457,11 @@ export default function CalendarPage({
                 />
               </label>
               {validationMessage ? <p role="alert" className="text-sm text-rose-700">{validationMessage}</p> : null}
+              {storageError ? (
+                <p ref={eventSaveErrorRef} role="alert" tabIndex={-1} className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
+                  {text.eventSaveError}
+                </p>
+              ) : null}
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
                 <div>
                   {editingEvent ? (

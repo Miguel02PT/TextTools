@@ -71,7 +71,7 @@
     "notepadEditorLabel": "Nota",
     "notepadPlaceholder": "Escribe tus notas aquí. Pega texto o usa los botones para crear listas.",
     "notepadStorageNotice": "Las notas se guardan automáticamente solo en este navegador y dispositivo. No se suben ni se sincronizan. Evita guardar información sensible.",
-    "notepadSaveError": "Este navegador no pudo guardar tus notas. Cópialas o descárgalas antes de salir.",
+    "notepadSaveError": "Este navegador no pudo cargar o guardar tus notas. Copia o descarga cualquier nota abierta antes de salir.",
     "todoChooseDate": "Elige un día",
     "todoTaskLabel": "Nueva tarea",
     "todoTaskPlaceholder": "Añade una tarea para este día",

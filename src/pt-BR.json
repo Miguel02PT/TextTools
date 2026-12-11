@@ -72,7 +72,7 @@
     "notepadEditorLabel": "Nota",
     "notepadPlaceholder": "Escreva suas anotações aqui. Cole textos ou use os botões para criar listas.",
     "notepadStorageNotice": "As notas são salvas automaticamente apenas neste navegador e dispositivo. Não são enviadas nem sincronizadas. Evite guardar informações sensíveis.",
-    "notepadSaveError": "Este navegador não conseguiu salvar suas notas. Copie ou baixe o conteúdo antes de sair.",
+    "notepadSaveError": "Este navegador não conseguiu carregar ou salvar suas notas. Copie ou baixe qualquer nota aberta antes de sair.",
     "todoChooseDate": "Escolha um dia",
     "todoTaskLabel": "Nova tarefa",
     "todoTaskPlaceholder": "Adicione uma tarefa para este dia",

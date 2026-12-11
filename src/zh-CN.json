@@ -70,7 +70,7 @@
     "notepadEditorLabel": "笔记",
     "notepadPlaceholder": "在此记录想法。粘贴文本，或使用上方按钮创建列表。",
     "notepadStorageNotice": "笔记会自动保存在此浏览器和设备中，不会上传或同步。请勿保存敏感信息。",
-    "notepadSaveError": "此浏览器无法保存笔记。离开前请复制或下载内容。",
+    "notepadSaveError": "此浏览器无法读取或保存笔记。离开前请复制或下载已打开的笔记。",
     "todoChooseDate": "选择日期",
     "todoTaskLabel": "新任务",
     "todoTaskPlaceholder": "为这一天添加任务",
