@@ -32,6 +32,7 @@ import importedToolGuides from './tool-pages.json'
 import CalendarPage from './CalendarPage'
 import { getBrowserLocaleSuggestion } from './browser-language'
 import { createGoogleAnalyticsCommand } from './google-analytics'
+import { storageConflictMessage } from './storage-conflict'
 import {
   sendToolAnalyticsEvent,
   type ToolAnalyticsEvent,
@@ -911,8 +912,11 @@ function App({ localizedContent, blogPosts }: {
   const [search, setSearch] = useState('')
   const [text, setText] = useState('')
   const [notepadStorageError, setNotepadStorageError] = useState(false)
+  const [notepadStorageConflict, setNotepadStorageConflict] = useState(false)
   const [notepadLoaded, setNotepadLoaded] = useState(activeTool !== 'browser-notepad')
   const [notepadNotes, setNotepadNotes] = useState<BrowserNote[]>([])
+  const notepadStoredValueRef = useRef<string | null | undefined>(undefined)
+  const notepadSerializedRef = useRef<string | null>(null)
   const [activeNotepadNoteId, setActiveNotepadNoteId] = useState<string | null>(null)
   const [notepadDraftTitle, setNotepadDraftTitle] = useState(
     localeText?.notepadUntitled ?? 'Untitled note',
@@ -921,7 +925,10 @@ function App({ localizedContent, blogPosts }: {
   const [todoSelectedDate, setTodoSelectedDate] = useState('')
   const [todoDraft, setTodoDraft] = useState('')
   const [todoStorageError, setTodoStorageError] = useState(false)
+  const [todoStorageConflict, setTodoStorageConflict] = useState(false)
   const [todoStorageLoaded, setTodoStorageLoaded] = useState(activeTool !== 'daily-todo-list')
+  const todoStoredValueRef = useRef<string | null | undefined>(undefined)
+  const todoSerializedRef = useRef('')
   const [revisedText, setRevisedText] = useState('')
   const [findText, setFindText] = useState('')
   const [replaceText, setReplaceText] = useState('')
@@ -986,7 +993,10 @@ function App({ localizedContent, blogPosts }: {
     const frame = window.requestAnimationFrame(() => {
       try {
         const savedLists = window.localStorage.getItem(DAILY_TODO_LIST_STORAGE_KEY)
-        setTodoItemsByDate(savedLists ? parseTodoLists(savedLists) : {})
+        const lists = savedLists ? parseTodoLists(savedLists) : {}
+        todoStoredValueRef.current = savedLists
+        todoSerializedRef.current = JSON.stringify(lists)
+        setTodoItemsByDate(lists)
         setTodoStorageError(false)
       } catch (error) {
         console.error('Unable to load saved daily task lists.', error)
@@ -999,16 +1009,24 @@ function App({ localizedContent, blogPosts }: {
   }, [activeTool])
 
   useEffect(() => {
-    if (activeTool !== 'daily-todo-list' || !todoStorageLoaded || todoStorageError) return
+    if (activeTool !== 'daily-todo-list' || !todoStorageLoaded || todoStorageError || todoStorageConflict) return
 
     try {
-      window.localStorage.setItem(DAILY_TODO_LIST_STORAGE_KEY, JSON.stringify(todoItemsByDate))
+      const serialized = JSON.stringify(todoItemsByDate)
+      if (serialized === todoSerializedRef.current) return
+      if (window.localStorage.getItem(DAILY_TODO_LIST_STORAGE_KEY) !== todoStoredValueRef.current) {
+        setTodoStorageConflict(true)
+        return
+      }
+      window.localStorage.setItem(DAILY_TODO_LIST_STORAGE_KEY, serialized)
+      todoStoredValueRef.current = serialized
+      todoSerializedRef.current = serialized
     } catch (error) {
       console.error('Unable to save daily task lists.', error)
       const frame = window.requestAnimationFrame(() => setTodoStorageError(true))
       return () => window.cancelAnimationFrame(frame)
     }
-  }, [activeTool, todoItemsByDate, todoStorageError, todoStorageLoaded])
+  }, [activeTool, todoItemsByDate, todoStorageError, todoStorageLoaded, todoStorageConflict])
 
   useEffect(() => {
     if (activeTool !== 'browser-notepad') return
@@ -1016,12 +1034,13 @@ function App({ localizedContent, blogPosts }: {
     const frame = window.requestAnimationFrame(() => {
       try {
         const savedNotes = window.localStorage.getItem(BROWSER_NOTEPAD_STORAGE_KEY)
-        setNotepadNotes(
-          parseBrowserNotes(
-            savedNotes ?? '',
-            localeText?.notepadUntitled ?? 'Untitled note',
-          ),
+        const notes = parseBrowserNotes(
+          savedNotes ?? '',
+          localeText?.notepadUntitled ?? 'Untitled note',
         )
+        notepadStoredValueRef.current = savedNotes
+        notepadSerializedRef.current = notes.length ? serializeBrowserNotes(notes) : null
+        setNotepadNotes(notes)
         setActiveNotepadNoteId(null)
         setText('')
         setNotepadDraftTitle(localeText?.notepadUntitled ?? 'Untitled note')
@@ -1036,23 +1055,53 @@ function App({ localizedContent, blogPosts }: {
   }, [activeTool, localeText?.notepadUntitled])
 
   useEffect(() => {
-    if (activeTool !== 'browser-notepad' || !notepadLoaded || notepadStorageError) return
+    if (activeTool !== 'browser-notepad' || !notepadLoaded || notepadStorageError || notepadStorageConflict) return
 
     try {
-      if (notepadNotes.length) {
-        window.localStorage.setItem(
-          BROWSER_NOTEPAD_STORAGE_KEY,
-          serializeBrowserNotes(notepadNotes),
-        )
+      const serialized = notepadNotes.length ? serializeBrowserNotes(notepadNotes) : null
+      if (serialized === notepadSerializedRef.current) return
+      if (window.localStorage.getItem(BROWSER_NOTEPAD_STORAGE_KEY) !== notepadStoredValueRef.current) {
+        setNotepadStorageConflict(true)
+        return
+      }
+      if (serialized !== null) {
+        window.localStorage.setItem(BROWSER_NOTEPAD_STORAGE_KEY, serialized)
       } else {
         window.localStorage.removeItem(BROWSER_NOTEPAD_STORAGE_KEY)
       }
+      notepadStoredValueRef.current = serialized
+      notepadSerializedRef.current = serialized
     } catch (error) {
       console.error('Unable to save browser notes.', error)
       const frame = window.requestAnimationFrame(() => setNotepadStorageError(true))
       return () => window.cancelAnimationFrame(frame)
     }
-  }, [activeTool, notepadLoaded, notepadNotes, notepadStorageError])
+  }, [activeTool, notepadLoaded, notepadNotes, notepadStorageError, notepadStorageConflict])
+
+  useEffect(() => {
+    const key = activeTool === 'browser-notepad' ? BROWSER_NOTEPAD_STORAGE_KEY
+      : activeTool === 'daily-todo-list' ? DAILY_TODO_LIST_STORAGE_KEY : null
+    if (!key) return
+
+    function handleStorageChange(event: StorageEvent) {
+      if (key === null || (event.key !== key && event.key !== null)) return
+      const storedValue = activeTool === 'browser-notepad' ? notepadStoredValueRef : todoStoredValueRef
+      if (storedValue.current === undefined) return
+      try {
+        if (window.localStorage.getItem(key) !== storedValue.current) {
+          if (activeTool === 'browser-notepad') setNotepadStorageConflict(true)
+          else setTodoStorageConflict(true)
+        }
+      } catch (error) {
+        console.error('Unable to check for changes in another tab.', error)
+        if (activeTool === 'browser-notepad') setNotepadStorageError(true)
+        else setTodoStorageError(true)
+      }
+    }
+
+    window.addEventListener('storage', handleStorageChange)
+    return () => window.removeEventListener('storage', handleStorageChange)
+  }, [activeTool])
   const analyticsConsent = useSyncExternalStore(
     subscribeToAnalyticsConsent,
     getAnalyticsConsentSnapshot,
@@ -1473,6 +1522,7 @@ function App({ localizedContent, blogPosts }: {
   }
 
   const createNotepadNote = (title = localeText?.notepadUntitled ?? 'Untitled note') => {
+    if (notepadStorageConflict) return
     const timestamp = getCurrentIsoTimestamp()
     const note: BrowserNote = {
       id: window.crypto.randomUUID(),
@@ -2419,7 +2469,7 @@ function App({ localizedContent, blogPosts }: {
                             <button
                               type="button"
                               onClick={() => createNotepadNote()}
-                              disabled={notepadStorageError}
+                              disabled={notepadStorageError || notepadStorageConflict}
                               className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
                             >
                               <Plus className="h-4 w-4" aria-hidden="true" />
@@ -2467,7 +2517,7 @@ function App({ localizedContent, blogPosts }: {
                                   )
                                 })}
                             </div>
-                          ) : !notepadStorageError ? (
+                          ) : !notepadStorageError && !notepadStorageConflict ? (
                             <p className="rounded-xl border border-dashed border-slate-200 px-4 py-10 text-center text-sm text-slate-500">
                               {localeText?.notepadEmpty ?? 'No notes yet. Create your first note.'}
                             </p>
@@ -2515,6 +2565,7 @@ function App({ localizedContent, blogPosts }: {
                               <button
                                 type="button"
                                 onClick={deleteActiveNotepadNote}
+                                disabled={notepadStorageConflict}
                                 className="inline-flex items-center gap-2 rounded-md px-2 py-1 text-sm font-medium text-rose-700 transition hover:bg-rose-50"
                               >
                                 <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -2580,12 +2631,14 @@ function App({ localizedContent, blogPosts }: {
                         </>
                       ) : null}
                       <p
-                        role={notepadStorageError ? 'alert' : 'status'}
+                        role={notepadStorageError || notepadStorageConflict ? 'alert' : 'status'}
                         className={`text-xs leading-5 ${
-                          notepadStorageError ? 'text-rose-700' : 'text-slate-500'
+                          notepadStorageError || notepadStorageConflict ? 'text-rose-700' : 'text-slate-500'
                         }`}
                       >
-                        {notepadStorageError
+                        {notepadStorageConflict
+                          ? storageConflictMessage[locale]
+                          : notepadStorageError
                           ? localeText?.notepadSaveError ??
                             'This browser could not load or save your notes. Copy or download any open note before leaving.'
                           : activeNotepadNote || notepadDraftTitle
@@ -2617,7 +2670,7 @@ function App({ localizedContent, blogPosts }: {
                         onSubmit={(event) => {
                           event.preventDefault()
                           const taskText = todoDraft.trim()
-                          if (!taskText || !todoSelectedDate || todoStorageError) return
+                          if (!taskText || !todoSelectedDate || todoStorageError || todoStorageConflict) return
                           const task: TodoItem = {
                             id: window.crypto.randomUUID(),
                             text: taskText,
@@ -2645,7 +2698,7 @@ function App({ localizedContent, blogPosts }: {
                         />
                         <button
                           type="submit"
-                          disabled={!todoDraft.trim() || !todoSelectedDate || todoStorageError}
+                          disabled={!todoDraft.trim() || !todoSelectedDate || todoStorageError || todoStorageConflict}
                           className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
                         >
                           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -2660,7 +2713,7 @@ function App({ localizedContent, blogPosts }: {
                               <input
                                 type="checkbox"
                                 checked={task.completed}
-                                disabled={todoStorageError}
+                                disabled={todoStorageError || todoStorageConflict}
                                 aria-label={`${localeText?.todoMarkComplete ?? 'Mark complete'}: ${task.text}`}
                                 onChange={() =>
                                   setTodoItemsByDate((current) => ({
@@ -2677,7 +2730,7 @@ function App({ localizedContent, blogPosts }: {
                               </span>
                               <button
                                 type="button"
-                                disabled={todoStorageError}
+                                disabled={todoStorageError || todoStorageConflict}
                                 aria-label={`${localeText?.todoRemoveTask ?? 'Remove task'}: ${task.text}`}
                                 onClick={() =>
                                   setTodoItemsByDate((current) => ({
@@ -2695,16 +2748,18 @@ function App({ localizedContent, blogPosts }: {
                           ))}
                         </ul>
                       ) : null}
-                      {todoSelectedDate && !todoStorageError && (todoItemsByDate[todoSelectedDate] ?? []).length === 0 ? (
+                      {todoSelectedDate && !todoStorageError && !todoStorageConflict && (todoItemsByDate[todoSelectedDate] ?? []).length === 0 ? (
                         <p className="rounded-xl border border-dashed border-slate-200 px-4 py-8 text-center text-sm text-slate-500">
                           {localeText?.todoEmptyDay ?? 'No tasks for this day yet.'}
                         </p>
                       ) : null}
                       <p
-                        role={todoStorageError ? 'alert' : 'status'}
-                        className={`text-xs leading-5 ${todoStorageError ? 'text-rose-700' : 'text-slate-500'}`}
+                        role={todoStorageError || todoStorageConflict ? 'alert' : 'status'}
+                        className={`text-xs leading-5 ${todoStorageError || todoStorageConflict ? 'text-rose-700' : 'text-slate-500'}`}
                       >
-                        {todoStorageError
+                        {todoStorageConflict
+                          ? storageConflictMessage[locale]
+                          : todoStorageError
                           ? localeText?.todoStorageError ??
                             'This browser could not load or save tasks. Copy or download your list before leaving.'
                           : localeText?.todoStorageNotice ??

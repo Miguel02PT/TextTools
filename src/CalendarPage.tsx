@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent, KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { CalendarDays, ChevronLeft, ChevronRight, Plus, Repeat, Trash2, X } from 'lucide-react'
+import { storageConflictMessage } from './storage-conflict'
 import {
   BROWSER_NOTEPAD_STORAGE_KEY,
   parseBrowserNotes,
@@ -465,6 +466,8 @@ export default function CalendarPage({
   const [todoStorageError, setTodoStorageError] = useState(false)
   const [eventsLoaded, setEventsLoaded] = useState(false)
   const [storageError, setStorageError] = useState(false)
+  const [storageConflict, setStorageConflict] = useState(false)
+  const storedEventsRef = useRef<string | null | undefined>(undefined)
   const [notesLoaded, setNotesLoaded] = useState(false)
   const [notesStorageError, setNotesStorageError] = useState(false)
   const [editorEventId, setEditorEventId] = useState<string | null>(null)
@@ -486,8 +489,8 @@ export default function CalendarPage({
   }, [selectedDate, view])
 
   useEffect(() => {
-    if (isEditorOpen && storageError) eventSaveErrorRef.current?.focus()
-  }, [isEditorOpen, storageError])
+    if (isEditorOpen && (storageError || storageConflict)) eventSaveErrorRef.current?.focus()
+  }, [isEditorOpen, storageError, storageConflict])
 
   useEffect(() => {
     if (!isEditorOpen) return
@@ -538,7 +541,10 @@ export default function CalendarPage({
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
       try {
-        setEvents(parseCalendarEvents(window.localStorage.getItem(STORAGE_KEY) ?? ''))
+        const savedEvents = window.localStorage.getItem(STORAGE_KEY)
+        const parsedEvents = parseCalendarEvents(savedEvents ?? '')
+        storedEventsRef.current = savedEvents
+        setEvents(parsedEvents)
       } catch (error) {
         console.error('Unable to load saved calendar events.', error)
         setStorageError(true)
@@ -554,6 +560,23 @@ export default function CalendarPage({
       setEventsLoaded(true)
     })
     return () => window.cancelAnimationFrame(frame)
+  }, [])
+
+  useEffect(() => {
+    function handleStorageChange(event: StorageEvent) {
+      if ((event.key !== STORAGE_KEY && event.key !== null) || storedEventsRef.current === undefined) return
+      try {
+        if (window.localStorage.getItem(STORAGE_KEY) !== storedEventsRef.current) {
+          setStorageConflict(true)
+        }
+      } catch (error) {
+        console.error('Unable to check for calendar changes in another tab.', error)
+        setStorageError(true)
+      }
+    }
+
+    window.addEventListener('storage', handleStorageChange)
+    return () => window.removeEventListener('storage', handleStorageChange)
   }, [])
 
   useEffect(() => {
@@ -619,7 +642,13 @@ export default function CalendarPage({
 
   function persistEvents(nextEvents: CalendarEvent[]) {
     try {
-      window.localStorage.setItem(STORAGE_KEY, serializeCalendarEvents(nextEvents))
+      if (storageConflict || window.localStorage.getItem(STORAGE_KEY) !== storedEventsRef.current) {
+        setStorageConflict(true)
+        return false
+      }
+      const serialized = serializeCalendarEvents(nextEvents)
+      window.localStorage.setItem(STORAGE_KEY, serialized)
+      storedEventsRef.current = serialized
       setEvents(nextEvents)
       setStorageError(false)
       return true
@@ -631,7 +660,7 @@ export default function CalendarPage({
   }
 
   function openNewEvent(date: Date, opener: HTMLButtonElement) {
-    if (!eventsLoaded || storageError) return
+    if (!eventsLoaded || storageError || storageConflict) return
     editorOpenerRef.current = opener
     setEditorEventId(null)
     setDraft({ ...getDefaultDraft(date), color: getCalendarEventColor(events.length) })
@@ -641,7 +670,7 @@ export default function CalendarPage({
   }
 
   function openEvent(event: CalendarEvent, opener: HTMLButtonElement) {
-    if (!eventsLoaded || storageError) return
+    if (!eventsLoaded || storageError || storageConflict) return
     editorOpenerRef.current = opener
     setEditorEventId(event.id)
     setDraft({
@@ -831,7 +860,7 @@ export default function CalendarPage({
         key={event.id}
         type="button"
         onClick={(clickEvent) => openEvent(event, clickEvent.currentTarget)}
-        disabled={!eventsLoaded || storageError}
+        disabled={!eventsLoaded || storageError || storageConflict}
         className={`block w-full truncate rounded-md border-l-2 px-2 py-1 text-left text-xs transition disabled:cursor-not-allowed ${focusRingClasses} ${eventColorClasses[event.color]} ${
           compact ? 'mt-1' : 'mt-2'
         }`}
@@ -868,7 +897,7 @@ export default function CalendarPage({
   function renderDateEvents(date: Date, compact = false) {
     const items = getCalendarItems(date)
     if (!items.length) {
-      return storageError || todoStorageError
+      return storageError || storageConflict || todoStorageError
         ? null
         : <p className="mt-3 text-xs text-slate-400">{text.noEvents}</p>
     }
@@ -900,9 +929,9 @@ export default function CalendarPage({
         <p className="mt-2 text-sm leading-6 text-slate-500">{text.storageNotice}</p>
       </header>
 
-      {storageError && !isEditorOpen ? (
+      {(storageError || storageConflict) && !isEditorOpen ? (
         <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
-          {text.storageError}
+          {storageConflict ? storageConflictMessage[locale] : text.storageError}
         </p>
       ) : null}
       {todoStorageError ? (
@@ -963,7 +992,7 @@ export default function CalendarPage({
               ref={newEventButtonRef}
               type="button"
               onClick={(event) => openNewEvent(selectedDate, event.currentTarget)}
-              disabled={!eventsLoaded || storageError}
+              disabled={!eventsLoaded || storageError || storageConflict}
               className={`inline-flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 ${focusRingClasses}`}
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
@@ -1020,7 +1049,7 @@ export default function CalendarPage({
                           type="button"
                           onClick={(event) => openNewEvent(date, event.currentTarget)}
                           tabIndex={isSelected ? 0 : -1}
-                          disabled={!eventsLoaded || storageError}
+                          disabled={!eventsLoaded || storageError || storageConflict}
                           aria-label={`${text.addEvent}: ${new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(date)}`}
                           className={`flex h-7 w-7 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-40 ${focusRingClasses}`}
                         >
@@ -1065,7 +1094,7 @@ export default function CalendarPage({
                     <button
                       type="button"
                       onClick={(event) => openNewEvent(date, event.currentTarget)}
-                      disabled={!eventsLoaded || storageError}
+                      disabled={!eventsLoaded || storageError || storageConflict}
                       className={`mt-2 flex w-full items-center justify-center rounded-md border border-dashed border-slate-200 py-2 text-slate-400 hover:border-slate-400 hover:text-slate-700 disabled:opacity-40 ${focusRingClasses}`}
                       aria-label={`${text.addEvent}: ${new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(date)}`}
                     >
@@ -1105,7 +1134,7 @@ export default function CalendarPage({
                     key={item.event.id}
                     type="button"
                     onClick={(event) => openEvent(item.event, event.currentTarget)}
-                    disabled={storageError}
+                    disabled={storageError || storageConflict}
                     aria-label={`${item.event.title}${item.event.recurrence ? `, ${text.repeats}` : ''}`}
                     className={`flex w-full gap-4 py-4 text-left transition ${eventColorClasses[item.event.color]}`}
                   >
@@ -1128,7 +1157,7 @@ export default function CalendarPage({
                   </button>
                 ))}
               </div>
-            ) : !storageError && !todoStorageError ? (
+            ) : !storageError && !storageConflict && !todoStorageError ? (
               <p className="py-12 text-center text-sm text-slate-500">{text.noEvents}</p>
             ) : null}
           </section>
@@ -1150,13 +1179,13 @@ export default function CalendarPage({
                     setSelectedDate(firstDay)
                     setView('month')
                   }}
-                  aria-label={storageError || todoStorageError
+                  aria-label={storageError || storageConflict || todoStorageError
                     ? monthName
                     : `${monthName}, ${eventCount} ${text.monthEvents}`}
                   className={`rounded-xl border border-slate-200 p-4 text-left transition hover:border-slate-400 hover:bg-slate-50 ${focusRingClasses}`}
                 >
                   <span className="font-semibold capitalize text-slate-900">{monthName}</span>
-                  {!storageError && !todoStorageError ? (
+                  {!storageError && !storageConflict && !todoStorageError ? (
                     <span className="mt-1 block text-sm text-slate-500">
                       {eventCount} {text.monthEvents}
                     </span>
@@ -1457,15 +1486,15 @@ export default function CalendarPage({
                 />
               </label>
               {validationMessage ? <p role="alert" className="text-sm text-rose-700">{validationMessage}</p> : null}
-              {storageError ? (
+              {storageError || storageConflict ? (
                 <p ref={eventSaveErrorRef} role="alert" tabIndex={-1} className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
-                  {text.eventSaveError}
+                  {storageConflict ? storageConflictMessage[locale] : text.eventSaveError}
                 </p>
               ) : null}
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
                 <div>
                   {editingEvent ? (
-                    <button type="button" onClick={handleDeleteEvent} className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-50 ${focusRingClasses}`}>
+                    <button type="button" onClick={handleDeleteEvent} disabled={storageConflict} className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-50 disabled:opacity-40 ${focusRingClasses}`}>
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                       {text.delete}
                     </button>
@@ -1475,7 +1504,7 @@ export default function CalendarPage({
                   <button type="button" onClick={closeEditor} className={`rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 ${focusRingClasses}`}>
                     {text.cancel}
                   </button>
-                  <button type="submit" className={`rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 ${focusRingClasses}`}>
+                  <button type="submit" disabled={storageConflict} className={`rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-40 ${focusRingClasses}`}>
                     {editingEvent ? text.update : text.save}
                   </button>
                 </div>

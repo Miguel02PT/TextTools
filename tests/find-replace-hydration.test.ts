@@ -20,6 +20,7 @@ async function assertPreRenderedRouteHydrates(
   verifyReadingTime = false,
   verifyConsent?: 'accepted' | 'rejected' | 'new' | 'invalid',
   failedStorageRead?: 'notepad' | 'todo' | 'calendar',
+  crossTabConflict?: { tool: 'notepad' | 'todo' | 'calendar'; notify: boolean },
 ) {
   const vite = await createServer({
     configFile: join(process.cwd(), 'vite.config.ts'),
@@ -174,6 +175,73 @@ async function assertPreRenderedRouteHydrates(
       }
       assert.ok(storageBeforeFailure)
       assert.equal(storageBeforeFailure.read(storageBeforeFailure.key), storageBeforeFailure.value)
+    }
+    if (crossTabConflict) {
+      await act(async () => {
+        await new Promise((resolve) => dom!.window.setTimeout(resolve, 30))
+      })
+      const { tool, notify } = crossTabConflict
+      const changeValue = (element: HTMLInputElement | HTMLTextAreaElement, value: string) => {
+        Object.getOwnPropertyDescriptor(Object.getPrototypeOf(element), 'value')?.set?.call(element, value)
+        element.dispatchEvent(new dom!.window.Event('input', { bubbles: true }))
+      }
+      let input: HTMLInputElement | HTMLTextAreaElement
+      let submit: HTMLButtonElement | null = null
+      let key: string
+      let externalValue: string
+      if (tool === 'notepad') {
+        input = dom.window.document.querySelector<HTMLTextAreaElement>('#tool-input')!
+        key = 'texttools-browser-notepad'
+        externalValue = JSON.stringify({
+          format: 'texttools-browser-notes',
+          version: 1,
+          notes: [{ id: 'external', title: 'Other tab', text: 'External note', createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z' }],
+        })
+        await act(async () => changeValue(input, 'Local draft'))
+      } else if (tool === 'todo') {
+        input = dom.window.document.querySelector<HTMLInputElement>('#todo-task-input')!
+        submit = input.form!.querySelector<HTMLButtonElement>('button[type="submit"]')
+        key = 'texttools-daily-todo-lists'
+        externalValue = JSON.stringify({ '2026-01-01': [{ id: 'external', text: 'External task', completed: false }] })
+        await act(async () => changeValue(input, 'Local draft'))
+      } else {
+        const create = [...dom.window.document.querySelectorAll<HTMLButtonElement>('button')]
+          .find((button) => button.textContent?.trim() === 'New event')
+        assert.ok(create)
+        await act(async () => create.click())
+        const dialog = dom.window.document.querySelector<HTMLElement>('[role="dialog"]')
+        assert.ok(dialog)
+        input = dialog.querySelector<HTMLInputElement>('input[required]:not([type])')!
+        submit = dialog.querySelector<HTMLButtonElement>('button[type="submit"]')
+        key = 'texttools-calendar-events'
+        externalValue = JSON.stringify({
+          format: 'texttools-calendar-events',
+          version: 1,
+          events: [{ id: 'external', title: 'External event', date: '2026-01-01', endDate: '2026-01-01', color: 'indigo', startTime: '09:00', endTime: '10:00', description: '' }],
+        })
+        await act(async () => changeValue(input, 'Local draft'))
+      }
+      assert.ok(input)
+      dom.window.localStorage.setItem(key, externalValue)
+      if (notify) {
+        await act(async () => dom!.window.dispatchEvent(new dom!.window.StorageEvent('storage', {
+          key, newValue: externalValue,
+        })))
+      }
+      if (tool === 'notepad') {
+        await act(async () => changeValue(input, 'Local draft edited'))
+      } else {
+        assert.ok(submit)
+        if (notify) assert.equal(submit.disabled, true)
+        else await act(async () => submit!.click())
+      }
+      assert.equal(dom.window.localStorage.getItem(key), externalValue)
+      assert.match(dom.window.document.querySelector('[role="alert"]')?.textContent ?? '', /changed in another tab/i)
+      if (tool === 'todo' && !notify) {
+        assert.match(dom.window.document.querySelector('main')?.textContent ?? '', /Local draft/)
+      } else {
+        assert.match(input.value, /Local draft/)
+      }
     }
     if (verifyConsent) {
       const saved = verifyConsent === 'accepted' || verifyConsent === 'rejected'
@@ -945,6 +1013,21 @@ test('storage read failures do not show false empty states or overwrite saved da
     await assertPreRenderedRouteHydrates(
       pathname, undefined, false, false, false, false, false, false, false, false, undefined, storage,
     )
+  }
+})
+
+test('conflicting changes from another tab do not overwrite saved notes, tasks, or events', async () => {
+  for (const [pathname, tool] of [
+    ['/tools/browser-notepad/', 'notepad'],
+    ['/tools/daily-todo-list/', 'todo'],
+    ['/calendar/', 'calendar'],
+  ] as const) {
+    for (const notify of [true, false]) {
+      await assertPreRenderedRouteHydrates(
+        pathname, undefined, false, false, false, false, false, false, false, false,
+        undefined, undefined, { tool, notify },
+      )
+    }
   }
 })
 
