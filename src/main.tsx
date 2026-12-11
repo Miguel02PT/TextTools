@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import { loadLocalizedContent } from './locale-data'
+import { showStartupError } from './startup-error'
 
 const root = document.getElementById('root')!
 
@@ -26,6 +27,7 @@ async function renderApp() {
 function startApp() {
   void renderApp().catch((error: unknown) => {
     console.error('Unable to initialize the TextTools application.', error)
+    showStartupError(root, import.meta.env.BASE_URL, () => window.location.reload())
   })
 }
 
