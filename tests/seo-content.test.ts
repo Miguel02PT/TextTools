@@ -1631,6 +1631,9 @@ test('research abstract guide has distinct intent, editorial depth, and complete
   assert.match(articleText, /word limit/i)
   assert.ok(post.sources.some(({ url }: { url: string }) =>
     url === 'https://writing.wisc.edu/handbook/academicwriting/writing-an-abstract-for-your-research-paper/'))
+  assert.ok(post.sources.some(({ url, publisher }: { url: string; publisher: string }) =>
+    url === 'https://owl.purdue.edu/owl/graduate_writing/graduate_writing_genres/graduate_writing_genres_abstracts_new.html' &&
+    publisher === 'Purdue Online Writing Lab'))
 
   const allPosts = [
     { post, locale: 'en' as const },
@@ -1661,6 +1664,11 @@ test('research abstract guide has distinct intent, editorial depth, and complete
         section.heading && section.paragraphs.length > 0,
     ), `${locale} sections have content`)
     assert.equal(localizedPost.sources.length, post.sources.length, `${locale} sources are complete`)
+    assert.deepEqual(
+      localizedPost.sources.map(({ url }: { url: string }) => url).sort(),
+      post.sources.map(({ url }: { url: string }) => url).sort(),
+      `${locale} sources match the English guide`,
+    )
     const example = localizedPost.sections[4].examples[0]
     assert.equal(example.unit, 'word', `${locale} example count uses words`)
     assert.equal(countWords(example.text, locale), example.count, `${locale} example word count`)
@@ -2426,10 +2434,18 @@ test('PDF word-count guide is accurate, localized, and linked to its text counte
       post.sources.map(({ url }: { url: string }) => url).sort(),
       [
         'https://support.google.com/drive/answer/176692?hl=en',
-        'https://support.microsoft.com/en-us/office/opening-pdfs-in-word-0b36fa53-00c1-404c-b3c3-dc26df397aee',
+        'https://support.microsoft.com/en-us/word/opening-pdfs-in-word',
       ].sort(),
     )
   }
+  assert.deepEqual(
+    parsedFrenchContent.blog.posts['how-to-count-words-in-a-pdf'].sources
+      .map(({ url }: { url: string }) => url).sort(),
+    [
+      'https://support.google.com/drive/answer/176692?hl=en',
+      'https://support.microsoft.com/en-us/word/opening-pdfs-in-word',
+    ].sort(),
+  )
 })
 
 test('five-minute speech estimates are accurate, localized, and distinguish rehearsal from word count', () => {

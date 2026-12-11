@@ -2767,7 +2767,7 @@
       {
         "title": "Opening PDFs in Word",
         "publisher": "Microsoft Support",
-        "url": "https://support.microsoft.com/en-us/office/opening-pdfs-in-word-0b36fa53-00c1-404c-b3c3-dc26df397aee"
+        "url": "https://support.microsoft.com/en-us/word/opening-pdfs-in-word"
       }
     ]
   },
@@ -4391,8 +4391,8 @@
       },
       {
         "title": "Abstracts",
-        "publisher": "Texas A&M University Writing Center",
-        "url": "https://writingcenter.tamu.edu/guides/resources/abstracts.html"
+        "publisher": "Purdue Online Writing Lab",
+        "url": "https://owl.purdue.edu/owl/graduate_writing/graduate_writing_genres/graduate_writing_genres_abstracts_new.html"
       }
     ]
   },

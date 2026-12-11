@@ -3250,7 +3250,7 @@
           {
             "title": "Abrir arquivos PDF no Word",
             "publisher": "Suporte da Microsoft",
-            "url": "https://support.microsoft.com/en-us/office/opening-pdfs-in-word-0b36fa53-00c1-404c-b3c3-dc26df397aee"
+            "url": "https://support.microsoft.com/en-us/word/opening-pdfs-in-word"
           }
         ]
       },
@@ -4644,8 +4644,8 @@
           },
           {
             "title": "Resumos",
-            "publisher": "Writing Center da Texas A&M University",
-            "url": "https://writingcenter.tamu.edu/guides/resources/abstracts.html"
+            "publisher": "Purdue Online Writing Lab",
+            "url": "https://owl.purdue.edu/owl/graduate_writing/graduate_writing_genres/graduate_writing_genres_abstracts_new.html"
           }
         ]
       },
