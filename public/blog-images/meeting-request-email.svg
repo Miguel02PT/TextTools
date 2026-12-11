@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Meeting request email</title>
+  <desc id="description">A clear email request shows the meeting purpose, time options, and next step.</desc>
+  <rect width="1200" height="630" fill="#f3f0e9"/>
+  <rect width="18" height="630" fill="#6c5aa7"/>
+  <text x="88" y="117" fill="#62548f" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="3">WRITING GUIDE</text>
+  <text x="84" y="215" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" letter-spacing="-2">MEETING</text>
+  <text x="84" y="284" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" letter-spacing="-2">REQUEST EMAIL</text>
+  <text x="88" y="343" fill="#56535f" font-family="Arial, Helvetica, sans-serif" font-size="23">Purpose, time options, and a clear next step.</text>
+  <path d="M88 389H524" stroke="#cbc6d7" stroke-width="2"/>
+  <text x="88" y="431" fill="#62548f" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="1.5">MAKE IT EASY TO REPLY</text>
+  <text x="88" y="466" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="20">Ask clearly · offer options · confirm details</text>
+  <rect x="630" y="76" width="490" height="478" rx="22" fill="#fff" stroke="#dedbe5" stroke-width="2"/>
+  <circle cx="672" cy="124" r="8" fill="#e69a72"/>
+  <circle cx="699" cy="124" r="8" fill="#e8c86d"/>
+  <circle cx="726" cy="124" r="8" fill="#83b49a"/>
+  <path d="M664 159H1084" stroke="#e5e2e9" stroke-width="2"/>
+  <text x="664" y="196" fill="#6c6874" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="1.3">SUBJECT</text>
+  <text x="664" y="231" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Review the project timeline?</text>
+  <text x="664" y="280" fill="#6c6874" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="1.3">PURPOSE</text>
+  <rect x="664" y="296" width="370" height="8" rx="4" fill="#dcd8e4"/>
+  <rect x="664" y="315" width="316" height="8" rx="4" fill="#dcd8e4"/>
+  <rect x="664" y="334" width="344" height="8" rx="4" fill="#dcd8e4"/>
+  <rect x="664" y="367" width="420" height="62" rx="12" fill="#f5f3f8"/>
+  <circle cx="690" cy="398" r="10" fill="#6c5aa7"/>
+  <path d="m685 398 4 4 7-8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="714" y="394" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Two time options · 25 minutes</text>
+  <text x="714" y="416" fill="#6c6874" font-family="Arial, Helvetica, sans-serif" font-size="14">Tuesday 10 a.m. or Wednesday 1 p.m.</text>
+  <path d="M664 456H1084" stroke="#e5e2e9" stroke-width="2"/>
+  <text x="664" y="489" fill="#6c6874" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="1.1">NEXT STEP</text>
+  <rect x="664" y="503" width="170" height="34" rx="17" fill="#6c5aa7"/>
+  <text x="749" y="525" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">Choose a time</text>
+</svg>

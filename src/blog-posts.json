@@ -1,5 +1,181 @@
 [
   {
+    "slug": "how-to-write-a-meeting-request-email",
+    "published": "2026-12-11",
+    "englishOnly": true,
+    "title": "How to Write a Meeting Request Email: Templates and Examples | TextToools",
+    "description": "Write a clear meeting request email with a specific purpose, useful time options, and an easy next step. Use practical templates for colleagues, managers, and clients.",
+    "summary": "A good meeting request makes it easy to understand why you are asking, who should attend, and how to respond. Learn what to include, what to leave out, and how to adapt ready-to-use examples.",
+    "image": "blog-images/meeting-request-email.svg",
+    "imageAlt": "A concise meeting request email states its purpose, offers time options, and makes the next step clear.",
+    "sections": [
+      {
+        "heading": "What a meeting request email needs to do",
+        "paragraphs": [
+          "A meeting request email asks one or more people to set aside time for a defined conversation. Its job is not to explain every detail of a project. It should give the recipient enough context to decide whether the meeting is useful, who needs to be involved, and what to do next. When those points are easy to find, the recipient can answer without guessing or starting a long chain of clarifying messages.",
+          "A request is different from a meeting invitation. The request proposes a conversation and asks about availability or agreement; an invitation usually confirms a time and includes the calendar details. It is also different from a meeting agenda, which organizes the discussion after the meeting is arranged, and meeting minutes, which record what happened. Keeping those purposes separate helps the email stay brief.",
+          "Before writing, decide what outcome you need. If the goal is only to share information, a short message or shared document may be kinder to everyone's schedule. If you need a decision, discussion, sensitive conversation, or coordinated work, a meeting may be appropriate. Purdue Business recommends considering whether email is the right channel and making the message clear and concise. The same judgment applies to the meeting itself: ask for one when synchronous conversation adds value."
+        ]
+      },
+      {
+        "heading": "Gather the details before you draft",
+        "paragraphs": [
+          "A vague invitation creates extra work for both sides. Take a moment to establish the basic facts before opening a draft: the topic, the reason a conversation is needed now, the people whose input matters, a realistic length, and any timing constraints. If you do not know the answer to one of these yet, say so plainly instead of making up a commitment.",
+          "Be specific about the outcome without pretending that the decision has already been made. “Discuss the launch” could mean a status update, a review of risks, or approval of a date. “Choose whether to keep the pilot in May or move it to June” tells the recipient what preparation may be useful. A request can still leave room for disagreement; its purpose is to make the conversation understandable, not to steer people toward a predetermined answer.",
+          "Think about the recipient's role and context. A colleague who already knows the project may need one sentence. A client or senior stakeholder may need a little more background and a clear reason their participation matters. If the request involves confidential information, include only what is appropriate for the email and use approved channels for restricted material."
+        ],
+        "bullets": [
+          "Purpose: What question, decision, or problem should the meeting address?",
+          "Participants: Who needs to contribute, approve, or hear the outcome?",
+          "Duration: What is the shortest realistic time block?",
+          "Timing: Which dates or time windows work, and what deadline matters?",
+          "Format: Is the meeting online, in person, or still to be decided?",
+          "Preparation: Does the recipient need a document, data, or a specific decision beforehand?"
+        ]
+      },
+      {
+        "heading": "Use a subject line that explains the request",
+        "paragraphs": [
+          "A useful subject line lets someone scan an inbox and understand the email's topic. Include the action or purpose rather than relying on “Meeting” or “Quick chat.” Add a project name or date only when it helps distinguish the request. Avoid making the subject sound urgent unless there is a real deadline the recipient needs to know.",
+          "The subject should match the body. If the request is exploratory, do not label it “Approval required.” If you need a decision before a particular date, say what decision and why the date matters. Clear wording is more respectful than urgency language that leaves the reader to infer the stakes."
+        ],
+        "bullets": [
+          "Meeting request: review the draft onboarding flow",
+          "Could we discuss the May project handover?",
+          "Decision needed by 14 March: pilot launch date",
+          "Request for 20 minutes about the partner proposal"
+        ],
+        "paragraphsAfterBullets": [
+          "Use sentence case and keep the subject easy to read on a phone. Do not write the whole line in capitals, add several exclamation marks, or promise an outcome the meeting cannot guarantee. If a meeting is already scheduled, a clear calendar title can carry the final date and time; the request email can stay focused on finding a suitable slot."
+        ]
+      },
+      {
+        "heading": "Make the purpose and the ask easy to find",
+        "paragraphs": [
+          "Start with a courteous greeting, then state why you are writing. In the next sentence, explain the meeting's purpose and why it matters to this recipient. Put the actual request near the beginning: ask whether they can meet, suggest a time, or invite them to choose from a short list. Do not bury the question under a long history of the project.",
+          "A useful pattern is: context, purpose, proposed time, and next step. For example, “We need to choose which of the two onboarding drafts to test next. Could we meet for 25 minutes on Tuesday or Wednesday? I can send the comparison in advance; please let me know which time works or suggest another.” The reader can see the topic, the reason, the length, and how to reply.",
+          "Use a direct request instead of a hint. “It would be great to catch up sometime” does not tell the recipient whether you need a meeting or when you hope to have it. If you genuinely have no deadline, say that. If timing matters, explain the dependency briefly so the person can make an informed choice."
+        ]
+      },
+      {
+        "heading": "Offer times thoughtfully and include time zones",
+        "paragraphs": [
+          "When you can, offer two or three realistic options instead of asking the recipient to solve the scheduling problem from scratch. Include the date, time, time zone, and proposed duration. For people in different locations, use a clear zone label such as “2:00 p.m. Eastern Time” or include the city and UTC offset when daylight-saving changes could cause confusion. Do not assume that “my afternoon” means the same thing to everyone.",
+          "Check the proposed options against your own calendar before sending them. A time that overlaps an existing commitment or falls outside the recipient's usual working hours can make the request feel careless. For an important or external meeting, consider whether the options are genuinely workable for all essential participants rather than convenient for only the organizer.",
+          "If you do not know the recipient's availability, phrase the options as a starting point: “Would either Tuesday at 10:00 a.m. or Thursday at 2:00 p.m. Pacific Time work? If neither suits you, please suggest a time that does.” This gives a simple reply path without implying that the other person must accept one of your choices. If a scheduling link is appropriate, explain what it is and make sure it shows the correct time zone."
+        ]
+      },
+      {
+        "heading": "Choose the right level of detail",
+        "paragraphs": [
+          "A meeting request should be concise, but short does not mean incomplete. Give enough context to make the purpose clear, and leave the detailed discussion for the meeting or a linked document. A long explanation can hide the actual ask; an overly brief message can force the recipient to ask what the meeting is about. Aim for a few focused sentences and use bullets only when they make several details easier to scan.",
+          "A miniature agenda can help when the meeting has more than one topic or the recipient needs to prepare. Keep it to a few items and distinguish discussion topics from decisions you hope to make. Do not attach a full agenda to every informal request. Once the time is confirmed, you can send a fuller agenda or add it to the calendar invitation if that is useful to attendees.",
+          "Mention attachments or links in the body and say what the reader should do with them. “Here is the draft for context” is different from “Please review sections two and three before we meet.” Check that the link works and that the intended people have access. Avoid adding sensitive files simply because email makes attachments easy."
+        ]
+      },
+      {
+        "heading": "Meeting request email templates",
+        "paragraphs": [
+          "Adapt these examples to your relationship, workplace norms, and actual situation. Replace every bracketed detail before sending. The examples are starting points, not scripts that need to sound identical in every organization."
+        ],
+        "bullets": [
+          "Colleague: Subject: Review the customer onboarding draft. Hi [Name], could we meet for 25 minutes to choose which onboarding draft to test? I am available Tuesday at 10:00 a.m. or Wednesday at 1:30 p.m. [time zone]. I can share the two versions beforehand. Would either time work, or is there another slot you prefer? Thanks, [Your name].",
+          "Manager: Subject: Request for 20 minutes about the launch date. Hi [Name], I would like to review the two launch-date options and the effect each has on the support team's schedule. Could we meet for 20 minutes this week? I am free Thursday at 11:00 a.m. or Friday at 2:00 p.m. [time zone]. I will send the comparison in advance. Please let me know what works best. Best, [Your name].",
+          "Client or external partner: Subject: Meeting request: align on the [project] review. Hello [Name], I am coordinating the next review of [project deliverable] and would value your input on [specific question]. Would you be available for a 30-minute video call on [date and time with zone] or [second date and time with zone]? If another time is easier, please suggest one. I can send the material beforehand. Kind regards, [Your name].",
+          "Short informal conversation: Subject: 15 minutes on [specific topic]? Hi [Name], I have a question about [topic] that would be easier to resolve together than over a long email thread. Could we talk for 15 minutes sometime this week? I am free [option one] or [option two], but I can work around your schedule. Thanks, [Your name]."
+        ],
+        "paragraphsAfterBullets": [
+          "For a client or senior stakeholder, confirm whether they should choose the platform or whether you will send a calendar invitation after they select a time. For a colleague, an informal tone may be natural, but the purpose should still be clear. If the recipient is not the decision-maker, ask whether someone else should join rather than adding a large group by default."
+        ]
+      },
+      {
+        "heading": "Adjust the message for different situations",
+        "paragraphs": [
+          "A request to a manager should respect their time while explaining the decision or guidance you need. State what you have already reviewed and what remains uncertain; do not make the manager reconstruct the situation from scratch. If there is a deadline, name it and explain the consequence of missing it without turning the email into an alarm.",
+          "When writing to a client, introduce yourself or the project briefly if needed, state why their input is relevant, and avoid internal shorthand. Offer reasonable time options in the client's time zone when you know it. Make clear whether you are asking for a discussion, a review, or a decision so they can invite the right colleagues.",
+          "For a sensitive or difficult subject, keep the email discreet. It may be enough to name a neutral topic and say that you would like to discuss it privately. Do not put personal or confidential details in the subject line or include people who do not need access. If policy requires a particular process or participant, follow that process instead of relying on a generic template.",
+          "For a group meeting, explain why each group needs to attend and who is expected to make or approve a decision. A large invite list can dilute responsibility and make scheduling harder. Invite only the people whose participation is necessary, and share notes or outcomes with others when appropriate."
+        ]
+      },
+      {
+        "heading": "Common mistakes that make scheduling harder",
+        "paragraphs": [
+          "Small omissions can turn an otherwise polite email into an avoidable scheduling thread. Before sending, check for these common problems:"
+        ],
+        "bullets": [
+          "No stated purpose: Replace “Can we meet?” with the question or outcome the meeting should address.",
+          "No proposed time or next step: Offer a few options or tell the recipient what information you need to schedule.",
+          "Unclear duration: Estimate a realistic time block so the recipient can judge the commitment.",
+          "Time zone ambiguity: Include the zone whenever attendees may be in different regions.",
+          "Too many attendees: Invite people because their input or authority is needed, not because they might be interested.",
+          "A hidden decision: Say whether you want advice, discussion, review, or approval.",
+          "An unexplained deadline: Give the real reason timing matters, or leave out manufactured urgency.",
+          "A vague subject line: Name the topic or action instead of writing only “Meeting” or “Important.”",
+          "An overlong project history: Link to background material and summarize only what the recipient needs to know.",
+          "An unreviewed template: Replace placeholders, verify dates and links, and remove wording that does not fit the relationship."
+        ],
+        "paragraphsAfterBullets": [
+          "The goal is not to make every request formal. A one-line message can work when the recipient already has the context and the request is genuinely simple. The test is whether the person can understand why you are asking and respond without having to guess."
+        ]
+      },
+      {
+        "heading": "Worked example: improve a vague request",
+        "paragraphs": [
+          "Consider this first draft: “Hi, do you have time to talk about the project soon? Let me know.” It is friendly, but “the project” could refer to many things, “soon” gives no useful scheduling window, and the recipient does not know how much time to reserve or what to prepare.",
+          "A clearer version might read: “Hi Morgan, could we meet for 20 minutes to decide whether the accessibility review should happen before or after the next prototype test? I am available Tuesday at 11:00 a.m. or Wednesday at 2:00 p.m. Eastern Time. I can send the two schedule options beforehand. Would either time work, or should I look for another?”",
+          "The revision names one decision, suggests a short duration, gives dated options with a time zone, and offers preparation material. It does not claim that the meeting will settle every project question. If Morgan is not responsible for this decision, the message can add, “If someone else should join to make that call, please let me know.” The details should reflect the real situation; do not copy this example as a claim about a real project."
+        ]
+      },
+      {
+        "heading": "After the recipient replies",
+        "paragraphs": [
+          "If the recipient accepts a time, send or update the calendar invitation with the confirmed date, time zone, duration, location or video link, and a concise title. Include the people who need to attend and any preparation they actually need. If the recipient proposes another slot, confirm it clearly rather than assuming that a tentative suggestion is final.",
+          "If none of the options work, offer a fresh set or ask for a suitable window. Keep the scheduling exchange focused; there is no need to resend the full purpose each time unless context has changed. When the meeting is confirmed, move detailed logistics to the invitation so participants can find them in one place.",
+          "A request that receives no response is a separate situation from the first invitation. If a decision deadline is approaching, a brief, considerate follow-up can explain the timing and offer an alternative way to resolve the question. Do not send repeated reminders without considering the recipient's workload, the urgency, and whether a meeting is still the best route."
+        ]
+      },
+      {
+        "heading": "A final checklist before you send",
+        "paragraphs": [
+          "Read the email once from the recipient's point of view. Can they identify the purpose, the requested action, and the time commitment without searching through the message? Is the request appropriate for them, and have you given them a reasonable way to respond? If the answer is no, revise the relevant sentence rather than adding more background.",
+          "A concise request is a small act of planning. It respects the recipient's time, helps the right people prepare, and makes it easier to decide whether a meeting is worthwhile. The best template is the one you adapt to the actual question and relationship—not a polished paragraph that leaves the real ask unclear."
+        ],
+        "bullets": [
+          "Does the subject identify the meeting's topic or purpose?",
+          "Have you explained why this recipient's input is needed?",
+          "Is the desired outcome a discussion, review, or decision?",
+          "Are the duration, options, and time zone clear?",
+          "Can the recipient accept, suggest another time, or ask a useful question?",
+          "Have you checked every name, date, attachment, and link?"
+        ]
+      },
+      {
+        "heading": "A note from the founder",
+        "paragraphs": [
+          "When I send a meeting request, I try to write the question I need answered before I write the greeting. That usually shows whether a meeting is necessary and what details the other person needs. A short email is considerate only when it is also clear."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. I build straightforward, privacy-respecting text tools for people who write, study, teach, and work with words."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "How to write a meeting request email (With 3 examples and tips)",
+        "publisher": "Indeed",
+        "url": "https://uk.indeed.com/career-advice/career-development/meeting-request-email"
+      },
+      {
+        "title": "Three Key Ingredients for Writing Emails that Get Read — and Results",
+        "publisher": "Purdue Business",
+        "url": "https://business.purdue.edu/daniels-insights/posts/2025/three-key-ingredients-for-writing-emails-that-get-read-and-results.php"
+      }
+    ]
+  },
+  {
     "slug": "how-to-write-a-topic-sentence",
     "published": "2026-12-02",
     "modified": "2026-12-02",

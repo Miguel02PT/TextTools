@@ -2667,3 +2667,49 @@ test('topic sentence guide has distinct intent, substantial translations, and ac
     assert.equal(png.readUInt32BE(20), 630)
   }
 })
+
+test('meeting request email guide has a distinct intent, useful templates, and complete artwork', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) =>
+      candidate.slug === 'how-to-write-a-meeting-request-email',
+  )
+  assert.ok(post)
+  assert.equal(post.published, '2026-12-11')
+  assert.equal(post.englishOnly, true)
+  assert.match(post.title, /meeting request email/i)
+  assert.doesNotMatch(post.title, /meeting agenda|meeting minutes|follow-up email/i)
+  assert.equal(post.sources.length, 2)
+
+  const articleText = [
+    post.title,
+    post.description,
+    post.summary,
+    ...post.sections.flatMap((section: {
+      heading: string
+      paragraphs: string[]
+      bullets?: string[]
+      paragraphsAfterBullets?: string[]
+    }) => [
+      section.heading,
+      ...section.paragraphs,
+      ...(section.bullets ?? []),
+      ...(section.paragraphsAfterBullets ?? []),
+    ]),
+  ].join(' ')
+  assert.ok(countWords(articleText, 'en') >= 1200)
+  assert.match(articleText, /two or three realistic options/i)
+  assert.match(articleText, /time zone/i)
+  assert.match(articleText, /meeting request email templates/i)
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://uk.indeed.com/career-advice/career-development/meeting-request-email'))
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://business.purdue.edu/daniels-insights/posts/2025/three-key-ingredients-for-writing-emails-that-get-read-and-results.php'))
+
+  const svgPath = new URL(`../public/${post.image}`, import.meta.url)
+  assert.ok(existsSync(svgPath))
+  assert.match(readFileSync(svgPath, 'utf8'), /MEETING[\s\S]*REQUEST EMAIL/)
+  const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.equal(png.readUInt32BE(16), 1200)
+  assert.equal(png.readUInt32BE(20), 630)
+})
