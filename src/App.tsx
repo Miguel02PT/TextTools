@@ -1037,6 +1037,11 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
     getAnalyticsConsentSnapshot,
     getServerAnalyticsConsentSnapshot,
   )
+  useEffect(() => {
+    if (analyticsConsent !== null || getAnalyticsConsentSnapshot() === null) {
+      document.documentElement.classList.remove('analytics-consent-saved')
+    }
+  }, [analyticsConsent])
   const [isConsentSettingsOpen, setIsConsentSettingsOpen] = useState(false)
   const hasTrackedToolStart = useRef(false)
   const browserLocale = useSyncExternalStore(
@@ -3831,6 +3836,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
       {analyticsConsent === null || isConsentSettingsOpen ? (
         <section
           aria-labelledby="analytics-consent-title"
+          data-analytics-consent-prompt={!isConsentSettingsOpen ? '' : undefined}
           className="fixed inset-x-3 bottom-3 z-50 mx-auto max-h-[calc(100vh-1.5rem)] max-w-4xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-xl sm:inset-x-6 sm:p-5"
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">

@@ -80,6 +80,20 @@ test('saved theme takes precedence over system changes and follows cross-tab cha
   dom.window.close()
 })
 
+test('consent bootstrap leaves the prompt available when storage cannot be read', () => {
+  const dom = new JSDOM('', { url: 'https://texttoools.com/', runScripts: 'outside-only' })
+  const errors: string[] = []
+  dom.window.console.error = (...args: unknown[]) => errors.push(args.map(String).join(' '))
+  Object.defineProperty(dom.window, 'localStorage', {
+    get() { throw new Error('Storage unavailable') },
+  })
+
+  dom.window.eval(themeScript)
+  assert.equal(dom.window.document.documentElement.classList.contains('analytics-consent-saved'), false)
+  assert.ok(errors.some((error) => error.includes('Google Analytics consent')))
+  dom.window.close()
+})
+
 test('all translated locales include dark-mode controls and storage errors', () => {
   for (const locale of locales) {
     assert.ok(locale.site.switchToDarkMode)

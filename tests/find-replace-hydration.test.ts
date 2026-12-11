@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createElement, StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
@@ -17,6 +18,7 @@ async function assertPreRenderedRouteHydrates(
   verifyCalendar = false,
   verifyContentCalendar = false,
   verifyReadingTime = false,
+  verifyConsent?: 'accepted' | 'rejected' | 'new' | 'invalid',
 ) {
   const vite = await createServer({
     configFile: join(process.cwd(), 'vite.config.ts'),
@@ -27,6 +29,7 @@ async function assertPreRenderedRouteHydrates(
   const priorWindow = Object.getOwnPropertyDescriptor(globalThis, 'window')
   const priorDocument = Object.getOwnPropertyDescriptor(globalThis, 'document')
   const priorNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator')
+  const priorEvent = Object.getOwnPropertyDescriptor(globalThis, 'Event')
   const priorActFlag = Object.getOwnPropertyDescriptor(globalThis, 'IS_REACT_ACT_ENVIRONMENT')
   const priorConsoleError = console.error
   let dom: JSDOM | undefined
@@ -46,12 +49,33 @@ async function assertPreRenderedRouteHydrates(
     )
     if (expectedContent) assert.match(html, expectedContent)
 
-    dom = new JSDOM(`<div id="root" data-prerendered="true">${html}</div>`, {
+    const styles = verifyConsent
+      ? readFileSync(join(process.cwd(), 'src/index.css'), 'utf8')
+        .match(/html\.analytics-consent-saved \[data-analytics-consent-prompt\] \{[^}]+\}/)?.[0]
+      : ''
+    if (verifyConsent) assert.ok(styles)
+    dom = new JSDOM(`<style>${styles ?? ''}</style><div id="root" data-prerendered="true">${html}</div>`, {
       url: `https://texttoools.com${pathname}`,
       pretendToBeVisual: true,
+      runScripts: 'outside-only',
     })
     if (initialDarkMode) dom.window.document.documentElement.classList.add('dark')
-    dom.window.localStorage.setItem('texttools-ga4-consent', 'accepted')
+    if (verifyConsent !== 'new') {
+      dom.window.localStorage.setItem('texttools-ga4-consent', verifyConsent ?? 'accepted')
+    }
+    if (verifyConsent) {
+      const bootstrap = readFileSync(join(process.cwd(), 'index.html'), 'utf8')
+        .match(/<script>([\s\S]*?)<\/script>/)?.[1]
+      assert.ok(bootstrap)
+      dom.window.eval(bootstrap)
+      const prompt = dom.window.document.querySelector<HTMLElement>('[data-analytics-consent-prompt]')
+      assert.ok(prompt)
+      assert.equal(
+        dom.window.getComputedStyle(prompt).display === 'none',
+        verifyConsent === 'accepted' || verifyConsent === 'rejected',
+        'only a saved valid choice hides the initial prompt before hydration',
+      )
+    }
     if (verifyNotepad && !verifyEmptyNotepad) {
       dom.window.localStorage.setItem('texttools-browser-notepad', 'Migrated draft')
     }
@@ -86,6 +110,7 @@ async function assertPreRenderedRouteHydrates(
     Object.defineProperty(globalThis, 'window', { configurable: true, value: dom.window })
     Object.defineProperty(globalThis, 'document', { configurable: true, value: dom.window.document })
     Object.defineProperty(globalThis, 'navigator', { configurable: true, value: dom.window.navigator })
+    Object.defineProperty(globalThis, 'Event', { configurable: true, value: dom.window.Event })
     Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', { configurable: true, value: true })
     console.error = (...args: unknown[]) => errors.push(args.map(String).join(' '))
 
@@ -101,6 +126,37 @@ async function assertPreRenderedRouteHydrates(
     })
 
     assert.equal(errors.some((message) => /hydration|#418|didn't match/i.test(message)), false, errors.join('\n'))
+    if (verifyConsent) {
+      const saved = verifyConsent === 'accepted' || verifyConsent === 'rejected'
+      assert.equal(dom.window.document.documentElement.classList.contains('analytics-consent-saved'), false)
+      assert.equal(dom.window.document.querySelector('[data-analytics-consent-prompt]') === null, saved)
+      if (saved) {
+        const settings = [...dom.window.document.querySelectorAll('button')]
+          .find((button) => button.textContent?.trim() === 'Privacy settings')
+        assert.ok(settings)
+        await act(async () => settings.click())
+        const prompt = dom.window.document.querySelector<HTMLElement>('[aria-labelledby="analytics-consent-title"]')
+        assert.ok(prompt)
+        assert.notEqual(dom.window.getComputedStyle(prompt).display, 'none')
+        const newChoice = verifyConsent === 'accepted' ? 'Reject Google Analytics' : 'Accept Google Analytics'
+        const choice = [...prompt.querySelectorAll('button')]
+          .find((button) => button.textContent?.trim() === newChoice)
+        assert.ok(choice)
+        await act(async () => choice.click())
+        assert.equal(
+          dom.window.localStorage.getItem('texttools-ga4-consent'),
+          verifyConsent === 'accepted' ? 'rejected' : 'accepted',
+        )
+        dom.window.localStorage.removeItem('texttools-ga4-consent')
+        await act(async () => dom!.window.dispatchEvent(new dom!.window.StorageEvent('storage', {
+          key: 'texttools-ga4-consent',
+          newValue: null,
+        })))
+        const resetPrompt = dom.window.document.querySelector<HTMLElement>('[data-analytics-consent-prompt]')
+        assert.ok(resetPrompt)
+        assert.notEqual(dom.window.getComputedStyle(resetPrompt).display, 'none')
+      }
+    }
     if (verifyToolMenu) {
       const nav = dom.window.document.querySelector('nav[aria-label="Main navigation"]')
       assert.ok(nav)
@@ -461,6 +517,7 @@ async function assertPreRenderedRouteHydrates(
       ['window', priorWindow],
       ['document', priorDocument],
       ['navigator', priorNavigator],
+      ['Event', priorEvent],
       ['IS_REACT_ACT_ENVIRONMENT', priorActFlag],
     ] as const) {
       if (descriptor) Object.defineProperty(globalThis, key, descriptor)
@@ -469,6 +526,12 @@ async function assertPreRenderedRouteHydrates(
     await vite.close()
   }
 }
+
+test('consent prompt stays hidden for saved choices before hydration and remains editable', async () => {
+  for (const consent of ['accepted', 'rejected', 'new', 'invalid'] as const) {
+    await assertPreRenderedRouteHydrates('/', undefined, false, false, false, false, false, false, false, false, consent)
+  }
+})
 
 test('pre-rendered find-replace route hydrates without React mismatch', async () => {
   await assertPreRenderedRouteHydrates('/tools/find-replace/')
