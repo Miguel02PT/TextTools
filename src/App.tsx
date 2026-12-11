@@ -392,6 +392,7 @@ const blogPosts: BlogPost[] = [...importedBlogPosts].sort((left, right) =>
 const englishGuideLinks: Record<string, { slug: string; title: string }[]> = {
   'how-to-write-meeting-minutes': [
     { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
+    { slug: 'how-to-write-meeting-action-items', title: 'How to Write Meeting Action Items' },
     { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
     { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
     { slug: 'how-to-write-project-handover-document', title: 'How to Write a Project Handover Document' },
@@ -401,6 +402,11 @@ const englishGuideLinks: Record<string, { slug: string; title: string }[]> = {
     { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
     { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
     { slug: 'how-to-write-project-handover-document', title: 'How to Write a Project Handover Document' },
+  ],
+  'how-to-write-meeting-action-items': [
+    { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
+    { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
+    { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
   ],
   'how-to-write-project-status-report': [
     { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
@@ -3624,6 +3630,8 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                           : activeBlogPost.slug === 'how-to-write-project-handover-document' && locale === 'en'
                             ? toolList.filter((tool) => tool.id === 'daily-todo-list')
                           : activeBlogPost.slug === 'project-risk-register-template' && locale === 'en'
+                            ? toolList.filter((tool) => tool.id === 'daily-todo-list')
+                          : activeBlogPost.slug === 'how-to-write-meeting-action-items' && locale === 'en'
                             ? toolList.filter((tool) => tool.id === 'daily-todo-list')
                         : activeBlogPost.slug === 'keyword-density-guide' && locale === 'en'
                           ? toolList.filter((tool) => tool.id === 'keyword-density')

@@ -2713,3 +2713,43 @@ test('meeting request email guide has a distinct intent, useful templates, and c
   assert.equal(png.readUInt32BE(16), 1200)
   assert.equal(png.readUInt32BE(20), 630)
 })
+
+test('meeting action items guide provides actionable follow-up without duplicating meeting minutes', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) => candidate.slug === 'how-to-write-meeting-action-items',
+  )
+  assert.ok(post)
+  assert.equal(post.englishOnly, true)
+  assert.match(post.title, /meeting action items/i)
+  assert.doesNotMatch(post.title, /meeting minutes|meeting agenda/i)
+  assert.equal(
+    parsedEnglishBlogPosts.filter((candidate: { slug: string }) => candidate.slug === post.slug).length,
+    1,
+  )
+  const articleText = post.sections.flatMap((section: {
+    heading: string
+    paragraphs: string[]
+    bullets?: string[]
+    paragraphsAfterBullets?: string[]
+  }) => [
+    section.heading,
+    ...section.paragraphs,
+    ...(section.bullets ?? []),
+    ...(section.paragraphsAfterBullets ?? []),
+  ]).join(' ')
+  assert.ok(countWords(articleText, 'en') >= 1200)
+  assert.match(articleText, /Copyable action item format/i)
+  assert.match(articleText, /awaiting confirmation/i)
+  assert.match(articleText, /does not assign tasks to colleagues, sync between devices/i)
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://www.atlassian.com/work-management/project-collaboration/team-meetings/action-items'))
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://asana.com/resources/action-items'))
+
+  const svg = readFileSync(new URL(`../public/${post.image}`, import.meta.url), 'utf8')
+  assert.match(svg, /MEETING[\s\S]*ACTION ITEMS/)
+  const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.equal(png.readUInt32BE(16), 1200)
+  assert.equal(png.readUInt32BE(20), 630)
+})

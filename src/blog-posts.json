@@ -1,5 +1,188 @@
 [
   {
+    "slug": "how-to-write-meeting-action-items",
+    "published": "2026-12-11",
+    "englishOnly": true,
+    "title": "How to Write Meeting Action Items: Examples and Checklist | TextToools",
+    "description": "Turn meeting discussions into clear action items with an owner, a realistic due date, and a defined result. Includes examples, a copyable format, and a follow-up checklist.",
+    "summary": "A useful action item makes the next step clear enough to start and simple enough to track. Learn how to capture commitments, clarify ownership, handle blockers, and follow through after a meeting.",
+    "image": "blog-images/meeting-action-items.svg",
+    "imageAlt": "A meeting action item connects a specific task with an owner, due date, and completion result.",
+    "sections": [
+      {
+        "heading": "What is a meeting action item?",
+        "paragraphs": [
+          "A meeting action item is a specific piece of follow-up work that someone agrees to carry out after a discussion. It identifies the work, who is responsible, and when it is expected. A good item also says what the result should be and provides enough context for the owner to begin without reconstructing the conversation.",
+          "For example, “Maya will send the revised onboarding checklist to the support lead by 18 March for review” is an action item. It names a person, a concrete task, an intended recipient, and a date. “Onboarding needs improvement” is a topic or concern, not yet an actionable commitment. The team must still decide what to do, who can do it, and when.",
+          "Action items connect conversation to work, but they do not replace the rest of the meeting record. An agenda sets out the topics and purpose before the meeting. Minutes document relevant discussions, decisions, and actions. An action list makes the follow-up work easy to find and update after everyone leaves. Depending on the team, that list can live in the minutes or in a separate shared tracker."
+        ]
+      },
+      {
+        "heading": "Decide what needs an action",
+        "paragraphs": [
+          "Not every idea mentioned in a meeting should become a task. Listen for a commitment, an unresolved question that needs investigation, an approved decision that requires implementation, or a follow-up someone needs to communicate. If people are only brainstorming, record a promising idea as an idea until someone agrees on the next step.",
+          "Separate an outcome from the work that produces it. “Improve customer onboarding” describes a goal; “Interview three recent customers and summarize their onboarding difficulties” is a potential action. The right first step depends on the decision already made. Do not silently turn a suggestion into an approved project, or assign work to someone who has not agreed to take it on.",
+          "Some decisions need several actions with different owners. For example, deciding to test a new checklist may require one person to prepare a draft and another to arrange the test. Record those as separate actions when they have different owners, deadlines, or definitions of done. Link them to the same decision for context rather than combining them into an item no single person can finish."
+        ]
+      },
+      {
+        "heading": "The five parts of a useful action item",
+        "paragraphs": [
+          "Atlassian and Asana both emphasize a defined task, a responsible person, and a target date. Add a clear result and a source or dependency when those details will help the owner complete the work. For a small item, a sentence may be enough. For a complex one, use a short row with separate fields."
+        ],
+        "bullets": [
+          "Action: Start with a concrete verb such as draft, review, send, compare, or confirm. State the object of the work, not just its subject.",
+          "Owner: Name one person accountable for coordinating the item. Other people can contribute or approve, but a group label alone can leave responsibility unclear.",
+          "Due date: Agree on an actual date and, when needed, a time and time zone. If the date is not known, record when it will be confirmed instead of inventing one.",
+          "Result: Say what done looks like: a draft sent for review, a decision requested, a change approved, or another observable outcome.",
+          "Context: Link to the relevant decision, document, or discussion. Record a blocker or dependency if the owner cannot reasonably start or finish without it."
+        ],
+        "paragraphsAfterBullets": [
+          "Ownership is not the same as authority. An owner may coordinate a recommendation while a manager, client, or governance group retains approval authority. Make that distinction explicit when it affects the outcome. A due date is also not a substitute for agreement: check the person's workload and whether the deadline is realistic."
+        ]
+      },
+      {
+        "heading": "Copyable action item format",
+        "paragraphs": [
+          "Use this plain-text format in a meeting note, shared document, or tracker. Add an ID only if the team needs a stable way to refer to the item across updates. Remove fields that do not help, but keep the work, owner, and timing visible."
+        ],
+        "bullets": [
+          "Action: [Verb + specific task and scope]",
+          "Owner: [One named person coordinating the work]",
+          "Due: [Agreed date, or date by which the due date will be confirmed]",
+          "Done when: [Observable result and recipient or location]",
+          "Dependency or blocker: [What must happen first, if applicable]",
+          "Status and next update: [Current state and next check-in]",
+          "Source: [Link to the decision, notes, or working document]"
+        ],
+        "paragraphsAfterBullets": [
+          "Example: Action: Draft a two-page checklist for the pilot onboarding process. Owner: Maya. Due: 18 March. Done when: Draft is shared with the support lead for comments. Dependency: Support lead supplies the current process by 14 March. Status: Not started; check the dependency on 15 March. Source: Pilot planning notes, decision D-03.",
+          "The example is fictional. It shows a draft for review, not a fully approved checklist. If the team later needs approval or publication, record the additional work and its owner separately. A short action list remains useful only if its labels reflect what people actually agreed."
+        ]
+      },
+      {
+        "heading": "Write the action so it can be finished",
+        "paragraphs": [
+          "Begin with a verb and a specific object. “Review the launch plan” is better than “Launch plan,” but it can still be unclear: review which version, for what, and what should happen with the feedback? “Review version 2 of the launch plan for accessibility gaps and send comments to Priya” gives the owner a bounded task and an observable result.",
+          "Use outcome wording that matches the owner's control. “Get the client to approve the plan” depends on someone else's decision. A more controllable commitment is “Send the plan to the client and request a decision by 18 March.” If the decision does not arrive, the owner can report the outstanding dependency instead of marking the task complete simply because the email was sent.",
+          "Be careful with broad words such as fix, finalize, handle, and follow up. They are not always wrong, but they need context. “Fix the issue” could mean diagnose it, propose a solution, implement a change, test it, or obtain approval. If the team has not decided which step is appropriate, make the first action an investigation or recommendation rather than claiming the whole problem will be solved."
+        ]
+      },
+      {
+        "heading": "Assign an owner and agree on a realistic date",
+        "paragraphs": [
+          "Name an individual rather than assigning an action to “the team.” Several people can do parts of the work, but a named coordinator provides a clear point of contact. The coordinator should understand whether they are expected to do the work personally, gather input, or seek approval. If responsibility is still open, mark it as unassigned and name who will resolve that question by a specific checkpoint.",
+          "Agree on the deadline with the owner where possible. Work backwards from the decision or delivery date, then account for dependencies, reviews, leave, and competing priorities. A date written in a meeting is not automatically feasible. If the owner was absent, record the proposal as pending confirmation and contact them before treating it as an accepted commitment.",
+          "Prefer a calendar date to “next Friday,” especially for notes shared across locations or read later. Include a time zone when an exact time matters. If an external dependency makes the final date uncertain, avoid a false deadline. Set a date to confirm the dependency, record the target as tentative, and update it when reliable information is available."
+        ]
+      },
+      {
+        "heading": "Examples: turn vague notes into clear actions",
+        "paragraphs": [
+          "Each example below assumes that the named person and date were agreed. If they were not, the first follow-up is to confirm them. The examples illustrate different levels of scope rather than a rule that every task must have the same length."
+        ],
+        "bullets": [
+          "Vague: “Client update.” Clear: “Ari will email the client the revised delivery timeline by 12 April and ask whether a review call is needed.” Done means the message is sent; scheduling a call is a separate step if the client requests one.",
+          "Vague: “Website issues.” Clear: “Dev will reproduce the checkout error in the staging environment and share the steps and browser details with the engineering lead by 7 May.” This records an investigation, not a promise that the error is fixed.",
+          "Vague: “Training.” Clear: “Sam will draft a 30-minute training outline for the new support process and send it to the support lead by 21 June.” Approval and delivery can be tracked separately.",
+          "Vague: “Budget.” Clear: “Nina will compare the two supplier estimates and send a one-page cost summary to the budget owner by 8 July.” The budget owner retains the decision unless authority is explicitly delegated.",
+          "Vague: “Improve meeting notes.” Clear: “Lee will propose a shared notes format with decision and action sections before the next team meeting on 19 August.” The group can then decide whether to adopt it."
+        ],
+        "paragraphsAfterBullets": [
+          "If an item is still too large to estimate, split it at meaningful handoffs: investigate, recommend, approve, implement, and verify. Do not create dozens of tiny entries for routine work the owner can manage themselves. The right amount of detail lets the group track a commitment without micromanaging how it is completed."
+        ]
+      },
+      {
+        "heading": "Capture and confirm actions during the meeting",
+        "paragraphs": [
+          "Choose a note-taker or agree how actions will be captured before the discussion begins. As the group reaches a decision, write the potential follow-up in plain language. Ask: what will happen next, who will coordinate it, what result is expected, and when is it needed? If the group cannot answer, record the gap rather than guessing.",
+          "Leave a few minutes at the end to read back the action list. Confirm names, scope, dates, and dependencies with the people involved. Ask whether anything needs approval or whether a deadline depends on another team. A read-back catches misunderstandings while the context is fresh and gives owners a chance to flag unrealistic commitments.",
+          "Do not represent silence as agreement when an owner is absent or unable to respond. Mark the item as proposed and follow up directly. Similarly, a note-taker should not change a decision while rewriting an action. If the intended result is ambiguous, ask the decision-maker or owner to clarify it before distributing the record as final."
+        ]
+      },
+      {
+        "heading": "Share the list and keep one source of truth",
+        "paragraphs": [
+          "After the meeting, send the agreed actions to the relevant people promptly, with a link to the meeting notes and any supporting materials. Include the owner, due date, result, and any open questions. Make clear which entries are agreed and which are still awaiting an owner, a date, or approval. People who missed the meeting should be able to understand the request without reading a transcript.",
+          "Choose one authoritative place to update status. That might be a shared document, a project board, or another tool your team can access. If the minutes contain a snapshot, link from that snapshot to the maintained list rather than copying updates into multiple documents. Apply your organization's access and retention rules; do not put sensitive details into a broadly shared list.",
+          "A personal daily list can complement the shared record. In TextToools' Daily To-Do List, choose the day and add the next step you personally plan to do. The list is stored in the current browser and device profile; it does not assign tasks to colleagues, sync between devices, or update the team's tracker. Download a copy if you need a separate backup, and avoid sensitive information on a shared browser profile."
+        ]
+      },
+      {
+        "heading": "Follow up without confusing status and completion",
+        "paragraphs": [
+          "At an agreed checkpoint, ask whether the action is on track, whether the owner needs a decision or resource, and what should happen next. A short update before the deadline gives the team a chance to resolve a blocker. A missed date is a signal to understand the situation and agree on a new plan, not a reason to hide the item or change its date without explanation.",
+          "Use simple statuses with shared meanings. “Not started” means the work has not begun; “in progress” means the owner is working on it; “blocked” means a specific dependency prevents progress; and “done” means the agreed result has been delivered. A team may also use “awaiting review” when a draft is complete but someone else must review it. Record who owns the next step in that handoff.",
+          "Close an action when its defined result is complete, not merely when someone has begun the work. If the action was to send a draft, close it when the draft reaches the agreed recipient; track the review separately if it matters. If the action becomes unnecessary, record that it was cancelled and why. Preserve the history when your team's policies require it."
+        ]
+      },
+      {
+        "heading": "Handle blockers, changes, and overdue actions",
+        "paragraphs": [
+          "A blocker should describe what is missing and who can help remove it. “Waiting” alone is hard to act on. “Waiting for the support lead to provide the current checklist; Maya will ask for it by 14 March” gives the team a next step. If another action is the dependency, refer to that action rather than copying its entire history.",
+          "When scope changes, ask whether the original owner, date, and completion condition still make sense. Record the revised agreement and communicate it to people affected by the change. If a decision requires formal approval, obtain it through the appropriate process; updating a task list does not itself authorize a change in scope or budget.",
+          "For an overdue item, check whether it remains relevant, identify the reason for delay, and agree on the next action and review date. Escalate when the owner cannot resolve a dependency or when a deadline affects an important commitment. If an item is repeatedly carried forward without a decision, it may need a narrower scope, a different owner, or a decision to stop."
+        ]
+      },
+      {
+        "heading": "Common mistakes to avoid",
+        "paragraphs": [
+          "Review the list for quality before distributing it. A short, accurate set of actions is usually more useful than a long list that mixes ideas, decisions, and responsibilities."
+        ],
+        "bullets": [
+          "Recording a topic rather than a task: Replace “Access” with the specific next step and expected result.",
+          "Assigning a group with no coordinator: Name an accountable person and identify contributors when needed.",
+          "Making up a commitment: Mark proposed actions and absent owners as awaiting confirmation.",
+          "Using an ambiguous deadline: Write an agreed date, or a date to confirm it, instead of leaving “soon” unexplained.",
+          "Ignoring approval: Distinguish preparing a recommendation from authorizing it.",
+          "Hiding dependencies: Record what is blocking progress and who can resolve it.",
+          "Confusing a draft with a final result: Define the handoff and track review or approval separately.",
+          "Creating competing trackers: Keep one maintained list and link to it from the notes.",
+          "Closing without evidence of the result: Check the agreed completion condition before marking the action done."
+        ]
+      },
+      {
+        "heading": "Final checklist for the next meeting",
+        "paragraphs": [
+          "Before the meeting ends, review each proposed action with the people involved. Afterward, share the confirmed list, record open questions, and make the next review visible. At the next checkpoint, update the authoritative list rather than starting over from memory.",
+          "The goal is not to add administration to every conversation. It is to preserve the few commitments that matter, in language the owner and the rest of the team can understand. If an independent reader can see what will happen, who is coordinating it, when it is due, and what completion means, the action is ready to track."
+        ],
+        "bullets": [
+          "Does the action start with a concrete verb and identify the work?",
+          "Has one owner accepted responsibility, or is confirmation still pending?",
+          "Is the date agreed and realistic, including dependencies and review time?",
+          "Is the completion result observable and within the owner's control?",
+          "Are blockers, approval requirements, and the source of the decision clear?",
+          "Do the right people know where to find and update the current status?"
+        ]
+      },
+      {
+        "heading": "A note from the founder",
+        "paragraphs": [
+          "When I turn a meeting note into a task, I try to describe the next deliverable rather than the whole problem. That makes it easier to tell whether I can actually start and whether I need input from someone else. A useful list should help people move work forward, not become another document nobody trusts."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. I build straightforward, privacy-respecting text tools for people who write, study, teach, and work with words."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "How to turn meeting action items into trackable work",
+        "publisher": "Atlassian",
+        "url": "https://www.atlassian.com/work-management/project-collaboration/team-meetings/action-items"
+      },
+      {
+        "title": "Action Items: Definition, How to Write, and Examples",
+        "publisher": "Asana",
+        "url": "https://asana.com/resources/action-items"
+      }
+    ]
+  },
+  {
     "slug": "how-to-write-a-meeting-request-email",
     "published": "2026-12-11",
     "englishOnly": true,

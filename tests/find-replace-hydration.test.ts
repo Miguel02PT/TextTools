@@ -529,6 +529,11 @@ test('English workplace writing pages link their free templates and related guid
   )
   await assertPreRenderedRouteHydrates('/fr/blog/project-risk-register-template/', /404/)
   await assertPreRenderedRouteHydrates(
+    '/blog/how-to-write-meeting-action-items/',
+    /how-to-write-meeting-minutes[\s\S]*tools\/daily-todo-list/,
+  )
+  await assertPreRenderedRouteHydrates('/fr/blog/how-to-write-meeting-action-items/', /404/)
+  await assertPreRenderedRouteHydrates(
     '/tools/keyword-density/',
     /Read the keyword density guide/,
   )
