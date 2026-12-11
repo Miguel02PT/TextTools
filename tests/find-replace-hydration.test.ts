@@ -369,8 +369,38 @@ async function assertPreRenderedRouteHydrates(
         (button) => button.textContent?.includes('New event'),
       )
       assert.ok(createButton)
+      createButton.focus()
       await act(async () => createButton.click())
-      const dialog = dom.window.document.querySelector('[role="dialog"]')
+      let dialog = dom.window.document.querySelector('[role="dialog"]')
+      assert.ok(dialog)
+      const closeButton = dialog.querySelector<HTMLButtonElement>('button[aria-label="Close"]')
+      const saveButton = [...dialog.querySelectorAll('button')].find(
+        (button) => button.textContent?.includes('Save event'),
+      )
+      assert.ok(closeButton)
+      assert.ok(saveButton)
+      closeButton.focus()
+      const backwardsTab = new dom.window.KeyboardEvent('keydown', {
+        key: 'Tab', shiftKey: true, bubbles: true, cancelable: true,
+      })
+      await act(async () => closeButton.dispatchEvent(backwardsTab))
+      assert.equal(backwardsTab.defaultPrevented, true)
+      assert.equal(dom.window.document.activeElement, saveButton)
+      const forwardsTab = new dom.window.KeyboardEvent('keydown', {
+        key: 'Tab', bubbles: true, cancelable: true,
+      })
+      await act(async () => saveButton.dispatchEvent(forwardsTab))
+      assert.equal(forwardsTab.defaultPrevented, true)
+      assert.equal(dom.window.document.activeElement, closeButton)
+      createButton.focus()
+      assert.ok(dialog.contains(dom.window.document.activeElement))
+      await act(async () => dom!.window.document.activeElement?.dispatchEvent(
+        new dom!.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+      ))
+      assert.equal(dom.window.document.querySelector('[role="dialog"]'), null)
+      assert.equal(dom.window.document.activeElement, createButton)
+      await act(async () => createButton.click())
+      dialog = dom.window.document.querySelector('[role="dialog"]')
       assert.ok(dialog)
       const changeValue = (element: HTMLInputElement | HTMLTextAreaElement, value: string) => {
         const setter = Object.getOwnPropertyDescriptor(
