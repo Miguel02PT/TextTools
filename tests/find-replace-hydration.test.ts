@@ -197,6 +197,60 @@ async function assertPreRenderedRouteHydrates(
         )
       })
       assert.equal(dom.window.document.querySelector('#all-tools-menu'), null)
+
+      const triggers = nav.querySelectorAll<HTMLButtonElement>('button[aria-controls="all-tools-menu"]')
+      assert.equal(triggers.length, 2)
+      for (const trigger of triggers) {
+        trigger.focus()
+        await act(async () => trigger.click())
+        const panel = dom.window.document.querySelector<HTMLDivElement>('#all-tools-menu')
+        const firstLink = panel?.querySelector<HTMLAnchorElement>('a[href]')
+        assert.ok(panel)
+        assert.ok(firstLink)
+        const tab = new dom.window.KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
+        await act(async () => trigger.dispatchEvent(tab))
+        assert.equal(tab.defaultPrevented, true)
+        assert.equal(dom.window.document.activeElement, firstLink)
+
+        panel.getBoundingClientRect = () => new dom!.window.DOMRect(100, 100, 400, 300)
+        await act(async () => dom!.window.document.dispatchEvent(
+          new dom!.window.MouseEvent('pointermove', { bubbles: true, clientX: 0, clientY: 0 }),
+        ))
+        assert.ok(dom.window.document.querySelector('#all-tools-menu'))
+
+        const shiftTab = new dom.window.KeyboardEvent('keydown', {
+          key: 'Tab', shiftKey: true, bubbles: true, cancelable: true,
+        })
+        await act(async () => firstLink.dispatchEvent(shiftTab))
+        assert.equal(shiftTab.defaultPrevented, true)
+        assert.equal(dom.window.document.activeElement, trigger)
+
+        await act(async () => trigger.dispatchEvent(
+          new dom!.window.KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }),
+        ))
+        await act(async () => firstLink.dispatchEvent(
+          new dom!.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+        ))
+        assert.equal(dom.window.document.querySelector('#all-tools-menu'), null)
+        assert.equal(dom.window.document.activeElement, trigger)
+
+        await act(async () => trigger.click())
+        const close = dom.window.document.querySelector<HTMLButtonElement>('#all-tools-menu button[aria-label]')
+        assert.ok(close)
+        close.focus()
+        await act(async () => close.click())
+        assert.equal(dom.window.document.activeElement, trigger)
+      }
+
+      await act(async () => allToolsButton.click())
+      const search = dom.window.document.querySelector<HTMLInputElement>('#search-tools input')
+      assert.ok(search)
+      search.focus()
+      await act(async () => search.dispatchEvent(
+        new dom!.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+      ))
+      assert.equal(dom.window.document.querySelector('#all-tools-menu'), null)
+      assert.equal(dom.window.document.activeElement, search)
     }
     if (verifyAllToolsPage) {
       assert.equal(

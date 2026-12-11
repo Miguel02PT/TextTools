@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import {
   ArrowRight,
@@ -901,6 +902,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
   const [isLanguageSuggestionDismissed, setIsLanguageSuggestionDismissed] = useState(false)
   const toolMenuRef = useRef<HTMLElement>(null)
   const toolMenuPanelRef = useRef<HTMLDivElement>(null)
+  const toolMenuAnchorRef = useRef<HTMLButtonElement>(null)
   const allToolsButtonRef = useRef<HTMLButtonElement>(null)
   const gridToolsButtonRef = useRef<HTMLButtonElement>(null)
   const [selectedCategory, setSelectedCategory] = useState<(typeof categories)[number]>('All')
@@ -941,6 +943,8 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
   const activeNotepadNote = notepadNotes.find((note) => note.id === activeNotepadNoteId)
 
   const openToolMenu = (anchor: HTMLButtonElement | null, alignRight = false) => {
+    if (toolMenuPanelRef.current?.contains(document.activeElement)) return
+    toolMenuAnchorRef.current = anchor
     const nav = toolMenuRef.current
     if (anchor && nav) {
       const navRect = nav.getBoundingClientRect()
@@ -953,6 +957,15 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
       setToolMenuLeft(Math.max(8, Math.min(desiredLeft, maxLeft)))
     }
     setIsToolMenuOpen(true)
+  }
+
+  const focusToolMenu = (event: ReactKeyboardEvent<HTMLButtonElement>) => {
+    if (event.key !== 'Tab' || event.shiftKey || !isToolMenuOpen) return
+    const firstLink = toolMenuPanelRef.current?.querySelector<HTMLAnchorElement>('a[href]')
+    if (firstLink) {
+      event.preventDefault()
+      firstLink.focus()
+    }
   }
 
   useEffect(() => {
@@ -1112,7 +1125,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
 
     function handlePointerMove(event: PointerEvent) {
       const panel = toolMenuPanelRef.current
-      if (!panel) return
+      if (!panel || panel.contains(document.activeElement)) return
 
       const rect = panel.getBoundingClientRect()
       const distanceX = Math.max(rect.left - event.clientX, 0, event.clientX - rect.right)
@@ -1123,7 +1136,12 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
     }
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') setIsToolMenuOpen(false)
+      if (event.key === 'Escape') {
+        if (toolMenuPanelRef.current?.contains(document.activeElement)) {
+          toolMenuAnchorRef.current?.focus()
+        }
+        setIsToolMenuOpen(false)
+      }
     }
 
     document.addEventListener('pointerdown', handlePointerDown)
@@ -1879,6 +1897,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
               aria-controls="all-tools-menu"
               onMouseEnter={() => openToolMenu(allToolsButtonRef.current)}
               onClick={() => openToolMenu(allToolsButtonRef.current)}
+              onKeyDown={focusToolMenu}
               className="inline-flex shrink-0 items-center gap-1 transition hover:text-slate-950"
             >
               {localeText?.allTools ?? 'All tools'}
@@ -1940,6 +1959,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
               aria-controls="all-tools-menu"
               onMouseEnter={() => openToolMenu(gridToolsButtonRef.current, true)}
               onClick={() => openToolMenu(gridToolsButtonRef.current, true)}
+              onKeyDown={focusToolMenu}
               className="flex h-10 w-10 items-center justify-center gap-0 rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
             >
               <Grid2X2 className="h-5 w-5" aria-hidden="true" />
@@ -1954,6 +1974,16 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
               ref={toolMenuPanelRef}
               id="all-tools-menu"
               style={{ left: `${toolMenuLeft}px` }}
+              onKeyDown={(event) => {
+                if (
+                  event.key === 'Tab' &&
+                  event.shiftKey &&
+                  event.target === toolMenuPanelRef.current?.querySelector('a[href]')
+                ) {
+                  event.preventDefault()
+                  toolMenuAnchorRef.current?.focus()
+                }
+              }}
               className="absolute left-2 top-full z-30 mt-2 max-h-[calc(100dvh-5rem)] w-[min(92vw,48rem)] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-4 shadow-xl sm:p-5"
             >
                 <div className="mb-4 flex items-start justify-between gap-4">
@@ -1973,7 +2003,10 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                     </a>
                     <button
                       type="button"
-                      onClick={() => setIsToolMenuOpen(false)}
+                      onClick={() => {
+                        toolMenuAnchorRef.current?.focus()
+                        setIsToolMenuOpen(false)
+                      }}
                       aria-label={localeText?.closeToolsMenu ?? 'Close all tools menu'}
                       className="flex h-8 w-8 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900"
                     >
