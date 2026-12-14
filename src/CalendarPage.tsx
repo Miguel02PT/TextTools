@@ -476,6 +476,7 @@ export default function CalendarPage({
   const [validationMessage, setValidationMessage] = useState('')
   const editorRef = useRef<HTMLElement>(null)
   const eventSaveErrorRef = useRef<HTMLParagraphElement>(null)
+  const validationErrorRef = useRef<HTMLParagraphElement>(null)
   const editorOpenerRef = useRef<HTMLElement | null>(null)
   const newEventButtonRef = useRef<HTMLButtonElement>(null)
   const selectedMonthDateRef = useRef<HTMLButtonElement>(null)
@@ -491,6 +492,10 @@ export default function CalendarPage({
   useEffect(() => {
     if (isEditorOpen && (storageError || storageConflict)) eventSaveErrorRef.current?.focus()
   }, [isEditorOpen, storageError, storageConflict])
+
+  useEffect(() => {
+    if (isEditorOpen && validationMessage) validationErrorRef.current?.focus()
+  }, [isEditorOpen, validationMessage])
 
   useEffect(() => {
     if (!isEditorOpen) return
@@ -749,16 +754,21 @@ export default function CalendarPage({
 
   function handleSaveEvent(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    function showValidationError(message: string) {
+      if (validationMessage === message) validationErrorRef.current?.focus()
+      setValidationMessage(message)
+    }
+
     if (draft.endDate < draft.date) {
-      setValidationMessage(text.invalidDateRange)
+      showValidationError(text.invalidDateRange)
       return
     }
     if (draft.endTime <= draft.startTime) {
-      setValidationMessage(text.invalidTime)
+      showValidationError(text.invalidTime)
       return
     }
     if (draft.recurrence && !isValidCalendarRecurrence(draft.recurrence, draft.date)) {
-      setValidationMessage(text.invalidRecurrence)
+      showValidationError(text.invalidRecurrence)
       return
     }
 
@@ -1272,7 +1282,13 @@ export default function CalendarPage({
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-            <form className="space-y-4" onSubmit={handleSaveEvent}>
+            <form
+              className="space-y-4"
+              onSubmit={handleSaveEvent}
+              onChange={() => {
+                if (validationMessage) setValidationMessage('')
+              }}
+            >
               <label className="block space-y-1.5 text-sm font-medium text-slate-700">
                 {text.eventTitle}
                 <input
@@ -1336,6 +1352,8 @@ export default function CalendarPage({
                     required
                     min={draft.date}
                     value={draft.endDate}
+                    aria-invalid={validationMessage === text.invalidDateRange ? true : undefined}
+                    aria-describedby={validationMessage === text.invalidDateRange ? 'calendar-validation-error' : undefined}
                     onChange={(event) => setDraft((current) => ({ ...current, endDate: event.target.value }))}
                     className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
                   />
@@ -1356,6 +1374,8 @@ export default function CalendarPage({
                     type="time"
                     required
                     value={draft.endTime}
+                    aria-invalid={validationMessage === text.invalidTime ? true : undefined}
+                    aria-describedby={validationMessage === text.invalidTime ? 'calendar-validation-error' : undefined}
                     onChange={(event) => setDraft((current) => ({ ...current, endTime: event.target.value }))}
                     className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
                   />
@@ -1485,7 +1505,11 @@ export default function CalendarPage({
                   className="w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none placeholder:text-slate-400 focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
                 />
               </label>
-              {validationMessage ? <p role="alert" className="text-sm text-rose-700">{validationMessage}</p> : null}
+              {validationMessage ? (
+                <p id="calendar-validation-error" ref={validationErrorRef} role="alert" tabIndex={-1} className="text-sm text-rose-700">
+                  {validationMessage}
+                </p>
+              ) : null}
               {storageError || storageConflict ? (
                 <p ref={eventSaveErrorRef} role="alert" tabIndex={-1} className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
                   {storageConflict ? storageConflictMessage[locale] : text.eventSaveError}
