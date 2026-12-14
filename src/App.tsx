@@ -391,6 +391,7 @@ const englishGuideLinks: Record<string, { slug: string; title: string }[]> = {
   'how-to-write-meeting-minutes': [
     { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
     { slug: 'how-to-write-meeting-action-items', title: 'How to Write Meeting Action Items' },
+    { slug: 'how-to-write-a-meeting-recap-email', title: 'How to Write a Meeting Recap Email' },
     { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
     { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
     { slug: 'how-to-write-project-handover-document', title: 'How to Write a Project Handover Document' },
@@ -405,7 +406,13 @@ const englishGuideLinks: Record<string, { slug: string; title: string }[]> = {
   'how-to-write-meeting-action-items': [
     { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
     { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
+    { slug: 'how-to-write-a-meeting-recap-email', title: 'How to Write a Meeting Recap Email' },
     { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
+  ],
+  'how-to-write-a-meeting-recap-email': [
+    { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
+    { slug: 'how-to-write-meeting-action-items', title: 'How to Write Meeting Action Items' },
+    { slug: 'how-to-write-follow-up-email', title: 'How to Write a Follow-Up Email' },
   ],
   'how-to-write-a-meeting-request-email': [
     { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
@@ -3734,6 +3741,8 @@ function App({ localizedContent, blogPosts }: {
                             ? toolList.filter((tool) => tool.id === 'daily-todo-list')
                           : activeBlogPost.slug === 'how-to-write-meeting-action-items' && locale === 'en'
                             ? toolList.filter((tool) => tool.id === 'daily-todo-list')
+                          : activeBlogPost.slug === 'how-to-write-a-meeting-recap-email' && locale === 'en'
+                            ? toolList.filter((tool) => tool.id === 'word-counter' || tool.id === 'browser-notepad')
                         : activeBlogPost.slug === 'keyword-density-guide'
                           ? toolList.filter((tool) => tool.id === 'keyword-density')
                         : activeBlogPost.slug === 'youtube-description-character-limit' ||

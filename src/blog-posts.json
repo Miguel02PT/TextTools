@@ -1,5 +1,177 @@
 [
   {
+    "slug": "how-to-write-a-meeting-recap-email",
+    "published": "2026-12-14",
+    "englishOnly": true,
+    "title": "How to Write a Meeting Recap Email: Templates and Examples | TextToools",
+    "description": "Write a clear meeting recap email with decisions, next steps, and open questions. Includes copyable templates, examples, and a practical sending checklist.",
+    "summary": "Turn a meeting into a useful follow-up message. Use practical templates to share decisions, clarify next steps, and ask for corrections without confusing a recap with formal minutes.",
+    "image": "blog-images/meeting-recap-email.svg",
+    "imageAlt": "A meeting recap email highlighting a decision, an action with an owner and date, and an open question.",
+    "sections": [
+      {
+        "heading": "What is a meeting recap email?",
+        "paragraphs": [
+          "A meeting recap email is a short message sent after a meeting to tell relevant people what was decided, what happens next, and what still needs an answer. Its job is not to replay every conversation. It gives readers a reliable starting point for action, including those who could not attend.",
+          "A useful recap might say: “The team agreed to test the onboarding checklist with five volunteers. Maya will share a draft with the support lead by 18 March. The pilot start date remains open until the support lead confirms availability.” The decision, the agreed action, and the unresolved point are distinct. If a commitment or date was not actually agreed, label it as proposed or unconfirmed.",
+          "The message is a distribution and clarification tool. It may link to more detailed notes, formal minutes, a decision log, or a task tracker, but it does not automatically replace them. The examples below are fictional; adapt names, dates, and details to your own meeting."
+        ]
+      },
+      {
+        "heading": "Recap email, meeting minutes, or a follow-up request?",
+        "paragraphs": [
+          "Meeting minutes are the meeting record. For a committee or board, they may need a specified format, approval process, and retention practice. A recap is a readable message that distributes the relevant outcomes; it may link to draft or approved minutes. Follow your organization's rules rather than assuming an informal email satisfies a formal record requirement. Loughborough University's committee guidance distinguishes a concise record of decisions and actions from a word-for-word transcript.",
+          "A meeting request email asks people to attend a future conversation. A follow-up email after no response reminds someone about an earlier unanswered request. A meeting recap comes after a discussion that has already happened and tells its readers what came out of it. You can include a request for confirmation, but do not turn the whole message into a transcript or a generic reminder.",
+          "Send a recap when there are decisions to communicate, actions to coordinate, or unresolved questions that affect others. For a brief discussion with no outcome or follow-up, another message may add noise rather than value."
+        ]
+      },
+      {
+        "heading": "Gather the facts before you write",
+        "paragraphs": [
+          "Start with the agenda, your notes, and any documents used in the meeting. Identify what was actually agreed, who was authorized to decide, and which details still need confirmation. If the discussion ended without a decision, write that plainly. A proposed solution is not an approved one just because it was the last idea mentioned.",
+          "Check each action against the person's stated commitment. An absent colleague should not discover a firm assignment and deadline that nobody agreed with them. Where a date is missing, ask for a date or record a specific checkpoint for agreeing one. Check names, links, version numbers, and any deadlines before sending.",
+          "If you are uncertain about a significant decision, ask the meeting lead or decision-maker rather than guessing. Mark the message as a draft when review is needed, and avoid presenting AI-generated summaries or rough notes as an authoritative record without checking them against a reliable source."
+        ]
+      },
+      {
+        "heading": "A simple structure readers can scan",
+        "paragraphs": [
+          "Put the meeting name, date, and purpose where a reader can identify them quickly. Then lead with the outcomes that matter, followed by next steps and unresolved questions. The right level of detail depends on the meeting: a two-person check-in may need three sentences; a project meeting with several owners may need a short list and links."
+        ],
+        "bullets": [
+          "Subject: Name the project or meeting and make the recap recognizable.",
+          "Opening: Say what the message covers and identify the meeting date.",
+          "Decisions: Record the outcome and any important limits or conditions.",
+          "Next steps: State the work, owner, agreed date, and expected result.",
+          "Open questions: Name what remains unresolved and who will coordinate an answer, if agreed.",
+          "Links and corrections: Point to the right document and invite readers to correct inaccuracies."
+        ],
+        "paragraphsAfterBullets": [
+          "An item can belong in more than one place. A decision to run a pilot may create a separate action to prepare materials. State the decision once, then describe the work needed to carry it out. If a section has nothing to report, omit it or say “No decisions made” when that distinction is useful."
+        ]
+      },
+      {
+        "heading": "Copyable meeting recap email template",
+        "paragraphs": [
+          "Copy the text below into your email editor and replace the bracketed prompts. Delete unused sections rather than filling them with invented details. The template is for routine workplace communication; use your organization's approved wording and process where required."
+        ],
+        "bullets": [
+          "Subject: [Project or meeting] recap — [meeting date]",
+          "Hi [names],",
+          "Here is a short recap of [meeting purpose] on [date].",
+          "Decisions: [Outcome, scope, and any condition; or state that no decision was made.]",
+          "Next steps: [Name] will [specific work and expected result] by [agreed date]. [Repeat as needed.]",
+          "Open questions: [Question] — [person coordinating the answer, if agreed] — [next checkpoint or date to confirm].",
+          "Reference: [Link to the appropriate notes, document, or tracker.]",
+          "Please reply by [reasonable date] if I have missed or misstated anything. [Name]"
+        ],
+        "paragraphsAfterBullets": [
+          "The correction date is a request for review, not proof that everyone has approved the contents. If an approval is required, ask for it explicitly and use the appropriate process. Where the email system supports plain text, the same structure works without special formatting or a table."
+        ]
+      },
+      {
+        "heading": "Example: a project planning recap",
+        "paragraphs": [
+          "Subject: Onboarding pilot recap — 10 March",
+          "Hi Maya and Luis, thanks for the planning discussion. We agreed to test the draft onboarding checklist with five volunteers before deciding whether to use it more widely. The pilot is limited to the support team's new starters.",
+          "Next steps: Maya will send the draft checklist to Luis by 18 March for review. Luis will confirm volunteer availability by 20 March. Both dates were agreed during the meeting. The pilot start date is still open; Maya and Luis will propose a date after availability is confirmed.",
+          "Reference: [link to the shared pilot notes and checklist]. Please reply by 13 March if I have missed a decision or recorded an action incorrectly. Thanks, Alex.",
+          "This example separates the decision to test from a future decision about wider use. It also avoids inventing a pilot start date. Replace the bracketed reference with a real, access-controlled link, and check that each recipient can open it."
+        ]
+      },
+      {
+        "heading": "Example: a client call with approval still pending",
+        "paragraphs": [
+          "Subject: Website copy call recap — 6 April",
+          "Hi Jordan, thanks for walking through the draft today. We discussed shortening the service-page introduction. The proposed wording is not approved yet; your team will review it against the current product details.",
+          "Next steps: I will send the revised introduction by 9 April. You will let me know who can review the product details by 10 April. Once we receive that feedback, we can agree on the publication date. The working draft is here: [link]. Please let me know if this summary differs from your understanding. Best, Alex.",
+          "A client recap should reflect the actual commercial relationship. Do not promise delivery, describe an estimate as a signed price, or claim client approval when it has not been given. If the call changes a contract, route the change through the agreed approval process rather than treating this example as legal wording."
+        ]
+      },
+      {
+        "heading": "Example: no decision and an absent owner",
+        "paragraphs": [
+          "Subject: Reporting discussion recap — 2 June",
+          "Hi team, we compared two reporting options but did not choose one. The main open question is whether the current data export includes the required history.",
+          "Next step: Priya agreed to ask the data team about the export by 5 June. We discussed asking Morgan to estimate the work, but Morgan was absent; the proposed owner and timing are awaiting confirmation. We will revisit the choice after the export question is answered. Notes: [link]. Please reply if I missed anything. Thanks, Lee.",
+          "This version is useful even though the group reached no decision. It records why a decision is pending, distinguishes a confirmed action from a proposed one, and does not create a deadline on Morgan's behalf. If Priya later confirms Morgan's availability, update the shared tracker rather than silently rewriting the original agreement."
+        ]
+      },
+      {
+        "heading": "Choose a subject, recipients, and timing",
+        "paragraphs": [
+          "A searchable subject can combine the meeting or project name, the date, and “recap” or “next steps.” For example, “Onboarding pilot recap — 10 March” gives more context than “Following up.” Keep an existing thread when it helps people find the discussion; start a new one when the old subject would mislead readers or the recipient list has changed.",
+          "Send the message to people who need the outcomes or have agreed actions, not automatically to everyone who might be interested. An absent stakeholder may need a concise explanation of the decision that affects them. Review the recipient list before including sensitive details, and use your organization's rules for confidential information and external sharing.",
+          "Send the recap promptly while the discussion is fresh, allowing enough time to verify the important points. Same-day delivery may work for a routine meeting; a formal review or a complex client decision can take longer. If a critical answer is needed before the verified recap is ready, communicate that request separately and clearly."
+        ]
+      },
+      {
+        "heading": "Write decisions and open questions accurately",
+        "paragraphs": [
+          "A topic is not an outcome. “Discussed the launch” leaves the reader guessing; “Agreed to postpone the launch until the accessibility review is complete” states a decision and its condition. Do not attach a date, budget, or approval that the decision-maker did not confirm.",
+          "For unresolved matters, explain what information or authority is needed next. Compare “Budget TBD” with “Budget remains unapproved; the finance lead will confirm whether the revised estimate can be reviewed at the next planning meeting.” The second statement is useful only if the finance lead agreed to that step.",
+          "If a reader identifies an error, acknowledge the correction and update the authoritative record. For a consequential change, tell affected people what changed instead of relying on a silently edited attachment. Keep the original and revised versions according to your organization's retention rules."
+        ]
+      },
+      {
+        "heading": "Make next steps easy to act on",
+        "paragraphs": [
+          "Use a specific verb and result: “Send the revised draft to the support lead” is clearer than “Handle onboarding.” Name one coordinating owner where possible, and add an agreed date. If multiple people are needed, distinguish the owner from reviewers or contributors. Asana's action-item guidance similarly emphasizes a specific task, responsible person, and deadline.",
+          "Separate work from its outcome when the result depends on someone else. “Request client approval by 9 April” can be completed by the sender; “Get client approval by 9 April” assumes a decision outside their control. If approval is pending, make the dependency visible and agree on the next check-in.",
+          "Link to one maintained tracker when the work needs ongoing status updates. The email is a snapshot, not an automatic synchronization mechanism. A personal list can help you plan your own next step, but it should not be mistaken for an assignment system shared with the group."
+        ]
+      },
+      {
+        "heading": "Edit and check the message before sending",
+        "paragraphs": [
+          "Read the recap from the perspective of someone who missed the meeting. Can they identify the decision, the next action, and the person to contact? Remove repeated background and side conversations, but retain context needed to interpret the outcome. Include the date and time zone when an exact deadline matters.",
+          "You can draft or shorten a non-sensitive message with TextToools' Word Counter to check its length. The count is a cue for editing, not a universal target: a longer explanation may be necessary for a complex decision. Do not remove essential conditions simply to reach a number.",
+          "The Browser Notepad can hold a personal draft in the current browser and device profile. It is not a shared workspace or a cross-device backup; copy or download the draft if you need a separate copy. Avoid entering sensitive information into a shared browser profile, and use approved company tools for confidential material."
+        ]
+      },
+      {
+        "heading": "Common mistakes and how to fix them",
+        "paragraphs": [
+          "A recap can create confusion if it sounds more certain than the meeting. Check these common problems before sending:"
+        ],
+        "bullets": [
+          "Invented agreement: Replace “approved” with “proposed” or “awaiting approval” when a decision is still pending.",
+          "Unassigned group work: Name an agreed coordinator or record who will settle ownership.",
+          "Relative dates: Replace “next Friday” with an agreed calendar date and add a time zone when needed.",
+          "Hidden dependency: Explain what must happen before the work can proceed.",
+          "Inaccessible link: Check permissions and use the correct version of the supporting document.",
+          "Too much detail: Move background to the linked record while keeping essential context in the message.",
+          "Sensitive information: Remove unnecessary personal or confidential details and confirm the recipient list."
+        ]
+      },
+      {
+        "heading": "Final checklist",
+        "paragraphs": [
+          "Before pressing send, confirm the meeting name and date, decision wording, owners, agreed deadlines, unresolved questions, links, and recipients. Identify which statements are proposals rather than commitments. Invite corrections, and keep the shared record or tracker current after the message is sent.",
+          "A good recap is not the longest or fastest one. It is a trustworthy bridge between a conversation and the next piece of work."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. The site provides straightforward text tools for people who write, study, teach, and work with words."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Committee Minutes: Guidance for Note-Taking and Writing",
+        "publisher": "Loughborough University",
+        "url": "https://www.lboro.ac.uk/committees/handbook/19-minutes-guidance/"
+      },
+      {
+        "title": "Action Items: Definition, How to Write, and Examples",
+        "publisher": "Asana",
+        "url": "https://asana.com/resources/action-items"
+      }
+    ]
+  },
+  {
     "slug": "how-to-write-meeting-action-items",
     "published": "2026-12-11",
     "englishOnly": true,

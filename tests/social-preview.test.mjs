@@ -57,10 +57,12 @@ test('each localized article image is a local 1200x630 PNG', () => {
   for (const englishPost of englishPosts) {
     const locales = [
       englishPost,
-      chinesePosts[englishPost.slug],
-      spanishPosts[englishPost.slug],
-      portuguesePosts[englishPost.slug],
-      frenchPosts[englishPost.slug],
+      ...englishPost.englishOnly ? [] : [
+        chinesePosts[englishPost.slug],
+        spanishPosts[englishPost.slug],
+        portuguesePosts[englishPost.slug],
+        frenchPosts[englishPost.slug],
+      ],
     ]
 
     for (const post of locales) {

@@ -2769,3 +2769,37 @@ test('meeting action items guide provides actionable follow-up without duplicati
   assert.equal(png.readUInt32BE(16), 1200)
   assert.equal(png.readUInt32BE(20), 630)
 })
+
+test('meeting recap email guide offers distinct, usable examples and a social preview', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) => candidate.slug === 'how-to-write-a-meeting-recap-email',
+  )
+  assert.ok(post)
+  assert.equal(post.englishOnly, true)
+  assert.equal(parsedEnglishBlogPosts.filter(
+    (candidate: { slug: string }) => candidate.slug === post.slug,
+  ).length, 1)
+  const text = post.sections.flatMap((section: {
+    heading: string
+    paragraphs: string[]
+    bullets?: string[]
+    paragraphsAfterBullets?: string[]
+  }) => [
+    section.heading,
+    ...section.paragraphs,
+    ...(section.bullets ?? []),
+    ...(section.paragraphsAfterBullets ?? []),
+  ]).join(' ')
+  assert.ok(countWords(text, 'en') >= 1200)
+  assert.match(text, /Copyable meeting recap email template/)
+  assert.match(text, /awaiting confirmation/)
+  assert.match(text, /does not automatically replace/)
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://www.lboro.ac.uk/committees/handbook/19-minutes-guidance/'))
+  const svg = readFileSync(new URL(`../public/${post.image}`, import.meta.url), 'utf8')
+  assert.match(svg, /Meeting recap email/)
+  const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.equal(png.readUInt32BE(16), 1200)
+  assert.equal(png.readUInt32BE(20), 630)
+})
