@@ -32,6 +32,7 @@ import importedToolGuides from './tool-pages.json'
 import CalendarPage from './CalendarPage'
 import { getBrowserLocaleSuggestion } from './browser-language'
 import { createGoogleAnalyticsCommand } from './google-analytics'
+import { meetingRecapTemplate } from './meeting-recap-template'
 import { storageConflictMessage } from './storage-conflict'
 import {
   sendToolAnalyticsEvent,
@@ -942,6 +943,7 @@ function App({ localizedContent, blogPosts }: {
   const [jsonFormatMode, setJsonFormatMode] = useState<JsonFormatMode>('pretty')
   const [jsonIndentation, setJsonIndentation] = useState<2 | 4>(2)
   const [actionMessage, setActionMessage] = useState('')
+  const [recapCopyStatus, setRecapCopyStatus] = useState<'copied' | 'failed' | null>(null)
   const [matchCase, setMatchCase] = useState(false)
   const [wholeWord, setWholeWord] = useState(false)
   const [caseFormat, setCaseFormat] = useState<CaseFormat>('upper')
@@ -1481,6 +1483,16 @@ function App({ localizedContent, blogPosts }: {
       } finally {
         document.body.removeChild(textarea)
       }
+    }
+  }
+
+  const copyRecapTemplate = async () => {
+    try {
+      await navigator.clipboard.writeText(meetingRecapTemplate)
+      setRecapCopyStatus('copied')
+    } catch (error) {
+      console.error('Unable to copy the meeting recap template.', error)
+      setRecapCopyStatus('failed')
     }
   }
 
@@ -2784,6 +2796,8 @@ function App({ localizedContent, blogPosts }: {
                       <textarea
                         id="tool-input"
                         value={text}
+                        aria-invalid={activeTool === 'json-formatter' && jsonFormatterResult.error ? true : undefined}
+                        aria-describedby={activeTool === 'json-formatter' && jsonFormatterResult.error ? 'json-format-error' : undefined}
                         onChange={(event) => {
                           setText(event.target.value)
                           setActionMessage('')
@@ -2864,7 +2878,7 @@ function App({ localizedContent, blogPosts }: {
                         </>
                       )
                     ) : activeTool === 'json-formatter' && jsonFormatterResult.error ? (
-                      <p role="alert" className="text-rose-700">
+                      <p id="json-format-error" role="alert" className="text-rose-700">
                         {activeToolGuide?.formatterLabels?.invalidJson ?? 'Invalid JSON'}: {jsonFormatterResult.error}
                       </p>
                     ) : (
@@ -3520,18 +3534,28 @@ function App({ localizedContent, blogPosts }: {
               </section>
             ) : null}
             {locale === 'en' && activeBlogPost.slug === 'how-to-write-a-meeting-recap-email' ? (
-              <nav
-                aria-label="Free meeting recap email template"
-                className="flex flex-wrap gap-3 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
-              >
-                <a
-                  href={`${basePath}downloads/meeting-recap-email-template.txt`}
-                  download
-                  className={meetingTemplateDownloadClassName}
-                >
-                  Download the editable recap email template (.txt)
-                </a>
-              </nav>
+              <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+                <h2 className="font-semibold text-slate-900">Free meeting recap email template</h2>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  <button type="button" onClick={copyRecapTemplate} className={meetingTemplateDownloadClassName}>
+                    Copy recap email template
+                  </button>
+                  <a
+                    href={`${basePath}downloads/meeting-recap-email-template.txt`}
+                    download
+                    className={meetingTemplateDownloadClassName}
+                  >
+                    Download the editable recap email template (.txt)
+                  </a>
+                </div>
+                {recapCopyStatus ? (
+                  <p role={recapCopyStatus === 'failed' ? 'alert' : 'status'} className="mt-3 text-sm text-slate-700">
+                    {recapCopyStatus === 'copied'
+                      ? 'Template copied to clipboard.'
+                      : 'Could not copy the template. Download it or select the template in the article instead.'}
+                  </p>
+                ) : null}
+              </section>
             ) : null}
             {locale === 'en' && activeBlogPost.slug === 'how-to-write-a-meeting-agenda' ? (
               <nav

@@ -776,6 +776,48 @@ async function assertPreRenderedRouteHydrates(
       assert.ok(dom.window.document.querySelector('#tool-input'))
       assert.equal(dom.window.document.activeElement?.id, 'tool-input')
     }
+    if (pathname === '/blog/how-to-write-a-meeting-recap-email/') {
+      let copied = ''
+      let failCopy = false
+      Object.defineProperty(dom.window.navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: async (value: string) => {
+          if (failCopy) throw new Error('Clipboard unavailable')
+          copied = value
+        } },
+      })
+      const button = [...dom.window.document.querySelectorAll('button')]
+        .find((item) => item.textContent?.trim() === 'Copy recap email template')
+      assert.ok(button)
+      button.focus()
+      await act(async () => button.click())
+      assert.equal(copied, readFileSync(join(process.cwd(), 'public/downloads/meeting-recap-email-template.txt'), 'utf8'))
+      assert.equal(dom.window.document.activeElement, button)
+      assert.ok([...dom.window.document.querySelectorAll('[role="status"]')]
+        .some((item) => item.textContent?.trim() === 'Template copied to clipboard.'))
+      failCopy = true
+      await act(async () => button.click())
+      assert.match(dom.window.document.querySelector('[role="alert"]')?.textContent ?? '', /Could not copy/)
+    }
+    if (pathname === '/tools/json-formatter/') {
+      const input = dom.window.document.querySelector<HTMLTextAreaElement>('#tool-input')
+      assert.ok(input)
+      const setValue = Object.getOwnPropertyDescriptor(dom.window.HTMLTextAreaElement.prototype, 'value')?.set
+      assert.ok(setValue)
+      await act(async () => {
+        setValue.call(input, '{')
+        input.dispatchEvent(new dom!.window.Event('input', { bubbles: true }))
+      })
+      assert.equal(input.getAttribute('aria-invalid'), 'true')
+      assert.equal(input.getAttribute('aria-describedby'), 'json-format-error')
+      assert.equal(dom.window.document.getElementById('json-format-error')?.getAttribute('role'), 'alert')
+      await act(async () => {
+        setValue.call(input, '{}')
+        input.dispatchEvent(new dom!.window.Event('input', { bubbles: true }))
+      })
+      assert.equal(input.hasAttribute('aria-invalid'), false)
+      assert.equal(input.hasAttribute('aria-describedby'), false)
+    }
     if (initialDarkMode) {
       assert.equal(
         dom.window.document.querySelector('[aria-label="Switch to light mode"]') !== null,
