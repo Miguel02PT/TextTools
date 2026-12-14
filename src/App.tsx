@@ -3519,6 +3519,20 @@ function App({ localizedContent, blogPosts }: {
                 </details>
               </section>
             ) : null}
+            {locale === 'en' && activeBlogPost.slug === 'how-to-write-a-meeting-recap-email' ? (
+              <nav
+                aria-label="Free meeting recap email template"
+                className="flex flex-wrap gap-3 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+              >
+                <a
+                  href={`${basePath}downloads/meeting-recap-email-template.txt`}
+                  download
+                  className={meetingTemplateDownloadClassName}
+                >
+                  Download the editable recap email template (.txt)
+                </a>
+              </nav>
+            ) : null}
             {locale === 'en' && activeBlogPost.slug === 'how-to-write-a-meeting-agenda' ? (
               <nav
                 aria-label="Free meeting agenda template"

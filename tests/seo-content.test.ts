@@ -2802,4 +2802,7 @@ test('meeting recap email guide offers distinct, usable examples and a social pr
   assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
   assert.equal(png.readUInt32BE(16), 1200)
   assert.equal(png.readUInt32BE(20), 630)
+  const template = readFileSync(new URL('../public/downloads/meeting-recap-email-template.txt', import.meta.url), 'utf8')
+  assert.match(template, /Decisions:[\s\S]*Next steps:[\s\S]*Open questions:[\s\S]*Reference:/)
+  assert.match(template, /\[agreed date\]/)
 })
