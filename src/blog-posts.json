@@ -1,5 +1,157 @@
 [
   {
+    "slug": "project-kickoff-meeting-template",
+    "published": "2026-12-14",
+    "englishOnly": true,
+    "title": "Project Kickoff Meeting Template: Agenda and Worked Example | TextToools",
+    "description": "Plan a project kickoff with a copyable template, a 60-minute agenda, and a worked example covering scope, roles, risks, and next steps.",
+    "summary": "Start a project with a shared understanding of its purpose, boundaries, responsibilities, and open questions. Adapt the kickoff template and worked example to your team.",
+    "image": "blog-images/project-kickoff-meeting.svg",
+    "imageAlt": "A project kickoff plan showing the project goal, a scope boundary, and an open dependency.",
+    "sections": [
+      {
+        "heading": "What is a project kickoff meeting?",
+        "paragraphs": [
+          "A project kickoff is a conversation at the start of an initiative that brings the people doing, guiding, or approving the work together around a common starting point. The aim is to leave with a shared understanding of the goal, the boundaries of the work, who is involved, and what needs to happen next. A kickoff is not proof that every detail has been decided.",
+          "For example, a small team preparing a new customer onboarding guide may need to agree on which customers the first version serves, who can approve the copy, and when the support team can review it. Those answers help people start work without silently making different assumptions. A larger project may need more than one session to reach the same level of clarity.",
+          "Atlassian describes a kickoff as a way to align the project team on purpose, roles, and success. Asana's kickoff template also highlights preparation, meeting roles, and follow-up. The template below adapts those ideas into plain text; the situations, people, and dates in the worked example are fictional."
+        ]
+      },
+      {
+        "heading": "Kickoff, project brief, and regular status meeting",
+        "paragraphs": [
+          "A project brief is a document describing the proposed work; the kickoff is the discussion that helps people understand and challenge that starting point. A regular status meeting comes later, when the team can report progress against the agreed plan. Meeting minutes capture what happened in a particular meeting, and a decision log tracks decisions over time. One does not automatically replace another.",
+          "Prepare an initial brief before inviting everyone, but mark assumptions that need discussion. If a budget or contract has already been approved, identify it as a constraint rather than asking the meeting to approve it again. If it is not approved, do not describe the kickoff itself as permission to spend or begin work. Use the organization's approval process."
+        ]
+      },
+      {
+        "heading": "Before the meeting: decide what needs an answer",
+        "paragraphs": [
+          "Ask the sponsor or project lead what must be clearer at the end of the session than at the start. Choose two or three outcomes that require the people in the room, such as confirming the first deliverable's boundary, identifying its reviewer, and agreeing on a way to resolve an access dependency. Avoid turning the meeting into a read-through of information that participants can review beforehand.",
+          "Collect the current brief, relevant agreements, draft timeline, and known constraints. Check which documents are approved and which are still proposals. Send a concise preparation request with accessible links, an owner, and enough notice for the people involved. If the necessary decision-maker cannot attend, arrange a delegate with the right authority or label that decision as pending.",
+          "Invite the people who will contribute, provide required input, or make decisions; send a summary to others who only need to stay informed. For a client project, agree internally which commitments can be discussed and who can approve changes. Record the meeting time and time zone, especially when people work across locations."
+        ]
+      },
+      {
+        "heading": "Copyable project kickoff meeting template",
+        "paragraphs": [
+          "Copy these prompts into a document or your preferred text editor. Replace the brackets with confirmed information, remove irrelevant fields, and keep unknowns visible instead of filling them with guesses. This is a working aid, not a contract, formal approval, or a substitute for your organization's project controls."
+        ],
+        "bullets": [
+          "Project and meeting: [Name] | [date, time, time zone, and location or meeting link].",
+          "Purpose and intended outcome: [Why the project exists and what this kickoff should clarify].",
+          "Participants: [Names and project roles] | Facilitator: [name] | Note-taker: [name].",
+          "Starting point: [Link to the current brief or agreement, with version and approval status].",
+          "Goal and success: [Desired outcome and how it will be assessed, or who will propose a measure].",
+          "Scope: [First deliverable and included work] | Not included: [explicit boundary] | Pending: [open scope question].",
+          "Roles and approvals: [Work owner] | [Reviewer] | [Person authorized to approve, or status unknown].",
+          "Milestones and dependencies: [Proposed date or checkpoint] | [What must happen first and who will confirm it].",
+          "Risks and questions: [Risk or unresolved question] | [Person coordinating a response] | [Next review date].",
+          "Agenda: [Topic, desired outcome, discussion lead, and time for each item].",
+          "After the meeting: Decisions [what was agreed and by whom]; actions [work, agreed owner, and due date]; open items [question, coordinator, and next checkpoint]."
+        ],
+        "paragraphsAfterBullets": [
+          "The same person may fill several roles on a small project, but writing them separately exposes gaps. A reviewer can provide feedback without necessarily having authority to approve the outcome. If nobody can confirm that authority during the meeting, record who will find out and when."
+        ]
+      },
+      {
+        "heading": "A practical 60-minute kickoff agenda",
+        "paragraphs": [
+          "Use this schedule as a starting point, not a required meeting length. Send background in advance and adjust the blocks to the decisions your team actually needs. A short project might need less time; a complicated or disputed scope may need a separate working session."
+        ],
+        "bullets": [
+          "0–5 minutes: Introductions, meeting purpose, and the decisions or questions to address.",
+          "5–15 minutes: Project goal, intended users, and how the team will recognize a useful result.",
+          "15–25 minutes: First deliverable, scope boundaries, and items awaiting approval.",
+          "25–35 minutes: Responsibilities, review path, and who can authorize decisions.",
+          "35–45 minutes: Proposed milestones, dependencies, and assumptions behind the dates.",
+          "45–55 minutes: Key risks, unresolved questions, and how the team will communicate.",
+          "55–60 minutes: Read back decisions, agreed actions, owners, dates, and open questions."
+        ],
+        "paragraphsAfterBullets": [
+          "When a discussion cannot be resolved in its time block, state what is missing and agree on a next step rather than inventing consensus. A parking list is useful only if each important item has a coordinator and a checkpoint. Do not assign a commitment to an absent person without confirming it with them."
+        ]
+      },
+      {
+        "heading": "Worked example: an onboarding guide",
+        "paragraphs": [
+          "Imagine an internal team preparing a guide for new customers. The kickoff is on 12 January. Alex facilitates, Maya writes the guide, and Luis represents the support team. The project sponsor, Sam, has authorized a draft for review; the final publication decision remains with Sam. The following is an illustrative record, not a claim that the work is already approved for publication.",
+          "Goal: help new customers complete their first setup without contacting support for basic instructions. Proposed measure: compare support questions about setup before and after release, using a method the team will define with support. The group agrees that the first version will cover account access and the first setup checklist. A video tutorial and translated versions are outside this first draft.",
+          "Milestone: Maya proposes a draft by 24 January, conditional on receiving the current setup steps. Luis agrees to confirm those steps with the support team by 17 January. The team has not yet agreed on a publication date because the review capacity is unknown. Luis will ask who can review the draft and report back at the 19 January check-in.",
+          "Open risk: the existing setup instructions may be out of date. Agreed action: Luis will identify the current source by 17 January; Maya will flag any conflicting instructions rather than choosing one without confirmation. Decision: prepare the first draft for review within the stated scope. Pending: the success measure, review date, and publication approval.",
+          "Notice the difference between a proposed draft date and a confirmed dependency. The team has a concrete first move, but the open items remain open. After the meeting, the note-taker should confirm the dates with the people involved and share the record through an appropriate team channel."
+        ]
+      },
+      {
+        "heading": "Make scope and success testable",
+        "paragraphs": [
+          "A goal such as “improve onboarding” is a direction, not a useful definition of the first deliverable. Ask who the work serves, what will be produced, and what is deliberately outside this phase. A boundary such as “English written guide only; no video in the initial draft” helps the team spot requests that need a separate decision.",
+          "A success measure should have an owner, a way to collect evidence, and a review point. The evidence might be a completed usability review, a reduction in a defined type of support request, or acceptance against agreed criteria. Do not invent a numerical target or promise a result merely to make the plan look measurable. If baseline data is missing, make finding it an action."
+        ]
+      },
+      {
+        "heading": "Clarify ownership without inventing authority",
+        "paragraphs": [
+          "For each meaningful deliverable, ask who will do the work, who will review it, who makes the final decision, and who needs to be informed. On a small team one person may carry more than one responsibility. For a larger team, a separate responsibility matrix may be helpful, but it does not replace checking that the named people accept their roles.",
+          "A client contact is not necessarily the contract approver, and a project manager cannot automatically approve every change. Ask how scope changes are assessed, who can authorize them, and where the outcome will be recorded. If the answer is unclear, record it as an open question and keep new requests separate from approved work."
+        ]
+      },
+      {
+        "heading": "Surface dependencies, risks, and realistic dates",
+        "paragraphs": [
+          "A dependency is something the work needs before it can move forward: access to a system, source material, a reviewer, or another team's decision. A risk is an uncertain event that could affect the work, such as the reviewer becoming unavailable. A missing input may already be an issue rather than a future risk. The label matters less than making the consequence and next action visible.",
+          "Write dates with their assumptions. “Draft on 24 January if the source is confirmed by 17 January” is more useful than an unexplained delivery date. Ask who will confirm the input, when the team will check it, and what happens if it is late. Separate a proposed milestone from an agreed commitment, and include a time zone when an exact time matters."
+        ]
+      },
+      {
+        "heading": "Adapt the kickoff for a client project",
+        "paragraphs": [
+          "For a client engagement, begin with the current agreement and any approved statement of work. Confirm the audience, deliverables, review process, communication channel, and who can approve materials on each side. Discuss practical access needs without putting passwords or sensitive customer information in a meeting note.",
+          "If a client asks for extra work, record the request and its status; do not describe it as included or approved until the agreed change process is complete. If an internal discussion about staffing, commercial terms, or confidential risks is needed, hold it separately and share only the appropriate version of the notes. When in doubt, follow your organization's access and retention rules."
+        ]
+      },
+      {
+        "heading": "After the meeting: turn notes into a working record",
+        "paragraphs": [
+          "Send a concise recap to the appropriate participants. Separate decisions actually made from proposals and unresolved questions. For each action, state the work, the person who agreed to coordinate it, and the agreed date or next checkpoint. Invite corrections, but do not assume that silence is formal approval. Link to the current brief and any decision or risk records that the team uses.",
+          "Review open items at the next agreed checkpoint. When an owner or deadline changes, update the shared system your team relies on and tell affected people. Keep a history of important decisions according to your organization's process rather than quietly replacing the original record."
+        ]
+      },
+      {
+        "heading": "Use TextToools to prepare your own draft",
+        "paragraphs": [
+          "You can copy the template into TextToools' Browser Notepad to draft a personal version and use the Daily To-Do List to track your own agreed preparation and follow-up. These tools save data in the current browser on the current device; they do not assign work to teammates, sync across devices, or replace a shared project record. Keep a separate copy where appropriate.",
+          "Use fictional or non-sensitive information when working on a shared device or browser profile. For confidential project, client, or personal data, follow your organization's approved storage and sharing rules. The goal is a clear working record, not a particular word count or a longer meeting."
+        ]
+      },
+      {
+        "heading": "Kickoff checklist",
+        "paragraphs": [
+          "Before the meeting, identify the purpose, invite the right participants, and share the current materials. During the discussion, confirm the first deliverable, boundaries, roles, proposed dates, dependencies, and decisions that require further approval. Before closing, read back what was agreed and name a coordinator and checkpoint for each important open item.",
+          "Afterward, share a corrected record, make the next review visible, and revisit assumptions as the work progresses. A useful kickoff gives people enough clarity to take the next responsible step while being honest about what is not yet known."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. The site provides straightforward text tools for people who write, study, teach, and work with words."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "How to plan a project kickoff",
+        "publisher": "Atlassian",
+        "url": "https://www.atlassian.com/team-playbook/plays/project-kickoff"
+      },
+      {
+        "title": "Kickoff meeting template",
+        "publisher": "Asana",
+        "url": "https://asana.com/templates/kickoff-meeting"
+      }
+    ]
+  },
+  {
     "slug": "how-to-write-a-meeting-recap-email",
     "published": "2026-12-14",
     "englishOnly": true,

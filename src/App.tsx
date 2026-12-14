@@ -398,6 +398,7 @@ const englishGuideLinks: Record<string, { slug: string; title: string }[]> = {
     { slug: 'how-to-write-project-handover-document', title: 'How to Write a Project Handover Document' },
   ],
   'how-to-write-a-meeting-agenda': [
+    { slug: 'project-kickoff-meeting-template', title: 'Project Kickoff Meeting Template' },
     { slug: 'how-to-write-a-meeting-request-email', title: 'How to Write a Meeting Request Email' },
     { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
     { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
@@ -414,6 +415,13 @@ const englishGuideLinks: Record<string, { slug: string; title: string }[]> = {
     { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
     { slug: 'how-to-write-meeting-action-items', title: 'How to Write Meeting Action Items' },
     { slug: 'how-to-write-follow-up-email', title: 'How to Write a Follow-Up Email' },
+  ],
+  'project-kickoff-meeting-template': [
+    { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
+    { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
+    { slug: 'how-to-write-a-meeting-recap-email', title: 'How to Write a Meeting Recap Email' },
+    { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
+    { slug: 'project-risk-register-template', title: 'Project Risk Register Template' },
   ],
   'how-to-write-a-meeting-request-email': [
     { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
@@ -3781,6 +3789,8 @@ function App({ localizedContent, blogPosts }: {
                             ? toolList.filter((tool) => tool.id === 'daily-todo-list')
                           : activeBlogPost.slug === 'how-to-write-a-meeting-recap-email' && locale === 'en'
                             ? toolList.filter((tool) => tool.id === 'word-counter' || tool.id === 'browser-notepad')
+                          : activeBlogPost.slug === 'project-kickoff-meeting-template' && locale === 'en'
+                            ? toolList.filter((tool) => tool.id === 'browser-notepad' || tool.id === 'daily-todo-list')
                         : activeBlogPost.slug === 'keyword-density-guide'
                           ? toolList.filter((tool) => tool.id === 'keyword-density')
                         : activeBlogPost.slug === 'youtube-description-character-limit' ||

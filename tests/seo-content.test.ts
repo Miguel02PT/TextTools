@@ -2806,3 +2806,38 @@ test('meeting recap email guide offers distinct, usable examples and a social pr
   assert.match(template, /Decisions:[\s\S]*Next steps:[\s\S]*Open questions:[\s\S]*Reference:/)
   assert.match(template, /\[agreed date\]/)
 })
+
+test('project kickoff guide has a substantive template and a distinct project-start intent', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) => candidate.slug === 'project-kickoff-meeting-template',
+  )
+  assert.ok(post)
+  assert.equal(post.englishOnly, true)
+  assert.equal(parsedEnglishBlogPosts.filter(
+    (candidate: { slug: string }) => candidate.slug === post.slug,
+  ).length, 1)
+  const text = post.sections.flatMap((section: {
+    heading: string
+    paragraphs: string[]
+    bullets?: string[]
+    paragraphsAfterBullets?: string[]
+  }) => [
+    section.heading,
+    ...section.paragraphs,
+    ...(section.bullets ?? []),
+    ...(section.paragraphsAfterBullets ?? []),
+  ]).join(' ')
+  assert.ok(countWords(text, 'en') >= 1200)
+  assert.match(text, /Copyable project kickoff meeting template/)
+  assert.match(text, /worked example: an onboarding guide/i)
+  assert.match(text, /publication decision remains with Sam/i)
+  assert.match(text, /do not assign work to teammates, sync across devices/i)
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://www.atlassian.com/team-playbook/plays/project-kickoff'))
+  const svg = readFileSync(new URL(`../public/${post.image}`, import.meta.url), 'utf8')
+  assert.match(svg, /Project kickoff meeting/)
+  const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.equal(png.readUInt32BE(16), 1200)
+  assert.equal(png.readUInt32BE(20), 630)
+})
