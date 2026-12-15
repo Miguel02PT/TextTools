@@ -266,15 +266,15 @@ test('project risk register guide has a distinct intent, sourced example, and us
   assert.match(csv, /Fictional example/)
 })
 
-test('action item guide has a distinct writing intent, practical examples, and social images', () => {
+test('deadline reminder email guide has a distinct intent, usable templates, and social images', () => {
   const post = parsedEnglishBlogPosts.find(
-    (candidate: { slug: string }) => candidate.slug === 'how-to-write-action-items',
+    (candidate: { slug: string }) => candidate.slug === 'how-to-write-deadline-reminder-email',
   )
   assert.ok(post)
   assert.equal(post.englishOnly, true)
-  assert.match(post.title, /write clear action items/i)
-  assert.doesNotMatch(post.title, /meeting minutes|status report/i)
-  assert.ok(post.sections.some((section: { heading: string }) => /worked example/i.test(section.heading)))
+  assert.match(post.title, /polite deadline reminder email/i)
+  assert.doesNotMatch(post.title, /follow-up email|meeting recap|meeting minutes|action items/i)
+  assert.ok(post.sections.some((section: { heading: string }) => /templates/i.test(section.heading)))
   assert.ok(post.sections.some((section: { heading: string }) => /checklist/i.test(section.heading)))
   assert.equal(post.sources.length, 2)
 
@@ -295,10 +295,11 @@ test('action item guide has a distinct writing intent, practical examples, and s
     ]),
   ].join(' ')
   assert.ok(countWords(articleText, 'en') >= 1200)
+  assert.match(articleText, /different from a general follow-up email/i)
 
   const svgPath = new URL(`../public/${post.image}`, import.meta.url)
   assert.ok(existsSync(svgPath))
-  assert.match(readFileSync(svgPath, 'utf8'), /WRITE CLEAR[\s\S]*ACTION ITEMS/)
+  assert.match(readFileSync(svgPath, 'utf8'), /POLITE DEADLINE[\s\S]*REMINDER EMAIL/)
   const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
   assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
   assert.equal(png.readUInt32BE(16), 1200)

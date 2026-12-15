@@ -4674,169 +4674,149 @@
     ]
   },
   {
-    "slug": "how-to-write-action-items",
+    "slug": "how-to-write-deadline-reminder-email",
     "published": "2026-12-15",
     "englishOnly": true,
-    "title": "How to Write Clear Action Items: Examples, Owners, and Due Dates | TextToools",
-    "description": "Turn vague follow-ups into clear action items with a practical writing formula, realistic examples, ownership guidance, and a simple review checklist.",
-    "summary": "A useful action item makes the next step unmistakable: what will be delivered, who owns it, and when the team will check it. Learn how to write one without turning every conversation into a task.",
-    "image": "blog-images/action-items.svg",
-    "imageAlt": "A clear action item pairs a concrete deliverable with one owner and a due date.",
+    "title": "How to Write a Polite Deadline Reminder Email: Templates and Examples | TextToools",
+    "description": "Write a clear, respectful deadline reminder email with practical templates for upcoming, due-today, and overdue requests - without sounding abrupt or vague.",
+    "summary": "A useful deadline reminder makes the request, due date, and next step easy to find. Use these examples and a simple structure to prompt action while preserving a professional relationship.",
+    "image": "blog-images/deadline-reminder-email.svg",
+    "imageAlt": "A concise deadline reminder email highlights the requested action, due date, and next step.",
     "sections": [
       {
-        "heading": "What makes an action item useful?",
+        "heading": "What a deadline reminder email should do",
         "paragraphs": [
-          "An action item is a specific piece of work someone has agreed to complete, usually to move a decision, project, or shared goal forward. It is more than a topic written in a list. \"Website\" names a subject; \"publish the approved pricing page after legal review\" describes a next step that someone can understand and check.",
-          "A strong action item reduces avoidable questions. The person responsible can tell what to do, what result is expected, when it matters, and where to raise a dependency. The team can later tell whether the work is complete without guessing what the original shorthand meant.",
-          "Not every idea discussed by a group should become a task. Record an action when there is a real commitment, a clear need for follow-through, and someone with the authority and capacity to own it. A useful list is selective: it captures the work that matters instead of converting every comment into administrative overhead."
+          "A deadline reminder email brings an agreed task or upcoming date back to someone's attention. It gives the recipient enough context to recognize the request and a clear next step to act on. A good reminder is not a reprimand, a new assignment, or a substitute for agreeing on a deadline in the first place.",
+          "This is different from a general follow-up email after no response. A reminder points to a specific action or date that the recipient already knows about; a follow-up may be checking whether a new message or proposal was received. If the original request was never agreed, first clarify what is needed and when rather than framing it as a missed commitment.",
+          "Keep the note focused on helping the work move forward. The recipient should be able to answer three questions quickly: What am I being reminded about? What do I need to do? By when? If the message contains those answers in plain language, it can usually stay short. Add background only when it prevents confusion or helps someone choose the right next step."
         ]
       },
       {
-        "heading": "Use a simple writing formula",
+        "heading": "Check the request before you send the reminder",
         "paragraphs": [
-          "Start with a verb, then name the deliverable and the scope. Add one accountable owner, a date or agreed checkpoint, and a way to confirm completion. A flexible formula is: \"[Owner] will [specific action and deliverable] for [scope or purpose] by [date], then [confirmation or next step].\" Not every item needs every detail in the sentence itself; a tracker can hold separate fields."
+          "Before writing, confirm the facts in the original conversation or project record. A reminder sent with the wrong date, outdated attachment, or unclear owner creates extra work and can make the sender seem careless. Check that the request is still valid, the recipient is the right person, and the deadline has not changed.",
+          "Also consider whether the recipient can reasonably act. If a dependency is still pending, a reminder to finish the dependent task may be premature. If priorities have changed, ask whether the agreed date still works. A respectful reminder can surface a blocker early, but it should not imply that someone has failed when the plan itself is unclear or no longer realistic.",
+          "For messages involving several people, make the responsible person and supporting reviewers clear. Avoid copying a large group merely to create pressure. Include only people who need the reminder or need to coordinate the next step, and use the communication channel and records required by your team."
         ],
         "bullets": [
-          "Action: Begin with a concrete verb such as draft, compare, confirm, send, test, or publish.",
-          "Deliverable: Name the thing that will exist when the work is done, such as a reviewed checklist or a decision-ready recommendation.",
-          "Scope: Say which version, audience, system, or part of the work is included when that boundary could be unclear.",
-          "Owner: Name one person accountable for coordinating completion. Helpers can be listed separately.",
-          "Due date: Use an actual date or a checkpoint everyone understands, not an unexplained \"soon.\"",
-          "Confirmation: State where completion, review, or evidence will be recorded when the team needs a reliable handoff."
+          "Confirm the original request, current owner, and agreed due date.",
+          "Check links, documents, names, time zones, and any changed requirements.",
+          "Decide whether you need completion, approval, a status update, or notice of a blocker.",
+          "If ownership or timing was never agreed, clarify it instead of presenting it as overdue."
+        ]
+      },
+      {
+        "heading": "Use a simple four-part structure",
+        "paragraphs": [
+          "A deadline reminder is easiest to scan when it has a specific subject, brief context, one clear request, and a courteous close. The order can change slightly for a formal relationship, but the action and date should not be hidden beneath a long explanation.",
+          "A flexible template is: ?Hi [Name] - a quick reminder that [specific item] is due [date and time]. Could you [requested action] by then? [One short reason or link]. If the timing has changed or something is blocking it, please let me know so we can agree on the next step. Thanks, [Name].?",
+          "Replace every bracket with real information and remove any sentence that does not help the recipient act. A short reason can explain why the date matters, such as a scheduled review or a dependent handoff. Do not invent urgency or imply consequences that have not been agreed. If the request is sensitive or formal, follow the relevant policy and choose a suitable channel."
+        ],
+        "bullets": [
+          "Subject: Name the item and, when useful, the due date.",
+          "Context: Refer to the request or agreement briefly so the recipient can locate it.",
+          "Action: State exactly what you need and by when.",
+          "Close: Offer a practical way to flag a blocker or confirm completion."
+        ]
+      },
+      {
+        "heading": "Write a subject line that explains the reason for the email",
+        "paragraphs": [
+          "A subject such as ?Reminder? gives little help in a busy inbox. Name the task, document, or event and include the deadline if it is useful. Keep it accurate and neutral; a subject line is not a place to escalate tone or manufacture urgency.",
+          "Examples include ?Review requested: onboarding checklist due May 14,? ?Reminder: confirm workshop attendance by Tuesday,? and ?Draft budget comments due June 3.? For a recurring report, include the reporting period so the recipient can distinguish this request from an earlier one. If the due date has already passed, say ?Status requested? rather than using a misleading future deadline.",
+          "Avoid excessive punctuation, all-caps warnings, or vague phrases such as ?URGENT!!!? unless an actual urgent situation and your organization's communication norms justify them. If a formal subject convention or ticket number is required, use it before adding a plain-language description."
+        ]
+      },
+      {
+        "heading": "Templates for common deadline reminders",
+        "paragraphs": [
+          "The tone and detail depend on the relationship, the task, and how close the date is. Use these as starting points, not messages to send without checking the facts. Each example assumes the request and deadline were already agreed."
+        ],
+        "bullets": [
+          "A few days before: ?Hi Riley, a quick reminder that the accessibility review for the new signup flow is due Thursday, May 14. Could you add your comments to the shared draft by then? We have the design review booked for Friday. If you need a little more time, let me know today so we can adjust the review plan. Thanks, Morgan.?",
+          "Due today: ?Hi Casey, the vendor quote is due for our review today. Please upload the final version to the procurement folder by 3 p.m. Eastern, or reply with the expected arrival time if it is not ready yet. Thank you, Jordan.?",
+          "Approval needed: ?Hello Dana, the revised launch note is ready for your approval. Could you approve it or add any required changes by Tuesday, June 9? If someone else should review it, please point me to the right approver. Best, Lee.?",
+          "External partner: ?Hi Alex, I am checking in on the product descriptions we planned to receive by August 12. Please send the approved copy through the shared folder, or let us know if the schedule has changed. We need to confirm the layout with the print team next week. Regards, Taylor.?",
+          "Overdue but no status: ?Hi Sam, I wanted to check on the training outline that was due Monday. Could you share its status and a realistic completion date? If a dependency is blocking the work, please let me know what support or decision would help. Thanks, Quinn.?"
         ],
         "paragraphsAfterBullets": [
-          "For example: \"Maya will compare the two onboarding drafts against the agreed accessibility checklist and post the recommendation in the project workspace by May 14.\" The sentence starts with work, identifies its scope and output, names one owner, and gives the team a place to find the result."
+          "The examples state a specific action and use neutral language. They do not assume why the work is late or pressure the recipient with a public audience. Adjust the greeting, sign-off, date format, and level of formality to match the relationship and the communication norms in your organization."
         ]
       },
       {
-        "heading": "Write the outcome before polishing the wording",
+        "heading": "Choose timing and tone proportionate to the deadline",
         "paragraphs": [
-          "When a discussion ends with a vague promise, ask what observable result would show that the work is complete. \"Look into the vendor issue\" could mean reading an email, calling the vendor, testing a workaround, or asking for a replacement. Those are different amounts of work with different outcomes.",
-          "Try asking: What should be different after this task? What would the owner hand over? Who needs the result? A good answer often reveals the right verb and scope. If the answer is still uncertain, the task may be to investigate and bring back options rather than to deliver a solution immediately.",
-          "Separate activity from outcome when the difference matters. \"Work on the onboarding page\" describes effort but does not define a finish line. \"Submit a revised onboarding page with the consent wording approved by Legal\" describes a deliverable and a condition for acceptance. Keep the condition proportionate; a small task does not need a lengthy specification."
-        ],
-        "bullets": [
-          "Replace \"review\" with the expected result: comments, an approval, a comparison, or a recommendation.",
-          "Replace \"follow up\" with the recipient and purpose: request a date, confirm a decision, or share a summary.",
-          "Replace \"fix\" with the observable change and the place it should be verified.",
-          "If discovery is the real goal, ask for a short finding or a decision-ready set of options rather than pretending the solution is already known."
+          "There is no single reminder schedule that fits every request. Send early enough for the person to act, taking the task size, working days, time zones, and review dependencies into account. A short administrative confirmation may need only one prompt; a substantial deliverable may benefit from an agreed checkpoint well before its final due date.",
+          "If you send a reminder close to a deadline, state the real time and time zone. ?By end of day? can mean different things across locations. For a deadline several weeks away, repeating the full request every few days may create noise. Use a calendar or task-system reminder when it can handle the routine notification, and write a personal email when context or coordination is needed.",
+          "Match the tone to the situation. A first reminder can assume the message was overlooked and offer an easy way to respond. If the deadline has passed, ask for a status and a realistic next date rather than repeatedly restating the old one. If a contractual, safety, financial, or other formal deadline is involved, follow the approved escalation process instead of improvising consequences."
         ]
       },
       {
-        "heading": "Before and after: make vague tasks assignable",
+        "heading": "When the deadline is missed or the plan changes",
         "paragraphs": [
-          "The strongest rewrite is not always the longest one. Add only the information that helps the owner start, make a good decision, or hand over the result."
+          "When a deadline passes, the useful question is what happens next. Ask for the current status, the obstacle if there is one, and a date the owner believes is achievable. If a decision, access request, or input from another person is blocking progress, identify that dependency and the person who can resolve it. A message that only repeats ?this is overdue? does not help the team recover the plan.",
+          "If you are responsible for the deadline, acknowledge your part in the coordination. You may have changed the scope, sent information late, or failed to confirm a reviewer. Naming the relevant fact and proposing a next step is more constructive than assigning blame. When you need to change the deadline, explain the new date and what else it affects, then update the shared source of truth.",
+          "For repeated missed commitments or work with formal consequences, do not escalate through an increasingly sharp email chain. Follow the established process, document facts in the right system, and involve the appropriate manager or coordinator. Keep sensitive personal or personnel details out of broad group messages."
         ],
         "bullets": [
-          "Vague: \"Customer feedback.\" Clearer: \"Jordan will group the 12 pilot comments by onboarding issue and share the three most frequent problems with the product team by Friday.\"",
-          "Vague: \"Check the numbers.\" Clearer: \"Priya will reconcile the April sign-up totals in the dashboard with the billing export and note any difference above 2% before the Monday review.\"",
-          "Vague: \"Send an update.\" Clearer: \"Luis will send the client a progress summary covering completed work, the open approval, and the next delivery date by 3 p.m. Thursday.\"",
-          "Vague: \"Improve handoff.\" Clearer: \"Avery will draft a one-page design-to-development handoff checklist and ask one designer and one developer to test it before sprint planning.\"",
-          "Vague: \"Look at the report.\" Clearer: \"Nina will mark unsupported claims in the draft and add a source link or a question for the author beside each one by May 20.\""
+          "Ask what is complete, what remains, and what is blocking the next step.",
+          "Agree on a realistic revised date or a smaller interim deliverable.",
+          "Make any dependency or decision owner explicit.",
+          "Update the shared record and inform only the people affected by the change."
+        ]
+      },
+      {
+        "heading": "Make the message easy to act on",
+        "paragraphs": [
+          "Reduce the effort required to respond. Link directly to the document or form, identify the relevant section, and avoid attaching another copy if the team has a shared version. If you want a simple confirmation, ask one direct question that can be answered quickly. If you need a deliverable, say where to place it and what form it should take.",
+          "Keep one primary call to action in the email. If several unrelated items are due, use a short numbered list with separate owners and dates, or send separate messages when the recipients differ. A single paragraph containing several requests can make it unclear which one matters first.",
+          "For work tracked in a project system, link to the current task and update its due date there. Email can provide context, but duplicate descriptions in several places can drift out of date. The best source is the one the team has agreed to maintain."
+        ]
+      },
+      {
+        "heading": "Common reminder email mistakes",
+        "paragraphs": [
+          "A reminder can be brief and still be considerate. Watch for these avoidable problems before sending:"
+        ],
+        "bullets": [
+          "A subject that hides the task: Replace ?Quick question? with the document or action and its real due date.",
+          "A request without a date: Name the agreed deadline or ask the recipient to propose a realistic one.",
+          "Several calls to action: Make the most important next step obvious and separate unrelated requests.",
+          "Assuming bad intent: Describe the status without accusing the recipient of ignoring you.",
+          "False urgency: Do not add ?urgent? or copy senior leaders merely to force a response.",
+          "No path for a blocker: Invite the person to flag a dependency or changed schedule.",
+          "A public reprimand: Send sensitive corrections privately and use the proper management process.",
+          "Repeating stale information: Check the current due date, owner, link, and version before sending."
         ],
         "paragraphsAfterBullets": [
-          "Dates such as Friday or Monday are clear only when the team shares the same calendar and time zone. For work that crosses teams, name the date and, if necessary, the time zone. These examples are fictional; adjust the scope and acceptance criteria to fit the real work."
+          "A useful test is to read the email from the recipient's point of view. Can they recognize the request, know what action is needed, and see how to raise a problem? If not, clarify the message before sending another reminder."
         ]
       },
       {
-        "heading": "Choose one owner and make collaboration visible",
+        "heading": "A final checklist before sending",
         "paragraphs": [
-          "A task can involve several contributors, but shared participation does not require shared accountability. If a tracker lists an entire department as the owner, each person may reasonably assume someone else will act. Name one person who will coordinate the task and communicate its status; record collaborators or reviewers separately.",
-          "Ownership is not a claim that one person must do every part alone. The owner may delegate, request input, or depend on another team. The important point is that there is a clear contact who can say what is happening and raise a blocker. Assign work with the person's agreement and within their role, capacity, and authority.",
-          "If no one can accept the action yet, do not invent an owner. Create a small assignment step instead: \"Sam will ask the operations lead to nominate an owner by Tuesday.\" The original work remains unassigned until the right person is confirmed. This is more honest and actionable than placing a whole group in the owner field."
-        ]
-      },
-      {
-        "heading": "Set a due date that supports the work",
-        "paragraphs": [
-          "A date should help the team coordinate, not create false precision. Tie it to a real need such as a review, decision, customer commitment, or dependent task. If work requires approval, leave time for the reviewer instead of setting the due date to the day the next step must already begin.",
-          "Use a full calendar date for tracked work and clarify the time zone when people work across locations. \"Before the launch\" is a milestone, not a date, unless everyone knows which launch event and time it means. If the timing depends on another event, state the trigger and add a reminder to confirm the calendar date.",
-          "For an action that is too large to estimate, split it into a near-term discovery task and a later delivery decision. For example, an owner could first confirm the external team's review window, then propose a realistic date for the final approval. Avoid dates chosen only to make a plan look certain."
+          "Take a moment to check the details and the tone. The goal is a clear next step, not a perfect-sounding message."
         ],
         "bullets": [
-          "Use a date the owner has accepted, not a deadline assigned without discussion.",
-          "Account for dependencies, review time, holidays, and the next decision point.",
-          "If the date changes, update the tracker and communicate the reason before it passes.",
-          "If a date is genuinely unknown, record the next checkpoint for resolving it."
-        ]
-      },
-      {
-        "heading": "Worked example: from discussion to a clear commitment",
-        "paragraphs": [
-          "Imagine a product team discussing a rise in account setup failures. Several people mention possible causes, but the group has not yet established which one is responsible. Writing \"fix setup errors\" would promise a solution before the cause is understood."
-        ],
-        "bullets": [
-          "Discussion: Support has received more setup questions, and the team wants to know whether the new instructions are confusing.",
-          "First action: \"Elena will review the last 20 setup tickets, tag the step each customer struggled with, and share a short summary with the product team by Wednesday.\"",
-          "Why this is a useful first step: It defines a bounded sample, an analysis, an output, an owner, an audience, and a date. It does not claim that 20 tickets represent every user.",
-          "Possible follow-up: After reviewing the summary, the product owner may assign a separate action to revise a specific instruction and test it with users.",
-          "Completion evidence: The summary is posted in the agreed workspace and linked from the action tracker. The owner can mark the research task complete without implying that the larger usability issue is solved."
-        ],
-        "paragraphsAfterBullets": [
-          "This sequence separates evidence gathering from a later design decision. It prevents the team from confusing an investigation with a fix and gives the next owner enough context to continue."
-        ]
-      },
-      {
-        "heading": "Track progress without turning the list into surveillance",
-        "paragraphs": [
-          "A tracker should help people coordinate. Keep the action, owner, due date, status, and link to useful context in one agreed place. Add priority, dependency, or completion evidence only when those fields help the team make decisions. If another system already holds the authoritative task, link to it instead of maintaining competing copies.",
-          "Use a small set of status labels with shared meanings. For example, \"Not started\" means the owner has accepted the task but has not begun; \"In progress\" means active work has started; \"Blocked\" means a named obstacle needs attention; and \"Done\" means the agreed deliverable is available or confirmed. A status label should describe the work, not judge the person.",
-          "Review open items at a cadence that matches the work: before a related checkpoint, during a short weekly review, or when a dependency changes. Ask what help is needed, whether scope or date changed, and whether the action remains useful. Avoid asking for constant updates when no decision depends on them.",
-          "When work is complete, record the outcome or link to it, then close the item. If the original task is no longer needed, mark it cancelled with a brief reason rather than silently deleting it. If the scope has changed materially, close or supersede the old wording and create a clear replacement so the history remains understandable."
-        ]
-      },
-      {
-        "heading": "Common action-item writing mistakes",
-        "paragraphs": [
-          "A simple final check catches most problems before an item is shared. Watch for these patterns:"
-        ],
-        "bullets": [
-          "A topic instead of a task: \"Budget\" does not say whether someone should compare, approve, or revise anything.",
-          "Several outcomes joined together: Split unrelated deliverables if they can have different owners, dates, or completion decisions.",
-          "A group as the only owner: Identify one accountable coordinator and list the people who contribute separately.",
-          "An outcome with no boundary: Add the audience, version, or condition that prevents avoidable rework.",
-          "A date nobody agreed to: Confirm availability and dependencies; otherwise record the next date for resolving the schedule.",
-          "A blocker hidden as a task: If progress requires a decision or access, assign that enabling step and make the dependency visible.",
-          "A vague definition of done: State where the deliverable goes or who must review it when completion could be disputed.",
-          "Too many low-value actions: Capture commitments that matter, not every idea, reminder, or discussion point."
-        ],
-        "paragraphsAfterBullets": [
-          "A compact review question is: Could the named owner start this without asking what the verb, scope, date, or expected result means? If not, clarify the missing detail with the people doing the work."
-        ]
-      },
-      {
-        "heading": "Action items, decisions, risks, and project notes",
-        "paragraphs": [
-          "Related records serve different purposes. An action item says what someone will do. A decision record says what was chosen, by whom, and why. A risk describes an uncertain future event that could affect an objective. Meeting notes or a recap preserve context from a discussion. A project update summarizes current progress and issues for a particular audience.",
-          "Keep the information connected without copying every detail into every document. A meeting record can note that an action was assigned and link to its tracker entry. A project update can call out a delayed action if stakeholders need to know. The tracker remains the place where the current owner, date, and status are maintained.",
-          "For formal or regulated work, follow the organization's recordkeeping and approval rules. An action tracker is not a substitute for an approved change, a safety control, or a contractual commitment. Use the record type and system required by the work."
-        ]
-      },
-      {
-        "heading": "Quick checklist before sharing an action",
-        "paragraphs": [
-          "Read the item as if you were the person receiving it, without the conversation that produced it. Confirm the wording is respectful, realistic, and sufficient to support a handoff."
-        ],
-        "bullets": [
-          "Does it begin with a concrete action verb?",
-          "Is the deliverable or observable result clear?",
-          "Are the scope and acceptance conditions specific enough without over-specifying?",
-          "Is there one owner who has accepted responsibility?",
-          "Is the due date agreed and linked to a real need?",
-          "Are dependencies, reviewers, and blockers visible where they matter?",
-          "Can the team tell where to find the result and how completion will be confirmed?",
-          "Does this deserve to be an action item, or is it better recorded as an idea, decision, or risk?"
+          "Is the task or event identified accurately?",
+          "Was the deadline actually agreed, and is it still current?",
+          "Does the first part of the email explain why you are writing?",
+          "Is there one specific action and a clear date or time?",
+          "Are the link, attachment, recipient, and time zone correct?",
+          "Can the person tell you about a blocker or changed plan?",
+          "Is the tone neutral, respectful, and proportionate to the situation?",
+          "Should the project tracker or calendar also be updated?"
         ]
       },
       {
         "heading": "Frequently asked questions",
         "paragraphs": [
-          "How many action items should a meeting have? There is no universal limit. Capture the commitments that need follow-through, and prioritize them rather than recording every suggestion as assigned work.",
-          "Can an action item have more than one owner? Several people can contribute, but naming one accountable coordinator makes status and handoffs clearer. Record supporting contributors separately.",
-          "What if the due date is not known? Agree on a near-term checkpoint for confirming the date, or state the event that controls the timing. Do not invent a deadline that the owner cannot reasonably meet.",
-          "Should action items be written in meeting minutes? They can be summarized there so participants have context, but ongoing work is easier to manage in the team's agreed tracker. Link the records to avoid conflicting versions.",
-          "What is the difference between an action item and a task? The terms are often used similarly. An action item usually refers to a specific commitment arising from a discussion or decision; a task may be any unit of planned work in a project system.",
-          "When is an action item complete? Use the agreed definition of done. Usually the deliverable is available, the required review is complete, and the relevant people know where to find the result."
+          "How long should a deadline reminder email be? Keep it as short as the task allows. A straightforward request may need only a subject, one or two context sentences, the action and date, and a courteous close. Add details when they prevent mistakes or help the recipient act.",
+          "When should I send a deadline reminder? Choose a time that leaves enough working time for the task and any review. Consider complexity, weekends, time zones, and dependencies; agree on checkpoints for long work rather than applying a universal schedule.",
+          "What if I do not receive a reply? First check that the recipient received the request and that the deadline and owner are clear. If the matter is important, use the agreed channel or escalation process. A repeated reminder is not always the right next step, especially if the person is unavailable or the request has changed.",
+          "Is a reminder email the same as a follow-up email? The terms can overlap, but a reminder usually points to a known action or date. A follow-up after no response usually continues a conversation or asks whether a prior message was received. Make the purpose clear in the subject and opening.",
+          "Should I copy a manager on a reminder? Only when the manager needs to coordinate, decide, or follow an established process. Copying someone solely to shame or pressure the recipient can damage trust and expose information unnecessarily.",
+          "What should I write if the deadline has passed? Ask for the current status, the reason the plan changed if relevant, and a realistic next step. Avoid pretending the original date is still useful if it has already passed."
         ]
       },
       {
@@ -4848,14 +4828,14 @@
     ],
     "sources": [
       {
-        "title": "How to turn meeting action items into trackable work",
-        "publisher": "Atlassian",
-        "url": "https://www.atlassian.com/work-management/project-collaboration/team-meetings/action-items"
+        "title": "How to Send a Reminder Email, With Examples",
+        "publisher": "Grammarly",
+        "url": "https://www.grammarly.com/blog/emailing/reminder-email/"
       },
       {
-        "title": "Guide to Meeting Agendas and Action Items for Project Managers",
-        "publisher": "Ohio University",
-        "url": "https://www.ohio.edu/engineering/engineering-tech/graduate/project-management/resources/how-set-meeting-agendas"
+        "title": "Email Etiquette",
+        "publisher": "Purdue Online Writing Lab",
+        "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/email_etiquette.html"
       }
     ]
   }
