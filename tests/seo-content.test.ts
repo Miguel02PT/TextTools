@@ -266,6 +266,45 @@ test('project risk register guide has a distinct intent, sourced example, and us
   assert.match(csv, /Fictional example/)
 })
 
+test('action item guide has a distinct writing intent, practical examples, and social images', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) => candidate.slug === 'how-to-write-action-items',
+  )
+  assert.ok(post)
+  assert.equal(post.englishOnly, true)
+  assert.match(post.title, /write clear action items/i)
+  assert.doesNotMatch(post.title, /meeting minutes|status report/i)
+  assert.ok(post.sections.some((section: { heading: string }) => /worked example/i.test(section.heading)))
+  assert.ok(post.sections.some((section: { heading: string }) => /checklist/i.test(section.heading)))
+  assert.equal(post.sources.length, 2)
+
+  const articleText = [
+    post.title,
+    post.description,
+    post.summary,
+    ...post.sections.flatMap((section: {
+      heading: string
+      paragraphs: string[]
+      bullets?: string[]
+      paragraphsAfterBullets?: string[]
+    }) => [
+      section.heading,
+      ...section.paragraphs,
+      ...(section.bullets ?? []),
+      ...(section.paragraphsAfterBullets ?? []),
+    ]),
+  ].join(' ')
+  assert.ok(countWords(articleText, 'en') >= 1200)
+
+  const svgPath = new URL(`../public/${post.image}`, import.meta.url)
+  assert.ok(existsSync(svgPath))
+  assert.match(readFileSync(svgPath, 'utf8'), /WRITE CLEAR[\s\S]*ACTION ITEMS/)
+  const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.equal(png.readUInt32BE(16), 1200)
+  assert.equal(png.readUInt32BE(20), 630)
+})
+
 test('meeting minutes guide has a distinct intent, usable template, and complete translations', () => {
   const localizedPosts = [
     meetingMinutesPost,
