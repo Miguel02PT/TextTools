@@ -71,7 +71,7 @@
     "notepadEditorLabel": "Nota",
     "notepadPlaceholder": "Escribe tus notas aquí. Pega texto o usa los botones para crear listas.",
     "notepadStorageNotice": "Las notas se guardan automáticamente solo en este navegador y dispositivo. No se suben ni se sincronizan. Evita guardar información sensible.",
-    "notepadSaveError": "Este navegador no pudo guardar tus notas. Cópialas o descárgalas antes de salir.",
+    "notepadSaveError": "Este navegador no pudo cargar o guardar tus notas. Copia o descarga cualquier nota abierta antes de salir.",
     "todoChooseDate": "Elige un día",
     "todoTaskLabel": "Nueva tarea",
     "todoTaskPlaceholder": "Añade una tarea para este día",
@@ -2602,7 +2602,7 @@
           {
             "title": "Abrir archivos PDF en Word",
             "publisher": "Soporte técnico de Microsoft",
-            "url": "https://support.microsoft.com/en-us/office/opening-pdfs-in-word-0b36fa53-00c1-404c-b3c3-dc26df397aee"
+            "url": "https://support.microsoft.com/en-us/word/opening-pdfs-in-word"
           }
         ]
       },
@@ -4085,8 +4085,8 @@
           },
           {
             "title": "Resúmenes",
-            "publisher": "Writing Center de Texas A&M University",
-            "url": "https://writingcenter.tamu.edu/guides/resources/abstracts.html"
+            "publisher": "Purdue Online Writing Lab",
+            "url": "https://owl.purdue.edu/owl/graduate_writing/graduate_writing_genres/graduate_writing_genres_abstracts_new.html"
           }
         ]
       },

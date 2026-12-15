@@ -53,6 +53,10 @@ select {
   min-height: 100vh;
 }
 
+html.analytics-consent-saved [data-analytics-consent-prompt] {
+  display: none;
+}
+
 ::selection {
   background: rgba(15, 23, 42, 0.1);
 }

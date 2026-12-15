@@ -40,6 +40,15 @@
               : 'light'
           applyTheme()
         })
+
+        try {
+          const consent = window.localStorage.getItem('texttools-ga4-consent')
+          if (consent === 'accepted' || consent === 'rejected') {
+            document.documentElement.classList.add('analytics-consent-saved')
+          }
+        } catch (error) {
+          console.error('Unable to read the Google Analytics consent preference.', error)
+        }
       })()
     </script>
     <title>TextToools | Simple tools for working with text.</title>

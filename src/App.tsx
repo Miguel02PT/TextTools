@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import {
   ArrowRight,
@@ -28,10 +29,11 @@ import {
   X,
 } from 'lucide-react'
 import importedToolGuides from './tool-pages.json'
-import importedBlogPosts from './blog-posts.json'
 import CalendarPage from './CalendarPage'
 import { getBrowserLocaleSuggestion } from './browser-language'
 import { createGoogleAnalyticsCommand } from './google-analytics'
+import { meetingRecapTemplate } from './meeting-recap-template'
+import { storageConflictMessage } from './storage-conflict'
 import {
   sendToolAnalyticsEvent,
   type ToolAnalyticsEvent,
@@ -162,7 +164,7 @@ type BlogSection = {
     unit?: string
   }[]
 }
-type BlogPost = {
+export type BlogPost = {
   slug: string
   published: string
   modified?: string
@@ -386,21 +388,45 @@ const categories = ['All', 'Writing', 'Text Cleaning', 'Text Formatting', 'Text 
 const HOME_FEATURED_TOOL_COUNT = 14
 const currentYear = new Date().getFullYear()
 const toolGuides: ToolGuide[] = importedToolGuides
-const blogPosts: BlogPost[] = [...importedBlogPosts].sort((left, right) =>
-  right.published.localeCompare(left.published),
-)
 const englishGuideLinks: Record<string, { slug: string; title: string }[]> = {
   'how-to-write-meeting-minutes': [
     { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
+    { slug: 'how-to-write-meeting-action-items', title: 'How to Write Meeting Action Items' },
+    { slug: 'how-to-write-a-meeting-recap-email', title: 'How to Write a Meeting Recap Email' },
     { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
     { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
     { slug: 'how-to-write-project-handover-document', title: 'How to Write a Project Handover Document' },
   ],
   'how-to-write-a-meeting-agenda': [
+    { slug: 'project-kickoff-meeting-template', title: 'Project Kickoff Meeting Template' },
+    { slug: 'how-to-write-a-meeting-request-email', title: 'How to Write a Meeting Request Email' },
     { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
     { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
     { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
     { slug: 'how-to-write-project-handover-document', title: 'How to Write a Project Handover Document' },
+  ],
+  'how-to-write-meeting-action-items': [
+    { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
+    { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
+    { slug: 'how-to-write-a-meeting-recap-email', title: 'How to Write a Meeting Recap Email' },
+    { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
+  ],
+  'how-to-write-a-meeting-recap-email': [
+    { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
+    { slug: 'how-to-write-meeting-action-items', title: 'How to Write Meeting Action Items' },
+    { slug: 'how-to-write-follow-up-email', title: 'How to Write a Follow-Up Email' },
+  ],
+  'project-kickoff-meeting-template': [
+    { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
+    { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
+    { slug: 'how-to-write-a-meeting-recap-email', title: 'How to Write a Meeting Recap Email' },
+    { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
+    { slug: 'project-risk-register-template', title: 'Project Risk Register Template' },
+  ],
+  'how-to-write-a-meeting-request-email': [
+    { slug: 'how-to-write-a-meeting-agenda', title: 'How to Write a Meeting Agenda' },
+    { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
+    { slug: 'how-to-write-follow-up-email', title: 'How to Write a Follow-Up Email' },
   ],
   'how-to-write-project-status-report': [
     { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
@@ -750,7 +776,10 @@ function FeedbackForm({
   )
 }
 
-function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
+function App({ localizedContent, blogPosts }: {
+  localizedContent?: LocalizedContent
+  blogPosts: readonly BlogPost[]
+}) {
   const basePath = import.meta.env.BASE_URL
   const pathWithinBase = window.location.pathname.startsWith(basePath)
     ? window.location.pathname.slice(basePath.length)
@@ -778,12 +807,15 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
   const relativePath = localePrefix
     ? pathWithinBase.slice(localePrefix.slice(0, -1).length).replace(/^\/+/, '')
     : pathWithinBase
+  const sortedBlogPosts = useMemo(() => [...blogPosts].sort((left, right) =>
+    right.published.localeCompare(left.published),
+  ), [blogPosts])
   const routeBlogSlug = relativePath.match(/^blog\/([^/]+)\/?$/)?.[1]
   const requestedBlogPost = routeBlogSlug
-    ? blogPosts.find((post) => post.slug === routeBlogSlug)
+    ? sortedBlogPosts.find((post) => post.slug === routeBlogSlug)
     : undefined
   const isEnglishOnlyBlogPost = Boolean(requestedBlogPost?.englishOnly)
-  const availableBlogPosts = getBlogPostsForLocale(blogPosts, locale)
+  const availableBlogPosts = getBlogPostsForLocale(sortedBlogPosts, locale)
   const routeKind = resolveRouteKind(
     relativePath,
     toolList.map((tool) => tool.id),
@@ -889,14 +921,18 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
   const [isLanguageSuggestionDismissed, setIsLanguageSuggestionDismissed] = useState(false)
   const toolMenuRef = useRef<HTMLElement>(null)
   const toolMenuPanelRef = useRef<HTMLDivElement>(null)
+  const toolMenuAnchorRef = useRef<HTMLButtonElement>(null)
   const allToolsButtonRef = useRef<HTMLButtonElement>(null)
   const gridToolsButtonRef = useRef<HTMLButtonElement>(null)
   const [selectedCategory, setSelectedCategory] = useState<(typeof categories)[number]>('All')
   const [search, setSearch] = useState('')
   const [text, setText] = useState('')
   const [notepadStorageError, setNotepadStorageError] = useState(false)
+  const [notepadStorageConflict, setNotepadStorageConflict] = useState(false)
   const [notepadLoaded, setNotepadLoaded] = useState(activeTool !== 'browser-notepad')
   const [notepadNotes, setNotepadNotes] = useState<BrowserNote[]>([])
+  const notepadStoredValueRef = useRef<string | null | undefined>(undefined)
+  const notepadSerializedRef = useRef<string | null>(null)
   const [activeNotepadNoteId, setActiveNotepadNoteId] = useState<string | null>(null)
   const [notepadDraftTitle, setNotepadDraftTitle] = useState(
     localeText?.notepadUntitled ?? 'Untitled note',
@@ -905,13 +941,17 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
   const [todoSelectedDate, setTodoSelectedDate] = useState('')
   const [todoDraft, setTodoDraft] = useState('')
   const [todoStorageError, setTodoStorageError] = useState(false)
+  const [todoStorageConflict, setTodoStorageConflict] = useState(false)
   const [todoStorageLoaded, setTodoStorageLoaded] = useState(activeTool !== 'daily-todo-list')
+  const todoStoredValueRef = useRef<string | null | undefined>(undefined)
+  const todoSerializedRef = useRef('')
   const [revisedText, setRevisedText] = useState('')
   const [findText, setFindText] = useState('')
   const [replaceText, setReplaceText] = useState('')
   const [jsonFormatMode, setJsonFormatMode] = useState<JsonFormatMode>('pretty')
   const [jsonIndentation, setJsonIndentation] = useState<2 | 4>(2)
   const [actionMessage, setActionMessage] = useState('')
+  const [recapCopyStatus, setRecapCopyStatus] = useState<'copied' | 'failed' | null>(null)
   const [matchCase, setMatchCase] = useState(false)
   const [wholeWord, setWholeWord] = useState(false)
   const [caseFormat, setCaseFormat] = useState<CaseFormat>('upper')
@@ -929,6 +969,8 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
   const activeNotepadNote = notepadNotes.find((note) => note.id === activeNotepadNoteId)
 
   const openToolMenu = (anchor: HTMLButtonElement | null, alignRight = false) => {
+    if (toolMenuPanelRef.current?.contains(document.activeElement)) return
+    toolMenuAnchorRef.current = anchor
     const nav = toolMenuRef.current
     if (anchor && nav) {
       const navRect = nav.getBoundingClientRect()
@@ -941,6 +983,15 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
       setToolMenuLeft(Math.max(8, Math.min(desiredLeft, maxLeft)))
     }
     setIsToolMenuOpen(true)
+  }
+
+  const focusToolMenu = (event: ReactKeyboardEvent<HTMLButtonElement>) => {
+    if (event.key !== 'Tab' || event.shiftKey || !isToolMenuOpen) return
+    const firstLink = toolMenuPanelRef.current?.querySelector<HTMLAnchorElement>('a[href]')
+    if (firstLink) {
+      event.preventDefault()
+      firstLink.focus()
+    }
   }
 
   useEffect(() => {
@@ -959,7 +1010,10 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
     const frame = window.requestAnimationFrame(() => {
       try {
         const savedLists = window.localStorage.getItem(DAILY_TODO_LIST_STORAGE_KEY)
-        setTodoItemsByDate(savedLists ? parseTodoLists(savedLists) : {})
+        const lists = savedLists ? parseTodoLists(savedLists) : {}
+        todoStoredValueRef.current = savedLists
+        todoSerializedRef.current = JSON.stringify(lists)
+        setTodoItemsByDate(lists)
         setTodoStorageError(false)
       } catch (error) {
         console.error('Unable to load saved daily task lists.', error)
@@ -972,16 +1026,24 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
   }, [activeTool])
 
   useEffect(() => {
-    if (activeTool !== 'daily-todo-list' || !todoStorageLoaded || todoStorageError) return
+    if (activeTool !== 'daily-todo-list' || !todoStorageLoaded || todoStorageError || todoStorageConflict) return
 
     try {
-      window.localStorage.setItem(DAILY_TODO_LIST_STORAGE_KEY, JSON.stringify(todoItemsByDate))
+      const serialized = JSON.stringify(todoItemsByDate)
+      if (serialized === todoSerializedRef.current) return
+      if (window.localStorage.getItem(DAILY_TODO_LIST_STORAGE_KEY) !== todoStoredValueRef.current) {
+        setTodoStorageConflict(true)
+        return
+      }
+      window.localStorage.setItem(DAILY_TODO_LIST_STORAGE_KEY, serialized)
+      todoStoredValueRef.current = serialized
+      todoSerializedRef.current = serialized
     } catch (error) {
       console.error('Unable to save daily task lists.', error)
       const frame = window.requestAnimationFrame(() => setTodoStorageError(true))
       return () => window.cancelAnimationFrame(frame)
     }
-  }, [activeTool, todoItemsByDate, todoStorageError, todoStorageLoaded])
+  }, [activeTool, todoItemsByDate, todoStorageError, todoStorageLoaded, todoStorageConflict])
 
   useEffect(() => {
     if (activeTool !== 'browser-notepad') return
@@ -989,12 +1051,13 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
     const frame = window.requestAnimationFrame(() => {
       try {
         const savedNotes = window.localStorage.getItem(BROWSER_NOTEPAD_STORAGE_KEY)
-        setNotepadNotes(
-          parseBrowserNotes(
-            savedNotes ?? '',
-            localeText?.notepadUntitled ?? 'Untitled note',
-          ),
+        const notes = parseBrowserNotes(
+          savedNotes ?? '',
+          localeText?.notepadUntitled ?? 'Untitled note',
         )
+        notepadStoredValueRef.current = savedNotes
+        notepadSerializedRef.current = notes.length ? serializeBrowserNotes(notes) : null
+        setNotepadNotes(notes)
         setActiveNotepadNoteId(null)
         setText('')
         setNotepadDraftTitle(localeText?.notepadUntitled ?? 'Untitled note')
@@ -1009,28 +1072,63 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
   }, [activeTool, localeText?.notepadUntitled])
 
   useEffect(() => {
-    if (activeTool !== 'browser-notepad' || !notepadLoaded || notepadStorageError) return
+    if (activeTool !== 'browser-notepad' || !notepadLoaded || notepadStorageError || notepadStorageConflict) return
 
     try {
-      if (notepadNotes.length) {
-        window.localStorage.setItem(
-          BROWSER_NOTEPAD_STORAGE_KEY,
-          serializeBrowserNotes(notepadNotes),
-        )
+      const serialized = notepadNotes.length ? serializeBrowserNotes(notepadNotes) : null
+      if (serialized === notepadSerializedRef.current) return
+      if (window.localStorage.getItem(BROWSER_NOTEPAD_STORAGE_KEY) !== notepadStoredValueRef.current) {
+        setNotepadStorageConflict(true)
+        return
+      }
+      if (serialized !== null) {
+        window.localStorage.setItem(BROWSER_NOTEPAD_STORAGE_KEY, serialized)
       } else {
         window.localStorage.removeItem(BROWSER_NOTEPAD_STORAGE_KEY)
       }
+      notepadStoredValueRef.current = serialized
+      notepadSerializedRef.current = serialized
     } catch (error) {
       console.error('Unable to save browser notes.', error)
       const frame = window.requestAnimationFrame(() => setNotepadStorageError(true))
       return () => window.cancelAnimationFrame(frame)
     }
-  }, [activeTool, notepadLoaded, notepadNotes, notepadStorageError])
+  }, [activeTool, notepadLoaded, notepadNotes, notepadStorageError, notepadStorageConflict])
+
+  useEffect(() => {
+    const key = activeTool === 'browser-notepad' ? BROWSER_NOTEPAD_STORAGE_KEY
+      : activeTool === 'daily-todo-list' ? DAILY_TODO_LIST_STORAGE_KEY : null
+    if (!key) return
+
+    function handleStorageChange(event: StorageEvent) {
+      if (key === null || (event.key !== key && event.key !== null)) return
+      const storedValue = activeTool === 'browser-notepad' ? notepadStoredValueRef : todoStoredValueRef
+      if (storedValue.current === undefined) return
+      try {
+        if (window.localStorage.getItem(key) !== storedValue.current) {
+          if (activeTool === 'browser-notepad') setNotepadStorageConflict(true)
+          else setTodoStorageConflict(true)
+        }
+      } catch (error) {
+        console.error('Unable to check for changes in another tab.', error)
+        if (activeTool === 'browser-notepad') setNotepadStorageError(true)
+        else setTodoStorageError(true)
+      }
+    }
+
+    window.addEventListener('storage', handleStorageChange)
+    return () => window.removeEventListener('storage', handleStorageChange)
+  }, [activeTool])
   const analyticsConsent = useSyncExternalStore(
     subscribeToAnalyticsConsent,
     getAnalyticsConsentSnapshot,
     getServerAnalyticsConsentSnapshot,
   )
+  useEffect(() => {
+    if (analyticsConsent !== null || getAnalyticsConsentSnapshot() === null) {
+      document.documentElement.classList.remove('analytics-consent-saved')
+    }
+  }, [analyticsConsent])
   const [isConsentSettingsOpen, setIsConsentSettingsOpen] = useState(false)
   const hasTrackedToolStart = useRef(false)
   const browserLocale = useSyncExternalStore(
@@ -1095,7 +1193,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
 
     function handlePointerMove(event: PointerEvent) {
       const panel = toolMenuPanelRef.current
-      if (!panel) return
+      if (!panel || panel.contains(document.activeElement)) return
 
       const rect = panel.getBoundingClientRect()
       const distanceX = Math.max(rect.left - event.clientX, 0, event.clientX - rect.right)
@@ -1106,7 +1204,12 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
     }
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') setIsToolMenuOpen(false)
+      if (event.key === 'Escape') {
+        if (toolMenuPanelRef.current?.contains(document.activeElement)) {
+          toolMenuAnchorRef.current?.focus()
+        }
+        setIsToolMenuOpen(false)
+      }
     }
 
     document.addEventListener('pointerdown', handlePointerDown)
@@ -1391,6 +1494,16 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
     }
   }
 
+  const copyRecapTemplate = async () => {
+    try {
+      await navigator.clipboard.writeText(meetingRecapTemplate)
+      setRecapCopyStatus('copied')
+    } catch (error) {
+      console.error('Unable to copy the meeting recap template.', error)
+      setRecapCopyStatus('failed')
+    }
+  }
+
   const downloadText = () => {
     setActionMessage('')
     try {
@@ -1436,6 +1549,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
   }
 
   const createNotepadNote = (title = localeText?.notepadUntitled ?? 'Untitled note') => {
+    if (notepadStorageConflict) return
     const timestamp = getCurrentIsoTimestamp()
     const note: BrowserNote = {
       id: window.crypto.randomUUID(),
@@ -1862,6 +1976,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
               aria-controls="all-tools-menu"
               onMouseEnter={() => openToolMenu(allToolsButtonRef.current)}
               onClick={() => openToolMenu(allToolsButtonRef.current)}
+              onKeyDown={focusToolMenu}
               className="inline-flex shrink-0 items-center gap-1 transition hover:text-slate-950"
             >
               {localeText?.allTools ?? 'All tools'}
@@ -1923,6 +2038,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
               aria-controls="all-tools-menu"
               onMouseEnter={() => openToolMenu(gridToolsButtonRef.current, true)}
               onClick={() => openToolMenu(gridToolsButtonRef.current, true)}
+              onKeyDown={focusToolMenu}
               className="flex h-10 w-10 items-center justify-center gap-0 rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
             >
               <Grid2X2 className="h-5 w-5" aria-hidden="true" />
@@ -1937,6 +2053,16 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
               ref={toolMenuPanelRef}
               id="all-tools-menu"
               style={{ left: `${toolMenuLeft}px` }}
+              onKeyDown={(event) => {
+                if (
+                  event.key === 'Tab' &&
+                  event.shiftKey &&
+                  event.target === toolMenuPanelRef.current?.querySelector('a[href]')
+                ) {
+                  event.preventDefault()
+                  toolMenuAnchorRef.current?.focus()
+                }
+              }}
               className="absolute left-2 top-full z-30 mt-2 max-h-[calc(100dvh-5rem)] w-[min(92vw,48rem)] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-4 shadow-xl sm:p-5"
             >
                 <div className="mb-4 flex items-start justify-between gap-4">
@@ -1956,7 +2082,10 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                     </a>
                     <button
                       type="button"
-                      onClick={() => setIsToolMenuOpen(false)}
+                      onClick={() => {
+                        toolMenuAnchorRef.current?.focus()
+                        setIsToolMenuOpen(false)
+                      }}
                       aria-label={localeText?.closeToolsMenu ?? 'Close all tools menu'}
                       className="flex h-8 w-8 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900"
                     >
@@ -2367,7 +2496,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                             <button
                               type="button"
                               onClick={() => createNotepadNote()}
-                              disabled={notepadStorageError}
+                              disabled={notepadStorageError || notepadStorageConflict}
                               className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
                             >
                               <Plus className="h-4 w-4" aria-hidden="true" />
@@ -2415,11 +2544,11 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                                   )
                                 })}
                             </div>
-                          ) : (
+                          ) : !notepadStorageError && !notepadStorageConflict ? (
                             <p className="rounded-xl border border-dashed border-slate-200 px-4 py-10 text-center text-sm text-slate-500">
                               {localeText?.notepadEmpty ?? 'No notes yet. Create your first note.'}
                             </p>
-                          )}
+                          ) : null}
                         </>
                       )}
                       {notepadLoaded ? (
@@ -2463,6 +2592,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                               <button
                                 type="button"
                                 onClick={deleteActiveNotepadNote}
+                                disabled={notepadStorageConflict}
                                 className="inline-flex items-center gap-2 rounded-md px-2 py-1 text-sm font-medium text-rose-700 transition hover:bg-rose-50"
                               >
                                 <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -2528,14 +2658,16 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                         </>
                       ) : null}
                       <p
-                        role={notepadStorageError ? 'alert' : 'status'}
+                        role={notepadStorageError || notepadStorageConflict ? 'alert' : 'status'}
                         className={`text-xs leading-5 ${
-                          notepadStorageError ? 'text-rose-700' : 'text-slate-500'
+                          notepadStorageError || notepadStorageConflict ? 'text-rose-700' : 'text-slate-500'
                         }`}
                       >
-                        {notepadStorageError
+                        {notepadStorageConflict
+                          ? storageConflictMessage[locale]
+                          : notepadStorageError
                           ? localeText?.notepadSaveError ??
-                            'This browser could not save your notes. Copy or download them before leaving.'
+                            'This browser could not load or save your notes. Copy or download any open note before leaving.'
                           : activeNotepadNote || notepadDraftTitle
                             ? localeText?.notepadStorageNotice ??
                               'Notes are saved automatically in this browser and on this device only.'
@@ -2565,7 +2697,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                         onSubmit={(event) => {
                           event.preventDefault()
                           const taskText = todoDraft.trim()
-                          if (!taskText || !todoSelectedDate || todoStorageError) return
+                          if (!taskText || !todoSelectedDate || todoStorageError || todoStorageConflict) return
                           const task: TodoItem = {
                             id: window.crypto.randomUUID(),
                             text: taskText,
@@ -2593,7 +2725,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                         />
                         <button
                           type="submit"
-                          disabled={!todoDraft.trim() || !todoSelectedDate || todoStorageError}
+                          disabled={!todoDraft.trim() || !todoSelectedDate || todoStorageError || todoStorageConflict}
                           className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
                         >
                           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -2608,7 +2740,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                               <input
                                 type="checkbox"
                                 checked={task.completed}
-                                disabled={todoStorageError}
+                                disabled={todoStorageError || todoStorageConflict}
                                 aria-label={`${localeText?.todoMarkComplete ?? 'Mark complete'}: ${task.text}`}
                                 onChange={() =>
                                   setTodoItemsByDate((current) => ({
@@ -2625,7 +2757,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                               </span>
                               <button
                                 type="button"
-                                disabled={todoStorageError}
+                                disabled={todoStorageError || todoStorageConflict}
                                 aria-label={`${localeText?.todoRemoveTask ?? 'Remove task'}: ${task.text}`}
                                 onClick={() =>
                                   setTodoItemsByDate((current) => ({
@@ -2643,16 +2775,18 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                           ))}
                         </ul>
                       ) : null}
-                      {todoSelectedDate && (todoItemsByDate[todoSelectedDate] ?? []).length === 0 ? (
+                      {todoSelectedDate && !todoStorageError && !todoStorageConflict && (todoItemsByDate[todoSelectedDate] ?? []).length === 0 ? (
                         <p className="rounded-xl border border-dashed border-slate-200 px-4 py-8 text-center text-sm text-slate-500">
                           {localeText?.todoEmptyDay ?? 'No tasks for this day yet.'}
                         </p>
                       ) : null}
                       <p
-                        role={todoStorageError ? 'alert' : 'status'}
-                        className={`text-xs leading-5 ${todoStorageError ? 'text-rose-700' : 'text-slate-500'}`}
+                        role={todoStorageError || todoStorageConflict ? 'alert' : 'status'}
+                        className={`text-xs leading-5 ${todoStorageError || todoStorageConflict ? 'text-rose-700' : 'text-slate-500'}`}
                       >
-                        {todoStorageError
+                        {todoStorageConflict
+                          ? storageConflictMessage[locale]
+                          : todoStorageError
                           ? localeText?.todoStorageError ??
                             'This browser could not load or save tasks. Copy or download your list before leaving.'
                           : localeText?.todoStorageNotice ??
@@ -2670,6 +2804,8 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                       <textarea
                         id="tool-input"
                         value={text}
+                        aria-invalid={activeTool === 'json-formatter' && jsonFormatterResult.error ? true : undefined}
+                        aria-describedby={activeTool === 'json-formatter' && jsonFormatterResult.error ? 'json-format-error' : undefined}
                         onChange={(event) => {
                           setText(event.target.value)
                           setActionMessage('')
@@ -2750,7 +2886,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                         </>
                       )
                     ) : activeTool === 'json-formatter' && jsonFormatterResult.error ? (
-                      <p role="alert" className="text-rose-700">
+                      <p id="json-format-error" role="alert" className="text-rose-700">
                         {activeToolGuide?.formatterLabels?.invalidJson ?? 'Invalid JSON'}: {jsonFormatterResult.error}
                       </p>
                     ) : (
@@ -3405,6 +3541,30 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                 </details>
               </section>
             ) : null}
+            {locale === 'en' && activeBlogPost.slug === 'how-to-write-a-meeting-recap-email' ? (
+              <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+                <h2 className="font-semibold text-slate-900">Free meeting recap email template</h2>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  <button type="button" onClick={copyRecapTemplate} className={meetingTemplateDownloadClassName}>
+                    Copy recap email template
+                  </button>
+                  <a
+                    href={`${basePath}downloads/meeting-recap-email-template.txt`}
+                    download
+                    className={meetingTemplateDownloadClassName}
+                  >
+                    Download the editable recap email template (.txt)
+                  </a>
+                </div>
+                {recapCopyStatus ? (
+                  <p role={recapCopyStatus === 'failed' ? 'alert' : 'status'} className="mt-3 text-sm text-slate-700">
+                    {recapCopyStatus === 'copied'
+                      ? 'Template copied to clipboard.'
+                      : 'Could not copy the template. Download it or select the template in the article instead.'}
+                  </p>
+                ) : null}
+              </section>
+            ) : null}
             {locale === 'en' && activeBlogPost.slug === 'how-to-write-a-meeting-agenda' ? (
               <nav
                 aria-label="Free meeting agenda template"
@@ -3625,8 +3785,20 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
                             ? toolList.filter((tool) => tool.id === 'daily-todo-list')
                           : activeBlogPost.slug === 'project-risk-register-template' && locale === 'en'
                             ? toolList.filter((tool) => tool.id === 'daily-todo-list')
-                        : activeBlogPost.slug === 'keyword-density-guide' && locale === 'en'
+                          : activeBlogPost.slug === 'how-to-write-meeting-action-items' && locale === 'en'
+                            ? toolList.filter((tool) => tool.id === 'daily-todo-list')
+                          : activeBlogPost.slug === 'how-to-write-a-meeting-recap-email' && locale === 'en'
+                            ? toolList.filter((tool) => tool.id === 'word-counter' || tool.id === 'browser-notepad')
+                          : activeBlogPost.slug === 'project-kickoff-meeting-template' && locale === 'en'
+                            ? toolList.filter((tool) => tool.id === 'browser-notepad' || tool.id === 'daily-todo-list')
+                        : activeBlogPost.slug === 'keyword-density-guide'
                           ? toolList.filter((tool) => tool.id === 'keyword-density')
+                        : activeBlogPost.slug === 'youtube-description-character-limit' ||
+                          activeBlogPost.slug === 'instagram-caption-character-limit' ||
+                          activeBlogPost.slug === 'how-to-count-characters-in-excel'
+                          ? toolList.filter((tool) => tool.id === 'character-counter')
+                        : activeBlogPost.slug === 'how-to-compare-document-versions'
+                          ? toolList.filter((tool) => tool.id === 'text-diff')
                         : activeBlogPost.slug === 'microsoft-word-character-count'
                         ? toolList.filter((tool) => tool.id === 'character-counter')
                         : activeBlogPost.slug === 'how-to-change-text-case'
@@ -3823,6 +3995,7 @@ function App({ localizedContent }: { localizedContent?: LocalizedContent }) {
       {analyticsConsent === null || isConsentSettingsOpen ? (
         <section
           aria-labelledby="analytics-consent-title"
+          data-analytics-consent-prompt={!isConsentSettingsOpen ? '' : undefined}
           className="fixed inset-x-3 bottom-3 z-50 mx-auto max-h-[calc(100vh-1.5rem)] max-w-4xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-xl sm:inset-x-6 sm:p-5"
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">

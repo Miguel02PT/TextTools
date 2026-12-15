@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Write meeting action items</title>
+  <desc id="description">A clear action item states the task, owner, due date, and result.</desc>
+  <rect width="1200" height="630" fill="#f3f0e9"/>
+  <rect width="18" height="630" fill="#6c5aa7"/>
+  <text x="88" y="115" fill="#62548f" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="3">PRACTICAL WRITING GUIDE</text>
+  <text x="84" y="215" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" letter-spacing="-2">MEETING</text>
+  <text x="84" y="284" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" letter-spacing="-2">ACTION ITEMS</text>
+  <text x="88" y="343" fill="#56535f" font-family="Arial, Helvetica, sans-serif" font-size="23">Turn decisions into clear next steps.</text>
+  <path d="M88 389H524" stroke="#cbc6d7" stroke-width="2"/>
+  <text x="88" y="431" fill="#62548f" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="1.5">MAKE FOLLOW-UP CLEAR</text>
+  <text x="88" y="466" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="20">Task · owner · due date · result</text>
+  <rect x="630" y="76" width="490" height="478" rx="22" fill="#fff" stroke="#dedbe5" stroke-width="2"/>
+  <rect x="664" y="108" width="150" height="38" rx="19" fill="#eeeaf7"/>
+  <text x="739" y="133" text-anchor="middle" fill="#62548f" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">ACTION ITEM</text>
+  <text x="664" y="189" fill="#6c6874" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="1.3">TASK</text>
+  <text x="664" y="223" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">Draft the onboarding checklist</text>
+  <rect x="664" y="246" width="420" height="83" rx="12" fill="#f5f3f8"/>
+  <text x="684" y="275" fill="#6c6874" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1">OWNER</text>
+  <text x="684" y="304" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">Maya</text>
+  <text x="885" y="275" fill="#6c6874" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1">DUE</text>
+  <text x="885" y="304" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">18 March</text>
+  <text x="664" y="371" fill="#6c6874" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="1.1">DONE WHEN</text>
+  <text x="664" y="403" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="18">Draft shared with the support lead</text>
+  <path d="M664 445H1084" stroke="#e5e2e9" stroke-width="2"/>
+  <circle cx="677" cy="485" r="13" fill="#6c5aa7"/>
+  <path d="m671 485 4 4 8-9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="701" y="491" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="17">Clear task, owner, date, and result</text>
+</svg>

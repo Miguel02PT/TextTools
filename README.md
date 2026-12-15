@@ -52,6 +52,10 @@ output directory. The build also includes Cloudflare Pages response headers and 
 404 page. The project requires Node.js 20.19+ or 22.12+. After the site is publicly
 accessible, submit its `sitemap.xml` URL to Google Search Console.
 
+If the initial application or locale module fails to load, the pre-rendered page displays
+a warning and offers a manual reload. This does not prevent deployment or network errors;
+reloading can discard text entered before the application started.
+
 ## Contact form configuration
 
 The Contact and Report a bug forms stay disabled until the client and server are configured.

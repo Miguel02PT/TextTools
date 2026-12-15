@@ -264,7 +264,7 @@ function createPageHtml({
 
   try {
     const appHtml = renderToString(
-      createElement(App, { localizedContent: localizedContentByLocale[locale] }),
+      createElement(App, { localizedContent: localizedContentByLocale[locale], blogPosts }),
     )
     const localizedHtml = homepageHtml
       .replace(/<html\s+lang="[^"]*"/, () => `<html lang="${locale}"`)

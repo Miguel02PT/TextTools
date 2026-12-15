@@ -71,7 +71,7 @@
     "notepadEditorLabel": "Note",
     "notepadPlaceholder": "Écrivez vos notes ici. Collez du texte ou utilisez les boutons pour créer des listes.",
     "notepadStorageNotice": "Les notes sont enregistrées automatiquement uniquement dans ce navigateur et sur cet appareil. Elles ne sont ni envoyées ni synchronisées. Évitez les informations sensibles.",
-    "notepadSaveError": "Ce navigateur n’a pas pu enregistrer vos notes. Copiez-les ou téléchargez-les avant de partir.",
+    "notepadSaveError": "Ce navigateur n’a pas pu charger ou enregistrer vos notes. Copiez ou téléchargez toute note ouverte avant de quitter.",
     "todoChooseDate": "Choisir un jour",
     "todoTaskLabel": "Nouvelle tâche",
     "todoTaskPlaceholder": "Ajouter une tâche pour ce jour",
@@ -2954,7 +2954,7 @@
           {
             "title": "Ouverture de fichiers PDF dans Word",
             "publisher": "Assistance Microsoft",
-            "url": "https://support.microsoft.com/en-us/office/opening-pdfs-in-word-0b36fa53-00c1-404c-b3c3-dc26df397aee"
+            "url": "https://support.microsoft.com/en-us/word/opening-pdfs-in-word"
           }
         ]
       },
@@ -4728,8 +4728,8 @@
           },
           {
             "title": "Les résumés",
-            "publisher": "Writing Center de Texas A&M University",
-            "url": "https://writingcenter.tamu.edu/guides/resources/abstracts.html"
+            "publisher": "Purdue Online Writing Lab",
+            "url": "https://owl.purdue.edu/owl/graduate_writing/graduate_writing_genres/graduate_writing_genres_abstracts_new.html"
           }
         ]
       },

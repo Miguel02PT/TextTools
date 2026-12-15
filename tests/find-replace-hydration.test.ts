@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createElement, StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
@@ -17,6 +18,9 @@ async function assertPreRenderedRouteHydrates(
   verifyCalendar = false,
   verifyContentCalendar = false,
   verifyReadingTime = false,
+  verifyConsent?: 'accepted' | 'rejected' | 'new' | 'invalid',
+  failedStorageRead?: 'notepad' | 'todo' | 'calendar',
+  crossTabConflict?: { tool: 'notepad' | 'todo' | 'calendar'; notify: boolean },
 ) {
   const vite = await createServer({
     configFile: join(process.cwd(), 'vite.config.ts'),
@@ -27,31 +31,55 @@ async function assertPreRenderedRouteHydrates(
   const priorWindow = Object.getOwnPropertyDescriptor(globalThis, 'window')
   const priorDocument = Object.getOwnPropertyDescriptor(globalThis, 'document')
   const priorNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator')
+  const priorEvent = Object.getOwnPropertyDescriptor(globalThis, 'Event')
   const priorActFlag = Object.getOwnPropertyDescriptor(globalThis, 'IS_REACT_ACT_ENVIRONMENT')
   const priorConsoleError = console.error
   let dom: JSDOM | undefined
   let root: ReturnType<typeof import('react-dom/client').hydrateRoot> | undefined
+  let storageBeforeFailure: { key: string; value: string; read: (key: string) => string | null } | undefined
   const errors: string[] = []
 
   try {
     const { default: App } = await vite.ssrLoadModule('/src/App.tsx')
-    const { loadLocalizedContent } = await vite.ssrLoadModule('/src/locale-data.ts')
+    const { loadBlogPosts, loadLocalizedContent } = await vite.ssrLoadModule('/src/locale-data.ts')
     const localizedContent = await loadLocalizedContent(pathname, '/')
+    const blogPosts = await loadBlogPosts(pathname, '/')
     Object.defineProperty(globalThis, 'window', {
       configurable: true,
       value: { location: { pathname } },
     })
     const html = renderToString(
-      createElement(StrictMode, null, createElement(App, { localizedContent })),
+      createElement(StrictMode, null, createElement(App, { localizedContent, blogPosts })),
     )
     if (expectedContent) assert.match(html, expectedContent)
 
-    dom = new JSDOM(`<div id="root" data-prerendered="true">${html}</div>`, {
+    const styles = verifyConsent
+      ? readFileSync(join(process.cwd(), 'src/index.css'), 'utf8')
+        .match(/html\.analytics-consent-saved \[data-analytics-consent-prompt\] \{[^}]+\}/)?.[0]
+      : ''
+    if (verifyConsent) assert.ok(styles)
+    dom = new JSDOM(`<style>${styles ?? ''}</style><div id="root" data-prerendered="true">${html}</div>`, {
       url: `https://texttoools.com${pathname}`,
       pretendToBeVisual: true,
+      runScripts: 'outside-only',
     })
     if (initialDarkMode) dom.window.document.documentElement.classList.add('dark')
-    dom.window.localStorage.setItem('texttools-ga4-consent', 'accepted')
+    if (verifyConsent !== 'new') {
+      dom.window.localStorage.setItem('texttools-ga4-consent', verifyConsent ?? 'accepted')
+    }
+    if (verifyConsent) {
+      const bootstrap = readFileSync(join(process.cwd(), 'index.html'), 'utf8')
+        .match(/<script>([\s\S]*?)<\/script>/)?.[1]
+      assert.ok(bootstrap)
+      dom.window.eval(bootstrap)
+      const prompt = dom.window.document.querySelector<HTMLElement>('[data-analytics-consent-prompt]')
+      assert.ok(prompt)
+      assert.equal(
+        dom.window.getComputedStyle(prompt).display === 'none',
+        verifyConsent === 'accepted' || verifyConsent === 'rejected',
+        'only a saved valid choice hides the initial prompt before hydration',
+      )
+    }
     if (verifyNotepad && !verifyEmptyNotepad) {
       dom.window.localStorage.setItem('texttools-browser-notepad', 'Migrated draft')
     }
@@ -83,9 +111,33 @@ async function assertPreRenderedRouteHydrates(
         }),
       )
     }
+    if (failedStorageRead) {
+      const key = failedStorageRead === 'notepad' ? 'texttools-browser-notepad'
+        : failedStorageRead === 'todo' ? 'texttools-daily-todo-lists'
+          : 'texttools-calendar-events'
+      const value = failedStorageRead === 'notepad'
+        ? '{"format":"texttools-browser-notes","version":1,"notes":[]}'
+        : failedStorageRead === 'todo'
+          ? '{"2026-01-01":[{"id":"one","text":"Saved task","completed":false}]}'
+          : '{"format":"texttools-calendar-events","version":1,"events":[]}'
+      dom.window.localStorage.setItem(key, value)
+      const storage = dom.window.localStorage
+      const prototype = dom.window.Storage.prototype
+      const originalGetItem = prototype.getItem
+      storageBeforeFailure = { key, value, read: (itemKey) => originalGetItem.call(storage, itemKey) }
+      Object.defineProperty(prototype, 'getItem', {
+        configurable: true,
+        writable: true,
+        value(this: Storage, itemKey: string) {
+          if (itemKey === key) throw new DOMException('Storage unavailable', 'SecurityError')
+          return originalGetItem.call(this, itemKey)
+        },
+      })
+    }
     Object.defineProperty(globalThis, 'window', { configurable: true, value: dom.window })
     Object.defineProperty(globalThis, 'document', { configurable: true, value: dom.window.document })
     Object.defineProperty(globalThis, 'navigator', { configurable: true, value: dom.window.navigator })
+    Object.defineProperty(globalThis, 'Event', { configurable: true, value: dom.window.Event })
     Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', { configurable: true, value: true })
     console.error = (...args: unknown[]) => errors.push(args.map(String).join(' '))
 
@@ -96,11 +148,132 @@ async function assertPreRenderedRouteHydrates(
     await act(async () => {
       root = hydrateRoot(
         dom!.window.document.getElementById('root')!,
-        createElement(StrictMode, null, createElement(App, { localizedContent })),
+        createElement(StrictMode, null, createElement(App, { localizedContent, blogPosts })),
       )
     })
 
     assert.equal(errors.some((message) => /hydration|#418|didn't match/i.test(message)), false, errors.join('\n'))
+    if (failedStorageRead) {
+      await act(async () => {
+        await new Promise((resolve) => dom!.window.setTimeout(resolve, 30))
+      })
+      assert.ok(dom.window.document.querySelector('[role="alert"]'))
+      const mainText = dom.window.document.querySelector('main')?.textContent ?? ''
+      if (failedStorageRead === 'notepad') {
+        assert.doesNotMatch(mainText, /No notes yet\. Create your first note\./)
+        assert.match(mainText, /could not load or save your notes/i)
+      } else if (failedStorageRead === 'todo') {
+        assert.doesNotMatch(mainText, /No tasks for this day yet\./)
+      } else {
+        for (const viewName of ['Day', 'Week', 'Year']) {
+          const button = [...dom.window.document.querySelectorAll<HTMLButtonElement>('button')]
+            .find((item) => item.textContent?.trim() === viewName)
+          assert.ok(button)
+          await act(async () => button.click())
+          assert.doesNotMatch(dom.window.document.querySelector('main')?.textContent ?? '', /No events for this day yet\.|0 events/)
+        }
+      }
+      assert.ok(storageBeforeFailure)
+      assert.equal(storageBeforeFailure.read(storageBeforeFailure.key), storageBeforeFailure.value)
+    }
+    if (crossTabConflict) {
+      await act(async () => {
+        await new Promise((resolve) => dom!.window.setTimeout(resolve, 30))
+      })
+      const { tool, notify } = crossTabConflict
+      const changeValue = (element: HTMLInputElement | HTMLTextAreaElement, value: string) => {
+        Object.getOwnPropertyDescriptor(Object.getPrototypeOf(element), 'value')?.set?.call(element, value)
+        element.dispatchEvent(new dom!.window.Event('input', { bubbles: true }))
+      }
+      let input: HTMLInputElement | HTMLTextAreaElement
+      let submit: HTMLButtonElement | null = null
+      let key: string
+      let externalValue: string
+      if (tool === 'notepad') {
+        input = dom.window.document.querySelector<HTMLTextAreaElement>('#tool-input')!
+        key = 'texttools-browser-notepad'
+        externalValue = JSON.stringify({
+          format: 'texttools-browser-notes',
+          version: 1,
+          notes: [{ id: 'external', title: 'Other tab', text: 'External note', createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z' }],
+        })
+        await act(async () => changeValue(input, 'Local draft'))
+      } else if (tool === 'todo') {
+        input = dom.window.document.querySelector<HTMLInputElement>('#todo-task-input')!
+        submit = input.form!.querySelector<HTMLButtonElement>('button[type="submit"]')
+        key = 'texttools-daily-todo-lists'
+        externalValue = JSON.stringify({ '2026-01-01': [{ id: 'external', text: 'External task', completed: false }] })
+        await act(async () => changeValue(input, 'Local draft'))
+      } else {
+        const create = [...dom.window.document.querySelectorAll<HTMLButtonElement>('button')]
+          .find((button) => button.textContent?.trim() === 'New event')
+        assert.ok(create)
+        await act(async () => create.click())
+        const dialog = dom.window.document.querySelector<HTMLElement>('[role="dialog"]')
+        assert.ok(dialog)
+        input = dialog.querySelector<HTMLInputElement>('input[required]:not([type])')!
+        submit = dialog.querySelector<HTMLButtonElement>('button[type="submit"]')
+        key = 'texttools-calendar-events'
+        externalValue = JSON.stringify({
+          format: 'texttools-calendar-events',
+          version: 1,
+          events: [{ id: 'external', title: 'External event', date: '2026-01-01', endDate: '2026-01-01', color: 'indigo', startTime: '09:00', endTime: '10:00', description: '' }],
+        })
+        await act(async () => changeValue(input, 'Local draft'))
+      }
+      assert.ok(input)
+      dom.window.localStorage.setItem(key, externalValue)
+      if (notify) {
+        await act(async () => dom!.window.dispatchEvent(new dom!.window.StorageEvent('storage', {
+          key, newValue: externalValue,
+        })))
+      }
+      if (tool === 'notepad') {
+        await act(async () => changeValue(input, 'Local draft edited'))
+      } else {
+        assert.ok(submit)
+        if (notify) assert.equal(submit.disabled, true)
+        else await act(async () => submit!.click())
+      }
+      assert.equal(dom.window.localStorage.getItem(key), externalValue)
+      assert.match(dom.window.document.querySelector('[role="alert"]')?.textContent ?? '', /changed in another tab/i)
+      if (tool === 'todo' && !notify) {
+        assert.match(dom.window.document.querySelector('main')?.textContent ?? '', /Local draft/)
+      } else {
+        assert.match(input.value, /Local draft/)
+      }
+    }
+    if (verifyConsent) {
+      const saved = verifyConsent === 'accepted' || verifyConsent === 'rejected'
+      assert.equal(dom.window.document.documentElement.classList.contains('analytics-consent-saved'), false)
+      assert.equal(dom.window.document.querySelector('[data-analytics-consent-prompt]') === null, saved)
+      if (saved) {
+        const settings = [...dom.window.document.querySelectorAll('button')]
+          .find((button) => button.textContent?.trim() === 'Privacy settings')
+        assert.ok(settings)
+        await act(async () => settings.click())
+        const prompt = dom.window.document.querySelector<HTMLElement>('[aria-labelledby="analytics-consent-title"]')
+        assert.ok(prompt)
+        assert.notEqual(dom.window.getComputedStyle(prompt).display, 'none')
+        const newChoice = verifyConsent === 'accepted' ? 'Reject Google Analytics' : 'Accept Google Analytics'
+        const choice = [...prompt.querySelectorAll('button')]
+          .find((button) => button.textContent?.trim() === newChoice)
+        assert.ok(choice)
+        await act(async () => choice.click())
+        assert.equal(
+          dom.window.localStorage.getItem('texttools-ga4-consent'),
+          verifyConsent === 'accepted' ? 'rejected' : 'accepted',
+        )
+        dom.window.localStorage.removeItem('texttools-ga4-consent')
+        await act(async () => dom!.window.dispatchEvent(new dom!.window.StorageEvent('storage', {
+          key: 'texttools-ga4-consent',
+          newValue: null,
+        })))
+        const resetPrompt = dom.window.document.querySelector<HTMLElement>('[data-analytics-consent-prompt]')
+        assert.ok(resetPrompt)
+        assert.notEqual(dom.window.getComputedStyle(resetPrompt).display, 'none')
+      }
+    }
     if (verifyToolMenu) {
       const nav = dom.window.document.querySelector('nav[aria-label="Main navigation"]')
       assert.ok(nav)
@@ -141,6 +314,60 @@ async function assertPreRenderedRouteHydrates(
         )
       })
       assert.equal(dom.window.document.querySelector('#all-tools-menu'), null)
+
+      const triggers = nav.querySelectorAll<HTMLButtonElement>('button[aria-controls="all-tools-menu"]')
+      assert.equal(triggers.length, 2)
+      for (const trigger of triggers) {
+        trigger.focus()
+        await act(async () => trigger.click())
+        const panel = dom.window.document.querySelector<HTMLDivElement>('#all-tools-menu')
+        const firstLink = panel?.querySelector<HTMLAnchorElement>('a[href]')
+        assert.ok(panel)
+        assert.ok(firstLink)
+        const tab = new dom.window.KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
+        await act(async () => trigger.dispatchEvent(tab))
+        assert.equal(tab.defaultPrevented, true)
+        assert.equal(dom.window.document.activeElement, firstLink)
+
+        panel.getBoundingClientRect = () => new dom!.window.DOMRect(100, 100, 400, 300)
+        await act(async () => dom!.window.document.dispatchEvent(
+          new dom!.window.MouseEvent('pointermove', { bubbles: true, clientX: 0, clientY: 0 }),
+        ))
+        assert.ok(dom.window.document.querySelector('#all-tools-menu'))
+
+        const shiftTab = new dom.window.KeyboardEvent('keydown', {
+          key: 'Tab', shiftKey: true, bubbles: true, cancelable: true,
+        })
+        await act(async () => firstLink.dispatchEvent(shiftTab))
+        assert.equal(shiftTab.defaultPrevented, true)
+        assert.equal(dom.window.document.activeElement, trigger)
+
+        await act(async () => trigger.dispatchEvent(
+          new dom!.window.KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }),
+        ))
+        await act(async () => firstLink.dispatchEvent(
+          new dom!.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+        ))
+        assert.equal(dom.window.document.querySelector('#all-tools-menu'), null)
+        assert.equal(dom.window.document.activeElement, trigger)
+
+        await act(async () => trigger.click())
+        const close = dom.window.document.querySelector<HTMLButtonElement>('#all-tools-menu button[aria-label]')
+        assert.ok(close)
+        close.focus()
+        await act(async () => close.click())
+        assert.equal(dom.window.document.activeElement, trigger)
+      }
+
+      await act(async () => allToolsButton.click())
+      const search = dom.window.document.querySelector<HTMLInputElement>('#search-tools input')
+      assert.ok(search)
+      search.focus()
+      await act(async () => search.dispatchEvent(
+        new dom!.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+      ))
+      assert.equal(dom.window.document.querySelector('#all-tools-menu'), null)
+      assert.equal(dom.window.document.activeElement, search)
     }
     if (verifyAllToolsPage) {
       assert.equal(
@@ -221,6 +448,44 @@ async function assertPreRenderedRouteHydrates(
       await act(async () => nextDateButton.click())
       assert.equal(nextDateButton.getAttribute('aria-pressed'), 'true')
       assert.equal(currentDateButton.getAttribute('aria-pressed'), 'false')
+      assert.equal(nextDateButton.tabIndex, 0)
+      assert.equal(currentDateButton.tabIndex, -1)
+      assert.equal(nextDateButton.nextElementSibling?.getAttribute('tabindex'), '0')
+      assert.equal(currentDateButton.nextElementSibling?.getAttribute('tabindex'), '-1')
+      nextDateButton.focus()
+      await act(async () => nextDateButton.dispatchEvent(
+        new dom!.window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }),
+      ))
+      const followingWeek = new Date(nextDate)
+      followingWeek.setDate(followingWeek.getDate() + 7)
+      const findDateButton = (date: Date) => [...dom!.window.document.querySelectorAll<HTMLButtonElement>('button[aria-label]')]
+        .find((button) => button.getAttribute('aria-label') === new Intl.DateTimeFormat('en', { dateStyle: 'full' }).format(date))
+      const followingWeekButton = findDateButton(followingWeek)
+      assert.ok(followingWeekButton)
+      assert.equal(dom.window.document.activeElement, followingWeekButton)
+      assert.equal(followingWeekButton.getAttribute('aria-pressed'), 'true')
+      assert.equal(followingWeekButton.nextElementSibling?.getAttribute('tabindex'), '0')
+      const lastDay = new Date(followingWeek.getFullYear(), followingWeek.getMonth() + 1, 0)
+      const lastDayButton = findDateButton(lastDay)
+      assert.ok(lastDayButton)
+      await act(async () => lastDayButton.click())
+      lastDayButton.focus()
+      await act(async () => lastDayButton.dispatchEvent(
+        new dom!.window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }),
+      ))
+      const nextMonth = new Date(lastDay)
+      nextMonth.setDate(nextMonth.getDate() + 1)
+      const nextMonthButton = findDateButton(nextMonth)
+      assert.ok(nextMonthButton)
+      assert.equal(dom.window.document.activeElement, nextMonthButton)
+      assert.equal(nextMonthButton.getAttribute('aria-pressed'), 'true')
+      const todayButton = [...dom.window.document.querySelectorAll<HTMLButtonElement>('button')]
+        .find((button) => button.textContent?.trim() === 'Today')
+      assert.ok(todayButton)
+      await act(async () => todayButton.click())
+      const restoredNextDateButton = findDateButton(nextDate)
+      assert.ok(restoredNextDateButton)
+      await act(async () => restoredNextDateButton.click())
       assert.equal(dom.window.document.querySelector('main h1')?.textContent, 'Calendar')
       assert.match(dom.window.document.querySelector('main')?.textContent ?? '', /Read the assignment brief/)
       await act(async () => {
@@ -259,8 +524,38 @@ async function assertPreRenderedRouteHydrates(
         (button) => button.textContent?.includes('New event'),
       )
       assert.ok(createButton)
+      createButton.focus()
       await act(async () => createButton.click())
-      const dialog = dom.window.document.querySelector('[role="dialog"]')
+      let dialog = dom.window.document.querySelector('[role="dialog"]')
+      assert.ok(dialog)
+      const closeButton = dialog.querySelector<HTMLButtonElement>('button[aria-label="Close"]')
+      const saveButton = [...dialog.querySelectorAll('button')].find(
+        (button) => button.textContent?.includes('Save event'),
+      )
+      assert.ok(closeButton)
+      assert.ok(saveButton)
+      closeButton.focus()
+      const backwardsTab = new dom.window.KeyboardEvent('keydown', {
+        key: 'Tab', shiftKey: true, bubbles: true, cancelable: true,
+      })
+      await act(async () => closeButton.dispatchEvent(backwardsTab))
+      assert.equal(backwardsTab.defaultPrevented, true)
+      assert.equal(dom.window.document.activeElement, saveButton)
+      const forwardsTab = new dom.window.KeyboardEvent('keydown', {
+        key: 'Tab', bubbles: true, cancelable: true,
+      })
+      await act(async () => saveButton.dispatchEvent(forwardsTab))
+      assert.equal(forwardsTab.defaultPrevented, true)
+      assert.equal(dom.window.document.activeElement, closeButton)
+      createButton.focus()
+      assert.ok(dialog.contains(dom.window.document.activeElement))
+      await act(async () => dom!.window.document.activeElement?.dispatchEvent(
+        new dom!.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+      ))
+      assert.equal(dom.window.document.querySelector('[role="dialog"]'), null)
+      assert.equal(dom.window.document.activeElement, createButton)
+      await act(async () => createButton.click())
+      dialog = dom.window.document.querySelector('[role="dialog"]')
       assert.ok(dialog)
       const changeValue = (element: HTMLInputElement | HTMLTextAreaElement, value: string) => {
         const setter = Object.getOwnPropertyDescriptor(
@@ -294,6 +589,22 @@ async function assertPreRenderedRouteHydrates(
         (button) => button.textContent?.includes('Save event'),
       )
       assert.ok(submit)
+      const endTimeInput = dialog.querySelectorAll<HTMLInputElement>('input[type="time"]')[1]
+      assert.ok(endTimeInput)
+      await act(async () => changeValue(endTimeInput, '08:00'))
+      await act(async () => submit.click())
+      const validationError = dialog.querySelector<HTMLElement>('#calendar-validation-error')
+      assert.ok(validationError)
+      assert.match(validationError.textContent ?? '', /end time must be later/i)
+      assert.equal(dom.window.document.activeElement, validationError)
+      assert.equal(endTimeInput.getAttribute('aria-invalid'), 'true')
+      assert.equal(endTimeInput.getAttribute('aria-describedby'), 'calendar-validation-error')
+      submit.focus()
+      await act(async () => submit.click())
+      assert.equal(dom.window.document.activeElement, validationError)
+      await act(async () => changeValue(endTimeInput, '10:00'))
+      assert.equal(dialog.querySelector('#calendar-validation-error'), null)
+      assert.equal(endTimeInput.hasAttribute('aria-invalid'), false)
       await act(async () => submit.click())
       const saved = JSON.parse(dom.window.localStorage.getItem('texttools-calendar-events') ?? '{}')
       assert.equal(saved.format, 'texttools-calendar-events')
@@ -307,6 +618,43 @@ async function assertPreRenderedRouteHydrates(
       assert.ok(endDateButton)
       assert.match(endDateButton.parentElement?.parentElement?.textContent ?? '', /Test calendar event/)
       assert.equal(dom.window.document.querySelector('[role="dialog"]'), null)
+
+      const savedBeforeFailure = dom.window.localStorage.getItem('texttools-calendar-events')
+      await act(async () => createButton.click())
+      const retryDialog = dom.window.document.querySelector('[role="dialog"]')
+      assert.ok(retryDialog)
+      const retryTitle = retryDialog.querySelector<HTMLInputElement>('input:not([type="date"]):not([type="time"])')
+      const retrySubmit = [...retryDialog.querySelectorAll('button')].find(
+        (button) => button.textContent?.includes('Save event'),
+      )
+      assert.ok(retryTitle)
+      assert.ok(retrySubmit)
+      await act(async () => changeValue(retryTitle, 'Unsaved event'))
+      const storagePrototype = dom.window.Storage.prototype
+      const originalSetItem = Object.getOwnPropertyDescriptor(storagePrototype, 'setItem')
+      assert.ok(originalSetItem)
+      Object.defineProperty(storagePrototype, 'setItem', {
+        ...originalSetItem,
+        value() {
+          throw new dom!.window.DOMException('Quota exceeded', 'QuotaExceededError')
+        },
+      })
+      try {
+        await act(async () => retrySubmit.click())
+        const alert = retryDialog.querySelector('[role="alert"]')
+        assert.ok(alert)
+        assert.match(alert.textContent ?? '', /changes were not saved/i)
+        assert.equal(dom.window.document.activeElement, alert)
+        assert.equal(retryTitle.value, 'Unsaved event')
+        assert.equal(dom.window.localStorage.getItem('texttools-calendar-events'), savedBeforeFailure)
+      } finally {
+        Object.defineProperty(storagePrototype, 'setItem', originalSetItem)
+      }
+      await act(async () => retrySubmit.click())
+      assert.equal(dom.window.document.querySelector('[role="dialog"]'), null)
+      const retried = JSON.parse(dom.window.localStorage.getItem('texttools-calendar-events') ?? '{}')
+      assert.equal(retried.events.length, 2)
+      assert.equal(retried.events[1].title, 'Unsaved event')
     }
     if (verifyContentCalendar) {
       assert.equal(
@@ -444,6 +792,48 @@ async function assertPreRenderedRouteHydrates(
       assert.ok(dom.window.document.querySelector('#tool-input'))
       assert.equal(dom.window.document.activeElement?.id, 'tool-input')
     }
+    if (pathname === '/blog/how-to-write-a-meeting-recap-email/') {
+      let copied = ''
+      let failCopy = false
+      Object.defineProperty(dom.window.navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: async (value: string) => {
+          if (failCopy) throw new Error('Clipboard unavailable')
+          copied = value
+        } },
+      })
+      const button = [...dom.window.document.querySelectorAll('button')]
+        .find((item) => item.textContent?.trim() === 'Copy recap email template')
+      assert.ok(button)
+      button.focus()
+      await act(async () => button.click())
+      assert.equal(copied, readFileSync(join(process.cwd(), 'public/downloads/meeting-recap-email-template.txt'), 'utf8'))
+      assert.equal(dom.window.document.activeElement, button)
+      assert.ok([...dom.window.document.querySelectorAll('[role="status"]')]
+        .some((item) => item.textContent?.trim() === 'Template copied to clipboard.'))
+      failCopy = true
+      await act(async () => button.click())
+      assert.match(dom.window.document.querySelector('[role="alert"]')?.textContent ?? '', /Could not copy/)
+    }
+    if (pathname === '/tools/json-formatter/') {
+      const input = dom.window.document.querySelector<HTMLTextAreaElement>('#tool-input')
+      assert.ok(input)
+      const setValue = Object.getOwnPropertyDescriptor(dom.window.HTMLTextAreaElement.prototype, 'value')?.set
+      assert.ok(setValue)
+      await act(async () => {
+        setValue.call(input, '{')
+        input.dispatchEvent(new dom!.window.Event('input', { bubbles: true }))
+      })
+      assert.equal(input.getAttribute('aria-invalid'), 'true')
+      assert.equal(input.getAttribute('aria-describedby'), 'json-format-error')
+      assert.equal(dom.window.document.getElementById('json-format-error')?.getAttribute('role'), 'alert')
+      await act(async () => {
+        setValue.call(input, '{}')
+        input.dispatchEvent(new dom!.window.Event('input', { bubbles: true }))
+      })
+      assert.equal(input.hasAttribute('aria-invalid'), false)
+      assert.equal(input.hasAttribute('aria-describedby'), false)
+    }
     if (initialDarkMode) {
       assert.equal(
         dom.window.document.querySelector('[aria-label="Switch to light mode"]') !== null,
@@ -461,6 +851,7 @@ async function assertPreRenderedRouteHydrates(
       ['window', priorWindow],
       ['document', priorDocument],
       ['navigator', priorNavigator],
+      ['Event', priorEvent],
       ['IS_REACT_ACT_ENVIRONMENT', priorActFlag],
     ] as const) {
       if (descriptor) Object.defineProperty(globalThis, key, descriptor)
@@ -469,6 +860,12 @@ async function assertPreRenderedRouteHydrates(
     await vite.close()
   }
 }
+
+test('consent prompt stays hidden for saved choices before hydration and remains editable', async () => {
+  for (const consent of ['accepted', 'rejected', 'new', 'invalid'] as const) {
+    await assertPreRenderedRouteHydrates('/', undefined, false, false, false, false, false, false, false, false, consent)
+  }
+})
 
 test('pre-rendered find-replace route hydrates without React mismatch', async () => {
   await assertPreRenderedRouteHydrates('/tools/find-replace/')
@@ -529,8 +926,87 @@ test('English workplace writing pages link their free templates and related guid
   )
   await assertPreRenderedRouteHydrates('/fr/blog/project-risk-register-template/', /404/)
   await assertPreRenderedRouteHydrates(
+    '/blog/how-to-write-meeting-action-items/',
+    /how-to-write-meeting-minutes[\s\S]*tools\/daily-todo-list/,
+  )
+  await assertPreRenderedRouteHydrates('/fr/blog/how-to-write-meeting-action-items/', /404/)
+  await assertPreRenderedRouteHydrates(
+    '/blog/how-to-write-a-meeting-recap-email/',
+    /meeting-recap-email-template\.txt[\s\S]*how-to-write-meeting-minutes[\s\S]*tools\/word-counter[\s\S]*tools\/browser-notepad/,
+  )
+  await assertPreRenderedRouteHydrates('/fr/blog/how-to-write-a-meeting-recap-email/', /404/)
+  await assertPreRenderedRouteHydrates(
+    '/blog/project-kickoff-meeting-template/',
+    /Copyable project kickoff meeting template[\s\S]*how-to-write-a-meeting-agenda[\s\S]*tools\/browser-notepad[\s\S]*tools\/daily-todo-list/,
+  )
+  await assertPreRenderedRouteHydrates('/fr/blog/project-kickoff-meeting-template/', /404/)
+  await assertPreRenderedRouteHydrates(
     '/tools/keyword-density/',
     /Read the keyword density guide/,
+  )
+})
+
+test('article recommendations point to relevant tools in every locale', async () => {
+  const vite = await createServer({
+    configFile: join(process.cwd(), 'vite.config.ts'),
+    mode: 'production',
+    server: { middlewareMode: true, hmr: false },
+    appType: 'custom',
+  })
+  const priorWindow = Object.getOwnPropertyDescriptor(globalThis, 'window')
+
+  try {
+    const { default: App } = await vite.ssrLoadModule('/src/App.tsx')
+    const { loadBlogPosts, loadLocalizedContent } = await vite.ssrLoadModule('/src/locale-data.ts')
+    const articles = [
+      ['youtube-description-character-limit', 'character-counter'],
+      ['instagram-caption-character-limit', 'character-counter'],
+      ['how-to-count-characters-in-excel', 'character-counter'],
+      ['how-to-compare-document-versions', 'text-diff'],
+      ['keyword-density-guide', 'keyword-density'],
+    ]
+
+    for (const prefix of ['', '/es', '/fr', '/pt-br', '/zh-cn']) {
+      for (const [slug, tool] of articles) {
+        const pathname = `${prefix}/blog/${slug}/`
+        const localizedContent = await loadLocalizedContent(pathname, '/')
+        const blogPosts = await loadBlogPosts(pathname, '/')
+        Object.defineProperty(globalThis, 'window', {
+          configurable: true,
+          value: { location: { pathname } },
+        })
+        const html = renderToString(createElement(App, { localizedContent, blogPosts }))
+        const dom = new JSDOM(html)
+        const navs = dom.window.document.querySelectorAll('article nav')
+        const relatedTools = navs[navs.length - 1]
+        assert.ok(relatedTools, `${pathname} has related tools navigation`)
+        assert.ok(
+          relatedTools.querySelector(`a[href="${prefix}/tools/${tool}/"]`),
+          `${pathname} links to the relevant localized tool`,
+        )
+        assert.equal(
+          relatedTools.querySelector(`a[href="${prefix}/tools/word-counter/"]`),
+          null,
+          `${pathname} does not recommend the unrelated default tool`,
+        )
+        dom.window.close()
+      }
+    }
+  } finally {
+    if (priorWindow) Object.defineProperty(globalThis, 'window', priorWindow)
+    else Reflect.deleteProperty(globalThis, 'window')
+    await vite.close()
+  }
+})
+
+test('meeting request guide connects to related English guides', async () => {
+  await assertPreRenderedRouteHydrates(
+    '/blog/how-to-write-a-meeting-request-email/',
+    /blog\/how-to-write-a-meeting-agenda\/[\s\S]*blog\/how-to-write-meeting-minutes\/[\s\S]*blog\/how-to-write-follow-up-email\//,
+  )
+  await assertPreRenderedRouteHydrates(
+    '/blog/how-to-write-a-meeting-agenda/',
+    /blog\/how-to-write-a-meeting-request-email\//,
   )
 })
 
@@ -594,6 +1070,33 @@ test('all-tools menu remains open while the pointer moves away from the navigati
 
 test('pre-rendered daily todo list route hydrates without React mismatch', async () => {
   await assertPreRenderedRouteHydrates('/tools/daily-todo-list/')
+})
+
+test('storage read failures do not show false empty states or overwrite saved data', async () => {
+  for (const [pathname, storage] of [
+    ['/tools/browser-notepad/', 'notepad'],
+    ['/tools/daily-todo-list/', 'todo'],
+    ['/calendar/', 'calendar'],
+  ] as const) {
+    await assertPreRenderedRouteHydrates(
+      pathname, undefined, false, false, false, false, false, false, false, false, undefined, storage,
+    )
+  }
+})
+
+test('conflicting changes from another tab do not overwrite saved notes, tasks, or events', async () => {
+  for (const [pathname, tool] of [
+    ['/tools/browser-notepad/', 'notepad'],
+    ['/tools/daily-todo-list/', 'todo'],
+    ['/calendar/', 'calendar'],
+  ] as const) {
+    for (const notify of [true, false]) {
+      await assertPreRenderedRouteHydrates(
+        pathname, undefined, false, false, false, false, false, false, false, false,
+        undefined, undefined, { tool, notify },
+      )
+    }
+  }
 })
 
 test('browser notepad migrates, edits, and saves multiple notes', async () => {

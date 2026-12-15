@@ -182,3 +182,53 @@ test('monthly recurrence clamps short months and crosses year boundaries', () =>
   })
   assert.equal(getCalendarEventOccurrence(event, '2024-05-01'), null)
 })
+
+test('monthly recurrence handles non-leap February and returns to the original day', () => {
+  const event: CalendarEvent = {
+    ...sampleEvent,
+    date: '2025-01-31',
+    endDate: '2025-01-31',
+    recurrence: { interval: 1, unit: 'month', end: { type: 'never' } },
+  }
+
+  assert.deepEqual(getCalendarEventOccurrence(event, '2025-02-28'), {
+    startDate: '2025-02-28',
+    endDate: '2025-02-28',
+  })
+  assert.equal(getCalendarEventOccurrence(event, '2025-03-28'), null)
+  assert.deepEqual(getCalendarEventOccurrence(event, '2025-03-31'), {
+    startDate: '2025-03-31',
+    endDate: '2025-03-31',
+  })
+})
+
+test('recurrences and day navigation preserve calendar dates across clock changes', () => {
+  for (const [start, occurrence, end] of [
+    ['2024-03-08', '2024-03-10', '2024-03-11'],
+    ['2024-03-29', '2024-03-31', '2024-04-01'],
+    ['2024-10-25', '2024-10-27', '2024-10-28'],
+    ['2024-11-01', '2024-11-03', '2024-11-04'],
+  ]) {
+    const [year, month, day] = start.split('-').map(Number)
+    const event: CalendarEvent = {
+      ...sampleEvent,
+      date: start,
+      endDate: getCalendarDateKey(new Date(year, month - 1, day + 1)),
+      recurrence: { interval: 2, unit: 'day', end: { type: 'count', count: 2 } },
+    }
+
+    assert.deepEqual(getCalendarEventOccurrence(event, occurrence), {
+      startDate: occurrence,
+      endDate: end,
+    })
+    assert.deepEqual(getCalendarEventOccurrence(event, end), {
+      startDate: occurrence,
+      endDate: end,
+    })
+    const [occurrenceYear, occurrenceMonth, occurrenceDay] = occurrence.split('-').map(Number)
+    assert.equal(
+      getCalendarDateKey(shiftCalendarDate(new Date(occurrenceYear, occurrenceMonth - 1, occurrenceDay), 'day', 1)),
+      end,
+    )
+  }
+})

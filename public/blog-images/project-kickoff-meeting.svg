@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Project kickoff meeting template</title>
+  <desc id="desc">A project kickoff plan shows a goal, a scope boundary, and a dependency to confirm.</desc>
+  <rect width="1200" height="630" rx="36" fill="#F2F5FB"/>
+  <circle cx="1095" cy="65" r="155" fill="#DFE9F8"/>
+  <circle cx="75" cy="590" r="135" fill="#E4EAF6"/>
+  <text x="80" y="80" fill="#476391" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">TEXTTOOOLS  /  WORKPLACE WRITING</text>
+  <text x="80" y="143" fill="#172033" font-family="Arial, sans-serif" font-size="42" font-weight="700">Project kickoff meeting</text>
+  <text x="80" y="181" fill="#50637D" font-family="Arial, sans-serif" font-size="22">A practical template for a clearer project start.</text>
+  <rect x="80" y="220" width="1040" height="315" rx="22" fill="#FFFFFF"/>
+  <text x="112" y="263" fill="#60738C" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2">PROJECT: CUSTOMER ONBOARDING GUIDE</text>
+  <line x1="112" y1="285" x2="1088" y2="285" stroke="#E1E8F1" stroke-width="2"/>
+  <circle cx="130" cy="332" r="15" fill="#DBEAFE"/>
+  <text x="163" y="340" fill="#172033" font-family="Arial, sans-serif" font-size="23" font-weight="700">Goal:</text>
+  <text x="275" y="340" fill="#34445C" font-family="Arial, sans-serif" font-size="23">Help customers complete their first setup.</text>
+  <circle cx="130" cy="403" r="15" fill="#DCFCE7"/>
+  <text x="163" y="411" fill="#172033" font-family="Arial, sans-serif" font-size="23" font-weight="700">Scope:</text>
+  <text x="275" y="411" fill="#34445C" font-family="Arial, sans-serif" font-size="23">Written guide first; video is not included.</text>
+  <circle cx="130" cy="474" r="15" fill="#FEF3C7"/>
+  <text x="163" y="482" fill="#172033" font-family="Arial, sans-serif" font-size="23" font-weight="700">Open item:</text>
+  <text x="330" y="482" fill="#34445C" font-family="Arial, sans-serif" font-size="23">Confirm the current setup instructions.</text>
+  <text x="80" y="584" fill="#476391" font-family="Arial, sans-serif" font-size="19" font-weight="700">GOALS  •  SCOPE  •  ROLES  •  NEXT STEPS</text>
+</svg>

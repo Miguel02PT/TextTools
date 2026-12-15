@@ -1,5 +1,688 @@
 [
   {
+    "slug": "project-kickoff-meeting-template",
+    "published": "2026-12-14",
+    "englishOnly": true,
+    "title": "Project Kickoff Meeting Template: Agenda and Worked Example | TextToools",
+    "description": "Plan a project kickoff with a copyable template, a 60-minute agenda, and a worked example covering scope, roles, risks, and next steps.",
+    "summary": "Start a project with a shared understanding of its purpose, boundaries, responsibilities, and open questions. Adapt the kickoff template and worked example to your team.",
+    "image": "blog-images/project-kickoff-meeting.svg",
+    "imageAlt": "A project kickoff plan showing the project goal, a scope boundary, and an open dependency.",
+    "sections": [
+      {
+        "heading": "What is a project kickoff meeting?",
+        "paragraphs": [
+          "A project kickoff is a conversation at the start of an initiative that brings the people doing, guiding, or approving the work together around a common starting point. The aim is to leave with a shared understanding of the goal, the boundaries of the work, who is involved, and what needs to happen next. A kickoff is not proof that every detail has been decided.",
+          "For example, a small team preparing a new customer onboarding guide may need to agree on which customers the first version serves, who can approve the copy, and when the support team can review it. Those answers help people start work without silently making different assumptions. A larger project may need more than one session to reach the same level of clarity.",
+          "Atlassian describes a kickoff as a way to align the project team on purpose, roles, and success. Asana's kickoff template also highlights preparation, meeting roles, and follow-up. The template below adapts those ideas into plain text; the situations, people, and dates in the worked example are fictional."
+        ]
+      },
+      {
+        "heading": "Kickoff, project brief, and regular status meeting",
+        "paragraphs": [
+          "A project brief is a document describing the proposed work; the kickoff is the discussion that helps people understand and challenge that starting point. A regular status meeting comes later, when the team can report progress against the agreed plan. Meeting minutes capture what happened in a particular meeting, and a decision log tracks decisions over time. One does not automatically replace another.",
+          "Prepare an initial brief before inviting everyone, but mark assumptions that need discussion. If a budget or contract has already been approved, identify it as a constraint rather than asking the meeting to approve it again. If it is not approved, do not describe the kickoff itself as permission to spend or begin work. Use the organization's approval process."
+        ]
+      },
+      {
+        "heading": "Before the meeting: decide what needs an answer",
+        "paragraphs": [
+          "Ask the sponsor or project lead what must be clearer at the end of the session than at the start. Choose two or three outcomes that require the people in the room, such as confirming the first deliverable's boundary, identifying its reviewer, and agreeing on a way to resolve an access dependency. Avoid turning the meeting into a read-through of information that participants can review beforehand.",
+          "Collect the current brief, relevant agreements, draft timeline, and known constraints. Check which documents are approved and which are still proposals. Send a concise preparation request with accessible links, an owner, and enough notice for the people involved. If the necessary decision-maker cannot attend, arrange a delegate with the right authority or label that decision as pending.",
+          "Invite the people who will contribute, provide required input, or make decisions; send a summary to others who only need to stay informed. For a client project, agree internally which commitments can be discussed and who can approve changes. Record the meeting time and time zone, especially when people work across locations."
+        ]
+      },
+      {
+        "heading": "Copyable project kickoff meeting template",
+        "paragraphs": [
+          "Copy these prompts into a document or your preferred text editor. Replace the brackets with confirmed information, remove irrelevant fields, and keep unknowns visible instead of filling them with guesses. This is a working aid, not a contract, formal approval, or a substitute for your organization's project controls."
+        ],
+        "bullets": [
+          "Project and meeting: [Name] | [date, time, time zone, and location or meeting link].",
+          "Purpose and intended outcome: [Why the project exists and what this kickoff should clarify].",
+          "Participants: [Names and project roles] | Facilitator: [name] | Note-taker: [name].",
+          "Starting point: [Link to the current brief or agreement, with version and approval status].",
+          "Goal and success: [Desired outcome and how it will be assessed, or who will propose a measure].",
+          "Scope: [First deliverable and included work] | Not included: [explicit boundary] | Pending: [open scope question].",
+          "Roles and approvals: [Work owner] | [Reviewer] | [Person authorized to approve, or status unknown].",
+          "Milestones and dependencies: [Proposed date or checkpoint] | [What must happen first and who will confirm it].",
+          "Risks and questions: [Risk or unresolved question] | [Person coordinating a response] | [Next review date].",
+          "Agenda: [Topic, desired outcome, discussion lead, and time for each item].",
+          "After the meeting: Decisions [what was agreed and by whom]; actions [work, agreed owner, and due date]; open items [question, coordinator, and next checkpoint]."
+        ],
+        "paragraphsAfterBullets": [
+          "The same person may fill several roles on a small project, but writing them separately exposes gaps. A reviewer can provide feedback without necessarily having authority to approve the outcome. If nobody can confirm that authority during the meeting, record who will find out and when."
+        ]
+      },
+      {
+        "heading": "A practical 60-minute kickoff agenda",
+        "paragraphs": [
+          "Use this schedule as a starting point, not a required meeting length. Send background in advance and adjust the blocks to the decisions your team actually needs. A short project might need less time; a complicated or disputed scope may need a separate working session."
+        ],
+        "bullets": [
+          "0–5 minutes: Introductions, meeting purpose, and the decisions or questions to address.",
+          "5–15 minutes: Project goal, intended users, and how the team will recognize a useful result.",
+          "15–25 minutes: First deliverable, scope boundaries, and items awaiting approval.",
+          "25–35 minutes: Responsibilities, review path, and who can authorize decisions.",
+          "35–45 minutes: Proposed milestones, dependencies, and assumptions behind the dates.",
+          "45–55 minutes: Key risks, unresolved questions, and how the team will communicate.",
+          "55–60 minutes: Read back decisions, agreed actions, owners, dates, and open questions."
+        ],
+        "paragraphsAfterBullets": [
+          "When a discussion cannot be resolved in its time block, state what is missing and agree on a next step rather than inventing consensus. A parking list is useful only if each important item has a coordinator and a checkpoint. Do not assign a commitment to an absent person without confirming it with them."
+        ]
+      },
+      {
+        "heading": "Worked example: an onboarding guide",
+        "paragraphs": [
+          "Imagine an internal team preparing a guide for new customers. The kickoff is on 12 January. Alex facilitates, Maya writes the guide, and Luis represents the support team. The project sponsor, Sam, has authorized a draft for review; the final publication decision remains with Sam. The following is an illustrative record, not a claim that the work is already approved for publication.",
+          "Goal: help new customers complete their first setup without contacting support for basic instructions. Proposed measure: compare support questions about setup before and after release, using a method the team will define with support. The group agrees that the first version will cover account access and the first setup checklist. A video tutorial and translated versions are outside this first draft.",
+          "Milestone: Maya proposes a draft by 24 January, conditional on receiving the current setup steps. Luis agrees to confirm those steps with the support team by 17 January. The team has not yet agreed on a publication date because the review capacity is unknown. Luis will ask who can review the draft and report back at the 19 January check-in.",
+          "Open risk: the existing setup instructions may be out of date. Agreed action: Luis will identify the current source by 17 January; Maya will flag any conflicting instructions rather than choosing one without confirmation. Decision: prepare the first draft for review within the stated scope. Pending: the success measure, review date, and publication approval.",
+          "Notice the difference between a proposed draft date and a confirmed dependency. The team has a concrete first move, but the open items remain open. After the meeting, the note-taker should confirm the dates with the people involved and share the record through an appropriate team channel."
+        ]
+      },
+      {
+        "heading": "Make scope and success testable",
+        "paragraphs": [
+          "A goal such as “improve onboarding” is a direction, not a useful definition of the first deliverable. Ask who the work serves, what will be produced, and what is deliberately outside this phase. A boundary such as “English written guide only; no video in the initial draft” helps the team spot requests that need a separate decision.",
+          "A success measure should have an owner, a way to collect evidence, and a review point. The evidence might be a completed usability review, a reduction in a defined type of support request, or acceptance against agreed criteria. Do not invent a numerical target or promise a result merely to make the plan look measurable. If baseline data is missing, make finding it an action."
+        ]
+      },
+      {
+        "heading": "Clarify ownership without inventing authority",
+        "paragraphs": [
+          "For each meaningful deliverable, ask who will do the work, who will review it, who makes the final decision, and who needs to be informed. On a small team one person may carry more than one responsibility. For a larger team, a separate responsibility matrix may be helpful, but it does not replace checking that the named people accept their roles.",
+          "A client contact is not necessarily the contract approver, and a project manager cannot automatically approve every change. Ask how scope changes are assessed, who can authorize them, and where the outcome will be recorded. If the answer is unclear, record it as an open question and keep new requests separate from approved work."
+        ]
+      },
+      {
+        "heading": "Surface dependencies, risks, and realistic dates",
+        "paragraphs": [
+          "A dependency is something the work needs before it can move forward: access to a system, source material, a reviewer, or another team's decision. A risk is an uncertain event that could affect the work, such as the reviewer becoming unavailable. A missing input may already be an issue rather than a future risk. The label matters less than making the consequence and next action visible.",
+          "Write dates with their assumptions. “Draft on 24 January if the source is confirmed by 17 January” is more useful than an unexplained delivery date. Ask who will confirm the input, when the team will check it, and what happens if it is late. Separate a proposed milestone from an agreed commitment, and include a time zone when an exact time matters."
+        ]
+      },
+      {
+        "heading": "Adapt the kickoff for a client project",
+        "paragraphs": [
+          "For a client engagement, begin with the current agreement and any approved statement of work. Confirm the audience, deliverables, review process, communication channel, and who can approve materials on each side. Discuss practical access needs without putting passwords or sensitive customer information in a meeting note.",
+          "If a client asks for extra work, record the request and its status; do not describe it as included or approved until the agreed change process is complete. If an internal discussion about staffing, commercial terms, or confidential risks is needed, hold it separately and share only the appropriate version of the notes. When in doubt, follow your organization's access and retention rules."
+        ]
+      },
+      {
+        "heading": "After the meeting: turn notes into a working record",
+        "paragraphs": [
+          "Send a concise recap to the appropriate participants. Separate decisions actually made from proposals and unresolved questions. For each action, state the work, the person who agreed to coordinate it, and the agreed date or next checkpoint. Invite corrections, but do not assume that silence is formal approval. Link to the current brief and any decision or risk records that the team uses.",
+          "Review open items at the next agreed checkpoint. When an owner or deadline changes, update the shared system your team relies on and tell affected people. Keep a history of important decisions according to your organization's process rather than quietly replacing the original record."
+        ]
+      },
+      {
+        "heading": "Use TextToools to prepare your own draft",
+        "paragraphs": [
+          "You can copy the template into TextToools' Browser Notepad to draft a personal version and use the Daily To-Do List to track your own agreed preparation and follow-up. These tools save data in the current browser on the current device; they do not assign work to teammates, sync across devices, or replace a shared project record. Keep a separate copy where appropriate.",
+          "Use fictional or non-sensitive information when working on a shared device or browser profile. For confidential project, client, or personal data, follow your organization's approved storage and sharing rules. The goal is a clear working record, not a particular word count or a longer meeting."
+        ]
+      },
+      {
+        "heading": "Kickoff checklist",
+        "paragraphs": [
+          "Before the meeting, identify the purpose, invite the right participants, and share the current materials. During the discussion, confirm the first deliverable, boundaries, roles, proposed dates, dependencies, and decisions that require further approval. Before closing, read back what was agreed and name a coordinator and checkpoint for each important open item.",
+          "Afterward, share a corrected record, make the next review visible, and revisit assumptions as the work progresses. A useful kickoff gives people enough clarity to take the next responsible step while being honest about what is not yet known."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. The site provides straightforward text tools for people who write, study, teach, and work with words."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "How to plan a project kickoff",
+        "publisher": "Atlassian",
+        "url": "https://www.atlassian.com/team-playbook/plays/project-kickoff"
+      },
+      {
+        "title": "Kickoff meeting template",
+        "publisher": "Asana",
+        "url": "https://asana.com/templates/kickoff-meeting"
+      }
+    ]
+  },
+  {
+    "slug": "how-to-write-a-meeting-recap-email",
+    "published": "2026-12-14",
+    "englishOnly": true,
+    "title": "How to Write a Meeting Recap Email: Templates and Examples | TextToools",
+    "description": "Write a clear meeting recap email with decisions, next steps, and open questions. Includes copyable templates, examples, and a practical sending checklist.",
+    "summary": "Turn a meeting into a useful follow-up message. Use practical templates to share decisions, clarify next steps, and ask for corrections without confusing a recap with formal minutes.",
+    "image": "blog-images/meeting-recap-email.svg",
+    "imageAlt": "A meeting recap email highlighting a decision, an action with an owner and date, and an open question.",
+    "sections": [
+      {
+        "heading": "What is a meeting recap email?",
+        "paragraphs": [
+          "A meeting recap email is a short message sent after a meeting to tell relevant people what was decided, what happens next, and what still needs an answer. Its job is not to replay every conversation. It gives readers a reliable starting point for action, including those who could not attend.",
+          "A useful recap might say: “The team agreed to test the onboarding checklist with five volunteers. Maya will share a draft with the support lead by 18 March. The pilot start date remains open until the support lead confirms availability.” The decision, the agreed action, and the unresolved point are distinct. If a commitment or date was not actually agreed, label it as proposed or unconfirmed.",
+          "The message is a distribution and clarification tool. It may link to more detailed notes, formal minutes, a decision log, or a task tracker, but it does not automatically replace them. The examples below are fictional; adapt names, dates, and details to your own meeting."
+        ]
+      },
+      {
+        "heading": "Recap email, meeting minutes, or a follow-up request?",
+        "paragraphs": [
+          "Meeting minutes are the meeting record. For a committee or board, they may need a specified format, approval process, and retention practice. A recap is a readable message that distributes the relevant outcomes; it may link to draft or approved minutes. Follow your organization's rules rather than assuming an informal email satisfies a formal record requirement. Loughborough University's committee guidance distinguishes a concise record of decisions and actions from a word-for-word transcript.",
+          "A meeting request email asks people to attend a future conversation. A follow-up email after no response reminds someone about an earlier unanswered request. A meeting recap comes after a discussion that has already happened and tells its readers what came out of it. You can include a request for confirmation, but do not turn the whole message into a transcript or a generic reminder.",
+          "Send a recap when there are decisions to communicate, actions to coordinate, or unresolved questions that affect others. For a brief discussion with no outcome or follow-up, another message may add noise rather than value."
+        ]
+      },
+      {
+        "heading": "Gather the facts before you write",
+        "paragraphs": [
+          "Start with the agenda, your notes, and any documents used in the meeting. Identify what was actually agreed, who was authorized to decide, and which details still need confirmation. If the discussion ended without a decision, write that plainly. A proposed solution is not an approved one just because it was the last idea mentioned.",
+          "Check each action against the person's stated commitment. An absent colleague should not discover a firm assignment and deadline that nobody agreed with them. Where a date is missing, ask for a date or record a specific checkpoint for agreeing one. Check names, links, version numbers, and any deadlines before sending.",
+          "If you are uncertain about a significant decision, ask the meeting lead or decision-maker rather than guessing. Mark the message as a draft when review is needed, and avoid presenting AI-generated summaries or rough notes as an authoritative record without checking them against a reliable source."
+        ]
+      },
+      {
+        "heading": "A simple structure readers can scan",
+        "paragraphs": [
+          "Put the meeting name, date, and purpose where a reader can identify them quickly. Then lead with the outcomes that matter, followed by next steps and unresolved questions. The right level of detail depends on the meeting: a two-person check-in may need three sentences; a project meeting with several owners may need a short list and links."
+        ],
+        "bullets": [
+          "Subject: Name the project or meeting and make the recap recognizable.",
+          "Opening: Say what the message covers and identify the meeting date.",
+          "Decisions: Record the outcome and any important limits or conditions.",
+          "Next steps: State the work, owner, agreed date, and expected result.",
+          "Open questions: Name what remains unresolved and who will coordinate an answer, if agreed.",
+          "Links and corrections: Point to the right document and invite readers to correct inaccuracies."
+        ],
+        "paragraphsAfterBullets": [
+          "An item can belong in more than one place. A decision to run a pilot may create a separate action to prepare materials. State the decision once, then describe the work needed to carry it out. If a section has nothing to report, omit it or say “No decisions made” when that distinction is useful."
+        ]
+      },
+      {
+        "heading": "Copyable meeting recap email template",
+        "paragraphs": [
+          "Copy the text below into your email editor and replace the bracketed prompts. Delete unused sections rather than filling them with invented details. The template is for routine workplace communication; use your organization's approved wording and process where required."
+        ],
+        "bullets": [
+          "Subject: [Project or meeting] recap — [meeting date]",
+          "Hi [names],",
+          "Here is a short recap of [meeting purpose] on [date].",
+          "Decisions: [Outcome, scope, and any condition; or state that no decision was made.]",
+          "Next steps: [Name] will [specific work and expected result] by [agreed date]. [Repeat as needed.]",
+          "Open questions: [Question] — [person coordinating the answer, if agreed] — [next checkpoint or date to confirm].",
+          "Reference: [Link to the appropriate notes, document, or tracker.]",
+          "Please reply by [reasonable date] if I have missed or misstated anything. [Name]"
+        ],
+        "paragraphsAfterBullets": [
+          "The correction date is a request for review, not proof that everyone has approved the contents. If an approval is required, ask for it explicitly and use the appropriate process. Where the email system supports plain text, the same structure works without special formatting or a table."
+        ]
+      },
+      {
+        "heading": "Example: a project planning recap",
+        "paragraphs": [
+          "Subject: Onboarding pilot recap — 10 March",
+          "Hi Maya and Luis, thanks for the planning discussion. We agreed to test the draft onboarding checklist with five volunteers before deciding whether to use it more widely. The pilot is limited to the support team's new starters.",
+          "Next steps: Maya will send the draft checklist to Luis by 18 March for review. Luis will confirm volunteer availability by 20 March. Both dates were agreed during the meeting. The pilot start date is still open; Maya and Luis will propose a date after availability is confirmed.",
+          "Reference: [link to the shared pilot notes and checklist]. Please reply by 13 March if I have missed a decision or recorded an action incorrectly. Thanks, Alex.",
+          "This example separates the decision to test from a future decision about wider use. It also avoids inventing a pilot start date. Replace the bracketed reference with a real, access-controlled link, and check that each recipient can open it."
+        ]
+      },
+      {
+        "heading": "Example: a client call with approval still pending",
+        "paragraphs": [
+          "Subject: Website copy call recap — 6 April",
+          "Hi Jordan, thanks for walking through the draft today. We discussed shortening the service-page introduction. The proposed wording is not approved yet; your team will review it against the current product details.",
+          "Next steps: I will send the revised introduction by 9 April. You will let me know who can review the product details by 10 April. Once we receive that feedback, we can agree on the publication date. The working draft is here: [link]. Please let me know if this summary differs from your understanding. Best, Alex.",
+          "A client recap should reflect the actual commercial relationship. Do not promise delivery, describe an estimate as a signed price, or claim client approval when it has not been given. If the call changes a contract, route the change through the agreed approval process rather than treating this example as legal wording."
+        ]
+      },
+      {
+        "heading": "Example: no decision and an absent owner",
+        "paragraphs": [
+          "Subject: Reporting discussion recap — 2 June",
+          "Hi team, we compared two reporting options but did not choose one. The main open question is whether the current data export includes the required history.",
+          "Next step: Priya agreed to ask the data team about the export by 5 June. We discussed asking Morgan to estimate the work, but Morgan was absent; the proposed owner and timing are awaiting confirmation. We will revisit the choice after the export question is answered. Notes: [link]. Please reply if I missed anything. Thanks, Lee.",
+          "This version is useful even though the group reached no decision. It records why a decision is pending, distinguishes a confirmed action from a proposed one, and does not create a deadline on Morgan's behalf. If Priya later confirms Morgan's availability, update the shared tracker rather than silently rewriting the original agreement."
+        ]
+      },
+      {
+        "heading": "Choose a subject, recipients, and timing",
+        "paragraphs": [
+          "A searchable subject can combine the meeting or project name, the date, and “recap” or “next steps.” For example, “Onboarding pilot recap — 10 March” gives more context than “Following up.” Keep an existing thread when it helps people find the discussion; start a new one when the old subject would mislead readers or the recipient list has changed.",
+          "Send the message to people who need the outcomes or have agreed actions, not automatically to everyone who might be interested. An absent stakeholder may need a concise explanation of the decision that affects them. Review the recipient list before including sensitive details, and use your organization's rules for confidential information and external sharing.",
+          "Send the recap promptly while the discussion is fresh, allowing enough time to verify the important points. Same-day delivery may work for a routine meeting; a formal review or a complex client decision can take longer. If a critical answer is needed before the verified recap is ready, communicate that request separately and clearly."
+        ]
+      },
+      {
+        "heading": "Write decisions and open questions accurately",
+        "paragraphs": [
+          "A topic is not an outcome. “Discussed the launch” leaves the reader guessing; “Agreed to postpone the launch until the accessibility review is complete” states a decision and its condition. Do not attach a date, budget, or approval that the decision-maker did not confirm.",
+          "For unresolved matters, explain what information or authority is needed next. Compare “Budget TBD” with “Budget remains unapproved; the finance lead will confirm whether the revised estimate can be reviewed at the next planning meeting.” The second statement is useful only if the finance lead agreed to that step.",
+          "If a reader identifies an error, acknowledge the correction and update the authoritative record. For a consequential change, tell affected people what changed instead of relying on a silently edited attachment. Keep the original and revised versions according to your organization's retention rules."
+        ]
+      },
+      {
+        "heading": "Make next steps easy to act on",
+        "paragraphs": [
+          "Use a specific verb and result: “Send the revised draft to the support lead” is clearer than “Handle onboarding.” Name one coordinating owner where possible, and add an agreed date. If multiple people are needed, distinguish the owner from reviewers or contributors. Asana's action-item guidance similarly emphasizes a specific task, responsible person, and deadline.",
+          "Separate work from its outcome when the result depends on someone else. “Request client approval by 9 April” can be completed by the sender; “Get client approval by 9 April” assumes a decision outside their control. If approval is pending, make the dependency visible and agree on the next check-in.",
+          "Link to one maintained tracker when the work needs ongoing status updates. The email is a snapshot, not an automatic synchronization mechanism. A personal list can help you plan your own next step, but it should not be mistaken for an assignment system shared with the group."
+        ]
+      },
+      {
+        "heading": "Edit and check the message before sending",
+        "paragraphs": [
+          "Read the recap from the perspective of someone who missed the meeting. Can they identify the decision, the next action, and the person to contact? Remove repeated background and side conversations, but retain context needed to interpret the outcome. Include the date and time zone when an exact deadline matters.",
+          "You can draft or shorten a non-sensitive message with TextToools' Word Counter to check its length. The count is a cue for editing, not a universal target: a longer explanation may be necessary for a complex decision. Do not remove essential conditions simply to reach a number.",
+          "The Browser Notepad can hold a personal draft in the current browser and device profile. It is not a shared workspace or a cross-device backup; copy or download the draft if you need a separate copy. Avoid entering sensitive information into a shared browser profile, and use approved company tools for confidential material."
+        ]
+      },
+      {
+        "heading": "Common mistakes and how to fix them",
+        "paragraphs": [
+          "A recap can create confusion if it sounds more certain than the meeting. Check these common problems before sending:"
+        ],
+        "bullets": [
+          "Invented agreement: Replace “approved” with “proposed” or “awaiting approval” when a decision is still pending.",
+          "Unassigned group work: Name an agreed coordinator or record who will settle ownership.",
+          "Relative dates: Replace “next Friday” with an agreed calendar date and add a time zone when needed.",
+          "Hidden dependency: Explain what must happen before the work can proceed.",
+          "Inaccessible link: Check permissions and use the correct version of the supporting document.",
+          "Too much detail: Move background to the linked record while keeping essential context in the message.",
+          "Sensitive information: Remove unnecessary personal or confidential details and confirm the recipient list."
+        ]
+      },
+      {
+        "heading": "Final checklist",
+        "paragraphs": [
+          "Before pressing send, confirm the meeting name and date, decision wording, owners, agreed deadlines, unresolved questions, links, and recipients. Identify which statements are proposals rather than commitments. Invite corrections, and keep the shared record or tracker current after the message is sent.",
+          "A good recap is not the longest or fastest one. It is a trustworthy bridge between a conversation and the next piece of work."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. The site provides straightforward text tools for people who write, study, teach, and work with words."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Committee Minutes: Guidance for Note-Taking and Writing",
+        "publisher": "Loughborough University",
+        "url": "https://www.lboro.ac.uk/committees/handbook/19-minutes-guidance/"
+      },
+      {
+        "title": "Action Items: Definition, How to Write, and Examples",
+        "publisher": "Asana",
+        "url": "https://asana.com/resources/action-items"
+      }
+    ]
+  },
+  {
+    "slug": "how-to-write-meeting-action-items",
+    "published": "2026-12-11",
+    "englishOnly": true,
+    "title": "How to Write Meeting Action Items: Examples and Checklist | TextToools",
+    "description": "Turn meeting discussions into clear action items with an owner, a realistic due date, and a defined result. Includes examples, a copyable format, and a follow-up checklist.",
+    "summary": "A useful action item makes the next step clear enough to start and simple enough to track. Learn how to capture commitments, clarify ownership, handle blockers, and follow through after a meeting.",
+    "image": "blog-images/meeting-action-items.svg",
+    "imageAlt": "A meeting action item connects a specific task with an owner, due date, and completion result.",
+    "sections": [
+      {
+        "heading": "What is a meeting action item?",
+        "paragraphs": [
+          "A meeting action item is a specific piece of follow-up work that someone agrees to carry out after a discussion. It identifies the work, who is responsible, and when it is expected. A good item also says what the result should be and provides enough context for the owner to begin without reconstructing the conversation.",
+          "For example, “Maya will send the revised onboarding checklist to the support lead by 18 March for review” is an action item. It names a person, a concrete task, an intended recipient, and a date. “Onboarding needs improvement” is a topic or concern, not yet an actionable commitment. The team must still decide what to do, who can do it, and when.",
+          "Action items connect conversation to work, but they do not replace the rest of the meeting record. An agenda sets out the topics and purpose before the meeting. Minutes document relevant discussions, decisions, and actions. An action list makes the follow-up work easy to find and update after everyone leaves. Depending on the team, that list can live in the minutes or in a separate shared tracker."
+        ]
+      },
+      {
+        "heading": "Decide what needs an action",
+        "paragraphs": [
+          "Not every idea mentioned in a meeting should become a task. Listen for a commitment, an unresolved question that needs investigation, an approved decision that requires implementation, or a follow-up someone needs to communicate. If people are only brainstorming, record a promising idea as an idea until someone agrees on the next step.",
+          "Separate an outcome from the work that produces it. “Improve customer onboarding” describes a goal; “Interview three recent customers and summarize their onboarding difficulties” is a potential action. The right first step depends on the decision already made. Do not silently turn a suggestion into an approved project, or assign work to someone who has not agreed to take it on.",
+          "Some decisions need several actions with different owners. For example, deciding to test a new checklist may require one person to prepare a draft and another to arrange the test. Record those as separate actions when they have different owners, deadlines, or definitions of done. Link them to the same decision for context rather than combining them into an item no single person can finish."
+        ]
+      },
+      {
+        "heading": "The five parts of a useful action item",
+        "paragraphs": [
+          "Atlassian and Asana both emphasize a defined task, a responsible person, and a target date. Add a clear result and a source or dependency when those details will help the owner complete the work. For a small item, a sentence may be enough. For a complex one, use a short row with separate fields."
+        ],
+        "bullets": [
+          "Action: Start with a concrete verb such as draft, review, send, compare, or confirm. State the object of the work, not just its subject.",
+          "Owner: Name one person accountable for coordinating the item. Other people can contribute or approve, but a group label alone can leave responsibility unclear.",
+          "Due date: Agree on an actual date and, when needed, a time and time zone. If the date is not known, record when it will be confirmed instead of inventing one.",
+          "Result: Say what done looks like: a draft sent for review, a decision requested, a change approved, or another observable outcome.",
+          "Context: Link to the relevant decision, document, or discussion. Record a blocker or dependency if the owner cannot reasonably start or finish without it."
+        ],
+        "paragraphsAfterBullets": [
+          "Ownership is not the same as authority. An owner may coordinate a recommendation while a manager, client, or governance group retains approval authority. Make that distinction explicit when it affects the outcome. A due date is also not a substitute for agreement: check the person's workload and whether the deadline is realistic."
+        ]
+      },
+      {
+        "heading": "Copyable action item format",
+        "paragraphs": [
+          "Use this plain-text format in a meeting note, shared document, or tracker. Add an ID only if the team needs a stable way to refer to the item across updates. Remove fields that do not help, but keep the work, owner, and timing visible."
+        ],
+        "bullets": [
+          "Action: [Verb + specific task and scope]",
+          "Owner: [One named person coordinating the work]",
+          "Due: [Agreed date, or date by which the due date will be confirmed]",
+          "Done when: [Observable result and recipient or location]",
+          "Dependency or blocker: [What must happen first, if applicable]",
+          "Status and next update: [Current state and next check-in]",
+          "Source: [Link to the decision, notes, or working document]"
+        ],
+        "paragraphsAfterBullets": [
+          "Example: Action: Draft a two-page checklist for the pilot onboarding process. Owner: Maya. Due: 18 March. Done when: Draft is shared with the support lead for comments. Dependency: Support lead supplies the current process by 14 March. Status: Not started; check the dependency on 15 March. Source: Pilot planning notes, decision D-03.",
+          "The example is fictional. It shows a draft for review, not a fully approved checklist. If the team later needs approval or publication, record the additional work and its owner separately. A short action list remains useful only if its labels reflect what people actually agreed."
+        ]
+      },
+      {
+        "heading": "Write the action so it can be finished",
+        "paragraphs": [
+          "Begin with a verb and a specific object. “Review the launch plan” is better than “Launch plan,” but it can still be unclear: review which version, for what, and what should happen with the feedback? “Review version 2 of the launch plan for accessibility gaps and send comments to Priya” gives the owner a bounded task and an observable result.",
+          "Use outcome wording that matches the owner's control. “Get the client to approve the plan” depends on someone else's decision. A more controllable commitment is “Send the plan to the client and request a decision by 18 March.” If the decision does not arrive, the owner can report the outstanding dependency instead of marking the task complete simply because the email was sent.",
+          "Be careful with broad words such as fix, finalize, handle, and follow up. They are not always wrong, but they need context. “Fix the issue” could mean diagnose it, propose a solution, implement a change, test it, or obtain approval. If the team has not decided which step is appropriate, make the first action an investigation or recommendation rather than claiming the whole problem will be solved."
+        ]
+      },
+      {
+        "heading": "Assign an owner and agree on a realistic date",
+        "paragraphs": [
+          "Name an individual rather than assigning an action to “the team.” Several people can do parts of the work, but a named coordinator provides a clear point of contact. The coordinator should understand whether they are expected to do the work personally, gather input, or seek approval. If responsibility is still open, mark it as unassigned and name who will resolve that question by a specific checkpoint.",
+          "Agree on the deadline with the owner where possible. Work backwards from the decision or delivery date, then account for dependencies, reviews, leave, and competing priorities. A date written in a meeting is not automatically feasible. If the owner was absent, record the proposal as pending confirmation and contact them before treating it as an accepted commitment.",
+          "Prefer a calendar date to “next Friday,” especially for notes shared across locations or read later. Include a time zone when an exact time matters. If an external dependency makes the final date uncertain, avoid a false deadline. Set a date to confirm the dependency, record the target as tentative, and update it when reliable information is available."
+        ]
+      },
+      {
+        "heading": "Examples: turn vague notes into clear actions",
+        "paragraphs": [
+          "Each example below assumes that the named person and date were agreed. If they were not, the first follow-up is to confirm them. The examples illustrate different levels of scope rather than a rule that every task must have the same length."
+        ],
+        "bullets": [
+          "Vague: “Client update.” Clear: “Ari will email the client the revised delivery timeline by 12 April and ask whether a review call is needed.” Done means the message is sent; scheduling a call is a separate step if the client requests one.",
+          "Vague: “Website issues.” Clear: “Dev will reproduce the checkout error in the staging environment and share the steps and browser details with the engineering lead by 7 May.” This records an investigation, not a promise that the error is fixed.",
+          "Vague: “Training.” Clear: “Sam will draft a 30-minute training outline for the new support process and send it to the support lead by 21 June.” Approval and delivery can be tracked separately.",
+          "Vague: “Budget.” Clear: “Nina will compare the two supplier estimates and send a one-page cost summary to the budget owner by 8 July.” The budget owner retains the decision unless authority is explicitly delegated.",
+          "Vague: “Improve meeting notes.” Clear: “Lee will propose a shared notes format with decision and action sections before the next team meeting on 19 August.” The group can then decide whether to adopt it."
+        ],
+        "paragraphsAfterBullets": [
+          "If an item is still too large to estimate, split it at meaningful handoffs: investigate, recommend, approve, implement, and verify. Do not create dozens of tiny entries for routine work the owner can manage themselves. The right amount of detail lets the group track a commitment without micromanaging how it is completed."
+        ]
+      },
+      {
+        "heading": "Capture and confirm actions during the meeting",
+        "paragraphs": [
+          "Choose a note-taker or agree how actions will be captured before the discussion begins. As the group reaches a decision, write the potential follow-up in plain language. Ask: what will happen next, who will coordinate it, what result is expected, and when is it needed? If the group cannot answer, record the gap rather than guessing.",
+          "Leave a few minutes at the end to read back the action list. Confirm names, scope, dates, and dependencies with the people involved. Ask whether anything needs approval or whether a deadline depends on another team. A read-back catches misunderstandings while the context is fresh and gives owners a chance to flag unrealistic commitments.",
+          "Do not represent silence as agreement when an owner is absent or unable to respond. Mark the item as proposed and follow up directly. Similarly, a note-taker should not change a decision while rewriting an action. If the intended result is ambiguous, ask the decision-maker or owner to clarify it before distributing the record as final."
+        ]
+      },
+      {
+        "heading": "Share the list and keep one source of truth",
+        "paragraphs": [
+          "After the meeting, send the agreed actions to the relevant people promptly, with a link to the meeting notes and any supporting materials. Include the owner, due date, result, and any open questions. Make clear which entries are agreed and which are still awaiting an owner, a date, or approval. People who missed the meeting should be able to understand the request without reading a transcript.",
+          "Choose one authoritative place to update status. That might be a shared document, a project board, or another tool your team can access. If the minutes contain a snapshot, link from that snapshot to the maintained list rather than copying updates into multiple documents. Apply your organization's access and retention rules; do not put sensitive details into a broadly shared list.",
+          "A personal daily list can complement the shared record. In TextToools' Daily To-Do List, choose the day and add the next step you personally plan to do. The list is stored in the current browser and device profile; it does not assign tasks to colleagues, sync between devices, or update the team's tracker. Download a copy if you need a separate backup, and avoid sensitive information on a shared browser profile."
+        ]
+      },
+      {
+        "heading": "Follow up without confusing status and completion",
+        "paragraphs": [
+          "At an agreed checkpoint, ask whether the action is on track, whether the owner needs a decision or resource, and what should happen next. A short update before the deadline gives the team a chance to resolve a blocker. A missed date is a signal to understand the situation and agree on a new plan, not a reason to hide the item or change its date without explanation.",
+          "Use simple statuses with shared meanings. “Not started” means the work has not begun; “in progress” means the owner is working on it; “blocked” means a specific dependency prevents progress; and “done” means the agreed result has been delivered. A team may also use “awaiting review” when a draft is complete but someone else must review it. Record who owns the next step in that handoff.",
+          "Close an action when its defined result is complete, not merely when someone has begun the work. If the action was to send a draft, close it when the draft reaches the agreed recipient; track the review separately if it matters. If the action becomes unnecessary, record that it was cancelled and why. Preserve the history when your team's policies require it."
+        ]
+      },
+      {
+        "heading": "Handle blockers, changes, and overdue actions",
+        "paragraphs": [
+          "A blocker should describe what is missing and who can help remove it. “Waiting” alone is hard to act on. “Waiting for the support lead to provide the current checklist; Maya will ask for it by 14 March” gives the team a next step. If another action is the dependency, refer to that action rather than copying its entire history.",
+          "When scope changes, ask whether the original owner, date, and completion condition still make sense. Record the revised agreement and communicate it to people affected by the change. If a decision requires formal approval, obtain it through the appropriate process; updating a task list does not itself authorize a change in scope or budget.",
+          "For an overdue item, check whether it remains relevant, identify the reason for delay, and agree on the next action and review date. Escalate when the owner cannot resolve a dependency or when a deadline affects an important commitment. If an item is repeatedly carried forward without a decision, it may need a narrower scope, a different owner, or a decision to stop."
+        ]
+      },
+      {
+        "heading": "Common mistakes to avoid",
+        "paragraphs": [
+          "Review the list for quality before distributing it. A short, accurate set of actions is usually more useful than a long list that mixes ideas, decisions, and responsibilities."
+        ],
+        "bullets": [
+          "Recording a topic rather than a task: Replace “Access” with the specific next step and expected result.",
+          "Assigning a group with no coordinator: Name an accountable person and identify contributors when needed.",
+          "Making up a commitment: Mark proposed actions and absent owners as awaiting confirmation.",
+          "Using an ambiguous deadline: Write an agreed date, or a date to confirm it, instead of leaving “soon” unexplained.",
+          "Ignoring approval: Distinguish preparing a recommendation from authorizing it.",
+          "Hiding dependencies: Record what is blocking progress and who can resolve it.",
+          "Confusing a draft with a final result: Define the handoff and track review or approval separately.",
+          "Creating competing trackers: Keep one maintained list and link to it from the notes.",
+          "Closing without evidence of the result: Check the agreed completion condition before marking the action done."
+        ]
+      },
+      {
+        "heading": "Final checklist for the next meeting",
+        "paragraphs": [
+          "Before the meeting ends, review each proposed action with the people involved. Afterward, share the confirmed list, record open questions, and make the next review visible. At the next checkpoint, update the authoritative list rather than starting over from memory.",
+          "The goal is not to add administration to every conversation. It is to preserve the few commitments that matter, in language the owner and the rest of the team can understand. If an independent reader can see what will happen, who is coordinating it, when it is due, and what completion means, the action is ready to track."
+        ],
+        "bullets": [
+          "Does the action start with a concrete verb and identify the work?",
+          "Has one owner accepted responsibility, or is confirmation still pending?",
+          "Is the date agreed and realistic, including dependencies and review time?",
+          "Is the completion result observable and within the owner's control?",
+          "Are blockers, approval requirements, and the source of the decision clear?",
+          "Do the right people know where to find and update the current status?"
+        ]
+      },
+      {
+        "heading": "A note from the founder",
+        "paragraphs": [
+          "When I turn a meeting note into a task, I try to describe the next deliverable rather than the whole problem. That makes it easier to tell whether I can actually start and whether I need input from someone else. A useful list should help people move work forward, not become another document nobody trusts."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. I build straightforward, privacy-respecting text tools for people who write, study, teach, and work with words."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "How to turn meeting action items into trackable work",
+        "publisher": "Atlassian",
+        "url": "https://www.atlassian.com/work-management/project-collaboration/team-meetings/action-items"
+      },
+      {
+        "title": "Action Items: Definition, How to Write, and Examples",
+        "publisher": "Asana",
+        "url": "https://asana.com/resources/action-items"
+      }
+    ]
+  },
+  {
+    "slug": "how-to-write-a-meeting-request-email",
+    "published": "2026-12-11",
+    "englishOnly": true,
+    "title": "How to Write a Meeting Request Email: Templates and Examples | TextToools",
+    "description": "Write a clear meeting request email with a specific purpose, useful time options, and an easy next step. Use practical templates for colleagues, managers, and clients.",
+    "summary": "A good meeting request makes it easy to understand why you are asking, who should attend, and how to respond. Learn what to include, what to leave out, and how to adapt ready-to-use examples.",
+    "image": "blog-images/meeting-request-email.svg",
+    "imageAlt": "A concise meeting request email states its purpose, offers time options, and makes the next step clear.",
+    "sections": [
+      {
+        "heading": "What a meeting request email needs to do",
+        "paragraphs": [
+          "A meeting request email asks one or more people to set aside time for a defined conversation. Its job is not to explain every detail of a project. It should give the recipient enough context to decide whether the meeting is useful, who needs to be involved, and what to do next. When those points are easy to find, the recipient can answer without guessing or starting a long chain of clarifying messages.",
+          "A request is different from a meeting invitation. The request proposes a conversation and asks about availability or agreement; an invitation usually confirms a time and includes the calendar details. It is also different from a meeting agenda, which organizes the discussion after the meeting is arranged, and meeting minutes, which record what happened. Keeping those purposes separate helps the email stay brief.",
+          "Before writing, decide what outcome you need. If the goal is only to share information, a short message or shared document may be kinder to everyone's schedule. If you need a decision, discussion, sensitive conversation, or coordinated work, a meeting may be appropriate. Purdue Business recommends considering whether email is the right channel and making the message clear and concise. The same judgment applies to the meeting itself: ask for one when synchronous conversation adds value."
+        ]
+      },
+      {
+        "heading": "Gather the details before you draft",
+        "paragraphs": [
+          "A vague invitation creates extra work for both sides. Take a moment to establish the basic facts before opening a draft: the topic, the reason a conversation is needed now, the people whose input matters, a realistic length, and any timing constraints. If you do not know the answer to one of these yet, say so plainly instead of making up a commitment.",
+          "Be specific about the outcome without pretending that the decision has already been made. “Discuss the launch” could mean a status update, a review of risks, or approval of a date. “Choose whether to keep the pilot in May or move it to June” tells the recipient what preparation may be useful. A request can still leave room for disagreement; its purpose is to make the conversation understandable, not to steer people toward a predetermined answer.",
+          "Think about the recipient's role and context. A colleague who already knows the project may need one sentence. A client or senior stakeholder may need a little more background and a clear reason their participation matters. If the request involves confidential information, include only what is appropriate for the email and use approved channels for restricted material."
+        ],
+        "bullets": [
+          "Purpose: What question, decision, or problem should the meeting address?",
+          "Participants: Who needs to contribute, approve, or hear the outcome?",
+          "Duration: What is the shortest realistic time block?",
+          "Timing: Which dates or time windows work, and what deadline matters?",
+          "Format: Is the meeting online, in person, or still to be decided?",
+          "Preparation: Does the recipient need a document, data, or a specific decision beforehand?"
+        ]
+      },
+      {
+        "heading": "Use a subject line that explains the request",
+        "paragraphs": [
+          "A useful subject line lets someone scan an inbox and understand the email's topic. Include the action or purpose rather than relying on “Meeting” or “Quick chat.” Add a project name or date only when it helps distinguish the request. Avoid making the subject sound urgent unless there is a real deadline the recipient needs to know.",
+          "The subject should match the body. If the request is exploratory, do not label it “Approval required.” If you need a decision before a particular date, say what decision and why the date matters. Clear wording is more respectful than urgency language that leaves the reader to infer the stakes."
+        ],
+        "bullets": [
+          "Meeting request: review the draft onboarding flow",
+          "Could we discuss the May project handover?",
+          "Decision needed by 14 March: pilot launch date",
+          "Request for 20 minutes about the partner proposal"
+        ],
+        "paragraphsAfterBullets": [
+          "Use sentence case and keep the subject easy to read on a phone. Do not write the whole line in capitals, add several exclamation marks, or promise an outcome the meeting cannot guarantee. If a meeting is already scheduled, a clear calendar title can carry the final date and time; the request email can stay focused on finding a suitable slot."
+        ]
+      },
+      {
+        "heading": "Make the purpose and the ask easy to find",
+        "paragraphs": [
+          "Start with a courteous greeting, then state why you are writing. In the next sentence, explain the meeting's purpose and why it matters to this recipient. Put the actual request near the beginning: ask whether they can meet, suggest a time, or invite them to choose from a short list. Do not bury the question under a long history of the project.",
+          "A useful pattern is: context, purpose, proposed time, and next step. For example, “We need to choose which of the two onboarding drafts to test next. Could we meet for 25 minutes on Tuesday or Wednesday? I can send the comparison in advance; please let me know which time works or suggest another.” The reader can see the topic, the reason, the length, and how to reply.",
+          "Use a direct request instead of a hint. “It would be great to catch up sometime” does not tell the recipient whether you need a meeting or when you hope to have it. If you genuinely have no deadline, say that. If timing matters, explain the dependency briefly so the person can make an informed choice."
+        ]
+      },
+      {
+        "heading": "Offer times thoughtfully and include time zones",
+        "paragraphs": [
+          "When you can, offer two or three realistic options instead of asking the recipient to solve the scheduling problem from scratch. Include the date, time, time zone, and proposed duration. For people in different locations, use a clear zone label such as “2:00 p.m. Eastern Time” or include the city and UTC offset when daylight-saving changes could cause confusion. Do not assume that “my afternoon” means the same thing to everyone.",
+          "Check the proposed options against your own calendar before sending them. A time that overlaps an existing commitment or falls outside the recipient's usual working hours can make the request feel careless. For an important or external meeting, consider whether the options are genuinely workable for all essential participants rather than convenient for only the organizer.",
+          "If you do not know the recipient's availability, phrase the options as a starting point: “Would either Tuesday at 10:00 a.m. or Thursday at 2:00 p.m. Pacific Time work? If neither suits you, please suggest a time that does.” This gives a simple reply path without implying that the other person must accept one of your choices. If a scheduling link is appropriate, explain what it is and make sure it shows the correct time zone."
+        ]
+      },
+      {
+        "heading": "Choose the right level of detail",
+        "paragraphs": [
+          "A meeting request should be concise, but short does not mean incomplete. Give enough context to make the purpose clear, and leave the detailed discussion for the meeting or a linked document. A long explanation can hide the actual ask; an overly brief message can force the recipient to ask what the meeting is about. Aim for a few focused sentences and use bullets only when they make several details easier to scan.",
+          "A miniature agenda can help when the meeting has more than one topic or the recipient needs to prepare. Keep it to a few items and distinguish discussion topics from decisions you hope to make. Do not attach a full agenda to every informal request. Once the time is confirmed, you can send a fuller agenda or add it to the calendar invitation if that is useful to attendees.",
+          "Mention attachments or links in the body and say what the reader should do with them. “Here is the draft for context” is different from “Please review sections two and three before we meet.” Check that the link works and that the intended people have access. Avoid adding sensitive files simply because email makes attachments easy."
+        ]
+      },
+      {
+        "heading": "Meeting request email templates",
+        "paragraphs": [
+          "Adapt these examples to your relationship, workplace norms, and actual situation. Replace every bracketed detail before sending. The examples are starting points, not scripts that need to sound identical in every organization."
+        ],
+        "bullets": [
+          "Colleague: Subject: Review the customer onboarding draft. Hi [Name], could we meet for 25 minutes to choose which onboarding draft to test? I am available Tuesday at 10:00 a.m. or Wednesday at 1:30 p.m. [time zone]. I can share the two versions beforehand. Would either time work, or is there another slot you prefer? Thanks, [Your name].",
+          "Manager: Subject: Request for 20 minutes about the launch date. Hi [Name], I would like to review the two launch-date options and the effect each has on the support team's schedule. Could we meet for 20 minutes this week? I am free Thursday at 11:00 a.m. or Friday at 2:00 p.m. [time zone]. I will send the comparison in advance. Please let me know what works best. Best, [Your name].",
+          "Client or external partner: Subject: Meeting request: align on the [project] review. Hello [Name], I am coordinating the next review of [project deliverable] and would value your input on [specific question]. Would you be available for a 30-minute video call on [date and time with zone] or [second date and time with zone]? If another time is easier, please suggest one. I can send the material beforehand. Kind regards, [Your name].",
+          "Short informal conversation: Subject: 15 minutes on [specific topic]? Hi [Name], I have a question about [topic] that would be easier to resolve together than over a long email thread. Could we talk for 15 minutes sometime this week? I am free [option one] or [option two], but I can work around your schedule. Thanks, [Your name]."
+        ],
+        "paragraphsAfterBullets": [
+          "For a client or senior stakeholder, confirm whether they should choose the platform or whether you will send a calendar invitation after they select a time. For a colleague, an informal tone may be natural, but the purpose should still be clear. If the recipient is not the decision-maker, ask whether someone else should join rather than adding a large group by default."
+        ]
+      },
+      {
+        "heading": "Adjust the message for different situations",
+        "paragraphs": [
+          "A request to a manager should respect their time while explaining the decision or guidance you need. State what you have already reviewed and what remains uncertain; do not make the manager reconstruct the situation from scratch. If there is a deadline, name it and explain the consequence of missing it without turning the email into an alarm.",
+          "When writing to a client, introduce yourself or the project briefly if needed, state why their input is relevant, and avoid internal shorthand. Offer reasonable time options in the client's time zone when you know it. Make clear whether you are asking for a discussion, a review, or a decision so they can invite the right colleagues.",
+          "For a sensitive or difficult subject, keep the email discreet. It may be enough to name a neutral topic and say that you would like to discuss it privately. Do not put personal or confidential details in the subject line or include people who do not need access. If policy requires a particular process or participant, follow that process instead of relying on a generic template.",
+          "For a group meeting, explain why each group needs to attend and who is expected to make or approve a decision. A large invite list can dilute responsibility and make scheduling harder. Invite only the people whose participation is necessary, and share notes or outcomes with others when appropriate."
+        ]
+      },
+      {
+        "heading": "Common mistakes that make scheduling harder",
+        "paragraphs": [
+          "Small omissions can turn an otherwise polite email into an avoidable scheduling thread. Before sending, check for these common problems:"
+        ],
+        "bullets": [
+          "No stated purpose: Replace “Can we meet?” with the question or outcome the meeting should address.",
+          "No proposed time or next step: Offer a few options or tell the recipient what information you need to schedule.",
+          "Unclear duration: Estimate a realistic time block so the recipient can judge the commitment.",
+          "Time zone ambiguity: Include the zone whenever attendees may be in different regions.",
+          "Too many attendees: Invite people because their input or authority is needed, not because they might be interested.",
+          "A hidden decision: Say whether you want advice, discussion, review, or approval.",
+          "An unexplained deadline: Give the real reason timing matters, or leave out manufactured urgency.",
+          "A vague subject line: Name the topic or action instead of writing only “Meeting” or “Important.”",
+          "An overlong project history: Link to background material and summarize only what the recipient needs to know.",
+          "An unreviewed template: Replace placeholders, verify dates and links, and remove wording that does not fit the relationship."
+        ],
+        "paragraphsAfterBullets": [
+          "The goal is not to make every request formal. A one-line message can work when the recipient already has the context and the request is genuinely simple. The test is whether the person can understand why you are asking and respond without having to guess."
+        ]
+      },
+      {
+        "heading": "Worked example: improve a vague request",
+        "paragraphs": [
+          "Consider this first draft: “Hi, do you have time to talk about the project soon? Let me know.” It is friendly, but “the project” could refer to many things, “soon” gives no useful scheduling window, and the recipient does not know how much time to reserve or what to prepare.",
+          "A clearer version might read: “Hi Morgan, could we meet for 20 minutes to decide whether the accessibility review should happen before or after the next prototype test? I am available Tuesday at 11:00 a.m. or Wednesday at 2:00 p.m. Eastern Time. I can send the two schedule options beforehand. Would either time work, or should I look for another?”",
+          "The revision names one decision, suggests a short duration, gives dated options with a time zone, and offers preparation material. It does not claim that the meeting will settle every project question. If Morgan is not responsible for this decision, the message can add, “If someone else should join to make that call, please let me know.” The details should reflect the real situation; do not copy this example as a claim about a real project."
+        ]
+      },
+      {
+        "heading": "After the recipient replies",
+        "paragraphs": [
+          "If the recipient accepts a time, send or update the calendar invitation with the confirmed date, time zone, duration, location or video link, and a concise title. Include the people who need to attend and any preparation they actually need. If the recipient proposes another slot, confirm it clearly rather than assuming that a tentative suggestion is final.",
+          "If none of the options work, offer a fresh set or ask for a suitable window. Keep the scheduling exchange focused; there is no need to resend the full purpose each time unless context has changed. When the meeting is confirmed, move detailed logistics to the invitation so participants can find them in one place.",
+          "A request that receives no response is a separate situation from the first invitation. If a decision deadline is approaching, a brief, considerate follow-up can explain the timing and offer an alternative way to resolve the question. Do not send repeated reminders without considering the recipient's workload, the urgency, and whether a meeting is still the best route."
+        ]
+      },
+      {
+        "heading": "A final checklist before you send",
+        "paragraphs": [
+          "Read the email once from the recipient's point of view. Can they identify the purpose, the requested action, and the time commitment without searching through the message? Is the request appropriate for them, and have you given them a reasonable way to respond? If the answer is no, revise the relevant sentence rather than adding more background.",
+          "A concise request is a small act of planning. It respects the recipient's time, helps the right people prepare, and makes it easier to decide whether a meeting is worthwhile. The best template is the one you adapt to the actual question and relationship—not a polished paragraph that leaves the real ask unclear."
+        ],
+        "bullets": [
+          "Does the subject identify the meeting's topic or purpose?",
+          "Have you explained why this recipient's input is needed?",
+          "Is the desired outcome a discussion, review, or decision?",
+          "Are the duration, options, and time zone clear?",
+          "Can the recipient accept, suggest another time, or ask a useful question?",
+          "Have you checked every name, date, attachment, and link?"
+        ]
+      },
+      {
+        "heading": "A note from the founder",
+        "paragraphs": [
+          "When I send a meeting request, I try to write the question I need answered before I write the greeting. That usually shows whether a meeting is necessary and what details the other person needs. A short email is considerate only when it is also clear."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. I build straightforward, privacy-respecting text tools for people who write, study, teach, and work with words."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "How to write a meeting request email (With 3 examples and tips)",
+        "publisher": "Indeed",
+        "url": "https://uk.indeed.com/career-advice/career-development/meeting-request-email"
+      },
+      {
+        "title": "Three Key Ingredients for Writing Emails that Get Read — and Results",
+        "publisher": "Purdue Business",
+        "url": "https://business.purdue.edu/daniels-insights/posts/2025/three-key-ingredients-for-writing-emails-that-get-read-and-results.php"
+      }
+    ]
+  },
+  {
     "slug": "how-to-write-a-topic-sentence",
     "published": "2026-12-02",
     "modified": "2026-12-02",
@@ -2408,7 +3091,7 @@
       {
         "title": "Opening PDFs in Word",
         "publisher": "Microsoft Support",
-        "url": "https://support.microsoft.com/en-us/office/opening-pdfs-in-word-0b36fa53-00c1-404c-b3c3-dc26df397aee"
+        "url": "https://support.microsoft.com/en-us/word/opening-pdfs-in-word"
       }
     ]
   },
@@ -4032,8 +4715,8 @@
       },
       {
         "title": "Abstracts",
-        "publisher": "Texas A&M University Writing Center",
-        "url": "https://writingcenter.tamu.edu/guides/resources/abstracts.html"
+        "publisher": "Purdue Online Writing Lab",
+        "url": "https://owl.purdue.edu/owl/graduate_writing/graduate_writing_genres/graduate_writing_genres_abstracts_new.html"
       }
     ]
   },

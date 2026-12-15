@@ -70,7 +70,7 @@
     "notepadEditorLabel": "笔记",
     "notepadPlaceholder": "在此记录想法。粘贴文本，或使用上方按钮创建列表。",
     "notepadStorageNotice": "笔记会自动保存在此浏览器和设备中，不会上传或同步。请勿保存敏感信息。",
-    "notepadSaveError": "此浏览器无法保存笔记。离开前请复制或下载内容。",
+    "notepadSaveError": "此浏览器无法读取或保存笔记。离开前请复制或下载已打开的笔记。",
     "todoChooseDate": "选择日期",
     "todoTaskLabel": "新任务",
     "todoTaskPlaceholder": "为这一天添加任务",
@@ -2780,7 +2780,7 @@
           {
             "title": "在 Word 中打开 PDF",
             "publisher": "Microsoft 支持",
-            "url": "https://support.microsoft.com/en-us/office/opening-pdfs-in-word-0b36fa53-00c1-404c-b3c3-dc26df397aee"
+            "url": "https://support.microsoft.com/en-us/word/opening-pdfs-in-word"
           }
         ]
       },
@@ -4256,8 +4256,8 @@
           },
           {
             "title": "摘要",
-            "publisher": "德克萨斯农工大学写作中心",
-            "url": "https://writingcenter.tamu.edu/guides/resources/abstracts.html"
+            "publisher": "普渡大学在线写作实验室",
+            "url": "https://owl.purdue.edu/owl/graduate_writing/graduate_writing_genres/graduate_writing_genres_abstracts_new.html"
           }
         ]
       },

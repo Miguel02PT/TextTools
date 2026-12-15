@@ -1671,6 +1671,9 @@ test('research abstract guide has distinct intent, editorial depth, and complete
   assert.match(articleText, /word limit/i)
   assert.ok(post.sources.some(({ url }: { url: string }) =>
     url === 'https://writing.wisc.edu/handbook/academicwriting/writing-an-abstract-for-your-research-paper/'))
+  assert.ok(post.sources.some(({ url, publisher }: { url: string; publisher: string }) =>
+    url === 'https://owl.purdue.edu/owl/graduate_writing/graduate_writing_genres/graduate_writing_genres_abstracts_new.html' &&
+    publisher === 'Purdue Online Writing Lab'))
 
   const allPosts = [
     { post, locale: 'en' as const },
@@ -1701,6 +1704,11 @@ test('research abstract guide has distinct intent, editorial depth, and complete
         section.heading && section.paragraphs.length > 0,
     ), `${locale} sections have content`)
     assert.equal(localizedPost.sources.length, post.sources.length, `${locale} sources are complete`)
+    assert.deepEqual(
+      localizedPost.sources.map(({ url }: { url: string }) => url).sort(),
+      post.sources.map(({ url }: { url: string }) => url).sort(),
+      `${locale} sources match the English guide`,
+    )
     const example = localizedPost.sections[4].examples[0]
     assert.equal(example.unit, 'word', `${locale} example count uses words`)
     assert.equal(countWords(example.text, locale), example.count, `${locale} example word count`)
@@ -2466,10 +2474,18 @@ test('PDF word-count guide is accurate, localized, and linked to its text counte
       post.sources.map(({ url }: { url: string }) => url).sort(),
       [
         'https://support.google.com/drive/answer/176692?hl=en',
-        'https://support.microsoft.com/en-us/office/opening-pdfs-in-word-0b36fa53-00c1-404c-b3c3-dc26df397aee',
+        'https://support.microsoft.com/en-us/word/opening-pdfs-in-word',
       ].sort(),
     )
   }
+  assert.deepEqual(
+    parsedFrenchContent.blog.posts['how-to-count-words-in-a-pdf'].sources
+      .map(({ url }: { url: string }) => url).sort(),
+    [
+      'https://support.google.com/drive/answer/176692?hl=en',
+      'https://support.microsoft.com/en-us/word/opening-pdfs-in-word',
+    ].sort(),
+  )
 })
 
 test('five-minute speech estimates are accurate, localized, and distinguish rehearsal from word count', () => {
@@ -2706,4 +2722,162 @@ test('topic sentence guide has distinct intent, substantial translations, and ac
     assert.equal(png.readUInt32BE(16), 1200)
     assert.equal(png.readUInt32BE(20), 630)
   }
+})
+
+test('meeting request email guide has a distinct intent, useful templates, and complete artwork', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) =>
+      candidate.slug === 'how-to-write-a-meeting-request-email',
+  )
+  assert.ok(post)
+  assert.equal(post.published, '2026-12-11')
+  assert.equal(post.englishOnly, true)
+  assert.match(post.title, /meeting request email/i)
+  assert.doesNotMatch(post.title, /meeting agenda|meeting minutes|follow-up email/i)
+  assert.equal(post.sources.length, 2)
+
+  const articleText = [
+    post.title,
+    post.description,
+    post.summary,
+    ...post.sections.flatMap((section: {
+      heading: string
+      paragraphs: string[]
+      bullets?: string[]
+      paragraphsAfterBullets?: string[]
+    }) => [
+      section.heading,
+      ...section.paragraphs,
+      ...(section.bullets ?? []),
+      ...(section.paragraphsAfterBullets ?? []),
+    ]),
+  ].join(' ')
+  assert.ok(countWords(articleText, 'en') >= 1200)
+  assert.match(articleText, /two or three realistic options/i)
+  assert.match(articleText, /time zone/i)
+  assert.match(articleText, /meeting request email templates/i)
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://uk.indeed.com/career-advice/career-development/meeting-request-email'))
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://business.purdue.edu/daniels-insights/posts/2025/three-key-ingredients-for-writing-emails-that-get-read-and-results.php'))
+
+  const svgPath = new URL(`../public/${post.image}`, import.meta.url)
+  assert.ok(existsSync(svgPath))
+  assert.match(readFileSync(svgPath, 'utf8'), /MEETING[\s\S]*REQUEST EMAIL/)
+  const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.equal(png.readUInt32BE(16), 1200)
+  assert.equal(png.readUInt32BE(20), 630)
+})
+
+test('meeting action items guide provides actionable follow-up without duplicating meeting minutes', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) => candidate.slug === 'how-to-write-meeting-action-items',
+  )
+  assert.ok(post)
+  assert.equal(post.englishOnly, true)
+  assert.match(post.title, /meeting action items/i)
+  assert.doesNotMatch(post.title, /meeting minutes|meeting agenda/i)
+  assert.equal(
+    parsedEnglishBlogPosts.filter((candidate: { slug: string }) => candidate.slug === post.slug).length,
+    1,
+  )
+  const articleText = post.sections.flatMap((section: {
+    heading: string
+    paragraphs: string[]
+    bullets?: string[]
+    paragraphsAfterBullets?: string[]
+  }) => [
+    section.heading,
+    ...section.paragraphs,
+    ...(section.bullets ?? []),
+    ...(section.paragraphsAfterBullets ?? []),
+  ]).join(' ')
+  assert.ok(countWords(articleText, 'en') >= 1200)
+  assert.match(articleText, /Copyable action item format/i)
+  assert.match(articleText, /awaiting confirmation/i)
+  assert.match(articleText, /does not assign tasks to colleagues, sync between devices/i)
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://www.atlassian.com/work-management/project-collaboration/team-meetings/action-items'))
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://asana.com/resources/action-items'))
+
+  const svg = readFileSync(new URL(`../public/${post.image}`, import.meta.url), 'utf8')
+  assert.match(svg, /MEETING[\s\S]*ACTION ITEMS/)
+  const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.equal(png.readUInt32BE(16), 1200)
+  assert.equal(png.readUInt32BE(20), 630)
+})
+
+test('meeting recap email guide offers distinct, usable examples and a social preview', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) => candidate.slug === 'how-to-write-a-meeting-recap-email',
+  )
+  assert.ok(post)
+  assert.equal(post.englishOnly, true)
+  assert.equal(parsedEnglishBlogPosts.filter(
+    (candidate: { slug: string }) => candidate.slug === post.slug,
+  ).length, 1)
+  const text = post.sections.flatMap((section: {
+    heading: string
+    paragraphs: string[]
+    bullets?: string[]
+    paragraphsAfterBullets?: string[]
+  }) => [
+    section.heading,
+    ...section.paragraphs,
+    ...(section.bullets ?? []),
+    ...(section.paragraphsAfterBullets ?? []),
+  ]).join(' ')
+  assert.ok(countWords(text, 'en') >= 1200)
+  assert.match(text, /Copyable meeting recap email template/)
+  assert.match(text, /awaiting confirmation/)
+  assert.match(text, /does not automatically replace/)
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://www.lboro.ac.uk/committees/handbook/19-minutes-guidance/'))
+  const svg = readFileSync(new URL(`../public/${post.image}`, import.meta.url), 'utf8')
+  assert.match(svg, /Meeting recap email/)
+  const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.equal(png.readUInt32BE(16), 1200)
+  assert.equal(png.readUInt32BE(20), 630)
+  const template = readFileSync(new URL('../public/downloads/meeting-recap-email-template.txt', import.meta.url), 'utf8')
+  assert.match(template, /Decisions:[\s\S]*Next steps:[\s\S]*Open questions:[\s\S]*Reference:/)
+  assert.match(template, /\[agreed date\]/)
+})
+
+test('project kickoff guide has a substantive template and a distinct project-start intent', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) => candidate.slug === 'project-kickoff-meeting-template',
+  )
+  assert.ok(post)
+  assert.equal(post.englishOnly, true)
+  assert.equal(parsedEnglishBlogPosts.filter(
+    (candidate: { slug: string }) => candidate.slug === post.slug,
+  ).length, 1)
+  const text = post.sections.flatMap((section: {
+    heading: string
+    paragraphs: string[]
+    bullets?: string[]
+    paragraphsAfterBullets?: string[]
+  }) => [
+    section.heading,
+    ...section.paragraphs,
+    ...(section.bullets ?? []),
+    ...(section.paragraphsAfterBullets ?? []),
+  ]).join(' ')
+  assert.ok(countWords(text, 'en') >= 1200)
+  assert.match(text, /Copyable project kickoff meeting template/)
+  assert.match(text, /worked example: an onboarding guide/i)
+  assert.match(text, /publication decision remains with Sam/i)
+  assert.match(text, /do not assign work to teammates, sync across devices/i)
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://www.atlassian.com/team-playbook/plays/project-kickoff'))
+  const svg = readFileSync(new URL(`../public/${post.image}`, import.meta.url), 'utf8')
+  assert.match(svg, /Project kickoff meeting/)
+  const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.equal(png.readUInt32BE(16), 1200)
+  assert.equal(png.readUInt32BE(20), 630)
 })
