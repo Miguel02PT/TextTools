@@ -5498,5 +5498,331 @@
         "url": "https://www.csps-efpc.gc.ca/tools/jobaids/risk-management-essentials/risk-register-eng.aspx"
       }
     ]
+  },
+  {
+    "slug": "how-to-write-deadline-reminder-email",
+    "published": "2026-12-15",
+    "englishOnly": true,
+    "title": "How to Write a Polite Deadline Reminder Email: Templates and Examples | TextToools",
+    "description": "Write a clear, respectful deadline reminder email with practical templates for upcoming, due-today, and overdue requests - without sounding abrupt or vague.",
+    "summary": "A useful deadline reminder makes the request, due date, and next step easy to find. Use these examples and a simple structure to prompt action while preserving a professional relationship.",
+    "image": "blog-images/deadline-reminder-email.svg",
+    "imageAlt": "A concise deadline reminder email highlights the requested action, due date, and next step.",
+    "sections": [
+      {
+        "heading": "What a deadline reminder email should do",
+        "paragraphs": [
+          "A deadline reminder email brings an agreed task or upcoming date back to someone's attention. It gives the recipient enough context to recognize the request and a clear next step to act on. A good reminder is not a reprimand, a new assignment, or a substitute for agreeing on a deadline in the first place.",
+          "This is different from a general follow-up email after no response. A reminder points to a specific action or date that the recipient already knows about; a follow-up may be checking whether a new message or proposal was received. If the original request was never agreed, first clarify what is needed and when rather than framing it as a missed commitment.",
+          "Keep the note focused on helping the work move forward. The recipient should be able to answer three questions quickly: What am I being reminded about? What do I need to do? By when? If the message contains those answers in plain language, it can usually stay short. Add background only when it prevents confusion or helps someone choose the right next step."
+        ]
+      },
+      {
+        "heading": "Check the request before you send the reminder",
+        "paragraphs": [
+          "Before writing, confirm the facts in the original conversation or project record. A reminder sent with the wrong date, outdated attachment, or unclear owner creates extra work and can make the sender seem careless. Check that the request is still valid, the recipient is the right person, and the deadline has not changed.",
+          "Also consider whether the recipient can reasonably act. If a dependency is still pending, a reminder to finish the dependent task may be premature. If priorities have changed, ask whether the agreed date still works. A respectful reminder can surface a blocker early, but it should not imply that someone has failed when the plan itself is unclear or no longer realistic.",
+          "For messages involving several people, make the responsible person and supporting reviewers clear. Avoid copying a large group merely to create pressure. Include only people who need the reminder or need to coordinate the next step, and use the communication channel and records required by your team."
+        ],
+        "bullets": [
+          "Confirm the original request, current owner, and agreed due date.",
+          "Check links, documents, names, time zones, and any changed requirements.",
+          "Decide whether you need completion, approval, a status update, or notice of a blocker.",
+          "If ownership or timing was never agreed, clarify it instead of presenting it as overdue."
+        ]
+      },
+      {
+        "heading": "Use a simple four-part structure",
+        "paragraphs": [
+          "A deadline reminder is easiest to scan when it has a specific subject, brief context, one clear request, and a courteous close. The order can change slightly for a formal relationship, but the action and date should not be hidden beneath a long explanation.",
+          "A flexible template is: ?Hi [Name] - a quick reminder that [specific item] is due [date and time]. Could you [requested action] by then? [One short reason or link]. If the timing has changed or something is blocking it, please let me know so we can agree on the next step. Thanks, [Name].?",
+          "Replace every bracket with real information and remove any sentence that does not help the recipient act. A short reason can explain why the date matters, such as a scheduled review or a dependent handoff. Do not invent urgency or imply consequences that have not been agreed. If the request is sensitive or formal, follow the relevant policy and choose a suitable channel."
+        ],
+        "bullets": [
+          "Subject: Name the item and, when useful, the due date.",
+          "Context: Refer to the request or agreement briefly so the recipient can locate it.",
+          "Action: State exactly what you need and by when.",
+          "Close: Offer a practical way to flag a blocker or confirm completion."
+        ]
+      },
+      {
+        "heading": "Write a subject line that explains the reason for the email",
+        "paragraphs": [
+          "A subject such as ?Reminder? gives little help in a busy inbox. Name the task, document, or event and include the deadline if it is useful. Keep it accurate and neutral; a subject line is not a place to escalate tone or manufacture urgency.",
+          "Examples include ?Review requested: onboarding checklist due May 14,? ?Reminder: confirm workshop attendance by Tuesday,? and ?Draft budget comments due June 3.? For a recurring report, include the reporting period so the recipient can distinguish this request from an earlier one. If the due date has already passed, say ?Status requested? rather than using a misleading future deadline.",
+          "Avoid excessive punctuation, all-caps warnings, or vague phrases such as ?URGENT!!!? unless an actual urgent situation and your organization's communication norms justify them. If a formal subject convention or ticket number is required, use it before adding a plain-language description."
+        ]
+      },
+      {
+        "heading": "Templates for common deadline reminders",
+        "paragraphs": [
+          "The tone and detail depend on the relationship, the task, and how close the date is. Use these as starting points, not messages to send without checking the facts. Each example assumes the request and deadline were already agreed."
+        ],
+        "bullets": [
+          "A few days before: ?Hi Riley, a quick reminder that the accessibility review for the new signup flow is due Thursday, May 14. Could you add your comments to the shared draft by then? We have the design review booked for Friday. If you need a little more time, let me know today so we can adjust the review plan. Thanks, Morgan.?",
+          "Due today: ?Hi Casey, the vendor quote is due for our review today. Please upload the final version to the procurement folder by 3 p.m. Eastern, or reply with the expected arrival time if it is not ready yet. Thank you, Jordan.?",
+          "Approval needed: ?Hello Dana, the revised launch note is ready for your approval. Could you approve it or add any required changes by Tuesday, June 9? If someone else should review it, please point me to the right approver. Best, Lee.?",
+          "External partner: ?Hi Alex, I am checking in on the product descriptions we planned to receive by August 12. Please send the approved copy through the shared folder, or let us know if the schedule has changed. We need to confirm the layout with the print team next week. Regards, Taylor.?",
+          "Overdue but no status: ?Hi Sam, I wanted to check on the training outline that was due Monday. Could you share its status and a realistic completion date? If a dependency is blocking the work, please let me know what support or decision would help. Thanks, Quinn.?"
+        ],
+        "paragraphsAfterBullets": [
+          "The examples state a specific action and use neutral language. They do not assume why the work is late or pressure the recipient with a public audience. Adjust the greeting, sign-off, date format, and level of formality to match the relationship and the communication norms in your organization."
+        ]
+      },
+      {
+        "heading": "Choose timing and tone proportionate to the deadline",
+        "paragraphs": [
+          "There is no single reminder schedule that fits every request. Send early enough for the person to act, taking the task size, working days, time zones, and review dependencies into account. A short administrative confirmation may need only one prompt; a substantial deliverable may benefit from an agreed checkpoint well before its final due date.",
+          "If you send a reminder close to a deadline, state the real time and time zone. ?By end of day? can mean different things across locations. For a deadline several weeks away, repeating the full request every few days may create noise. Use a calendar or task-system reminder when it can handle the routine notification, and write a personal email when context or coordination is needed.",
+          "Match the tone to the situation. A first reminder can assume the message was overlooked and offer an easy way to respond. If the deadline has passed, ask for a status and a realistic next date rather than repeatedly restating the old one. If a contractual, safety, financial, or other formal deadline is involved, follow the approved escalation process instead of improvising consequences."
+        ]
+      },
+      {
+        "heading": "When the deadline is missed or the plan changes",
+        "paragraphs": [
+          "When a deadline passes, the useful question is what happens next. Ask for the current status, the obstacle if there is one, and a date the owner believes is achievable. If a decision, access request, or input from another person is blocking progress, identify that dependency and the person who can resolve it. A message that only repeats ?this is overdue? does not help the team recover the plan.",
+          "If you are responsible for the deadline, acknowledge your part in the coordination. You may have changed the scope, sent information late, or failed to confirm a reviewer. Naming the relevant fact and proposing a next step is more constructive than assigning blame. When you need to change the deadline, explain the new date and what else it affects, then update the shared source of truth.",
+          "For repeated missed commitments or work with formal consequences, do not escalate through an increasingly sharp email chain. Follow the established process, document facts in the right system, and involve the appropriate manager or coordinator. Keep sensitive personal or personnel details out of broad group messages."
+        ],
+        "bullets": [
+          "Ask what is complete, what remains, and what is blocking the next step.",
+          "Agree on a realistic revised date or a smaller interim deliverable.",
+          "Make any dependency or decision owner explicit.",
+          "Update the shared record and inform only the people affected by the change."
+        ]
+      },
+      {
+        "heading": "Make the message easy to act on",
+        "paragraphs": [
+          "Reduce the effort required to respond. Link directly to the document or form, identify the relevant section, and avoid attaching another copy if the team has a shared version. If you want a simple confirmation, ask one direct question that can be answered quickly. If you need a deliverable, say where to place it and what form it should take.",
+          "Keep one primary call to action in the email. If several unrelated items are due, use a short numbered list with separate owners and dates, or send separate messages when the recipients differ. A single paragraph containing several requests can make it unclear which one matters first.",
+          "For work tracked in a project system, link to the current task and update its due date there. Email can provide context, but duplicate descriptions in several places can drift out of date. The best source is the one the team has agreed to maintain."
+        ]
+      },
+      {
+        "heading": "Common reminder email mistakes",
+        "paragraphs": [
+          "A reminder can be brief and still be considerate. Watch for these avoidable problems before sending:"
+        ],
+        "bullets": [
+          "A subject that hides the task: Replace ?Quick question? with the document or action and its real due date.",
+          "A request without a date: Name the agreed deadline or ask the recipient to propose a realistic one.",
+          "Several calls to action: Make the most important next step obvious and separate unrelated requests.",
+          "Assuming bad intent: Describe the status without accusing the recipient of ignoring you.",
+          "False urgency: Do not add ?urgent? or copy senior leaders merely to force a response.",
+          "No path for a blocker: Invite the person to flag a dependency or changed schedule.",
+          "A public reprimand: Send sensitive corrections privately and use the proper management process.",
+          "Repeating stale information: Check the current due date, owner, link, and version before sending."
+        ],
+        "paragraphsAfterBullets": [
+          "A useful test is to read the email from the recipient's point of view. Can they recognize the request, know what action is needed, and see how to raise a problem? If not, clarify the message before sending another reminder."
+        ]
+      },
+      {
+        "heading": "A final checklist before sending",
+        "paragraphs": [
+          "Take a moment to check the details and the tone. The goal is a clear next step, not a perfect-sounding message."
+        ],
+        "bullets": [
+          "Is the task or event identified accurately?",
+          "Was the deadline actually agreed, and is it still current?",
+          "Does the first part of the email explain why you are writing?",
+          "Is there one specific action and a clear date or time?",
+          "Are the link, attachment, recipient, and time zone correct?",
+          "Can the person tell you about a blocker or changed plan?",
+          "Is the tone neutral, respectful, and proportionate to the situation?",
+          "Should the project tracker or calendar also be updated?"
+        ]
+      },
+      {
+        "heading": "Frequently asked questions",
+        "paragraphs": [
+          "How long should a deadline reminder email be? Keep it as short as the task allows. A straightforward request may need only a subject, one or two context sentences, the action and date, and a courteous close. Add details when they prevent mistakes or help the recipient act.",
+          "When should I send a deadline reminder? Choose a time that leaves enough working time for the task and any review. Consider complexity, weekends, time zones, and dependencies; agree on checkpoints for long work rather than applying a universal schedule.",
+          "What if I do not receive a reply? First check that the recipient received the request and that the deadline and owner are clear. If the matter is important, use the agreed channel or escalation process. A repeated reminder is not always the right next step, especially if the person is unavailable or the request has changed.",
+          "Is a reminder email the same as a follow-up email? The terms can overlap, but a reminder usually points to a known action or date. A follow-up after no response usually continues a conversation or asks whether a prior message was received. Make the purpose clear in the subject and opening.",
+          "Should I copy a manager on a reminder? Only when the manager needs to coordinate, decide, or follow an established process. Copying someone solely to shame or pressure the recipient can damage trust and expose information unnecessarily.",
+          "What should I write if the deadline has passed? Ask for the current status, the reason the plan changed if relevant, and a realistic next step. Avoid pretending the original date is still useful if it has already passed."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. I build straightforward, privacy-respecting text tools for people who write, study, teach, and work with words."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "How to Send a Reminder Email, With Examples",
+        "publisher": "Grammarly",
+        "url": "https://www.grammarly.com/blog/emailing/reminder-email/"
+      },
+      {
+        "title": "Email Etiquette",
+        "publisher": "Purdue Online Writing Lab",
+        "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/email_etiquette.html"
+      }
+    ]
+  },
+  {
+    "slug": "how-to-decline-a-meeting",
+    "published": "2026-12-16",
+    "englishOnly": true,
+    "title": "How to Politely Decline a Meeting Invitation (With Email Templates) | TextToools",
+    "description": "Learn how to decline a meeting politely, decide when to suggest another time or an async alternative, and use ready-to-adapt email templates for common situations.",
+    "summary": "A clear meeting decline respects the organizer's time while protecting yours. Use a brief, honest explanation and offer another way to move the work forward when one is useful.",
+    "image": "blog-images/decline-meeting.svg",
+    "imageAlt": "A concise meeting response declines an invitation clearly and offers a useful next step.",
+    "sections": [
+      {
+        "heading": "When it makes sense to decline a meeting",
+        "paragraphs": [
+          "A meeting invitation is a request for your time, not an obligation to attend every conversation on your calendar. You may be able to contribute more effectively by sending written input, asking a colleague with the relevant role to attend, or reviewing the notes afterward. A respectful decline helps the organizer plan around your absence instead of discovering it when the meeting begins.",
+          "First, check why you were invited and what the group needs from you. Are you expected to make a decision, provide specialist knowledge, share a status update, or simply stay informed? If the purpose is unclear, ask the organizer what outcome the meeting needs and whether your participation is essential. For an important decision, safety review, customer commitment, or responsibility assigned to your role, do not assume that declining is harmless; clarify the expectations and follow the relevant process.",
+          "If your contribution is only an update that can be read, consider offering it in writing. If the meeting needs your authority or a decision you own, declining without arranging an appropriate next step could delay the work. The aim is not to minimize attendance at all costs. It is to match the communication method to the decision and the people who need to make it."
+        ]
+      },
+      {
+        "heading": "Use a simple, respectful structure",
+        "paragraphs": [
+          "A useful decline is usually short. Acknowledge the invitation, state clearly that you cannot or will not attend, give a brief and honest reason when it helps, and offer a practical next step if one is appropriate. You do not need to disclose private details or write a long defense of your calendar.",
+          "Try this adaptable structure: “Hi [Name], thanks for inviting me. I’m not able to attend [meeting] because [brief, truthful reason if useful]. I can [specific alternative], or [suggest what would help]. Please let me know if you need anything else from me before [time]. Best, [Name].” If you do not have a meaningful alternative, a clear decline and a request for relevant notes may be enough.",
+          "Use direct language rather than wording that leaves the organizer unsure whether you are attending. Avoid saying “I’ll try” if you already know you cannot join. If you are uncertain, mark your response accordingly and explain when you can confirm. For formal committees or roles with required attendance, use the required notice and procedure rather than relying on an informal email."
+        ]
+      },
+      {
+        "heading": "Choose the right next step",
+        "paragraphs": [
+          "The best alternative depends on why the meeting is happening. Offering a different option can be helpful, but it should not create extra work or imply that the organizer must accept your preferred method. Make one specific offer that fits the purpose, then let the organizer decide whether it meets the group's needs."
+        ],
+        "bullets": [
+          "Send written input when the group mainly needs your facts, feedback, or status. Share it before the discussion, with a clear link and any decision the group should make.",
+          "Suggest a delegate when someone else has the needed context or authority. Ask the organizer first or follow team practice; do not commit a colleague to attend without checking.",
+          "Propose another time when your participation is necessary but you have a genuine schedule conflict. Offer one or two specific windows rather than asking the organizer to solve an open-ended calendar puzzle.",
+          "Ask for the agenda or decision question when the invitation does not explain why you are needed. This helps you decide whether to attend, send input, or recommend another participant.",
+          "Request the notes or outcome when you only need to stay informed. Say what information you need and whether there is a follow-up you will own.",
+          "Decline without an alternative when no substitute is needed, the meeting is optional, or you do not have a useful contribution. A clear answer is better than offering a vague promise you cannot keep."
+        ]
+      },
+      {
+        "heading": "Email templates for common situations",
+        "paragraphs": [
+          "Use these examples as drafts, not scripts to paste blindly. Replace the details, keep the explanation accurate, and follow your team's expectations for meeting invitations and calendar responses."
+        ],
+        "bullets": [
+          "A schedule conflict: “Hi Morgan, thanks for including me. I have a customer call at that time and can’t attend. I can send my notes on the rollout plan by 10 a.m. Wednesday; please let me know if there is a specific decision you need from me. Best, Alex.”",
+          "The meeting is outside your area: “Hi Priya, thanks for the invitation. I’m not the best person to answer the questions about payroll reporting; Jordan owns that process. Would you like me to check with Jordan about attending, or should I forward the relevant documentation? Thanks, Lee.”",
+          "You can contribute asynchronously: “Hi Casey, I’m going to decline this status meeting because my update is already in the project tracker. The open item is the vendor review, currently due May 18. If the group needs a decision from me, please send the question and I’ll reply in the document before the meeting. Best, Taylor.”",
+          "You need a different time: “Hi Dana, I can’t make the proposed time, but I do need to take part in the approval discussion. I’m available Tuesday from 2–3 p.m. or Wednesday before noon Eastern. If neither works, please send the options and I’ll try to arrange a delegate. Regards, Jamie.”",
+          "The purpose is unclear: “Hi Sam, thanks for the invite. Could you share the goal and the decision or input needed from me? I may be able to send written comments instead of joining, but I’m happy to attend if my role is needed for the discussion. Best, Robin.”",
+          "You need to decline a recurring meeting: “Hi team, I’m going to step out of the weekly metrics call because the dashboard now covers the update I provide. I’ll continue to review the monthly summary and will join when there is a decision or issue that needs my input. Please tag me if that changes. Thanks, Casey.”",
+          "You cannot attend at short notice: “Hi Morgan, I’m sorry for the late notice, but I’m unable to join today’s review. My comments on the draft are in the shared document under ‘Open questions.’ Please contact me if the team needs a specific decision before proceeding. I’ll follow up on the outcome afterward. Alex.”",
+          "A senior stakeholder invited you: “Hello Dr. Patel, thank you for the invitation. I have a previously scheduled commitment and will not be able to attend. I can send my written analysis by Thursday morning; if live input is essential, I’d be glad to discuss a suitable time or identify a delegate with you. Regards, Morgan.”"
+        ],
+        "paragraphsAfterBullets": [
+          "A short, genuine reason is enough. “I have a conflicting commitment” can be more appropriate than sharing personal, medical, or confidential information. If the organizer needs a particular detail for planning, provide only what is necessary and use a suitable channel."
+        ]
+      },
+      {
+        "heading": "Declining, rescheduling, and marking tentative are different",
+        "paragraphs": [
+          "Choose the response that reflects what you actually intend. Decline when you will not attend. Propose a new time when you need to participate but cannot make the scheduled slot. Mark tentative when you are genuinely unsure and will confirm later, and include when you expect to know. Leaving an invitation unanswered is not a reliable substitute for any of these responses.",
+          "Calendar features vary. Google Calendar lets invitees respond and, in supported situations, propose a new time. Outlook also supports proposing another time for some meeting requests, but its availability depends on the meeting and organizer settings; Microsoft says recurring meetings do not support this proposal option. If the option is unavailable, send the organizer a direct note rather than assuming a proposal was received.",
+          "Remember that an RSVP note may be visible to more than just the organizer. Google's Calendar guidance says a note added with a response is visible to all invitees. Keep the note appropriate for the whole attendee list; move confidential context to a private, approved channel."
+        ]
+      },
+      {
+        "heading": "Offer an asynchronous alternative when it fits",
+        "paragraphs": [
+          "Some updates and reviews can happen without everyone being present at the same time. A short written update, comments on a shared document, or a decision brief can work when the goal is to share information or gather input. Give the group enough context, make the question clear, and set a reasonable response date if a decision depends on the comments.",
+          "A live conversation may still be important for resolving disagreement, exploring a complex problem, handling sensitive issues, or making a decision that needs real-time discussion. Do not frame an asynchronous alternative as automatically equivalent. Ask whether it meets the organizer's need, and be prepared to join if your role is genuinely necessary.",
+          "When you offer written input, say what you will provide and by when. “I’ll send my comments before the meeting” is more useful than “I’ll catch up later.” If you promise a summary or decision, deliver it in the agreed place and let the organizer know it is ready."
+        ]
+      },
+      {
+        "heading": "How to decline recurring invitations thoughtfully",
+        "paragraphs": [
+          "A recurring meeting deserves a slightly different response from a one-time conflict. If the meeting no longer needs your regular attendance, tell the organizer what changed and how you will stay informed or contribute when needed. A one-time decline does not necessarily remove you from future calendar events, and repeatedly declining without context may leave the organizer unsure whether you should remain on the list.",
+          "You can ask to attend only when a relevant agenda item is scheduled, receive a written summary, or review the shared status page. If the series is required for your role, confirm the expectations before removing yourself. The organizer may need to update the guest list, meeting purpose, or cadence; do not assume that declining one event changes the recurring series.",
+          "If you are the organizer and the meeting is no longer useful, consider whether to cancel the series or replace it with an update process. Explain what is changing, where people should contribute, and how urgent issues will be handled. Keep the calendar and shared documentation consistent so participants do not rely on outdated invitations."
+        ]
+      },
+      {
+        "heading": "Common mistakes to avoid",
+        "paragraphs": [
+          "A decline can be polite without being elaborate. These habits often make a simple response less useful:"
+        ],
+        "bullets": [
+          "Declining without responding to the calendar invitation: the organizer may not know whether to expect you. Use the RSVP controls when available and add a note if the situation needs explanation.",
+          "Giving a long, invented excuse: be honest and brief. You are not required to reveal private details.",
+          "Being vague about attendance: avoid “maybe” or “I’ll try” when you already know you cannot join.",
+          "Offering an alternative you cannot deliver: do not promise written input, a delegate, or a later review unless you can follow through.",
+          "Declining a decision you are responsible for without a handoff: tell the organizer how the decision can proceed or when you can provide the required input.",
+          "Forwarding an invite without permission: check calendar permissions and team norms before assigning another person.",
+          "Writing sensitive details in an RSVP note: remember that a note may be visible to all invitees; share private context separately.",
+          "Declining every recurring meeting without a conversation: explain the change once and agree on how you will be involved when needed."
+        ],
+        "paragraphsAfterBullets": [
+          "The goal is not to make every decline sound warm or elaborate. It is to provide enough clarity for the organizer to make a sound plan and enough context for the relationship to remain straightforward."
+        ]
+      },
+      {
+        "heading": "Quick checklist before you send",
+        "paragraphs": [
+          "Before responding, check the invitation, the meeting purpose, and your responsibilities. Then review the message once from the organizer's perspective."
+        ],
+        "bullets": [
+          "Have I decided whether I am declining, proposing another time, or marking tentative?",
+          "Does the organizer know clearly that I will not attend the scheduled meeting?",
+          "Is my reason brief, honest, and no more personal than necessary?",
+          "If the work needs my input, have I offered a realistic next step?",
+          "Have I checked whether a delegate is appropriate and available?",
+          "Is any RSVP note suitable for everyone invited to see?",
+          "Have I used the calendar response and any required team process?",
+          "If I promised an update or review, is the owner, format, and timing clear?"
+        ]
+      },
+      {
+        "heading": "Frequently asked questions",
+        "paragraphs": [
+          "Is it rude to decline a meeting invitation? Not necessarily. Responding clearly and early gives the organizer a chance to plan. For required meetings or decisions you own, follow the applicable process and arrange the input or handoff the work needs.",
+          "Do I need to give a reason? Usually a brief explanation can help, but you do not need to disclose private details. “I have a scheduling conflict” may be enough if the organizer does not need more information.",
+          "Should I propose another time when I decline? Offer a new time when your participation is needed and the conflict is temporary. If your attendance is not necessary, written input, a delegate, or the meeting notes may be more useful.",
+          "What if the organizer is my manager? Be direct and professional, explain the conflict or priority briefly, and clarify how you will handle any responsibility that depends on your attendance. Follow your team's expectations for important reviews or approvals.",
+          "Can I decline a recurring meeting? You can ask the organizer whether you still need to attend regularly and agree on how you will contribute or stay informed. Check the calendar carefully because one RSVP may apply only to a single occurrence.",
+          "Should I explain why I declined in the calendar response? Add a note only when it helps the organizer understand the next step. Check whether attendees can see it; use a private channel for sensitive information.",
+          "What is the difference between declining and proposing a new time? Declining says you will not attend the scheduled event. Proposing a new time asks the organizer to consider a different slot; the meeting is not automatically moved until the organizer accepts or updates it."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. I build straightforward, privacy-respecting text tools for people who write, study, teach, and work with words."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Email Etiquette",
+        "publisher": "Purdue Online Writing Lab",
+        "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/email_etiquette.html"
+      },
+      {
+        "title": "Respond to event invitations",
+        "publisher": "Google Calendar Help",
+        "url": "https://support.google.com/calendar/answer/37135?hl=en&co=GENIE.Platform%3DDesktop"
+      },
+      {
+        "title": "Propose a new meeting time in Outlook",
+        "publisher": "Microsoft Support",
+        "url": "https://support.microsoft.com/en-us/outlook/calendar/propose-a-new-meeting-time-in-outlook"
+      },
+      {
+        "title": "Meeting overload is real – here’s what to do about it",
+        "publisher": "Atlassian",
+        "url": "https://www.atlassian.com/blog/teamwork/replace-meetings-asynchronous-collaboration"
+      }
+    ]
   }
 ]

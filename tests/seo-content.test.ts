@@ -267,6 +267,88 @@ test('project risk register guide has a distinct intent, sourced example, and us
   assert.match(csv, /Fictional example/)
 })
 
+test('meeting decline guide targets invitees and includes respectful, actionable templates', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) => candidate.slug === 'how-to-decline-a-meeting',
+  )
+  assert.ok(post)
+  assert.equal(post.englishOnly, true)
+  assert.match(post.title, /politely decline a meeting invitation/i)
+  assert.doesNotMatch(post.title, /meeting request|meeting recap|meeting minutes|action items/i)
+  assert.ok(post.sections.some((section: { heading: string }) => /email templates/i.test(section.heading)))
+  assert.ok(post.sections.some((section: { heading: string }) => /asynchronous alternative/i.test(section.heading)))
+  assert.ok(post.sections.some((section: { heading: string }) => /common mistakes/i.test(section.heading)))
+  assert.equal(post.sources.length, 4)
+
+  const articleText = [
+    post.title,
+    post.description,
+    post.summary,
+    ...post.sections.flatMap((section: {
+      heading: string
+      paragraphs: string[]
+      bullets?: string[]
+      paragraphsAfterBullets?: string[]
+    }) => [
+      section.heading,
+      ...section.paragraphs,
+      ...(section.bullets ?? []),
+      ...(section.paragraphsAfterBullets ?? []),
+    ]),
+  ].join(' ')
+  assert.ok(countWords(articleText, 'en') >= 1200)
+  assert.match(articleText, /invitation is a request for your time/i)
+  assert.match(articleText, /visible to all invitees/i)
+
+  const svgPath = new URL(`../public/${post.image}`, import.meta.url)
+  assert.ok(existsSync(svgPath))
+  assert.match(readFileSync(svgPath, 'utf8'), /POLITELY DECLINE[\s\S]*MEETING/)
+  const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.equal(png.readUInt32BE(16), 1200)
+  assert.equal(png.readUInt32BE(20), 630)
+})
+
+test('deadline reminder email guide has a distinct intent, usable templates, and social images', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) => candidate.slug === 'how-to-write-deadline-reminder-email',
+  )
+  assert.ok(post)
+  assert.equal(post.englishOnly, true)
+  assert.match(post.title, /polite deadline reminder email/i)
+  assert.doesNotMatch(post.title, /follow-up email|meeting recap|meeting minutes|action items/i)
+  assert.ok(post.sections.some((section: { heading: string }) => /templates/i.test(section.heading)))
+  assert.ok(post.sections.some((section: { heading: string }) => /checklist/i.test(section.heading)))
+  assert.equal(post.sources.length, 2)
+
+  const articleText = [
+    post.title,
+    post.description,
+    post.summary,
+    ...post.sections.flatMap((section: {
+      heading: string
+      paragraphs: string[]
+      bullets?: string[]
+      paragraphsAfterBullets?: string[]
+    }) => [
+      section.heading,
+      ...section.paragraphs,
+      ...(section.bullets ?? []),
+      ...(section.paragraphsAfterBullets ?? []),
+    ]),
+  ].join(' ')
+  assert.ok(countWords(articleText, 'en') >= 1200)
+  assert.match(articleText, /different from a general follow-up email/i)
+
+  const svgPath = new URL(`../public/${post.image}`, import.meta.url)
+  assert.ok(existsSync(svgPath))
+  assert.match(readFileSync(svgPath, 'utf8'), /POLITE DEADLINE[\s\S]*REMINDER EMAIL/)
+  const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.equal(png.readUInt32BE(16), 1200)
+  assert.equal(png.readUInt32BE(20), 630)
+})
+
 test('meeting minutes guide has a distinct intent, usable template, and complete translations', () => {
   const localizedPosts = [
     meetingMinutesPost,

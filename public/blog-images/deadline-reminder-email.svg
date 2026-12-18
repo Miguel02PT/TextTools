@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">How to write a polite deadline reminder email</title>
+  <desc id="description">A concise reminder email makes the request, due date, and next step clear.</desc>
+  <rect width="1200" height="630" fill="#f3f0e9"/>
+  <rect width="18" height="630" fill="#6c5aa7"/>
+  <text x="88" y="117" fill="#62548f" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="3">A PRACTICAL WRITING GUIDE</text>
+  <text x="84" y="215" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" letter-spacing="-2">POLITE DEADLINE</text>
+  <text x="84" y="285" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" letter-spacing="-2">REMINDER EMAIL</text>
+  <text x="88" y="345" fill="#56535f" font-family="Arial, Helvetica, sans-serif" font-size="23">One clear request. A real date. A respectful tone.</text>
+  <path d="M88 397H524" stroke="#cbc6d7" stroke-width="2"/>
+  <text x="88" y="444" fill="#62548f" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="1.5">THE SIMPLE TEST</text>
+  <text x="88" y="480" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="20">Can the recipient act without guessing?</text>
+  <rect x="630" y="76" width="490" height="478" rx="22" fill="#fff" stroke="#dedbe5" stroke-width="2"/>
+  <rect x="664" y="108" width="130" height="38" rx="19" fill="#eeeaf7"/>
+  <text x="729" y="133" text-anchor="middle" fill="#62548f" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">SUBJECT</text>
+  <text x="664" y="188" fill="#6c6874" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="1">REVIEW REQUESTED BY MAY 14</text>
+  <text x="664" y="236" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">Hi Riley, a quick reminder</text>
+  <text x="664" y="270" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="18">Could you add your comments</text>
+  <text x="664" y="298" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="18">to the shared draft by Thursday?</text>
+  <rect x="664" y="328" width="420" height="78" rx="12" fill="#f5f3f8"/>
+  <circle cx="693" cy="367" r="13" fill="#6c5aa7"/>
+  <path d="m687 367 4 4 8-9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="719" y="360" fill="#77727f" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1">NEXT STEP</text>
+  <text x="719" y="385" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Reply if the timing has changed</text>
+  <path d="M664 436H1084" stroke="#e5e2e9" stroke-width="2"/>
+  <text x="664" y="476" fill="#6c6874" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="1.1">KEEP IT COURTEOUS</text>
+  <circle cx="676" cy="510" r="7" fill="#6c5aa7"/>
+  <text x="694" y="516" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="16">Assume good intent; make action easy</text>
+</svg>
