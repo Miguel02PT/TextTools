@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Project communication plan template</title>
+  <desc id="desc">A project communication matrix connects audiences with the right update, owner, and channel.</desc>
+  <rect width="1200" height="630" rx="36" fill="#F2F5FB"/>
+  <circle cx="1095" cy="65" r="155" fill="#DFE9F8"/>
+  <circle cx="75" cy="590" r="135" fill="#E4EAF6"/>
+  <text x="80" y="80" fill="#476391" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">TEXTTOOOLS  /  PROJECT WRITING</text>
+  <text x="80" y="143" fill="#172033" font-family="Arial, sans-serif" font-size="42" font-weight="700">Project communication plan</text>
+  <text x="80" y="181" fill="#50637D" font-family="Arial, sans-serif" font-size="22">Make every project update useful to its audience.</text>
+  <rect x="80" y="220" width="1040" height="315" rx="22" fill="#FFFFFF"/>
+  <text x="112" y="263" fill="#60738C" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2">COMMUNICATIONS MATRIX</text>
+  <line x1="112" y1="285" x2="1088" y2="285" stroke="#E1E8F1" stroke-width="2"/>
+  <text x="130" y="324" fill="#60738C" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1">AUDIENCE</text>
+  <text x="410" y="324" fill="#60738C" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1">UPDATE</text>
+  <text x="680" y="324" fill="#60738C" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1">OWNER</text>
+  <text x="900" y="324" fill="#60738C" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1">CHANNEL</text>
+  <line x1="112" y1="339" x2="1088" y2="339" stroke="#E1E8F1" stroke-width="2"/>
+  <circle cx="130" cy="374" r="12" fill="#DBEAFE"/>
+  <text x="160" y="382" fill="#172033" font-family="Arial, sans-serif" font-size="21">Delivery team</text>
+  <text x="410" y="382" fill="#34445C" font-family="Arial, sans-serif" font-size="21">Blockers + next steps</text>
+  <text x="680" y="382" fill="#34445C" font-family="Arial, sans-serif" font-size="21">Project lead</text>
+  <text x="900" y="382" fill="#34445C" font-family="Arial, sans-serif" font-size="21">Team workspace</text>
+  <line x1="112" y1="404" x2="1088" y2="404" stroke="#E1E8F1" stroke-width="2"/>
+  <circle cx="130" cy="439" r="12" fill="#DCFCE7"/>
+  <text x="160" y="447" fill="#172033" font-family="Arial, sans-serif" font-size="21">Project sponsor</text>
+  <text x="410" y="447" fill="#34445C" font-family="Arial, sans-serif" font-size="21">Decision + options</text>
+  <text x="680" y="447" fill="#34445C" font-family="Arial, sans-serif" font-size="21">Decision owner</text>
+  <text x="900" y="447" fill="#34445C" font-family="Arial, sans-serif" font-size="21">Email + record</text>
+  <line x1="112" y1="469" x2="1088" y2="469" stroke="#E1E8F1" stroke-width="2"/>
+  <circle cx="130" cy="504" r="12" fill="#FEF3C7"/>
+  <text x="160" y="512" fill="#172033" font-family="Arial, sans-serif" font-size="21">All stakeholders</text>
+  <text x="410" y="512" fill="#34445C" font-family="Arial, sans-serif" font-size="21">Milestone change</text>
+  <text x="680" y="512" fill="#34445C" font-family="Arial, sans-serif" font-size="21">Comms owner</text>
+  <text x="900" y="512" fill="#34445C" font-family="Arial, sans-serif" font-size="21">Approved channel</text>
+  <text x="80" y="584" fill="#476391" font-family="Arial, sans-serif" font-size="19" font-weight="700">AUDIENCE  •  MESSAGE  •  OWNER  •  CHANNEL</text>
+</svg>

@@ -12,6 +12,7 @@ import {
   sortLines,
 } from '../src/tool-logic'
 import { createSeoMetadata, injectPrerenderedApp } from '../scripts/seo-metadata.mjs'
+import { projectCommunicationPlanTemplate } from '../src/project-communication-plan-template'
 
 const englishBlogPosts = readFileSync(new URL('../src/blog-posts.json', import.meta.url), 'utf8')
 const chineseContent = readFileSync(new URL('../src/zh-CN.json', import.meta.url), 'utf8')
@@ -2840,4 +2841,46 @@ test('project kickoff guide has a substantive template and a distinct project-st
   assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
   assert.equal(png.readUInt32BE(16), 1200)
   assert.equal(png.readUInt32BE(20), 630)
+})
+
+test('project communication plan guide has a distinct audience-and-channel intent and usable template', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) => candidate.slug === 'project-communication-plan-template',
+  )
+  assert.ok(post)
+  assert.equal(post.englishOnly, true)
+  assert.equal(parsedEnglishBlogPosts.filter(
+    (candidate: { slug: string }) => candidate.slug === post.slug,
+  ).length, 1)
+  const text = post.sections.flatMap((section: {
+    heading: string
+    paragraphs: string[]
+    bullets?: string[]
+    paragraphsAfterBullets?: string[]
+  }) => [
+    section.heading,
+    ...section.paragraphs,
+    ...(section.bullets ?? []),
+    ...(section.paragraphsAfterBullets ?? []),
+  ]).join(' ')
+  assert.ok(countWords(text, 'en') >= 1200)
+  assert.match(post.title, /project communication plan/i)
+  assert.doesNotMatch(post.title, /project status report|project kickoff/i)
+  assert.match(text, /communication plan, status report, and meeting minutes/i)
+  assert.match(text, /Worked example: a fictional website launch/)
+  assert.match(text, /silence is not treated as approval/)
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://www.atlassian.com/work-management/project-collaboration/communication-plan'))
+  const svg = readFileSync(new URL(`../public/${post.image}`, import.meta.url), 'utf8')
+  assert.match(svg, /Project communication plan/)
+  const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.equal(png.readUInt32BE(16), 1200)
+  assert.equal(png.readUInt32BE(20), 630)
+  const template = readFileSync(
+    new URL('../public/downloads/project-communication-plan-template.txt', import.meta.url),
+    'utf8',
+  )
+  assert.equal(template, projectCommunicationPlanTemplate)
+  assert.match(template, /COMMUNICATIONS MATRIX[\s\S]*Cadence or trigger:[\s\S]*Escalation trigger/)
 })

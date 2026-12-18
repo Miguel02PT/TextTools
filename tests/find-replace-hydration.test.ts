@@ -815,6 +815,30 @@ async function assertPreRenderedRouteHydrates(
       await act(async () => button.click())
       assert.match(dom.window.document.querySelector('[role="alert"]')?.textContent ?? '', /Could not copy/)
     }
+    if (pathname === '/blog/project-communication-plan-template/') {
+      let copied = ''
+      let failCopy = false
+      Object.defineProperty(dom.window.navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: async (value: string) => {
+          if (failCopy) throw new Error('Clipboard unavailable')
+          copied = value
+        } },
+      })
+      const button = [...dom.window.document.querySelectorAll('button')]
+        .find((item) => item.textContent?.trim() === 'Copy communication plan template')
+      assert.ok(button)
+      await act(async () => button.click())
+      assert.equal(
+        copied,
+        readFileSync(join(process.cwd(), 'public/downloads/project-communication-plan-template.txt'), 'utf8'),
+      )
+      assert.ok([...dom.window.document.querySelectorAll('[role="status"]')]
+        .some((item) => item.textContent?.trim() === 'Template copied to clipboard.'))
+      failCopy = true
+      await act(async () => button.click())
+      assert.match(dom.window.document.querySelector('[role="alert"]')?.textContent ?? '', /Could not copy/)
+    }
     if (pathname === '/tools/json-formatter/') {
       const input = dom.window.document.querySelector<HTMLTextAreaElement>('#tool-input')
       assert.ok(input)
@@ -940,6 +964,11 @@ test('English workplace writing pages link their free templates and related guid
     /Copyable project kickoff meeting template[\s\S]*how-to-write-a-meeting-agenda[\s\S]*tools\/browser-notepad[\s\S]*tools\/daily-todo-list/,
   )
   await assertPreRenderedRouteHydrates('/fr/blog/project-kickoff-meeting-template/', /404/)
+  await assertPreRenderedRouteHydrates(
+    '/blog/project-communication-plan-template/',
+    /Copy communication plan template[\s\S]*project-communication-plan-template\.txt[\s\S]*project-kickoff-meeting-template[\s\S]*tools\/browser-notepad/,
+  )
+  await assertPreRenderedRouteHydrates('/fr/blog/project-communication-plan-template/', /404/)
   await assertPreRenderedRouteHydrates(
     '/tools/keyword-density/',
     /Read the keyword density guide/,

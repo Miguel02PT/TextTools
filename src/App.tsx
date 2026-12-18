@@ -33,6 +33,7 @@ import CalendarPage from './CalendarPage'
 import { getBrowserLocaleSuggestion } from './browser-language'
 import { createGoogleAnalyticsCommand } from './google-analytics'
 import { meetingRecapTemplate } from './meeting-recap-template'
+import { projectCommunicationPlanTemplate } from './project-communication-plan-template'
 import { storageConflictMessage } from './storage-conflict'
 import {
   sendToolAnalyticsEvent,
@@ -434,6 +435,13 @@ const englishGuideLinks: Record<string, { slug: string; title: string }[]> = {
     { slug: 'project-decision-log-template', title: 'Project Decision Log Template' },
     { slug: 'how-to-write-project-handover-document', title: 'How to Write a Project Handover Document' },
     { slug: 'project-risk-register-template', title: 'Project Risk Register Template' },
+    { slug: 'project-communication-plan-template', title: 'Project Communication Plan Template' },
+  ],
+  'project-communication-plan-template': [
+    { slug: 'project-kickoff-meeting-template', title: 'Project Kickoff Meeting Template' },
+    { slug: 'how-to-write-project-status-report', title: 'How to Write a Project Status Report' },
+    { slug: 'project-risk-register-template', title: 'Project Risk Register Template' },
+    { slug: 'how-to-write-project-handover-document', title: 'Project Handover Document' },
   ],
   'project-decision-log-template': [
     { slug: 'how-to-write-meeting-minutes', title: 'How to Write Meeting Minutes' },
@@ -952,6 +960,7 @@ function App({ localizedContent, blogPosts }: {
   const [jsonIndentation, setJsonIndentation] = useState<2 | 4>(2)
   const [actionMessage, setActionMessage] = useState('')
   const [recapCopyStatus, setRecapCopyStatus] = useState<'copied' | 'failed' | null>(null)
+  const [communicationPlanCopyStatus, setCommunicationPlanCopyStatus] = useState<'copied' | 'failed' | null>(null)
   const [matchCase, setMatchCase] = useState(false)
   const [wholeWord, setWholeWord] = useState(false)
   const [caseFormat, setCaseFormat] = useState<CaseFormat>('upper')
@@ -1501,6 +1510,16 @@ function App({ localizedContent, blogPosts }: {
     } catch (error) {
       console.error('Unable to copy the meeting recap template.', error)
       setRecapCopyStatus('failed')
+    }
+  }
+
+  const copyCommunicationPlanTemplate = async () => {
+    try {
+      await navigator.clipboard.writeText(projectCommunicationPlanTemplate)
+      setCommunicationPlanCopyStatus('copied')
+    } catch (error) {
+      console.error('Unable to copy the project communication plan template.', error)
+      setCommunicationPlanCopyStatus('failed')
     }
   }
 
@@ -3565,6 +3584,30 @@ function App({ localizedContent, blogPosts }: {
                 ) : null}
               </section>
             ) : null}
+            {locale === 'en' && activeBlogPost.slug === 'project-communication-plan-template' ? (
+              <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+                <h2 className="font-semibold text-slate-900">Free project communication plan template</h2>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  <button type="button" onClick={copyCommunicationPlanTemplate} className={meetingTemplateDownloadClassName}>
+                    Copy communication plan template
+                  </button>
+                  <a
+                    href={`${basePath}downloads/project-communication-plan-template.txt`}
+                    download
+                    className={meetingTemplateDownloadClassName}
+                  >
+                    Download the editable communication plan template (.txt)
+                  </a>
+                </div>
+                {communicationPlanCopyStatus ? (
+                  <p role={communicationPlanCopyStatus === 'failed' ? 'alert' : 'status'} className="mt-3 text-sm text-slate-700">
+                    {communicationPlanCopyStatus === 'copied'
+                      ? 'Template copied to clipboard.'
+                      : 'Could not copy the template. Download it or select the template in the article instead.'}
+                  </p>
+                ) : null}
+              </section>
+            ) : null}
             {locale === 'en' && activeBlogPost.slug === 'how-to-write-a-meeting-agenda' ? (
               <nav
                 aria-label="Free meeting agenda template"
@@ -3791,6 +3834,8 @@ function App({ localizedContent, blogPosts }: {
                             ? toolList.filter((tool) => tool.id === 'word-counter' || tool.id === 'browser-notepad')
                           : activeBlogPost.slug === 'project-kickoff-meeting-template' && locale === 'en'
                             ? toolList.filter((tool) => tool.id === 'browser-notepad' || tool.id === 'daily-todo-list')
+                          : activeBlogPost.slug === 'project-communication-plan-template' && locale === 'en'
+                            ? toolList.filter((tool) => tool.id === 'browser-notepad')
                         : activeBlogPost.slug === 'keyword-density-guide'
                           ? toolList.filter((tool) => tool.id === 'keyword-density')
                         : activeBlogPost.slug === 'youtube-description-character-limit' ||

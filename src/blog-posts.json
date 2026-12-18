@@ -1,5 +1,148 @@
 [
   {
+    "slug": "project-communication-plan-template",
+    "published": "2026-12-18",
+    "englishOnly": true,
+    "title": "Project Communication Plan Template: Free Matrix and Example | TextToools",
+    "description": "Create a practical project communication plan with a free copyable template, a worked example, and guidance on audiences, owners, channels, cadence, and escalation.",
+    "summary": "Plan who needs which project information, who will send it, when, through what channel, and where the trusted record lives. Includes a reusable communications matrix and a realistic example.",
+    "image": "blog-images/project-communication-plan.svg",
+    "imageAlt": "A project communication matrix connects audiences with the right update, owner, and channel.",
+    "sections": [
+      {
+        "heading": "What is a project communication plan?",
+        "paragraphs": [
+          "A project communication plan is a working agreement for how project information will reach the people who need it. It records the audience, the information they need, who prepares and sends it, the channel, the timing or trigger, and where the authoritative record is kept. The goal is not to send more messages. It is to make important information easier to find, understand, and act on.",
+          "For example, the delivery team may need a short weekly update about blockers and upcoming work, while a sponsor may need a decision request with options and a response date. A customer may need a reviewed milestone notice rather than internal task details. The plan makes those differences explicit instead of relying on everyone to guess which channel or level of detail is appropriate.",
+          "Atlassian describes a communication plan as a framework for defining objectives, audiences, channels, roles, timelines, and feedback. Its template guide also emphasizes responsibilities and keeping communication relevant to each audience. The plain-text template below is an adaptable starting point, not a required methodology or a guarantee of project success."
+        ]
+      },
+      {
+        "heading": "Communication plan, status report, and meeting minutes",
+        "paragraphs": [
+          "These project documents answer different questions. A communication plan says how information should be shared. A status report describes the project's condition at a particular point in time. Meeting minutes record what happened in a particular meeting. A decision log preserves significant decisions and their rationale. The communication plan may tell the team when to distribute a status report or where approved minutes should be stored, but it does not replace those records.",
+          "This distinction keeps the plan useful. Avoid copying every status detail, meeting note, or decision into the matrix. Instead, identify the communication item and point to the source of truth. For guidance on the content of an actual report, see the separate project status report guide; this article focuses on who should receive what and how."
+        ]
+      },
+      {
+        "heading": "When does a project need a communication plan?",
+        "paragraphs": [
+          "A lightweight plan can help as soon as a project has more than one audience, recurring updates, external stakeholders, approval steps, or sensitive information. It is especially useful when teams work across locations or time zones, rely on other departments, or need a clear route for decisions and escalations. A small project may need only a few rows; a large program may need separate plans for different workstreams.",
+          "Do not create a long document just because a template has many fields. Start with the messages that matter, agree on them with the people involved, and add detail when a real need appears. A plan that no one reads or maintains creates overhead rather than clarity."
+        ]
+      },
+      {
+        "heading": "Copyable project communication plan template",
+        "paragraphs": [
+          "Copy the fields below into a document or team workspace. Remove prompts that do not apply, add rows for distinct audiences or messages, and mark anything not yet agreed as open. Do not put passwords, unnecessary personal information, or confidential project details in a broadly shared copy."
+        ],
+        "bullets": [
+          "Project and purpose: [Name, intended outcome, and why this communication plan is needed].",
+          "Plan owner and review date: [Person responsible for maintaining the plan] | [Date or trigger for review].",
+          "Audience: [Person or group] | [What they need to understand, decide, or do] | [Level of detail and language].",
+          "Communication item: [Update, decision request, meeting, announcement, or escalation].",
+          "Content owner and sender: [Who provides accurate information] | [Who distributes it].",
+          "Reviewer or approver: [Who checks the message or authorizes its release, if required].",
+          "Channel and format: [Email, meeting, shared workspace, dashboard, or other approved channel] | [Document, short message, presentation, or conversation].",
+          "Cadence or trigger: [Weekly, at a milestone, when a defined event occurs, or another agreed schedule].",
+          "Timing: [Send time, deadline, and time zone when an exact time matters].",
+          "Source of truth: [Where the approved status, decision, minutes, or supporting material is maintained].",
+          "Response expected: [Decision, review, acknowledgement, or no response required] | [How to reply].",
+          "Escalation: [Condition that needs escalation] | [Contact or route] | [Expected response window, if agreed].",
+          "Access and retention: [Who may view the message or record] | [Applicable organizational policy].",
+          "Feedback and changes: [How recipients can flag gaps] | [Who updates this plan and communicates revisions]."
+        ],
+        "paragraphsAfterBullets": [
+          "Repeat the audience and communication-item fields for each distinct message. One row can cover a recurring update to one group; it should not conceal different approval rules or access needs for another group. If an owner, cadence, or response time has not been agreed, label it as pending instead of presenting it as policy."
+        ]
+      },
+      {
+        "heading": "How to build the plan without overcomplicating it",
+        "paragraphs": [
+          "Start with the project outcome and list the decisions, updates, and announcements people will need during the work. Then identify the audience for each item. A stakeholder list is not automatically a distribution list: some people need to approve a decision, some need to do work, and others only need an occasional summary. Match the message to the recipient's role and avoid sending everyone every detail.",
+          "For each audience, ask what information is useful, when it becomes useful, and what action or response is expected. Choose a channel that supports the purpose and the organization's rules. A documented decision request may need an approved written channel; a complex disagreement may be better handled in a live conversation followed by a written record. Do not assume a fast chat message is a substitute for a required approval.",
+          "Assign both a content owner and a sender where those roles differ. The person closest to the work may verify the facts, while a project lead distributes the approved update. Specify who reviews or approves external statements if needed. If no one has authority to approve a message or change, record that as an open governance question rather than inventing a role.",
+          "Finally, agree where the current plan and important project records live, who can access them, and when the plan will be reviewed. Revisit it when audiences, project scope, communication tools, or approval needs change. A brief plan that stays current is more useful than a detailed plan that becomes misleading."
+        ]
+      },
+      {
+        "heading": "Choose channels and timing for the message",
+        "paragraphs": [
+          "Select a channel based on the information's sensitivity, urgency, complexity, and need for a durable record. Email can support an asynchronous decision request or formal notice when it is approved for that purpose. A project workspace may be better for ongoing collaboration and links to current documents. A meeting can help people work through ambiguity, but decisions and assigned actions should still be captured in the team's agreed record.",
+          "Define timing as either a cadence or an event trigger. A weekly team update can support planning; a milestone notice can be sent when an approved milestone is reached; an escalation may need to happen when a defined risk affects scope or a deadline. Use actual dates and time zones for important response deadlines. Avoid setting a response window that the team has not agreed to or cannot support.",
+          "Limit duplicate channels. If the same update is copied into email, chat, a slide deck, and several documents, readers may not know which version is current. Decide where the authoritative record lives, and use other messages to point to it. When a channel fails or is inaccessible, name the approved fallback route."
+        ]
+      },
+      {
+        "heading": "Worked example: a fictional website launch",
+        "paragraphs": [
+          "Suppose a small team is preparing a redesigned help centre. The delivery team needs enough detail to coordinate reviews; the sponsor needs a concise view of decisions and milestone changes; customer support needs the approved launch date and guidance before customers see the new pages. The following example illustrates a communication plan, not a status report or a promise that these schedules fit every team.",
+          "Delivery team — the project lead posts a short update in the approved project workspace each Tuesday. It covers completed work, work planned next, blockers, and decisions needed. A contributor who spots an urgent blocker uses the agreed escalation route rather than waiting until Tuesday. The workspace links to the current plan and action list.",
+          "Sponsor — the project lead sends a decision request through the organization's approved channel when a change affects scope, budget, or a committed milestone. The message describes the issue, options, impact, decision owner, and the date by which a response is useful. If there is no response, the lead follows the agreed escalation path; silence is not treated as approval.",
+          "Customer support — the support liaison shares an approved readiness note when the launch date and guidance are confirmed. It links to the final customer-facing instructions, names the internal contact for launch questions, and avoids sharing drafts that are not ready for use. If the date is still tentative, the note says so.",
+          "The project lead reviews this plan at the next milestone and asks each audience whether the information, timing, and channel are working. If support needs earlier notice for training, the team changes the plan, confirms the new owner and timing, and shares the revised version. The plan records how communication works; the separate status report records whether the project is on track."
+        ]
+      },
+      {
+        "heading": "Feedback, escalation, and missed communication",
+        "paragraphs": [
+          "A plan should explain how recipients can ask for clarification or flag missing information. This can be a named contact, an approved project channel, or a feedback step after a milestone. Keep the route proportionate: do not require a survey for every update when a direct question will do. If repeated confusion reveals that a message is too detailed, too late, or sent to the wrong audience, revise the plan with the relevant people.",
+          "Escalation is not simply “contact the manager if there is a problem.” Identify the condition that requires escalation, the role or route to contact, and the information needed to respond. Examples might include a decision deadline at risk, a material scope change, or a blocker that affects another team's work. Use the organization's incident, security, and approval processes when applicable; a general communication plan does not override them.",
+          "If an update is missed, say what was missed, whom it affects, and when the corrected information will be available. Do not backdate an approval or silently alter the record. Correct the source of truth, notify the people who need the correction, and investigate whether the owner, trigger, or fallback route needs to change."
+        ]
+      },
+      {
+        "heading": "Common communication plan mistakes",
+        "paragraphs": [
+          "A matrix is only useful when its instructions can be followed. Check for these frequent problems before sharing the plan:"
+        ],
+        "bullets": [
+          "One message for everyone: Separate operational detail, decision requests, and audience-level summaries where needs differ.",
+          "Channel without a purpose: State why the channel fits the urgency, discussion, access, and record requirements.",
+          "Cadence with no owner: Assign someone who will prepare and send each recurring communication.",
+          "Unclear approval: Name the authorized reviewer or mark approval authority as unresolved.",
+          "Vague escalation: Define a trigger and route instead of saying only “raise concerns promptly.”",
+          "Competing records: Link to one approved source of truth and avoid maintaining conflicting copies.",
+          "Overcommunication: Remove messages that do not help a recipient understand, decide, or act.",
+          "Stale plan: Set a review date or event that prompts the owner to check whether audiences and needs changed.",
+          "Sensitive information in the wrong place: Follow access, privacy, retention, and security rules for both messages and supporting records."
+        ]
+      },
+      {
+        "heading": "Use the template with TextToools",
+        "paragraphs": [
+          "The free template is available to copy from this article or download as a plain-text file. You can paste a draft into TextToools' Browser Notepad to edit it in the current browser and device profile. It is a personal drafting tool, not a shared project workspace, approval system, or backup; it does not sync your notes to colleagues or across devices.",
+          "For a sensitive project, do not paste confidential details into a shared device or an unapproved tool. Use fictional examples while drafting, and move approved project information only into the storage and communication systems your organization permits. The template is a starting point: adapt it to real audience needs and existing policies rather than copying every field by default."
+        ]
+      },
+      {
+        "heading": "Review checklist",
+        "paragraphs": [
+          "Before sharing the plan, confirm that each communication has a clear audience, purpose, content owner, sender, channel, timing, and expected response. Check whether an approval is required, where the lasting record will live, and how urgent changes or missed updates are handled. Make access and confidentiality requirements explicit, and leave unresolved details visibly pending.",
+          "Set a practical review point and ask recipients whether they receive the information they need without unnecessary noise. A communication plan is successful when it helps people find trustworthy information and take the next appropriate action—not when it contains the most rows."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. The site provides straightforward text tools for people who write, study, teach, and work with words."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "How to create an effective communication plan",
+        "publisher": "Atlassian",
+        "url": "https://www.atlassian.com/work-management/project-collaboration/communication-plan"
+      },
+      {
+        "title": "Communication plan template",
+        "publisher": "Atlassian",
+        "url": "https://www.atlassian.com/software/confluence/templates/communication-plan"
+      }
+    ]
+  },
+  {
     "slug": "project-kickoff-meeting-template",
     "published": "2026-12-14",
     "englishOnly": true,
