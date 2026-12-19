@@ -5824,5 +5824,177 @@
         "url": "https://www.atlassian.com/blog/teamwork/replace-meetings-asynchronous-collaboration"
       }
     ]
+  },
+  {
+    "slug": "how-to-cancel-a-meeting",
+    "published": "2026-12-19",
+    "englishOnly": true,
+    "title": "How to Cancel a Meeting Professionally: Email Templates and Next Steps | TextToools",
+    "description": "Cancel a meeting clearly and courteously with practical email templates. Learn when to cancel, when to reschedule, what to tell attendees, and how to update the calendar.",
+    "summary": "When a meeting is no longer useful or cannot go ahead, attendees need a clear notice and a reliable next step. Use these templates to communicate a cancellation without leaving people guessing.",
+    "image": "blog-images/cancel-meeting.svg",
+    "imageAlt": "A clear meeting cancellation notice tells attendees the meeting is off and what happens next.",
+    "sections": [
+      {
+        "heading": "What a meeting cancellation message needs to do",
+        "paragraphs": [
+          "A meeting cancellation message tells the people invited that a scheduled meeting will not take place. It should make the change unmistakable, identify the affected meeting, and explain what attendees should do with the time or work they had prepared. If the meeting is moving to a different time rather than ending, say that it is being rescheduled; do not make people guess whether a new invitation is coming.",
+          "This guide is for the organizer or person responsible for communicating a cancellation. If you are an attendee who cannot join but the meeting is still going ahead, respond to the invitation or tell the organizer that you are declining. If you still need the discussion but cannot attend at the scheduled time, ask to reschedule. Those are different situations and need different calendar actions.",
+          "The best message is usually brief, factual, and considerate. State the cancellation near the beginning, give a short reason when it helps, and name the next step: no further meeting, a new invitation to follow, written updates instead, or a request for attendees to continue with another task. A concise message lets people adjust their plans quickly."
+        ]
+      },
+      {
+        "heading": "Decide whether to cancel, reschedule, or change the format",
+        "paragraphs": [
+          "Before writing, confirm that cancelling is the right decision. If the objective has already been met, the decision is no longer needed, or the essential people cannot attend, cancelling may save everyone's time. If the discussion still matters but the time does not work, rescheduling is clearer than cancelling without a plan. If the purpose is only to share routine information, a written update may be sufficient, provided that the people involved can ask questions or make the required decision.",
+          "Do not replace an important conversation with an email by default. A meeting may be needed for a sensitive issue, a complex disagreement, a decision requiring live discussion, or work governed by an organization's process. Check who has authority to change the meeting and whether a client, committee, or other stakeholder expects a specific format.",
+          "Ask three questions: Is the meeting still needed? Does it need to happen at this exact time? Do the attendees need to meet synchronously to reach the outcome? Your answers help you choose whether to cancel, reschedule, shorten, delegate, or move appropriate parts to a shared document."
+        ],
+        "bullets": [
+          "Cancel when the meeting has no remaining purpose or the work is being stopped.",
+          "Reschedule when the same discussion or decision is still required but the time must change.",
+          "Change the format only when an asynchronous update or document can genuinely achieve the needed outcome.",
+          "If only one attendee is unavailable, check whether the meeting can still be useful before changing everyone's calendar."
+        ]
+      },
+      {
+        "heading": "Tell attendees promptly and identify the meeting",
+        "paragraphs": [
+          "Send the update as soon as the decision is made. Earlier notice gives attendees more time to rearrange their schedules, and a same-day change deserves especially direct communication. Do not wait until the original start time or assume that deleting the event from your own calendar has informed everyone.",
+          "Name the meeting topic, original date, and time so people can distinguish it from other events. For recurring meetings, specify whether you are cancelling one occurrence or ending the series. If attendees work across time zones, use the time zone already stated on the invitation or include it explicitly in the message.",
+          "Use the calendar's cancellation or update function for the event, not just a separate email, so attendees receive the calendar change where supported. Add a short note with the reason and next step. Check that the event is removed, updated, or marked cancelled as intended, especially when working with a delegate, a shared calendar, or a recurring series."
+        ]
+      },
+      {
+        "heading": "Use a simple email structure",
+        "paragraphs": [
+          "A cancellation email can follow four steps: identify the event, state clearly that it is cancelled or being rescheduled, give a brief explanation if useful, and explain what happens next. Put the key change in the subject and opening sentence; attendees should not have to read to the end to learn that the meeting is off.",
+          "A flexible template is: “Subject: Cancelled: [meeting name] — [date and time]. Hi [names], I’m cancelling [meeting name] scheduled for [date and time] because [brief reason, if appropriate]. [Next step: no further meeting / a new invitation will follow / please review this update]. I’m sorry for the short notice and appreciate your understanding. [Name].” If you are rescheduling, replace the cancellation language with the proposed new time or say when the updated invitation will arrive.",
+          "A meaningful subject line is particularly helpful when attendees scan messages on a phone. Keep the tone professional and proportionate. You can acknowledge the inconvenience without making the note a long apology or sharing private details that attendees do not need."
+        ]
+      },
+      {
+        "heading": "Email templates for common situations",
+        "paragraphs": [
+          "Adapt these examples to the actual event, audience, and calendar process. The sample names, times, and reasons are fictional; include only details you can share and facts that are accurate."
+        ],
+        "bullets": [
+          "Cancel with no replacement: “Subject: Cancelled: Weekly vendor check-in — Tuesday, May 12. Hi everyone, the vendor check-in scheduled for Tuesday, May 12 at 10 a.m. Eastern is cancelled because the open questions have been resolved. No replacement meeting is planned. I’ve updated the tracker with the final decisions. Thanks, Morgan.”",
+          "Reschedule because a key participant is unavailable: “Subject: Rescheduling: Design review — June 3. Hi team, we need to move the design review scheduled for Wednesday, June 3 at 2 p.m. because the approver is unavailable. The review is still needed. I’ll send an updated invitation after confirming a new time by end of day. Please keep the current draft in the shared folder. Best, Riley.”",
+          "Cancel at short notice: “Subject: Cancelled today: Customer rollout check-in. Hi all, I’m cancelling our 1 p.m. rollout check-in today because an urgent issue needs the team’s attention. I’m sorry for the late notice. Please add any rollout blockers to the project page by 3 p.m.; I’ll post a written update tomorrow morning. Thank you, Jordan.”",
+          "Move a routine update to writing: “Subject: No live meeting today: Weekly status update. Hi team, we won’t hold today’s status meeting. Please post your progress and blockers in the project tracker by noon. I’ll summarize anything that needs a decision and arrange a short discussion only if needed. Thanks, Casey.”",
+          "Cancel a client meeting: “Subject: Change to our meeting on August 14. Hello Alex, I’m sorry, but I need to cancel our project review scheduled for Friday, August 14 at 11 a.m. Pacific. The review is still important, and I’ll send two alternative times by 2 p.m. today. If the delay affects your timeline, please let me know so we can agree on a workable next step. Regards, Taylor.”",
+          "Cancel one occurrence in a recurring series: “Subject: Cancelled: Operations sync on September 9. Hi team, only the Wednesday, September 9 occurrence of our operations sync is cancelled; the recurring series will continue on September 16. Please add urgent updates to the operations channel. Best, Dana.”",
+          "Cancel because the project is paused: “Subject: Cancelled: Pilot planning meeting — October 6. Hi everyone, the pilot planning meeting on Tuesday, October 6 is cancelled while the project is paused pending a funding decision. Please do not continue preparation for the launch date until the sponsor confirms the next step. I’ll share an update when the decision is made. Thanks, Lee.”",
+          "Cancel while preserving prepared work: “Subject: Cancelled: Accessibility review — November 2. Hi all, the review scheduled for Monday, November 2 is cancelled because the draft is not ready for a useful review. Please keep your comments in the shared document; I’ll confirm a new date after the revised draft is available. I appreciate the preparation you’ve already done. Best, Avery.”"
+        ],
+        "paragraphsAfterBullets": [
+          "A cancellation notice is not the place to invent a reason or promise a new date before it is confirmed. If you do not know when the meeting can be rescheduled, say when you expect to provide an update instead of presenting a tentative time as final."
+        ]
+      },
+      {
+        "heading": "What to include in a last-minute cancellation",
+        "paragraphs": [
+          "When the meeting is imminent, make the change visible through the calendar and a channel attendees are likely to see promptly. Depending on the audience and workplace norms, that could mean an email plus a direct message or phone call. This is especially important for an external meeting, an in-person event, a room booking, or a discussion where someone may already be travelling.",
+          "Be direct about whether to join, wait, or proceed without you. If another facilitator is taking over, name them and confirm that they have agreed. If attendees should continue without you, say what decisions they can make and how to share the outcome. If no one should proceed, state that explicitly and explain where to pause the work.",
+          "Keep the reason short and appropriate. “An urgent operational issue came up” may be enough; you do not have to disclose medical, family, or confidential business details. If the reason affects participants' work, explain the practical impact and when you will provide more information."
+        ],
+        "bullets": [
+          "Put “Cancelled” or “Rescheduled” and the event name near the start of the message.",
+          "State the original date and time, including the time zone if relevant.",
+          "Tell people whether to stop, continue with another facilitator, or use another channel.",
+          "Mention any changed preparation, room, access, or deliverable requirements.",
+          "Follow up with a confirmed invitation or update when one is ready."
+        ]
+      },
+      {
+        "heading": "Cancel a recurring meeting carefully",
+        "paragraphs": [
+          "A recurring event has more than one possible meaning: cancelling today's instance, cancelling this and future instances, or ending the entire series. Choose the correct calendar option and state the scope in your message. A vague “the meeting is cancelled” can cause people to remove a useful event or continue expecting a meeting that will not happen.",
+          "Before ending a series, consider whether the meeting has an owner, required attendees, and an agreed replacement for sharing updates. If the cadence is changing rather than ending, give the effective date and describe the new process. Check whether each occurrence has different attendees or attachments that need to be preserved.",
+          "Calendar tools differ in how they present recurring-event changes. Review the confirmation before sending, and check the resulting event on your calendar. For important series, verify the attendee notification and avoid deleting events from a calendar you do not own; you may only remove the invitation from your own view."
+        ]
+      },
+      {
+        "heading": "Calendar cancellation is separate from cancelling for everyone",
+        "paragraphs": [
+          "Removing an invitation from your personal calendar is not always the same as cancelling the event for every attendee. Microsoft says only the meeting organizer can send a meeting cancellation in Outlook. Google Calendar says deleting an event you created removes it from the calendars of invited people, while removing an event you were invited to tells the organizer that you declined.",
+          "Use the event's organizer controls when you are responsible for cancelling it. In Outlook, the organizer can choose Cancel Meeting, add a message, and send the cancellation. In Google Calendar, the event creator can delete the event. Interfaces and organizational settings can change, so check the current confirmation and notification choices in your version before completing the action.",
+          "If you are not the organizer, contact that person and ask them to cancel or update the event for everyone. Do not assume that deleting it from your calendar has removed it from the attendees' calendars. For delegated calendars or shared invitations, confirm who has permission to make the change."
+        ]
+      },
+      {
+        "heading": "Common cancellation mistakes",
+        "paragraphs": [
+          "A short note can still cause confusion if it omits the scope or next step. Check for these common problems:"
+        ],
+        "bullets": [
+          "Deleting the event only from your own calendar and assuming everyone was notified.",
+          "Saying “cancelled” when the meeting is actually being moved to a new time.",
+          "Forgetting to identify the original date, time, or recurring occurrence.",
+          "Giving no indication whether attendees should pause work or continue elsewhere.",
+          "Sending an update only to part of the invite list or using the wrong calendar event.",
+          "Sharing personal or confidential details that attendees do not need to know.",
+          "Promising a replacement meeting before the time or participants are confirmed.",
+          "Cancelling a meeting that is required for a formal approval without arranging the required process.",
+          "Leaving prepared work or access arrangements unresolved after the meeting is cancelled."
+        ],
+        "paragraphsAfterBullets": [
+          "A quick check of the event, attendee list, and message can prevent most of these issues. If the meeting involves a client, a decision deadline, or a formal process, follow the communication and recordkeeping rules that apply."
+        ]
+      },
+      {
+        "heading": "Checklist before sending a cancellation",
+        "paragraphs": [
+          "Before you send the update, confirm that the people affected can understand what changed and what they should do next."
+        ],
+        "bullets": [
+          "Is the meeting genuinely cancelled rather than merely moved?",
+          "Does the subject clearly identify the cancellation or reschedule?",
+          "Are the original date, time, time zone, and occurrence clear?",
+          "Is the reason brief, accurate, and appropriate for the audience?",
+          "Have you explained whether there is a replacement time or another next step?",
+          "Did you update the calendar event using the organizer's controls?",
+          "Are the right attendees being notified, including external guests if needed?",
+          "Have you addressed preparation, rooms, links, or work already underway?",
+          "If the meeting is recurring, is the intended scope of the change explicit?"
+        ]
+      },
+      {
+        "heading": "Frequently asked questions",
+        "paragraphs": [
+          "How much notice should I give when cancelling a meeting? Send the update as soon as you know the meeting cannot or should not go ahead. There is no single notice period for every meeting; a client review, an in-person meeting, and a short internal check-in have different impacts. For a last-minute change, use a timely channel as well as the calendar notification when appropriate.",
+          "Should I include a reason for cancelling? Include a brief reason when it helps attendees understand the change or plan their work. You can keep private or sensitive details confidential. Be accurate and avoid sharing more than the audience needs.",
+          "Should I apologize in a cancellation email? A short acknowledgment is considerate when the change disrupts people's plans. A long apology is rarely needed; focus on the clear update and practical next step.",
+          "Is cancelling a meeting the same as rescheduling it? No. Cancelling means the scheduled meeting will not take place; rescheduling means the discussion is still needed at another time. State which one you mean and update the calendar accordingly.",
+          "Can I cancel a meeting someone else organized? You can decline your own invitation, but only the organizer or someone with appropriate calendar permissions may be able to cancel the event for all attendees. Ask the organizer to send the update if you are not responsible for the event.",
+          "What should I do with a recurring meeting? Specify whether you are cancelling one occurrence, future occurrences, or the entire series. Review the calendar's series options and state the scope in the attendee message.",
+          "Do I need to send an email if I cancel the calendar event? Use the calendar's cancellation flow so attendees receive an event update, then add a concise note when it will help explain what happened or what comes next. For urgent changes, consider a direct notification too."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. I build straightforward, privacy-respecting text tools for people who write, study, teach, and work with words."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Cancel a meeting",
+        "publisher": "Microsoft Support",
+        "url": "https://support.microsoft.com/en-gb/outlook/cancel-a-meeting?nochrome=true"
+      },
+      {
+        "title": "Delete an event",
+        "publisher": "Google Calendar Help",
+        "url": "https://support.google.com/calendar/answer/37113?hl=en-ca&co=GENIE.Platform%3DDesktop"
+      },
+      {
+        "title": "Email Etiquette",
+        "publisher": "Purdue Online Writing Lab",
+        "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/email_etiquette.html"
+      }
+    ]
   }
 ]
