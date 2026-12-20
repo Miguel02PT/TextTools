@@ -382,6 +382,76 @@
         }
       ]
     },
+    "meeting-agenda-builder": {
+      "name": "Créateur d’ordre du jour",
+      "description": "Créez un ordre du jour avec un objectif, les participants, les sujets et un temps réparti équitablement.",
+      "title": "Créateur gratuit d’ordre du jour de réunion | TextToools",
+      "meta": "Préparez un ordre du jour clair avec objectif, participants, sujets et créneaux. Créez-le et copiez-le dans votre navigateur.",
+      "heading": "Créateur gratuit d’ordre du jour de réunion",
+      "intro": "Transformez une liste de sujets en un ordre du jour structuré. Indiquez l’objectif, les participants et la durée pour répartir le temps entre les sujets.",
+      "agendaLabels": {
+        "agendaTitle": "ORDRE DU JOUR",
+        "meetingTitle": "Titre de la réunion",
+        "meeting": "Réunion",
+        "objective": "Objectif",
+        "attendees": "Participants",
+        "duration": "Durée",
+        "minutes": "minutes",
+        "topics": "Sujets à l’ordre du jour",
+        "topicsPlaceholder": "Saisissez un sujet par ligne",
+        "topicsHelp": "Chaque ligne non vide devient un point de l’ordre du jour. L’ordre est conservé.",
+        "durationHint": "Choisissez entre 5 et 480 minutes. Le temps est réparti équitablement ; les minutes restantes vont aux premiers sujets.",
+        "invalidDuration": "Saisissez une durée entière comprise entre 5 et 480 minutes.",
+        "tooManyTopics": "Il y a plus de sujets que de minutes de réunion. Réduisez la liste ou augmentez la durée."
+      },
+      "sections": [
+        {
+          "heading": "Transformer les sujets en ordre du jour utile",
+          "paragraphs": [
+            "Commencez par les points que le groupe doit réellement traiter. Saisissez un sujet par ligne, puis ajoutez un titre, un objectif, les participants et la durée totale si nécessaire. L’outil conserve l’ordre et crée un ordre du jour texte avec un créneau pour chaque point.",
+            "Un objectif bref et axé sur le résultat aide les participants à comprendre le but de la réunion. Par exemple, « Choisir un changement d’intégration à tester le mois prochain » est plus précis que « Parler de l’intégration ». Indiquez les noms ou les rôles utiles à la préparation, sans saisir d’informations privées sur un appareil partagé."
+          ]
+        },
+        {
+          "heading": "Fonctionnement de la répartition du temps",
+          "paragraphs": [
+            "La durée disponible est répartie aussi équitablement que possible entre les lignes non vides. Les créneaux utilisent des minutes entières et les minutes restantes sont attribuées aux premiers points dans l’ordre. Pour une réunion de 32 minutes et trois sujets, les deux premiers reçoivent 11 minutes et le dernier 10.",
+            "La durée doit être un nombre entier compris entre 5 et 480, et il ne peut pas y avoir plus de sujets que de minutes. Chaque point reçoit ainsi au moins une minute. Tout le temps est réparti entre les sujets ; ajoutez un point pour réserver une introduction, une pause ou une marge."
+          ]
+        },
+        {
+          "heading": "Relire l’ordre du jour avant de le partager",
+          "paragraphs": [
+            "Une répartition égale sert de point de départ ; elle ne signifie pas que chaque sujet mérite la même attention. Adaptez l’ordre et les créneaux à l’importance, à la complexité et aux décisions attendues. Ajoutez une introduction, une pause, des questions ou les prochaines étapes si besoin.",
+            "Formulez chaque point de façon assez concrète pour guider la préparation. Remplacez un intitulé vague comme « Marketing » par une question ou un résultat, par exemple « Choisir le canal de lancement et confirmer le responsable ». Si les participants doivent lire un document à l’avance, indiquez-le et fixez un délai réaliste."
+          ]
+        },
+        {
+          "heading": "Votre ordre du jour reste dans le navigateur",
+          "paragraphs": [
+            "L’ordre du jour est généré dans ce navigateur. Les informations saisies ne sont pas envoyées à TextToools pour traitement ni enregistrées par cet outil. Copiez ou téléchargez le résultat et respectez les règles de votre organisation concernant les réunions et leurs participants."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Comment le temps de chaque sujet est-il calculé ?",
+          "answer": "La durée totale est répartie aussi équitablement que possible entre les lignes non vides. Les minutes restantes vont aux premiers sujets et les créneaux totalisent la durée de la réunion."
+        },
+        {
+          "question": "Puis-je modifier l’ordre ou le temps d’un sujet ?",
+          "answer": "L’outil attribue automatiquement un temps égal. Réorganisez les sujets dans le champ de saisie ou copiez l’ordre du jour pour ajuster les créneaux."
+        },
+        {
+          "question": "Pourquoi ne puis-je pas saisir plus de sujets que de minutes ?",
+          "answer": "Chaque point doit recevoir au moins une minute pour apparaître dans le créneau. Augmentez la durée ou regroupez les sujets liés."
+        },
+        {
+          "question": "Les informations de réunion sont-elles envoyées ou enregistrées ?",
+          "answer": "Non. L’ordre du jour est généré dans votre navigateur ; cet outil n’envoie ni n’enregistre le contenu saisi. Copiez ou téléchargez le résultat pour en garder une copie."
+        }
+      ]
+    },
     "word-counter": {
       "name": "Compteur de mots",
       "description": "Compte instantanément les mots, les caractères, les phrases et les paragraphes.",

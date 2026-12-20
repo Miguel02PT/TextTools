@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import {
+  buildMeetingAgenda,
   countGraphemes,
   countSentences,
   countWords,
@@ -1480,6 +1481,57 @@ test('every translated tool guide has complete Portuguese sections and FAQs', ()
       (section: { heading: string; paragraphs: string[] }) =>
         section.heading && section.paragraphs.length > 0 && section.paragraphs.every(Boolean),
     ))
+  }
+})
+
+test('meeting agenda builder is fully localized across supported languages', () => {
+  const englishGuide = englishToolGuides.find(
+    (guide: { id: string }) => guide.id === 'meeting-agenda-builder',
+  )
+  assert.ok(englishGuide)
+  const localizedGuides = [
+    parsedChineseContent.tools['meeting-agenda-builder'],
+    parsedSpanishContent.tools['meeting-agenda-builder'],
+    parsedPortugueseContent.tools['meeting-agenda-builder'],
+    parsedFrenchContent.tools['meeting-agenda-builder'],
+  ]
+
+  assert.equal(englishGuide.sections.length, 4)
+  assert.equal(englishGuide.faqs.length, 4)
+  for (const guide of [englishGuide, ...localizedGuides]) {
+    const labels = guide.agendaLabels
+    assert.ok(labels, 'Agenda builder labels are present')
+    for (const key of [
+      'agendaTitle',
+      'meetingTitle',
+      'meeting',
+      'objective',
+      'attendees',
+      'duration',
+      'minutes',
+      'topics',
+      'topicsPlaceholder',
+      'topicsHelp',
+      'durationHint',
+      'invalidDuration',
+      'tooManyTopics',
+    ]) {
+      assert.ok(labels[key], `${key} is localized`)
+    }
+    assert.equal(guide.sections.length, englishGuide.sections.length)
+    assert.equal(guide.faqs.length, englishGuide.faqs.length)
+
+    const result = buildMeetingAgenda({
+      meetingTitle: 'Planning',
+      objective: 'Agree on next steps',
+      attendees: '',
+      durationMinutes: 15,
+      topicsText: 'Review progress',
+    }, labels)
+    assert.equal(result.error, null)
+    assert.match(result.output, /00:00–00:15/)
+    assert.ok(result.output.includes(labels.agendaTitle))
+    assert.ok(result.output.includes(`${labels.objective}:`))
   }
 })
 

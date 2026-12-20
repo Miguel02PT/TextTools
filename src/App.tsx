@@ -7,6 +7,7 @@ import {
   BookOpen,
   Braces,
   CalendarDays,
+  ClipboardList,
   Clock3,
   ChevronDown,
   Copy,
@@ -41,6 +42,7 @@ import {
 } from './analytics'
 import {
   BROWSER_NOTEPAD_STORAGE_KEY,
+  buildMeetingAgenda,
   cleanText,
   computeMetrics,
   convertCase,
@@ -70,6 +72,7 @@ import {
   sortLines,
   type BrowserNote,
   type CaseFormat,
+  type MeetingAgendaLabels,
   type JsonFormatMode,
   type Locale,
   type SortMode,
@@ -130,6 +133,7 @@ type ToolGuide = {
     validJson: string
     invalidJson: string
   }
+  agendaLabels?: MeetingAgendaLabels
   sections: {
     heading: string
     paragraphs: string[]
@@ -146,6 +150,7 @@ type ToolGuide = {
 }
 
 const emptyJsonFormatterResult = { output: '', error: null }
+const emptyMeetingAgendaResult = { output: '', error: null }
 
 type LocalizedToolGuide = Omit<ToolGuide, 'id'> & {
   name: string
@@ -383,10 +388,17 @@ const toolList: Tool[] = [
     category: 'Writing',
     icon: CalendarDays,
   },
+  {
+    id: 'meeting-agenda-builder',
+    name: 'Meeting Agenda Builder',
+    description: 'Turn meeting topics into a clear agenda with an even time plan.',
+    category: 'Writing',
+    icon: ClipboardList,
+  },
 ]
 
 const categories = ['All', 'Writing', 'Text Cleaning', 'Text Formatting', 'Text Analysis'] as const
-const HOME_FEATURED_TOOL_COUNT = 14
+const HOME_FEATURED_TOOL_COUNT = 15
 const currentYear = new Date().getFullYear()
 const toolGuides: ToolGuide[] = importedToolGuides
 const englishGuideLinks: Record<string, { slug: string; title: string }[]> = {
@@ -954,6 +966,10 @@ function App({ localizedContent, blogPosts }: {
   const todoStoredValueRef = useRef<string | null | undefined>(undefined)
   const todoSerializedRef = useRef('')
   const [revisedText, setRevisedText] = useState('')
+  const [agendaMeetingTitle, setAgendaMeetingTitle] = useState('')
+  const [agendaObjective, setAgendaObjective] = useState('')
+  const [agendaAttendees, setAgendaAttendees] = useState('')
+  const [agendaDurationMinutes, setAgendaDurationMinutes] = useState('30')
   const [findText, setFindText] = useState('')
   const [replaceText, setReplaceText] = useState('')
   const [jsonFormatMode, setJsonFormatMode] = useState<JsonFormatMode>('pretty')
@@ -1345,6 +1361,7 @@ function App({ localizedContent, blogPosts }: {
     </div>
   )
   const activeToolName = getToolName(activeToolInfo)
+  const agendaLabels = activeToolGuide?.agendaLabels
   const meetingTemplateDownloadClassName =
     'inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2'
 
@@ -1383,9 +1400,45 @@ function App({ localizedContent, blogPosts }: {
         : emptyJsonFormatterResult,
     [activeTool, jsonFormatMode, jsonIndentation, text],
   )
+  const meetingAgendaResult = useMemo(() => {
+    if (activeTool !== 'meeting-agenda-builder') return emptyMeetingAgendaResult
+    const labels = agendaLabels ?? {
+      agendaTitle: 'MEETING AGENDA',
+      meetingTitle: 'Meeting title',
+      meeting: 'Meeting',
+      objective: 'Objective',
+      attendees: 'Attendees',
+      duration: 'Duration',
+      minutes: 'minutes',
+      topics: 'Agenda',
+      topicsPlaceholder: 'One topic per line',
+      topicsHelp: 'Each non-empty line becomes an agenda item.',
+      durationHint: 'Choose between 5 and 480 minutes. The time is shared evenly.',
+      invalidDuration: 'Choose a duration between 5 and 480 minutes.',
+      tooManyTopics: 'Use no more agenda topics than meeting minutes.',
+    }
+    return buildMeetingAgenda({
+      meetingTitle: agendaMeetingTitle,
+      objective: agendaObjective,
+      attendees: agendaAttendees,
+      durationMinutes: Number(agendaDurationMinutes),
+      topicsText: text,
+    }, labels)
+  }, [
+    activeTool,
+    agendaLabels,
+    agendaAttendees,
+    agendaDurationMinutes,
+    agendaMeetingTitle,
+    agendaObjective,
+    text,
+  ])
 
   const transformedText = useMemo(() => {
     switch (activeTool) {
+      case 'meeting-agenda-builder':
+        return meetingAgendaResult.output
+
       case 'json-formatter':
         return jsonFormatterResult.output
 
@@ -1422,6 +1475,7 @@ function App({ localizedContent, blogPosts }: {
     }
   }, [
     activeTool,
+    meetingAgendaResult,
     jsonFormatterResult,
     textDiffResult,
     caseFormat,
@@ -2402,6 +2456,8 @@ function App({ localizedContent, blogPosts }: {
                     (activeTool === 'text-diff' && textDiffResult.error !== null) ||
                     (activeTool === 'daily-todo-list' && !todoSelectedDate) ||
                     (activeTool === 'browser-notepad' && (!activeNotepadNoteId || !text)) ||
+                    (activeTool === 'meeting-agenda-builder' &&
+                      (meetingAgendaResult.error !== null || !meetingAgendaResult.output)) ||
                     (activeTool === 'json-formatter' &&
                       (jsonFormatterResult.error !== null || !text.trim()))
                   }
@@ -2418,6 +2474,8 @@ function App({ localizedContent, blogPosts }: {
                     (activeTool === 'text-diff' && textDiffResult.error !== null) ||
                     (activeTool === 'daily-todo-list' && !todoSelectedDate) ||
                     (activeTool === 'browser-notepad' && (!activeNotepadNoteId || !text)) ||
+                    (activeTool === 'meeting-agenda-builder' &&
+                      (meetingAgendaResult.error !== null || !meetingAgendaResult.output)) ||
                     (activeTool === 'json-formatter' &&
                       (jsonFormatterResult.error !== null || !text.trim()))
                   }
@@ -2812,6 +2870,89 @@ function App({ localizedContent, blogPosts }: {
                             'Task lists are saved only in this browser on this device. They are not uploaded or synced.'}
                       </p>
                     </div>
+                  ) : activeTool === 'meeting-agenda-builder' ? (
+                    <div className="space-y-4">
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <label htmlFor="agenda-meeting-title" className="space-y-2 text-sm font-medium text-slate-700">
+                          {agendaLabels?.meetingTitle ?? 'Meeting title'}
+                          <input
+                            id="agenda-meeting-title"
+                            value={agendaMeetingTitle}
+                            onChange={(event) => setAgendaMeetingTitle(event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
+                          />
+                        </label>
+                        <label htmlFor="agenda-duration" className="space-y-2 text-sm font-medium text-slate-700">
+                          {agendaLabels?.duration ?? 'Duration'} ({agendaLabels?.minutes ?? 'minutes'})
+                          <input
+                            id="agenda-duration"
+                            type="number"
+                            min={5}
+                            max={480}
+                            step={1}
+                            value={agendaDurationMinutes}
+                            aria-invalid={
+                              !Number.isSafeInteger(Number(agendaDurationMinutes)) ||
+                              Number(agendaDurationMinutes) < 5 ||
+                              Number(agendaDurationMinutes) > 480
+                            }
+                            aria-describedby="agenda-duration-hint"
+                            onChange={(event) => setAgendaDurationMinutes(event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
+                          />
+                          <span id="agenda-duration-hint" className="block text-xs font-normal text-slate-500">
+                            {agendaLabels?.durationHint ?? 'Choose between 5 and 480 minutes.'}
+                          </span>
+                        </label>
+                        <label htmlFor="agenda-objective" className="space-y-2 text-sm font-medium text-slate-700">
+                          {agendaLabels?.objective ?? 'Objective'}
+                          <input
+                            id="agenda-objective"
+                            value={agendaObjective}
+                            onChange={(event) => setAgendaObjective(event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
+                          />
+                        </label>
+                        <label htmlFor="agenda-attendees" className="space-y-2 text-sm font-medium text-slate-700">
+                          {agendaLabels?.attendees ?? 'Attendees'}
+                          <input
+                            id="agenda-attendees"
+                            value={agendaAttendees}
+                            onChange={(event) => setAgendaAttendees(event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
+                          />
+                        </label>
+                      </div>
+                      <label htmlFor="tool-input" className="block space-y-2 text-sm font-medium text-slate-700">
+                        {agendaLabels?.topics ?? 'Agenda topics'}
+                        <textarea
+                          id="tool-input"
+                          value={text}
+                          onChange={(event) => {
+                            setText(event.target.value)
+                            setActionMessage('')
+                          }}
+                          rows={8}
+                          placeholder={agendaLabels?.topicsPlaceholder ?? 'Enter one topic per line'}
+                          aria-describedby="agenda-topics-help"
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-base text-slate-900 outline-none transition focus:border-slate-400"
+                        />
+                        <span id="agenda-topics-help" className="block text-xs font-normal text-slate-500">
+                          {agendaLabels?.topicsHelp ?? 'Each non-empty line becomes an agenda item.'}
+                        </span>
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setText('')
+                          setActionMessage('')
+                        }}
+                        disabled={!text}
+                        className="rounded-md px-2 py-1 text-sm font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-slate-900 disabled:cursor-not-allowed disabled:text-slate-400"
+                      >
+                        {localeText?.clearInput ?? 'Clear input'}
+                      </button>
+                    </div>
                   ) : (
                     <div className="space-y-2">
                       <label
@@ -2904,6 +3045,10 @@ function App({ localizedContent, blogPosts }: {
                           )}
                         </>
                       )
+                    ) : activeTool === 'meeting-agenda-builder' && meetingAgendaResult.error ? (
+                      <p role="alert" className="text-rose-700">
+                        {meetingAgendaResult.error}
+                      </p>
                     ) : activeTool === 'json-formatter' && jsonFormatterResult.error ? (
                       <p id="json-format-error" role="alert" className="text-rose-700">
                         {activeToolGuide?.formatterLabels?.invalidJson ?? 'Invalid JSON'}: {jsonFormatterResult.error}

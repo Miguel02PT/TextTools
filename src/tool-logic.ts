@@ -16,6 +16,7 @@ export type ToolId =
   | 'keyword-density'
   | 'browser-notepad'
   | 'daily-todo-list'
+  | 'meeting-agenda-builder'
   | 'json-formatter'
 
 export type TextListStyle = 'bulleted' | 'numbered'
@@ -313,6 +314,84 @@ export function formatTodoList(
       ? items.map((item) => `${item.completed ? '[x]' : '[ ]'} ${item.text}`)
       : [labels.empty]),
   ].join('\n')
+}
+
+export type MeetingAgendaLabels = {
+  agendaTitle: string
+  meetingTitle: string
+  meeting: string
+  objective: string
+  attendees: string
+  duration: string
+  minutes: string
+  topics: string
+  topicsPlaceholder: string
+  topicsHelp: string
+  durationHint: string
+  invalidDuration: string
+  tooManyTopics: string
+}
+
+export function buildMeetingAgenda(
+  {
+    meetingTitle,
+    objective,
+    attendees,
+    durationMinutes,
+    topicsText,
+  }: {
+    meetingTitle: string
+    objective: string
+    attendees: string
+    durationMinutes: number
+    topicsText: string
+  },
+  labels: MeetingAgendaLabels,
+) {
+  const topics = topicsText
+    .split(/\r\n?|\n/u)
+    .map((topic) => topic.trim())
+    .filter(Boolean)
+
+  if (!Number.isSafeInteger(durationMinutes) || durationMinutes < 5 || durationMinutes > 480) {
+    return { output: '', error: labels.invalidDuration }
+  }
+  if (topics.length > durationMinutes) {
+    return { output: '', error: labels.tooManyTopics }
+  }
+  if (topics.length === 0) return { output: '', error: null }
+
+  const lines = [labels.agendaTitle]
+  const details = [
+    [labels.meeting, meetingTitle],
+    [labels.objective, objective],
+    [labels.attendees, attendees],
+    [labels.duration, `${durationMinutes} ${labels.minutes}`],
+  ] as const
+  for (const [label, value] of details) {
+    const trimmedValue = value.trim()
+    if (trimmedValue) lines.push(`${label}: ${trimmedValue}`)
+  }
+
+  lines.push('', `${labels.topics}:`)
+  let elapsedMinutes = 0
+  const baseDuration = Math.floor(durationMinutes / topics.length)
+  const extraMinutes = durationMinutes % topics.length
+  for (const [index, topic] of topics.entries()) {
+    const topicDuration = baseDuration + (index < extraMinutes ? 1 : 0)
+    const start = formatAgendaTime(elapsedMinutes)
+    elapsedMinutes += topicDuration
+    const end = formatAgendaTime(elapsedMinutes)
+    lines.push(`${start}–${end} · ${topic}`)
+  }
+
+  return { output: lines.join('\n'), error: null }
+}
+
+function formatAgendaTime(totalMinutes: number) {
+  const hours = Math.floor(totalMinutes / 60)
+  const minutes = totalMinutes % 60
+  return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`
 }
 
 export function getTodoDownloadFilename(date: string, prefix: string) {

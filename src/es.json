@@ -382,6 +382,76 @@
         }
       ]
     },
+    "meeting-agenda-builder": {
+      "name": "Creador de agendas de reuniones",
+      "description": "Crea agendas con objetivo, asistentes, temas y tiempos distribuidos por igual.",
+      "title": "Creador gratuito de agendas de reuniones | TextToools",
+      "meta": "Organiza una agenda clara con objetivo, asistentes, temas y bloques de tiempo. Créala y cópiala directamente en tu navegador.",
+      "heading": "Creador gratuito de agendas de reuniones",
+      "intro": "Convierte una lista de temas en una agenda estructurada. Añade el propósito, los asistentes y la duración; la herramienta reparte el tiempo entre los temas.",
+      "agendaLabels": {
+        "agendaTitle": "AGENDA DE LA REUNIÓN",
+        "meetingTitle": "Título de la reunión",
+        "meeting": "Reunión",
+        "objective": "Objetivo",
+        "attendees": "Asistentes",
+        "duration": "Duración",
+        "minutes": "minutos",
+        "topics": "Temas de la agenda",
+        "topicsPlaceholder": "Escribe un tema por línea",
+        "topicsHelp": "Cada línea con texto se convierte en un punto de la agenda. Se conserva el orden.",
+        "durationHint": "Elige entre 5 y 480 minutos. El tiempo se reparte por igual; los minutos sobrantes se asignan a los primeros temas.",
+        "invalidDuration": "Introduce una duración entera de entre 5 y 480 minutos.",
+        "tooManyTopics": "Hay más temas que minutos de reunión. Reduce la lista o aumenta la duración."
+      },
+      "sections": [
+        {
+          "heading": "Convierte los temas en una agenda útil",
+          "paragraphs": [
+            "Empieza por los asuntos que el grupo realmente necesita tratar. Escribe un tema por línea y añade el título, el objetivo, los asistentes y la duración total si te resultan útiles. La herramienta conserva el orden y crea una agenda de texto con un intervalo para cada tema.",
+            "Un objetivo breve y centrado en resultados ayuda a entender por qué se celebra la reunión. Por ejemplo, «Elegir un cambio de incorporación para probar el próximo mes» es más concreto que «Hablar de incorporación». Incluye nombres o funciones cuando ayuden a prepararse, pero evita introducir datos privados en dispositivos compartidos."
+          ]
+        },
+        {
+          "heading": "Cómo se reparte el tiempo",
+          "paragraphs": [
+            "La duración disponible se divide de la forma más uniforme posible entre las líneas con contenido. Se usan minutos enteros y los minutos sobrantes se asignan a los primeros puntos, en orden. En una reunión de 32 minutos con tres temas, los dos primeros reciben 11 minutos y el último, 10.",
+            "La duración debe ser un número entero entre 5 y 480, y no puede haber más temas que minutos. Así cada punto recibe al menos un minuto. Todo el tiempo indicado se reparte entre los temas; añade puntos para reservar una introducción, una pausa o un margen."
+          ]
+        },
+        {
+          "heading": "Revisa la agenda antes de compartirla",
+          "paragraphs": [
+            "El reparto uniforme es solo un punto de partida: no significa que todos los temas necesiten la misma atención. Ajusta el orden y los tiempos según la importancia, la complejidad y las decisiones necesarias. Añade presentaciones, una pausa, preguntas o tareas de cierre cuando hagan falta.",
+            "Formula los puntos de manera que ayuden a prepararse. Cambia una etiqueta amplia como «Marketing» por una pregunta o resultado, como «Elegir el canal de lanzamiento y confirmar quién se encarga». Si hace falta leer un documento antes, identifica el material y fija un plazo realista."
+          ]
+        },
+        {
+          "heading": "La agenda permanece en tu navegador",
+          "paragraphs": [
+            "La agenda se genera en este navegador. La información que introduces no se envía a TextToools para procesarla ni se guarda en esta herramienta. Copia o descarga el resultado y sigue las normas de tu organización sobre los detalles de las reuniones y los asistentes."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿Cómo se calcula el tiempo de cada tema?",
+          "answer": "La duración total se divide de la forma más uniforme posible entre las líneas con contenido. Los minutos sobrantes se asignan a los primeros temas y los intervalos suman la duración de la reunión."
+        },
+        {
+          "question": "¿Puedo cambiar el orden o el tiempo de un tema?",
+          "answer": "La herramienta asigna el mismo tiempo automáticamente. Cambia el orden en la entrada o copia la agenda y ajusta los intervalos."
+        },
+        {
+          "question": "¿Por qué no puedo añadir más temas que minutos?",
+          "answer": "Cada punto debe recibir al menos un minuto para que el horario incluya todos los temas. Aumenta la duración o combina los asuntos relacionados."
+        },
+        {
+          "question": "¿Se suben o guardan los datos de la reunión?",
+          "answer": "No. La agenda se genera en tu navegador y esta herramienta no sube ni guarda lo que escribes. Cópiala o descárgala si necesitas conservarla."
+        }
+      ]
+    },
     "word-counter": {
       "name": "Contador de palabras",
       "description": "Cuenta palabras, caracteres, oraciones y párrafos al instante.",

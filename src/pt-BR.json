@@ -384,6 +384,76 @@
         }
       ]
     },
+    "meeting-agenda-builder": {
+      "name": "Criador de pautas de reunião",
+      "description": "Crie pautas com objetivo, participantes, tópicos e tempo distribuído igualmente.",
+      "title": "Criador grátis de pautas de reunião | TextToools",
+      "meta": "Monte uma pauta clara com objetivo, participantes, tópicos e blocos de tempo. Crie e copie o resultado no navegador.",
+      "heading": "Criador grátis de pautas de reunião",
+      "intro": "Transforme uma lista de tópicos em uma pauta estruturada. Informe o objetivo, os participantes e a duração para distribuir o tempo entre os tópicos.",
+      "agendaLabels": {
+        "agendaTitle": "PAUTA DA REUNIÃO",
+        "meetingTitle": "Título da reunião",
+        "meeting": "Reunião",
+        "objective": "Objetivo",
+        "attendees": "Participantes",
+        "duration": "Duração",
+        "minutes": "minutos",
+        "topics": "Tópicos da pauta",
+        "topicsPlaceholder": "Digite um tópico por linha",
+        "topicsHelp": "Cada linha preenchida vira um item da pauta. A ordem é mantida.",
+        "durationHint": "Escolha de 5 a 480 minutos. O tempo é dividido igualmente; minutos extras vão para os primeiros tópicos.",
+        "invalidDuration": "Informe uma duração inteira entre 5 e 480 minutos.",
+        "tooManyTopics": "Há mais tópicos do que minutos de reunião. Reduza a lista ou aumente a duração."
+      },
+      "sections": [
+        {
+          "heading": "Transforme tópicos em uma pauta útil",
+          "paragraphs": [
+            "Comece pelos assuntos que o grupo realmente precisa discutir. Digite um item por linha e informe o título, o objetivo, os participantes e a duração total se forem úteis. O criador mantém a ordem dos tópicos e produz uma pauta em texto com um intervalo de tempo para cada item.",
+            "Um objetivo curto e orientado a resultados ajuda todos a entenderem por que a reunião está acontecendo. Por exemplo, “Escolher uma mudança no processo de integração para testar no próximo mês” é mais específico do que “Discutir integração”. Inclua nomes ou funções quando ajudarem na preparação, mas evite inserir dados privados em dispositivos compartilhados."
+          ]
+        },
+        {
+          "heading": "Como a divisão do tempo funciona",
+          "paragraphs": [
+            "A duração disponível é dividida da forma mais equilibrada possível entre as linhas preenchidas. São usados minutos inteiros, e os minutos restantes são atribuídos aos primeiros itens, na ordem. Em uma reunião de 32 minutos com três tópicos, os dois primeiros recebem 11 minutos e o último, 10.",
+            "A duração deve ser um número inteiro entre 5 e 480, e não pode haver mais tópicos do que minutos. Assim, cada item recebe pelo menos um minuto. Todo o tempo informado é distribuído pelos tópicos; adicione itens para reservar abertura, pausa ou margem."
+          ]
+        },
+        {
+          "heading": "Revise a pauta antes de compartilhar",
+          "paragraphs": [
+            "A divisão igual é um ponto de partida, não uma indicação de que todos os tópicos exigem a mesma atenção. Ajuste a ordem e os intervalos conforme a importância, a complexidade e as decisões necessárias. Inclua apresentações, pausa, perguntas ou próximos passos quando fizer sentido.",
+            "Escreva itens concretos o bastante para orientar a preparação. Troque um rótulo amplo como “Marketing” por uma pergunta ou resultado, como “Escolher o canal de lançamento e confirmar a pessoa responsável”. Se alguém precisar ler um documento antes, identifique o material e defina um prazo realista."
+          ]
+        },
+        {
+          "heading": "Sua pauta fica no navegador",
+          "paragraphs": [
+            "A pauta é criada neste navegador. O que você digita não é enviado à TextToools para processamento nem salvo por esta ferramenta. Copie ou baixe o resultado e siga as regras da sua organização para informações sobre reuniões e participantes."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Como o tempo de cada tópico é calculado?",
+          "answer": "A duração total é dividida da forma mais equilibrada possível entre as linhas preenchidas. Os minutos restantes vão para os primeiros tópicos, e os intervalos somam a duração da reunião."
+        },
+        {
+          "question": "Posso mudar a ordem ou o tempo de um tópico?",
+          "answer": "A ferramenta distribui o tempo igualmente. Reordene os tópicos na entrada ou copie a pauta e ajuste os intervalos."
+        },
+        {
+          "question": "Por que não posso adicionar mais tópicos do que minutos?",
+          "answer": "Cada item precisa receber pelo menos um minuto para que todos os tópicos apareçam no cronograma. Aumente a duração ou combine assuntos relacionados."
+        },
+        {
+          "question": "Os dados da reunião são enviados ou salvos?",
+          "answer": "Não. A pauta é criada no navegador, e esta ferramenta não envia nem salva o conteúdo digitado. Copie ou baixe se precisar guardar uma cópia."
+        }
+      ]
+    },
     "word-counter": {
       "name": "Contador de palavras",
       "description": "Conte palavras, caracteres, frases e parágrafos na hora.",

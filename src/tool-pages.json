@@ -701,5 +701,78 @@
         "answer": "Pretty print adds indentation and line breaks for readability. Minify removes whitespace outside strings for a more compact result; the JSON data and string contents are preserved."
       }
     ]
+  },
+  {
+    "id": "meeting-agenda-builder",
+    "title": "Free Meeting Agenda Builder | TextToools",
+    "description": "Build a clear meeting agenda with an objective, attendees, topics, and evenly allocated time. Create and copy it in your browser.",
+    "heading": "Free meeting agenda builder",
+    "intro": "Turn a list of discussion points into a structured agenda. Add the meeting purpose, attendees, and duration; the builder divides the available time across your topics.",
+    "agendaLabels": {
+      "agendaTitle": "MEETING AGENDA",
+      "meetingTitle": "Meeting title",
+      "meeting": "Meeting",
+      "objective": "Objective",
+      "attendees": "Attendees",
+      "duration": "Duration",
+      "minutes": "minutes",
+      "topics": "Agenda topics",
+      "topicsPlaceholder": "Enter one topic per line",
+      "topicsHelp": "Each non-empty line becomes an agenda item. The order is kept.",
+      "durationHint": "Choose 5 to 480 minutes. Time is shared evenly; extra minutes go to the first topics.",
+      "invalidDuration": "Enter a whole meeting duration from 5 to 480 minutes.",
+      "tooManyTopics": "There are more topics than meeting minutes. Shorten the list or increase the duration."
+    },
+    "sections": [
+      {
+        "heading": "Turn discussion points into a usable agenda",
+        "paragraphs": [
+          "Start with the topics the group actually needs to discuss. Enter one item per line and add a meeting title, objective, attendees, and total duration if they are useful. The builder keeps your topic order and produces a text agenda with a time range for each item.",
+          "A short, outcome-focused objective helps participants understand why they are meeting. For example, “Choose one onboarding change to test next month” gives the group a clearer task than “Discuss onboarding.” Name attendees or roles when it helps people prepare, but avoid putting private details in a shared device or public setting."
+        ],
+        "example": {
+          "input": "Review current onboarding issues\nChoose one change to test\nAssign an owner and next step",
+          "output": "00:00–00:10 · Review current onboarding issues\n00:10–00:20 · Choose one change to test\n00:20–00:30 · Assign an owner and next step"
+        }
+      },
+      {
+        "heading": "How the time allocation works",
+        "paragraphs": [
+          "The available duration is divided as evenly as possible among the non-empty topic lines. Whole minutes are used, and any leftover minutes are assigned to the first items in order. For a 30-minute meeting with three topics, each item receives 10 minutes; a 32-minute meeting gives the first two topics 11 minutes each and the final topic 10 minutes.",
+          "The duration must be a whole number between 5 and 480 minutes, and there cannot be more topics than minutes. This ensures every item receives at least one minute. The generated plan allocates all of the stated meeting time to the listed topics; it does not reserve a break, opening, or buffer unless you add those as agenda items."
+        ]
+      },
+      {
+        "heading": "Review the agenda before sharing it",
+        "paragraphs": [
+          "Equal time is a starting point, not a recommendation that every topic deserves identical attention. Adjust the order and time blocks for the importance, complexity, and decisions involved. Add an item for introductions, a break, questions, or closing actions when the meeting needs one.",
+          "Make each item concrete enough to guide preparation. Replace a broad label such as “Marketing” with the question or outcome the group needs, such as “Choose the launch channel and confirm the owner.” If participants need a document beforehand, name the material and give a realistic review deadline. Follow your team's approval and accessibility practices when distributing the final agenda."
+        ]
+      },
+      {
+        "heading": "Your agenda stays in your browser",
+        "paragraphs": [
+          "The agenda is generated in this browser. The information you enter is not uploaded to TextToools for processing or saved by this tool. Copy or download the finished agenda if you want to keep it, and follow your organization's rules for meeting details and attendee information."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How is each topic's time calculated?",
+        "answer": "The total duration is divided as evenly as possible among non-empty topic lines. Any extra whole minutes go to the first topics, and the time ranges add up to the meeting duration."
+      },
+      {
+        "question": "Can I change the order or time for one topic?",
+        "answer": "The builder assigns equal time automatically. Reorder topics in the input, or copy the agenda and adjust individual time blocks for your meeting."
+      },
+      {
+        "question": "Why can't I add more topics than minutes?",
+        "answer": "Each agenda item must receive at least one minute so the schedule can cover every topic. Increase the duration or combine items that belong together."
+      },
+      {
+        "question": "Is the meeting information uploaded or saved?",
+        "answer": "No. The agenda is generated in your browser, and this tool does not upload or save what you enter. Copy or download it if you need a separate copy."
+      }
+    ]
   }
 ]

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
+  buildMeetingAgenda,
   compareText,
   cleanText,
   computeMetrics,
@@ -31,6 +32,93 @@ import {
   resolveRouteKind,
   sortLines,
 } from '../src/tool-logic.ts'
+
+test('meeting agenda builder allocates the full duration across non-empty topics', () => {
+  const result = buildMeetingAgenda({
+    meetingTitle: 'Weekly planning',
+    objective: 'Agree on next steps',
+    attendees: 'Project team',
+    durationMinutes: 32,
+    topicsText: 'Progress\n\nRisks\nNext steps',
+  }, {
+    agendaTitle: 'MEETING AGENDA',
+    meetingTitle: 'Meeting title',
+    meeting: 'Meeting',
+    objective: 'Objective',
+    attendees: 'Attendees',
+    duration: 'Duration',
+    minutes: 'minutes',
+    topics: 'Agenda',
+    topicsPlaceholder: 'One topic per line',
+    topicsHelp: 'Each non-empty line becomes an agenda item.',
+    durationHint: 'Choose between 5 and 480 minutes.',
+    invalidDuration: 'Choose a duration between 5 and 480 minutes.',
+    tooManyTopics: 'Use no more agenda topics than meeting minutes.',
+  })
+
+  assert.equal(result.error, null)
+  assert.equal(
+    result.output,
+    [
+      'MEETING AGENDA',
+      'Meeting: Weekly planning',
+      'Objective: Agree on next steps',
+      'Attendees: Project team',
+      'Duration: 32 minutes',
+      '',
+      'Agenda:',
+      '00:00–00:11 · Progress',
+      '00:11–00:22 · Risks',
+      '00:22–00:32 · Next steps',
+    ].join('\n'),
+  )
+})
+
+test('meeting agenda builder rejects invalid durations and unallocatable topic counts', () => {
+  const labels = {
+    agendaTitle: 'Agenda',
+    meetingTitle: 'Meeting title',
+    meeting: 'Meeting',
+    objective: 'Objective',
+    attendees: 'Attendees',
+    duration: 'Duration',
+    minutes: 'minutes',
+    topics: 'Topics',
+    topicsPlaceholder: 'One topic per line',
+    topicsHelp: 'Each non-empty line becomes an agenda item.',
+    durationHint: 'Choose between 5 and 480 minutes.',
+    invalidDuration: 'Invalid duration.',
+    tooManyTopics: 'Too many topics.',
+  }
+  const base = {
+    meetingTitle: '',
+    objective: '',
+    attendees: '',
+    durationMinutes: 30,
+    topicsText: 'One',
+  }
+
+  assert.deepEqual(buildMeetingAgenda({ ...base, durationMinutes: 4 }, labels), {
+    output: '',
+    error: 'Invalid duration.',
+  })
+  assert.deepEqual(buildMeetingAgenda({ ...base, durationMinutes: 5.5 }, labels), {
+    output: '',
+    error: 'Invalid duration.',
+  })
+  assert.deepEqual(buildMeetingAgenda({ ...base, durationMinutes: 481 }, labels), {
+    output: '',
+    error: 'Invalid duration.',
+  })
+  assert.deepEqual(
+    buildMeetingAgenda({ ...base, durationMinutes: 5, topicsText: 'One\nTwo\nThree\nFour\nFive\nSix' }, labels),
+    { output: '', error: 'Too many topics.' },
+  )
+  assert.deepEqual(buildMeetingAgenda({ ...base, topicsText: '\n  \r\n' }, labels), {
+    output: '',
+    error: null,
+  })
+})
 
 test('word counter handles empty, whitespace, Unicode, and CJK input', () => {
   assert.equal(countWords(''), 0)
