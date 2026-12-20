@@ -6156,5 +6156,223 @@
         "url": "https://www.ccl.org/articles/leading-effectively-articles/sbi-feedback-model-a-quick-win-to-improve-talent-conversations-development/"
       }
     ]
+  },
+  {
+    "slug": "how-to-ask-for-a-deadline-extension-email",
+    "published": "2026-12-20",
+    "englishOnly": true,
+    "title": "How to Ask for a Deadline Extension by Email | TextToools",
+    "description": "Request more time professionally with email templates for managers, clients, and instructors. Explain the impact, suggest a realistic date, and agree on the next step.",
+    "summary": "A useful extension request names the original deadline, explains the change briefly, and proposes a realistic new date with a plan for anything affected. Use these templates for work and school, and adapt them to the relevant policy and relationship.",
+    "image": "blog-images/deadline-extension-email.svg",
+    "imageAlt": "A deadline extension email connects the original due date to a realistic new date and next step.",
+    "sections": [
+      {
+        "heading": "A deadline extension request is not a deadline reminder",
+        "paragraphs": [
+          "A deadline extension email asks the person responsible for a due date to approve a later one. It should make the decision easier: identify the work, state the current deadline, explain what changed, and propose a date you can realistically meet. The message should also show what you are doing to limit the effect on other people or milestones.",
+          "This is different from a deadline reminder, which asks someone else to complete work by an agreed date. It is also different from a routine progress update, which reports status without requesting a change. Make the purpose clear in the subject and first sentence so the reader knows you are asking for a decision, not assuming that the schedule has already changed.",
+          "An extension is a request, not an approval. A manager, client, instructor, contract, or formal policy may set limits on changing a deadline. Confirm the right process before relying on an email alone, and wait for an explicit response before treating a new date as agreed."
+        ]
+      },
+      {
+        "heading": "Check the deadline and the rules before you write",
+        "paragraphs": [
+          "Start by checking the original agreement, assignment instructions, project tracker, or contract. Confirm the exact deliverable, owner, due date, time, time zone, and who has authority to approve a change. A date described as a target may be flexible; a regulatory, client, or production deadline may not be. If you are unsure, ask the deadline owner rather than guessing.",
+          "Then work out what is actually at risk. Is the whole deliverable late, or only one section? Does another person need it for a review, decision, release, or handoff? A short, factual account of the effect helps the reader assess the request. Do not frame a consequence as certain unless you have checked it.",
+          "If a course, workplace, or customer process requires a form or a specific channel, use it. Email etiquette guidance from Purdue OWL recommends a meaningful subject, direct writing, and a professional tone. Portland Community College also advises students to propose a realistic date and notes that an extension is not guaranteed. These are useful principles, but local rules take precedence."
+        ],
+        "bullets": [
+          "Verify the current due date and the person who can approve a change.",
+          "Check whether a required form, project system, or formal process applies.",
+          "Identify who or what depends on the deliverable.",
+          "Decide what you can finish by the original date and what needs more time."
+        ]
+      },
+      {
+        "heading": "Use a clear four-part structure",
+        "paragraphs": [
+          "A strong request is specific without becoming a long defense. Put the decision near the top, then give only enough context to explain why it is needed. A simple structure works for many workplace and academic messages:"
+        ],
+        "bullets": [
+          "Identify the deliverable and its original deadline.",
+          "State the situation briefly and take responsibility for the parts you control.",
+          "Request a specific new date, including a time zone when it matters.",
+          "Explain the effect on other work and offer a practical way to reduce it."
+        ],
+        "paragraphsAfterBullets": [
+          "Be precise about what you are asking the reader to decide. If you need a new date, name it. If the date is uncertain, give a realistic range or ask which of two workable options is better. Do not ask for more time without saying how much time you need; that leaves the recipient unable to plan.",
+          "A short explanation is usually more useful than a detailed chronology. Share the relevant facts, what remains, and what you will do next. Avoid promising that nothing else will change unless you have checked the dependencies."
+        ]
+      },
+      {
+        "heading": "Workplace email template for your manager",
+        "paragraphs": [
+          "Use this when you own a work deliverable and need your manager or project lead to approve a schedule change. Replace the bracketed details, and remove any sentence that does not apply."
+        ],
+        "bullets": [
+          "Subject: Request to move [deliverable] deadline to [new date]",
+          "Hi [name], I am writing about [deliverable], currently due [original date and time]. [One-sentence explanation of what changed or what is taking longer than expected.] I have completed [specific progress] and still need to [remaining work]. Could we move the deadline to [specific new date]? This affects [review, handoff, or milestone]. I can [partial delivery or update] by the original date and send the completed version by [new date]. Please let me know whether that works or whether we should adjust the scope. Thanks, [your name]."
+        ],
+        "paragraphsAfterBullets": [
+          "The template shows progress and asks for a decision, but it does not assume the answer. If the work is blocked by a dependency, name the dependency and the date you expect it to clear. If the remaining work cannot be estimated yet, explain what information is missing and propose when you will provide a firmer forecast."
+        ]
+      },
+      {
+        "heading": "Template for a client or external partner",
+        "paragraphs": [
+          "A client-facing request should focus on the agreed deliverable, the effect of the change, and the next decision. Keep internal explanations brief; the recipient needs a useful plan, not every detail of your team's discussion. Follow any contract, service agreement, or account process that governs schedule changes."
+        ],
+        "bullets": [
+          "Subject: Approval requested: revised delivery date for [deliverable]",
+          "Hello [name], I am contacting you about [deliverable] scheduled for [original date]. [Brief, accurate reason for the delay.] We have completed [progress], and [remaining step or dependency] is taking longer than planned. Would [new date] work for delivery? To reduce the impact, we can [send an interim version, deliver an unaffected section, or provide a status update] by [date]. This change may affect [specific milestone or downstream work]. Please confirm whether you approve the revised date or would prefer to discuss another option. Regards, [your name]."
+        ],
+        "paragraphsAfterBullets": [
+          "Do not describe a proposed date as confirmed until the appropriate person agrees. If the deadline is governed by a contract or formal commitment, use the authorized change process and keep the written record in the agreed location."
+        ]
+      },
+      {
+        "heading": "Template for a student asking an instructor",
+        "paragraphs": [
+          "Academic extension rules vary by course and institution. Check the syllabus and official request process first. Include enough course and assignment information for the instructor to identify the work, and do not assume that a personal email replaces an accommodation or formal extension process."
+        ],
+        "bullets": [
+          "Subject: Extension request: [course] [assignment name]",
+          "Dear [title and name], I am in [course and section]. I am writing to request an extension for [assignment], currently due [original date]. [Brief explanation, sharing only what is needed.] Would it be possible to submit it by [specific new date]? I have completed [brief progress] and plan to [next step]. Please let me know if I should use a different form or process. Thank you for considering my request, [your name]."
+        ],
+        "paragraphsAfterBullets": [
+          "If you need to use a documented accommodation or disclose sensitive circumstances, follow the institution's designated process and share private information only with the appropriate contact. You can ask what information is required without putting personal details into a broad email thread."
+        ]
+      },
+      {
+        "heading": "Choose a new date you can realistically meet",
+        "paragraphs": [
+          "A revised date should be based on the work still required, not on the earliest date that sounds reassuring. List the remaining steps, estimate how long each will take, and include time for review, corrections, and dependencies. Consider weekends, holidays, working hours, and time zones when another person has to act before the deliverable is complete.",
+          "Account for the cause of the delay. If a third party still owes you information, do not build a plan that assumes it will arrive immediately. Give the dependency owner and expected date, then explain what you can do if it slips again. If the reason is that you underestimated the task, reassess the remaining work instead of making another optimistic estimate.",
+          "A smaller interim deliverable can help when it is genuinely useful. You might share a completed section, outline, current status, or draft for review while finishing the rest. Be clear about what is ready and what is not; an incomplete draft should not be mistaken for an approved final version."
+        ],
+        "bullets": [
+          "Name the work that remains and the steps needed to finish it.",
+          "Include review time and dependencies outside your control.",
+          "Check the new date against other commitments and milestones.",
+          "Offer a partial delivery only if it helps the recipient make progress."
+        ]
+      },
+      {
+        "heading": "Explain the reason without oversharing",
+        "paragraphs": [
+          "Give a truthful, proportionate explanation. The reader usually needs to understand what changed and how it affects delivery, not receive a minute-by-minute account. For example, say that a required data file arrived later than expected, that the scope changed, or that you need additional time to complete a review. Then state what you are doing about it.",
+          "If you made a mistake, acknowledge it plainly and focus on the recovery plan. A long apology can obscure the request; an excuse can sound as if you are shifting responsibility. You can be accountable without being self-punishing: name the missed estimate, give the revised plan, and ask for approval.",
+          "Some reasons involve health, family, disability, or other sensitive matters. Share only what the recipient needs and what the relevant process requires. For workplace accommodations, student support, confidential customer matters, or formal leave, use the designated contact or channel instead of disclosing personal details to a large group."
+        ]
+      },
+      {
+        "heading": "Ask early, and handle an overdue request honestly",
+        "paragraphs": [
+          "Ask as soon as you can make a credible request. Earlier notice gives the other person more options to adjust a review, assign backup, or change the order of work. Do not wait until the last hour simply because you are hoping the task will somehow finish; if you can see that the date is at risk, communicate the risk and what you are doing to confirm the estimate.",
+          "If the deadline has already passed, do not write as though the work is still on schedule. Acknowledge the missed date, state the current status, and ask for the next step. Avoid backdating a request or implying that an extension was approved when it was not."
+        ],
+        "bullets": [
+          "Before the deadline: explain the risk, request a specific change, and offer a plan.",
+          "Close to the deadline: contact the responsible person promptly and state what can still be delivered on time.",
+          "After the deadline: acknowledge the miss, report what is complete, propose a realistic recovery date, and ask how to proceed."
+        ],
+        "paragraphsAfterBullets": [
+          "For a high-impact project, safety issue, contractual obligation, or formal submission, follow the applicable escalation path rather than relying on an informal email. The right next step may be a call, system update, documented change request, or contact with a designated coordinator."
+        ]
+      },
+      {
+        "heading": "If the request is declined or no one replies",
+        "paragraphs": [
+          "If the extension is declined, acknowledge the decision and ask what options remain. Depending on the situation, you might confirm the highest-priority part, agree on a reduced scope, submit an interim version, or ask which other task should move. Do not silently miss the original date after the request is declined; make the next plan explicit.",
+          "If you receive no response and the deadline is approaching, send one concise follow-up through the appropriate channel. Restate the deliverable, original deadline, proposed date, and the decision you need. If the work cannot proceed without approval, say what is blocked and when you need an answer. Silence is not approval unless a formal policy explicitly says otherwise.",
+          "For an academic assignment, check the course instructions and contact the appropriate student-support office if required. For workplace deliverables, follow the team's escalation and prioritization process. A generic email template cannot determine what a policy, contract, or manager permits."
+        ]
+      },
+      {
+        "heading": "Subject lines that make the request easy to understand",
+        "paragraphs": [
+          "A useful subject identifies both the work and the decision. Avoid vague subjects such as Request, Help, or Quick question when the reader must find the message later. Purdue OWL recommends meaningful subject lines and concise, direct email writing; that is particularly helpful when a change affects a shared schedule."
+        ],
+        "bullets": [
+          "Request: revised deadline for [deliverable] - [new date]",
+          "Extension request: [course] [assignment] - due [original date]",
+          "Approval needed: move [milestone] from [old date] to [new date]",
+          "Schedule risk: [deliverable] due [date] - decision requested"
+        ],
+        "paragraphsAfterBullets": [
+          "Use a neutral, accurate subject. Do not add urgent labels or copy senior people just to increase pressure. If your organization requires a project number, ticket, or specific subject format, include it."
+        ]
+      },
+      {
+        "heading": "Common mistakes to avoid",
+        "paragraphs": [
+          "A request can sound polite and still leave the recipient unable to make a decision. Check for these problems before sending:"
+        ],
+        "bullets": [
+          "Asking for more time without naming a new date or explaining when you can provide one.",
+          "Treating a proposed extension as approved before the responsible person confirms it.",
+          "Giving a long explanation but no clear request or recovery plan.",
+          "Offering a date that ignores review time, dependencies, or the recipient's needs.",
+          "Hiding the effect on other people or milestones until after the change is agreed.",
+          "Sharing sensitive personal information with people who do not need it.",
+          "Sending an informal email instead of a required course, contract, or workplace process.",
+          "Repeatedly following up without using the agreed channel or escalation route."
+        ],
+        "paragraphsAfterBullets": [
+          "Before sending, read the message as the person who has to decide. Can they identify the work, understand the change, evaluate the proposed date, and see what happens next? If not, make those details clearer rather than adding more background."
+        ]
+      },
+      {
+        "heading": "Checklist before sending",
+        "paragraphs": [
+          "Use this quick check when a deadline is at risk:"
+        ],
+        "bullets": [
+          "Have I verified the original date, deliverable, and decision-maker?",
+          "Have I checked the relevant policy or approval process?",
+          "Is the reason accurate, brief, and appropriate to share?",
+          "Did I propose a specific date I can realistically meet?",
+          "Have I explained the effect on dependencies or other people?",
+          "Is there a useful interim delivery or recovery step?",
+          "Does the subject say what decision I need?",
+          "Have I made clear that the new date still needs approval?"
+        ]
+      },
+      {
+        "heading": "Frequently asked questions",
+        "paragraphs": [
+          "How early should I ask for an extension? As soon as you have a reasonable basis to believe the original date is at risk. The right notice depends on the task and policy, but earlier communication usually leaves more options than a request after the deadline.",
+          "Should I apologize in the email? A brief apology may be appropriate if your delay affects someone else. Pair it with a factual explanation and a recovery plan; repeated apologies do not replace a clear request.",
+          "What if I do not know the new date yet? Explain what is preventing a reliable estimate and name when you will confirm it. If you can, offer a range or a smaller interim deliverable, but do not invent a date to make the request sound complete.",
+          "Can I ask for an extension after the deadline? You can contact the responsible person, acknowledge that the date has passed, explain the current status, and ask what options remain. Approval is not guaranteed, and formal policies may limit what can be changed.",
+          "Should I give personal details as proof? Follow the applicable process. Share only relevant information with the appropriate person, and ask what documentation is required instead of sending sensitive records to a broad email list.",
+          "Is asking for an extension unprofessional? A clear, timely request can be more responsible than silently missing a deadline. Be honest about the impact, propose a realistic plan, and accept that the other person may need to decline or suggest a different option."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. I build straightforward, privacy-respecting text tools for people who write, study, teach, and work with words."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "How to Ask for an Extension",
+        "publisher": "Portland Community College",
+        "url": "https://www.pcc.edu/online/students/knowledge-nook/communication/how-to-ask-for-an-extension/"
+      },
+      {
+        "title": "Email Etiquette",
+        "publisher": "Purdue Online Writing Lab",
+        "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/email_etiquette.html"
+      },
+      {
+        "title": "How To Ask for a Deadline Extension at Work: Tips and Examples",
+        "publisher": "Indeed",
+        "url": "https://www.indeed.com/career-advice/career-development/how-to-ask-for-a-deadline-extension"
+      }
+    ]
   }
 ]

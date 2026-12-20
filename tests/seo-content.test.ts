@@ -3100,3 +3100,50 @@ test('project communication plan guide has a distinct audience-and-channel inten
   assert.equal(template, projectCommunicationPlanTemplate)
   assert.match(template, /COMMUNICATIONS MATRIX[\s\S]*Cadence or trigger:[\s\S]*Escalation trigger/)
 })
+
+test('deadline extension email guide has a distinct intent, practical templates, and complete artwork', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) =>
+      candidate.slug === 'how-to-ask-for-a-deadline-extension-email',
+  )
+  assert.ok(post)
+  assert.equal(post.published, '2026-12-20')
+  assert.equal(post.englishOnly, true)
+  assert.match(post.title, /deadline extension by email/i)
+  assert.doesNotMatch(post.title, /deadline reminder|meeting recap/i)
+  assert.equal(
+    parsedEnglishBlogPosts.filter((candidate: { slug: string }) => candidate.slug === post.slug).length,
+    1,
+  )
+
+  const articleText = [
+    post.title,
+    post.description,
+    post.summary,
+    ...post.sections.flatMap((section: {
+      heading: string
+      paragraphs: string[]
+      bullets?: string[]
+      paragraphsAfterBullets?: string[]
+    }) => [
+      section.heading,
+      ...section.paragraphs,
+      ...(section.bullets ?? []),
+      ...(section.paragraphsAfterBullets ?? []),
+    ]),
+  ].join(' ')
+  assert.ok(countWords(articleText, 'en') >= 1200)
+  assert.match(articleText, /an extension is a request, not an approval/i)
+  assert.match(articleText, /specific new date/i)
+  assert.match(articleText, /if the deadline has already passed/i)
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://www.pcc.edu/online/students/knowledge-nook/communication/how-to-ask-for-an-extension/'))
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://owl.purdue.edu/owl/general_writing/academic_writing/email_etiquette.html'))
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://www.indeed.com/career-advice/career-development/how-to-ask-for-a-deadline-extension'))
+
+  const svg = readFileSync(new URL(`../public/${post.image}`, import.meta.url), 'utf8')
+  assert.match(svg, /Ask for more time/i)
+  assert.match(svg, /Propose a new date/i)
+})
