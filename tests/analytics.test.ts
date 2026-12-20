@@ -5,7 +5,13 @@ import { sendToolAnalyticsEvent } from '../src/analytics'
 test('tool analytics events require consent and contain only the tool id', () => {
   const calls: unknown[][] = []
   const gtag = (...args: unknown[]) => calls.push(args)
-  const events = ['tool_start', 'copy_result', 'download_result'] as const
+  const events = [
+    'tool_start',
+    'result_generated',
+    'copy_result',
+    'download_result',
+    'calendar_event_add',
+  ] as const
 
   assert.equal(sendToolAnalyticsEvent(null, gtag, 'tool_start', 'word-counter'), false)
   assert.equal(sendToolAnalyticsEvent('rejected', gtag, 'copy_result', 'word-counter'), false)

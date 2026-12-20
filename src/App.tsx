@@ -1169,6 +1169,7 @@ function App({ localizedContent, blogPosts }: {
   }, [analyticsConsent])
   const [isConsentSettingsOpen, setIsConsentSettingsOpen] = useState(false)
   const hasTrackedToolStart = useRef(false)
+  const hasTrackedToolResult = useRef(false)
   const browserLocale = useSyncExternalStore(
     subscribeToBrowserLocale,
     getBrowserLocaleSnapshot,
@@ -1582,6 +1583,18 @@ function App({ localizedContent, blogPosts }: {
     ],
   )
 
+  useEffect(() => {
+    if (
+      hasTrackedToolResult.current ||
+      !hasTrackedToolStart.current ||
+      !outputContent.trim()
+    ) {
+      return
+    }
+
+    hasTrackedToolResult.current = trackToolEvent('result_generated')
+  }, [analyticsConsent, outputContent])
+
   const copyText = async () => {
     const contentToCopy = outputContent
     setActionMessage('')
@@ -1717,7 +1730,10 @@ function App({ localizedContent, blogPosts }: {
         agendaLabels?.calendarSaveError ??
           'The event could not be saved. Existing calendar events were left unchanged.',
       )
+      return
     }
+
+    trackToolEvent('calendar_event_add')
   }
 
   const updateActiveNotepadNote = (updates: Partial<Pick<BrowserNote, 'title' | 'text'>>) => {
@@ -4143,10 +4159,19 @@ function App({ localizedContent, blogPosts }: {
                 {(
                       activeBlogPost.slug === 'what-does-lorem-ipsum-mean'
                         ? toolList.filter((tool) => tool.id === 'lorem-ipsum')
+                        : activeBlogPost.slug === 'how-to-write-a-meeting-agenda'
+                          ? toolList.filter((tool) => tool.id === 'meeting-agenda-builder')
                         : activeBlogPost.slug === 'how-to-write-meeting-minutes' && locale === 'en'
                           ? toolList.filter(
-                              (tool) => tool.id === 'daily-todo-list' || tool.id === 'reading-time',
+                              (tool) =>
+                                tool.id === 'daily-todo-list' ||
+                                tool.id === 'reading-time' ||
+                                tool.id === 'meeting-agenda-builder',
                             )
+                          : activeBlogPost.slug === 'how-to-write-project-status-report' && locale === 'en'
+                            ? toolList.filter(
+                                (tool) => tool.id === 'daily-todo-list' || tool.id === 'browser-notepad',
+                              )
                           : activeBlogPost.slug === 'project-decision-log-template' && locale === 'en'
                             ? toolList.filter((tool) => tool.id === 'daily-todo-list')
                           : activeBlogPost.slug === 'how-to-write-project-handover-document' && locale === 'en'

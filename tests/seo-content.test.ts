@@ -447,7 +447,7 @@ test('meeting minutes guide has a distinct intent, usable template, and complete
   ].sort()
 
   assert.ok(meetingMinutesPost)
-  assert.equal(meetingMinutesPost.modified, '2026-12-03')
+  assert.equal(meetingMinutesPost.modified, '2026-12-20')
   assert.match(meetingMinutesPost.title, /Free Template \+ Examples/)
   assert.match(meetingMinutesPost.description, /free editable templates/i)
   assert.equal(
@@ -460,6 +460,9 @@ test('meeting minutes guide has a distinct intent, usable template, and complete
   assert.doesNotMatch(meetingMinutesPost.title, /prioritize tasks|daily to-do list/i)
   assert.match(meetingMinutesPost.sections[0].paragraphs.join(' '), /not.*transcript/i)
   assert.match(meetingMinutesPost.sections[2].paragraphs.join(' '), /owner and a target date/i)
+  assert.match(meetingMinutesPost.sections[3].heading, /meeting minutes as a secretary/i)
+  assert.match(meetingMinutesPost.sections[3].paragraphs.join(' '), /not to invent missing owners/i)
+  assert.match(meetingMinutesPost.sections[4].heading, /format and template/i)
   const recordingSection = meetingMinutesPost.sections.find(
     (section: { heading: string }) => /recordings and confidential items/i.test(section.heading),
   )

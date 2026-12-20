@@ -1,4 +1,9 @@
-export type ToolAnalyticsEvent = 'tool_start' | 'copy_result' | 'download_result'
+export type ToolAnalyticsEvent =
+  | 'tool_start'
+  | 'result_generated'
+  | 'copy_result'
+  | 'download_result'
+  | 'calendar_event_add'
 
 type GoogleAnalyticsCommand = (...args: unknown[]) => void
 
