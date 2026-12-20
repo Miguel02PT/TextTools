@@ -357,6 +357,8 @@
         "agendaTitle": "会议议程",
         "meetingTitle": "会议标题",
         "meeting": "会议",
+        "date": "会议日期",
+        "startTime": "开始时间",
         "objective": "会议目标",
         "attendees": "参会者",
         "duration": "时长",
@@ -366,7 +368,12 @@
         "topicsHelp": "每个非空行都会成为一个议程项，并保留原有顺序。",
         "durationHint": "请输入 5 至 480 分钟。时间将平均分配，多出的分钟分给排在前面的议题。",
         "invalidDuration": "请输入 5 至 480 之间的整数分钟数。",
-        "tooManyTopics": "议题数量超过会议分钟数。请减少议题或延长会议时长。"
+        "tooManyTopics": "议题数量超过会议分钟数。请减少议题或延长会议时长。",
+        "addToCalendar": "添加到日历",
+        "calendarAdded": "已添加到 TextToools 日历。",
+        "calendarLocalHint": "添加后，会议仅保存在此浏览器的 TextToools 日历中，并使用本地时间；不会与 Google 或 Outlook 同步。",
+        "calendarSaveError": "无法保存日程，现有日历日程未被更改。",
+        "calendarTimeRangeError": "会议必须在所选日期的午夜前结束。"
       },
       "sections": [
         {
@@ -391,9 +398,9 @@
           ]
         },
         {
-          "heading": "议程仅在浏览器中处理",
+          "heading": "议程和日程仅保存在浏览器中",
           "paragraphs": [
-            "议程在此浏览器中生成。你输入的信息不会上传到 TextToools 处理，也不会由此工具保存。需要留存时请复制或下载，并遵守组织关于会议和参会者信息的处理规定。"
+            "议程在此浏览器中生成，你输入的信息不会上传到 TextToools。除非选择“添加到日历”，否则议程不会保存；选择后，会议详情仅存储在此浏览器的 TextToools 本地日历中，不会与 Google 或 Outlook 同步。清除浏览器中的本站数据可能会删除该日程。请遵守组织关于会议和参会者信息的处理规定。"
           ]
         }
       ],
@@ -412,7 +419,7 @@
         },
         {
           "question": "会议内容会上传或保存吗？",
-          "answer": "不会。议程在浏览器中生成，此工具不会上传或保存输入内容。如需留存，请复制或下载。"
+          "answer": "议程在浏览器中生成，输入内容不会上传。只有选择“添加到日历”后才会保存，并且该日程仅存储在此浏览器的 TextToools 本地日历中，不会与 Google 或 Outlook 同步。"
         }
       ]
     },

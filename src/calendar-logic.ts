@@ -36,6 +36,7 @@ export type CalendarEventOccurrence = {
   endDate: string
 }
 
+export const CALENDAR_EVENTS_STORAGE_KEY = 'texttools-calendar-events'
 const CALENDAR_EVENTS_FORMAT = 'texttools-calendar-events'
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/u
 const TIME_PATTERN = /^(?:[01]\d|2[0-3]):[0-5]\d$/u
@@ -97,6 +98,23 @@ export function getCalendarDateKey(date: Date) {
 
 export function getCalendarEventColor(index: number): CalendarEventColor {
   return CALENDAR_EVENT_COLORS[Math.abs(index) % CALENDAR_EVENT_COLORS.length]
+}
+
+export function createCalendarEventId() {
+  return globalThis.crypto?.randomUUID?.() ??
+    `event-${Date.now()}-${Math.random().toString(36).slice(2)}`
+}
+
+export function getCalendarEventEndTime(startTime: string, durationMinutes: number) {
+  if (!TIME_PATTERN.test(startTime) || !Number.isSafeInteger(durationMinutes) || durationMinutes < 1) {
+    return null
+  }
+
+  const [hours, minutes] = startTime.split(':').map(Number)
+  const endMinutes = hours * 60 + minutes + durationMinutes
+  if (endMinutes >= 24 * 60) return null
+
+  return `${String(Math.floor(endMinutes / 60)).padStart(2, '0')}:${String(endMinutes % 60).padStart(2, '0')}`
 }
 
 const DAY_IN_MILLISECONDS = 24 * 60 * 60 * 1000

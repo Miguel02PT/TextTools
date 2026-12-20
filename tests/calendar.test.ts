@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   formatCalendarRange,
+  getCalendarEventEndTime,
   getCalendarDateKey,
   getCalendarEventColor,
   getCalendarEventOccurrence,
@@ -49,6 +50,10 @@ test('calendar events round-trip and reject malformed stored data', () => {
     [sampleEvent],
   )
   assert.equal(getCalendarEventColor(1), 'blue')
+  assert.equal(getCalendarEventEndTime('09:30', 80), '10:50')
+  assert.equal(getCalendarEventEndTime('23:30', 30), null)
+  assert.equal(getCalendarEventEndTime('09:00', 0), null)
+  assert.equal(getCalendarEventEndTime('25:00', 30), null)
   assert.deepEqual(parseCalendarEvents(''), [])
   assert.throws(() => parseCalendarEvents('{bad json'), /not valid JSON/)
   assert.throws(() => parseCalendarEvents(JSON.stringify({ format: 'other', version: 1, events: [] })), /unsupported format/)

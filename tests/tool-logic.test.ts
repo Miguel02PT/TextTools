@@ -14,6 +14,7 @@ import {
   getBlogPostsForLocale,
   getBlogPaginationItems,
   getBlogPagePath,
+  getHomeFeaturedTools,
   formatReadingTime,
   formatTextDiff,
   formatSelectedLinesAsList,
@@ -33,6 +34,18 @@ import {
   sortLines,
 } from '../src/tool-logic.ts'
 
+test('homepage tool list stays curated while new tools remain available to All tools', () => {
+  const tools = [
+    { id: 'word-counter' },
+    { id: 'text-sorter' },
+    { id: 'meeting-agenda-builder' },
+    { id: 'future-tool' },
+  ]
+
+  assert.deepEqual(getHomeFeaturedTools(tools), [{ id: 'word-counter' }])
+  assert.equal(tools.length, 4)
+})
+
 test('meeting agenda builder allocates the full duration across non-empty topics', () => {
   const result = buildMeetingAgenda({
     meetingTitle: 'Weekly planning',
@@ -44,6 +57,8 @@ test('meeting agenda builder allocates the full duration across non-empty topics
     agendaTitle: 'MEETING AGENDA',
     meetingTitle: 'Meeting title',
     meeting: 'Meeting',
+    date: 'Date',
+    startTime: 'Starts',
     objective: 'Objective',
     attendees: 'Attendees',
     duration: 'Duration',
@@ -54,6 +69,11 @@ test('meeting agenda builder allocates the full duration across non-empty topics
     durationHint: 'Choose between 5 and 480 minutes.',
     invalidDuration: 'Choose a duration between 5 and 480 minutes.',
     tooManyTopics: 'Use no more agenda topics than meeting minutes.',
+    addToCalendar: 'Add to calendar',
+    calendarAdded: 'Added to calendar.',
+    calendarLocalHint: 'Saved only in this browser.',
+    calendarSaveError: 'Could not save calendar event.',
+    calendarTimeRangeError: 'The meeting must end before midnight.',
   })
 
   assert.equal(result.error, null)
@@ -74,11 +94,21 @@ test('meeting agenda builder allocates the full duration across non-empty topics
   )
 })
 
-test('meeting agenda builder rejects invalid durations and unallocatable topic counts', () => {
-  const labels = {
+test('meeting agenda includes an optional meeting date and start time', () => {
+  const result = buildMeetingAgenda({
+    meetingTitle: 'Planning',
+    objective: '',
+    attendees: '',
+    durationMinutes: 30,
+    topicsText: 'Review progress',
+    meetingDate: '2026-12-20',
+    meetingStartTime: '09:30',
+  }, {
     agendaTitle: 'Agenda',
     meetingTitle: 'Meeting title',
     meeting: 'Meeting',
+    date: 'Date',
+    startTime: 'Starts',
     objective: 'Objective',
     attendees: 'Attendees',
     duration: 'Duration',
@@ -89,6 +119,40 @@ test('meeting agenda builder rejects invalid durations and unallocatable topic c
     durationHint: 'Choose between 5 and 480 minutes.',
     invalidDuration: 'Invalid duration.',
     tooManyTopics: 'Too many topics.',
+    addToCalendar: 'Add to calendar',
+    calendarAdded: 'Added to calendar.',
+    calendarLocalHint: 'Saved only in this browser.',
+    calendarSaveError: 'Could not save calendar event.',
+    calendarTimeRangeError: 'The meeting must end before midnight.',
+  })
+
+  assert.equal(result.error, null)
+  assert.match(result.output, /Date: 2026-12-20/)
+  assert.match(result.output, /Starts: 09:30/)
+})
+
+test('meeting agenda builder rejects invalid durations and unallocatable topic counts', () => {
+  const labels = {
+    agendaTitle: 'Agenda',
+    meetingTitle: 'Meeting title',
+    meeting: 'Meeting',
+    date: 'Date',
+    startTime: 'Starts',
+    objective: 'Objective',
+    attendees: 'Attendees',
+    duration: 'Duration',
+    minutes: 'minutes',
+    topics: 'Topics',
+    topicsPlaceholder: 'One topic per line',
+    topicsHelp: 'Each non-empty line becomes an agenda item.',
+    durationHint: 'Choose between 5 and 480 minutes.',
+    invalidDuration: 'Invalid duration.',
+    tooManyTopics: 'Too many topics.',
+    addToCalendar: 'Add to calendar',
+    calendarAdded: 'Added to calendar.',
+    calendarLocalHint: 'Saved only in this browser.',
+    calendarSaveError: 'Could not save calendar event.',
+    calendarTimeRangeError: 'The meeting must end before midnight.',
   }
   const base = {
     meetingTitle: '',

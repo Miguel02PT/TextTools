@@ -41,6 +41,15 @@ import {
   type ToolAnalyticsEvent,
 } from './analytics'
 import {
+  CALENDAR_EVENTS_STORAGE_KEY,
+  createCalendarEventId,
+  getCalendarEventColor,
+  getCalendarEventEndTime,
+  parseCalendarEvents,
+  serializeCalendarEvents,
+  type CalendarEvent,
+} from './calendar-logic'
+import {
   BROWSER_NOTEPAD_STORAGE_KEY,
   buildMeetingAgenda,
   cleanText,
@@ -55,6 +64,7 @@ import {
   getBlogPostsForLocale,
   getBlogPaginationItems,
   getBlogPagePath,
+  getHomeFeaturedTools,
   getLocalDateInputValue,
   getCurrentIsoTimestamp,
   formatTodoList,
@@ -398,7 +408,6 @@ const toolList: Tool[] = [
 ]
 
 const categories = ['All', 'Writing', 'Text Cleaning', 'Text Formatting', 'Text Analysis'] as const
-const HOME_FEATURED_TOOL_COUNT = 15
 const currentYear = new Date().getFullYear()
 const toolGuides: ToolGuide[] = importedToolGuides
 const englishGuideLinks: Record<string, { slug: string; title: string }[]> = {
@@ -969,7 +978,11 @@ function App({ localizedContent, blogPosts }: {
   const [agendaMeetingTitle, setAgendaMeetingTitle] = useState('')
   const [agendaObjective, setAgendaObjective] = useState('')
   const [agendaAttendees, setAgendaAttendees] = useState('')
+  const [agendaMeetingDate, setAgendaMeetingDate] = useState('')
+  const [agendaMeetingStartTime, setAgendaMeetingStartTime] = useState('')
   const [agendaDurationMinutes, setAgendaDurationMinutes] = useState('30')
+  const [calendarSaveError, setCalendarSaveError] = useState('')
+  const [savedMeetingCalendarFingerprint, setSavedMeetingCalendarFingerprint] = useState('')
   const [findText, setFindText] = useState('')
   const [replaceText, setReplaceText] = useState('')
   const [jsonFormatMode, setJsonFormatMode] = useState<JsonFormatMode>('pretty')
@@ -1248,7 +1261,7 @@ function App({ localizedContent, blogPosts }: {
   }, [isToolMenuOpen])
 
   const filteredTools = useMemo(() => {
-    const availableTools = isAllToolsPage ? toolList : toolList.slice(0, HOME_FEATURED_TOOL_COUNT)
+    const availableTools = isAllToolsPage ? toolList : getHomeFeaturedTools(toolList)
     return availableTools.filter((tool) => {
       const matchesCategory = selectedCategory === 'All' || tool.category === selectedCategory
       const localizedTool = localizedContent?.tools[tool.id]
@@ -1406,6 +1419,8 @@ function App({ localizedContent, blogPosts }: {
       agendaTitle: 'MEETING AGENDA',
       meetingTitle: 'Meeting title',
       meeting: 'Meeting',
+      date: 'Date',
+      startTime: 'Start time',
       objective: 'Objective',
       attendees: 'Attendees',
       duration: 'Duration',
@@ -1416,6 +1431,11 @@ function App({ localizedContent, blogPosts }: {
       durationHint: 'Choose between 5 and 480 minutes. The time is shared evenly.',
       invalidDuration: 'Choose a duration between 5 and 480 minutes.',
       tooManyTopics: 'Use no more agenda topics than meeting minutes.',
+      addToCalendar: 'Add to calendar',
+      calendarAdded: 'Added to your TextTools Calendar.',
+      calendarLocalHint: 'The event is saved only in this browser and is not synced to Google or Outlook.',
+      calendarSaveError: 'The event could not be saved. Existing calendar events were left unchanged.',
+      calendarTimeRangeError: 'The meeting must end before midnight on the selected date.',
     }
     return buildMeetingAgenda({
       meetingTitle: agendaMeetingTitle,
@@ -1423,16 +1443,50 @@ function App({ localizedContent, blogPosts }: {
       attendees: agendaAttendees,
       durationMinutes: Number(agendaDurationMinutes),
       topicsText: text,
+      meetingDate: agendaMeetingDate,
+      meetingStartTime: agendaMeetingStartTime,
     }, labels)
   }, [
     activeTool,
     agendaLabels,
     agendaAttendees,
     agendaDurationMinutes,
+    agendaMeetingDate,
+    agendaMeetingStartTime,
     agendaMeetingTitle,
     agendaObjective,
     text,
   ])
+  const meetingEndTime = getCalendarEventEndTime(
+    agendaMeetingStartTime,
+    Number(agendaDurationMinutes),
+  )
+  const meetingCalendarFingerprint = JSON.stringify([
+    agendaMeetingTitle,
+    agendaObjective,
+    agendaAttendees,
+    agendaDurationMinutes,
+    agendaMeetingDate,
+    agendaMeetingStartTime,
+    meetingAgendaResult.output,
+    meetingEndTime,
+  ])
+  const meetingAlreadyInCalendar =
+    Boolean(meetingAgendaResult.output) &&
+    savedMeetingCalendarFingerprint === meetingCalendarFingerprint
+  const canAddMeetingToCalendar = Boolean(
+    agendaMeetingDate &&
+    agendaMeetingStartTime &&
+    meetingEndTime &&
+    meetingAgendaResult.output &&
+    !meetingAgendaResult.error,
+  )
+  const meetingTimeRangeError = Boolean(
+    agendaMeetingStartTime &&
+    !meetingEndTime &&
+    meetingAgendaResult.output &&
+    !meetingAgendaResult.error,
+  )
 
   const transformedText = useMemo(() => {
     switch (activeTool) {
@@ -1608,6 +1662,61 @@ function App({ localizedContent, blogPosts }: {
     } catch (error) {
       console.error('Unable to download tool output.', error)
       setActionMessage(localeText?.downloadFailed ?? 'Download failed. Please try again.')
+    }
+  }
+
+  const addMeetingToCalendar = () => {
+    setCalendarSaveError('')
+    if (
+      !agendaMeetingDate ||
+      !agendaMeetingStartTime ||
+      !meetingEndTime ||
+      !meetingAgendaResult.output ||
+      meetingAgendaResult.error
+    ) {
+      return
+    }
+
+    try {
+      const savedValue = window.localStorage.getItem(CALENDAR_EVENTS_STORAGE_KEY)
+      const events = parseCalendarEvents(savedValue ?? '')
+      if (window.localStorage.getItem(CALENDAR_EVENTS_STORAGE_KEY) !== savedValue) {
+        setCalendarSaveError(storageConflictMessage[locale])
+        return
+      }
+
+      const title = agendaMeetingTitle.trim() || agendaLabels?.meeting || 'Meeting'
+      const existingEvent = events.find((event) =>
+        event.title === title &&
+        event.date === agendaMeetingDate &&
+        event.startTime === agendaMeetingStartTime &&
+        event.endTime === meetingEndTime &&
+        event.description === meetingAgendaResult.output,
+      )
+      if (existingEvent) {
+        setSavedMeetingCalendarFingerprint(meetingCalendarFingerprint)
+        return
+      }
+
+      const event: CalendarEvent = {
+        id: createCalendarEventId(),
+        title,
+        date: agendaMeetingDate,
+        endDate: agendaMeetingDate,
+        color: getCalendarEventColor(events.length),
+        startTime: agendaMeetingStartTime,
+        endTime: meetingEndTime,
+        description: meetingAgendaResult.output,
+      }
+      const serialized = serializeCalendarEvents([...events, event])
+      window.localStorage.setItem(CALENDAR_EVENTS_STORAGE_KEY, serialized)
+      setSavedMeetingCalendarFingerprint(meetingCalendarFingerprint)
+    } catch (error) {
+      console.error('Unable to add the meeting agenda to the calendar.', error)
+      setCalendarSaveError(
+        agendaLabels?.calendarSaveError ??
+          'The event could not be saved. Existing calendar events were left unchanged.',
+      )
     }
   }
 
@@ -2878,7 +2987,10 @@ function App({ localizedContent, blogPosts }: {
                           <input
                             id="agenda-meeting-title"
                             value={agendaMeetingTitle}
-                            onChange={(event) => setAgendaMeetingTitle(event.target.value)}
+                            onChange={(event) => {
+                              setAgendaMeetingTitle(event.target.value)
+                              setCalendarSaveError('')
+                            }}
                             className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
                           />
                         </label>
@@ -2897,7 +3009,10 @@ function App({ localizedContent, blogPosts }: {
                               Number(agendaDurationMinutes) > 480
                             }
                             aria-describedby="agenda-duration-hint"
-                            onChange={(event) => setAgendaDurationMinutes(event.target.value)}
+                            onChange={(event) => {
+                              setAgendaDurationMinutes(event.target.value)
+                              setCalendarSaveError('')
+                            }}
                             className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
                           />
                           <span id="agenda-duration-hint" className="block text-xs font-normal text-slate-500">
@@ -2909,7 +3024,10 @@ function App({ localizedContent, blogPosts }: {
                           <input
                             id="agenda-objective"
                             value={agendaObjective}
-                            onChange={(event) => setAgendaObjective(event.target.value)}
+                            onChange={(event) => {
+                              setAgendaObjective(event.target.value)
+                              setCalendarSaveError('')
+                            }}
                             className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
                           />
                         </label>
@@ -2918,11 +3036,50 @@ function App({ localizedContent, blogPosts }: {
                           <input
                             id="agenda-attendees"
                             value={agendaAttendees}
-                            onChange={(event) => setAgendaAttendees(event.target.value)}
+                            onChange={(event) => {
+                              setAgendaAttendees(event.target.value)
+                              setCalendarSaveError('')
+                            }}
                             className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
                           />
                         </label>
+                        <label htmlFor="agenda-meeting-date" className="space-y-2 text-sm font-medium text-slate-700">
+                          {agendaLabels?.date ?? 'Date'}
+                          <input
+                            id="agenda-meeting-date"
+                            type="date"
+                            value={agendaMeetingDate}
+                            onChange={(event) => {
+                              setAgendaMeetingDate(event.target.value)
+                              setCalendarSaveError('')
+                            }}
+                            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
+                          />
+                        </label>
+                        <label htmlFor="agenda-meeting-start-time" className="space-y-2 text-sm font-medium text-slate-700">
+                          {agendaLabels?.startTime ?? 'Start time'}
+                          <input
+                            id="agenda-meeting-start-time"
+                            type="time"
+                            value={agendaMeetingStartTime}
+                            aria-invalid={meetingTimeRangeError || undefined}
+                            aria-describedby={meetingTimeRangeError ? 'agenda-calendar-time-error' : undefined}
+                            onChange={(event) => {
+                              setAgendaMeetingStartTime(event.target.value)
+                              setCalendarSaveError('')
+                            }}
+                            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
+                          />
+                          {meetingTimeRangeError ? (
+                            <span id="agenda-calendar-time-error" role="alert" className="block text-xs font-normal text-rose-700">
+                              {agendaLabels?.calendarTimeRangeError ?? 'The meeting must end before midnight on the selected date.'}
+                            </span>
+                          ) : null}
+                        </label>
                       </div>
+                      <p className="text-xs leading-5 text-slate-500">
+                        {agendaLabels?.calendarLocalHint ?? 'The event is saved only in this browser.'}
+                      </p>
                       <label htmlFor="tool-input" className="block space-y-2 text-sm font-medium text-slate-700">
                         {agendaLabels?.topics ?? 'Agenda topics'}
                         <textarea
@@ -2931,6 +3088,7 @@ function App({ localizedContent, blogPosts }: {
                           onChange={(event) => {
                             setText(event.target.value)
                             setActionMessage('')
+                            setCalendarSaveError('')
                           }}
                           rows={8}
                           placeholder={agendaLabels?.topicsPlaceholder ?? 'Enter one topic per line'}
@@ -2941,17 +3099,39 @@ function App({ localizedContent, blogPosts }: {
                           {agendaLabels?.topicsHelp ?? 'Each non-empty line becomes an agenda item.'}
                         </span>
                       </label>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setText('')
-                          setActionMessage('')
-                        }}
-                        disabled={!text}
-                        className="rounded-md px-2 py-1 text-sm font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-slate-900 disabled:cursor-not-allowed disabled:text-slate-400"
-                      >
-                        {localeText?.clearInput ?? 'Clear input'}
-                      </button>
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <button
+                          type="button"
+                          onClick={addMeetingToCalendar}
+                          disabled={!canAddMeetingToCalendar || meetingAlreadyInCalendar}
+                          className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-300"
+                        >
+                          <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                          {agendaLabels?.addToCalendar ?? 'Add to calendar'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setText('')
+                            setActionMessage('')
+                            setCalendarSaveError('')
+                          }}
+                          disabled={!text}
+                          className="rounded-md px-2 py-1 text-sm font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-slate-900 disabled:cursor-not-allowed disabled:text-slate-400"
+                        >
+                          {localeText?.clearInput ?? 'Clear input'}
+                        </button>
+                      </div>
+                      {meetingAlreadyInCalendar ? (
+                        <p role="status" className="text-sm text-emerald-700">
+                          {agendaLabels?.calendarAdded ?? 'Added to your TextTools Calendar.'}
+                        </p>
+                      ) : null}
+                      {calendarSaveError ? (
+                        <p role="alert" className="text-sm text-rose-700">
+                          {calendarSaveError}
+                        </p>
+                      ) : null}
                     </div>
                   ) : (
                     <div className="space-y-2">

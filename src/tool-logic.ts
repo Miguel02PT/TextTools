@@ -19,6 +19,26 @@ export type ToolId =
   | 'meeting-agenda-builder'
   | 'json-formatter'
 
+const HOME_FEATURED_TOOL_IDS = new Set([
+  'word-counter',
+  'character-counter',
+  'case-converter',
+  'text-cleaner',
+  'json-formatter',
+  'duplicate-lines',
+  'find-replace',
+  'text-diff',
+  'lorem-ipsum',
+  'reading-time',
+  'keyword-density',
+  'browser-notepad',
+  'daily-todo-list',
+])
+
+export function getHomeFeaturedTools<T extends { id: string }>(tools: readonly T[]): T[] {
+  return tools.filter((tool) => HOME_FEATURED_TOOL_IDS.has(tool.id))
+}
+
 export type TextListStyle = 'bulleted' | 'numbered'
 export type TodoItem = { id: string; text: string; completed: boolean }
 export type TodoLists = Record<string, TodoItem[]>
@@ -320,6 +340,8 @@ export type MeetingAgendaLabels = {
   agendaTitle: string
   meetingTitle: string
   meeting: string
+  date: string
+  startTime: string
   objective: string
   attendees: string
   duration: string
@@ -330,6 +352,11 @@ export type MeetingAgendaLabels = {
   durationHint: string
   invalidDuration: string
   tooManyTopics: string
+  addToCalendar: string
+  calendarAdded: string
+  calendarLocalHint: string
+  calendarSaveError: string
+  calendarTimeRangeError: string
 }
 
 export function buildMeetingAgenda(
@@ -339,12 +366,16 @@ export function buildMeetingAgenda(
     attendees,
     durationMinutes,
     topicsText,
+    meetingDate,
+    meetingStartTime,
   }: {
     meetingTitle: string
     objective: string
     attendees: string
     durationMinutes: number
     topicsText: string
+    meetingDate?: string
+    meetingStartTime?: string
   },
   labels: MeetingAgendaLabels,
 ) {
@@ -364,6 +395,8 @@ export function buildMeetingAgenda(
   const lines = [labels.agendaTitle]
   const details = [
     [labels.meeting, meetingTitle],
+    [labels.date, meetingDate ?? ''],
+    [labels.startTime, meetingStartTime ?? ''],
     [labels.objective, objective],
     [labels.attendees, attendees],
     [labels.duration, `${durationMinutes} ${labels.minutes}`],

@@ -395,6 +395,8 @@
         "agendaTitle": "PAUTA DA REUNIÃO",
         "meetingTitle": "Título da reunião",
         "meeting": "Reunião",
+        "date": "Data da reunião",
+        "startTime": "Horário de início",
         "objective": "Objetivo",
         "attendees": "Participantes",
         "duration": "Duração",
@@ -404,7 +406,12 @@
         "topicsHelp": "Cada linha preenchida vira um item da pauta. A ordem é mantida.",
         "durationHint": "Escolha de 5 a 480 minutos. O tempo é dividido igualmente; minutos extras vão para os primeiros tópicos.",
         "invalidDuration": "Informe uma duração inteira entre 5 e 480 minutos.",
-        "tooManyTopics": "Há mais tópicos do que minutos de reunião. Reduza a lista ou aumente a duração."
+        "tooManyTopics": "Há mais tópicos do que minutos de reunião. Reduza a lista ou aumente a duração.",
+        "addToCalendar": "Adicionar ao calendário",
+        "calendarAdded": "Adicionado ao seu Calendário do TextToools.",
+        "calendarLocalHint": "Ao adicionar, a reunião fica salva apenas no Calendário do TextToools neste navegador, no horário local. Não há sincronização com Google ou Outlook.",
+        "calendarSaveError": "Não foi possível salvar o evento. Os eventos existentes do calendário não foram alterados.",
+        "calendarTimeRangeError": "A reunião precisa terminar antes da meia-noite na data selecionada."
       },
       "sections": [
         {
@@ -429,9 +436,9 @@
           ]
         },
         {
-          "heading": "Sua pauta fica no navegador",
+          "heading": "Sua pauta e o evento ficam no navegador",
           "paragraphs": [
-            "A pauta é criada neste navegador. O que você digita não é enviado à TextToools para processamento nem salvo por esta ferramenta. Copie ou baixe o resultado e siga as regras da sua organização para informações sobre reuniões e participantes."
+            "A pauta é criada neste navegador e os dados digitados não são enviados à TextToools. Ela não é salva, a menos que você escolha Adicionar ao calendário; essa ação armazena a reunião somente no Calendário local do TextToools neste navegador, sem sincronização com Google ou Outlook. Limpar os dados deste site no navegador pode remover o evento. Siga as regras da sua organização para informações sobre reuniões e participantes."
           ]
         }
       ],
@@ -450,7 +457,7 @@
         },
         {
           "question": "Os dados da reunião são enviados ou salvos?",
-          "answer": "Não. A pauta é criada no navegador, e esta ferramenta não envia nem salva o conteúdo digitado. Copie ou baixe se precisar guardar uma cópia."
+          "answer": "A pauta é criada no navegador e os dados digitados não são enviados. Ela só é salva se você escolher Adicionar ao calendário; o evento fica apenas no Calendário local do TextToools neste navegador e não é sincronizado com Google ou Outlook."
         }
       ]
     },

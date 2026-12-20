@@ -705,13 +705,15 @@
   {
     "id": "meeting-agenda-builder",
     "title": "Free Meeting Agenda Builder | TextToools",
-    "description": "Build a clear meeting agenda with an objective, attendees, topics, and evenly allocated time. Create and copy it in your browser.",
+    "description": "Build a meeting agenda with a date, start time, attendees, and topic timings. Add it to the built-in TextTools Calendar in this browser.",
     "heading": "Free meeting agenda builder",
-    "intro": "Turn a list of discussion points into a structured agenda. Add the meeting purpose, attendees, and duration; the builder divides the available time across your topics.",
+    "intro": "Turn discussion points into a structured agenda with a date and start time. The builder divides the duration across topics and can add the meeting to your built-in TextTools Calendar.",
     "agendaLabels": {
       "agendaTitle": "MEETING AGENDA",
       "meetingTitle": "Meeting title",
       "meeting": "Meeting",
+      "date": "Meeting date",
+      "startTime": "Start time",
       "objective": "Objective",
       "attendees": "Attendees",
       "duration": "Duration",
@@ -721,7 +723,12 @@
       "topicsHelp": "Each non-empty line becomes an agenda item. The order is kept.",
       "durationHint": "Choose 5 to 480 minutes. Time is shared evenly; extra minutes go to the first topics.",
       "invalidDuration": "Enter a whole meeting duration from 5 to 480 minutes.",
-      "tooManyTopics": "There are more topics than meeting minutes. Shorten the list or increase the duration."
+      "tooManyTopics": "There are more topics than meeting minutes. Shorten the list or increase the duration.",
+      "addToCalendar": "Add to calendar",
+      "calendarAdded": "Added to your TextTools Calendar.",
+      "calendarLocalHint": "Adding the meeting saves it only in this browser's TextTools Calendar, using your local time. It is not synced to Google or Outlook.",
+      "calendarSaveError": "The event could not be saved. Existing calendar events were left unchanged.",
+      "calendarTimeRangeError": "The meeting must end before midnight on the selected date."
     },
     "sections": [
       {
@@ -752,7 +759,7 @@
       {
         "heading": "Your agenda stays in your browser",
         "paragraphs": [
-          "The agenda is generated in this browser. The information you enter is not uploaded to TextToools for processing or saved by this tool. Copy or download the finished agenda if you want to keep it, and follow your organization's rules for meeting details and attendee information."
+          "Agenda generation runs in this browser and does not upload your input to TextToools. The agenda is not saved unless you choose Add to calendar; that action stores the meeting details only in this browser's local TextTools Calendar and does not sync them to Google or Outlook. Clearing this site's browser data can remove the event. Follow your organization's rules for meeting and attendee information."
         ]
       }
     ],
@@ -771,7 +778,7 @@
       },
       {
         "question": "Is the meeting information uploaded or saved?",
-        "answer": "No. The agenda is generated in your browser, and this tool does not upload or save what you enter. Copy or download it if you need a separate copy."
+        "answer": "Agenda generation runs in your browser and does not upload your input. It is not saved unless you choose Add to calendar, which stores the event only in this browser's local TextTools Calendar; it is not synced to Google or Outlook."
       }
     ]
   }

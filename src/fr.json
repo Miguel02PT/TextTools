@@ -393,6 +393,8 @@
         "agendaTitle": "ORDRE DU JOUR",
         "meetingTitle": "Titre de la réunion",
         "meeting": "Réunion",
+        "date": "Date de la réunion",
+        "startTime": "Heure de début",
         "objective": "Objectif",
         "attendees": "Participants",
         "duration": "Durée",
@@ -402,7 +404,12 @@
         "topicsHelp": "Chaque ligne non vide devient un point de l’ordre du jour. L’ordre est conservé.",
         "durationHint": "Choisissez entre 5 et 480 minutes. Le temps est réparti équitablement ; les minutes restantes vont aux premiers sujets.",
         "invalidDuration": "Saisissez une durée entière comprise entre 5 et 480 minutes.",
-        "tooManyTopics": "Il y a plus de sujets que de minutes de réunion. Réduisez la liste ou augmentez la durée."
+        "tooManyTopics": "Il y a plus de sujets que de minutes de réunion. Réduisez la liste ou augmentez la durée.",
+        "addToCalendar": "Ajouter au calendrier",
+        "calendarAdded": "Ajouté à votre calendrier TextToools.",
+        "calendarLocalHint": "L’ajout enregistre la réunion uniquement dans le calendrier TextToools de ce navigateur, à l’heure locale. Elle n’est pas synchronisée avec Google ou Outlook.",
+        "calendarSaveError": "Impossible d’enregistrer l’événement. Les événements existants du calendrier n’ont pas été modifiés.",
+        "calendarTimeRangeError": "La réunion doit se terminer avant minuit à la date choisie."
       },
       "sections": [
         {
@@ -427,9 +434,9 @@
           ]
         },
         {
-          "heading": "Votre ordre du jour reste dans le navigateur",
+          "heading": "Votre ordre du jour et l’événement restent dans le navigateur",
           "paragraphs": [
-            "L’ordre du jour est généré dans ce navigateur. Les informations saisies ne sont pas envoyées à TextToools pour traitement ni enregistrées par cet outil. Copiez ou téléchargez le résultat et respectez les règles de votre organisation concernant les réunions et leurs participants."
+            "L’ordre du jour est généré dans ce navigateur et vos informations ne sont pas envoyées à TextToools. Il n’est pas enregistré sauf si vous choisissez Ajouter au calendrier ; cette action stocke la réunion uniquement dans le calendrier local TextToools de ce navigateur, sans synchronisation avec Google ou Outlook. Effacer les données du site dans le navigateur peut supprimer l’événement. Respectez les règles de votre organisation concernant les réunions et leurs participants."
           ]
         }
       ],
@@ -448,7 +455,7 @@
         },
         {
           "question": "Les informations de réunion sont-elles envoyées ou enregistrées ?",
-          "answer": "Non. L’ordre du jour est généré dans votre navigateur ; cet outil n’envoie ni n’enregistre le contenu saisi. Copiez ou téléchargez le résultat pour en garder une copie."
+          "answer": "L’ordre du jour est généré dans votre navigateur et vos informations ne sont pas envoyées. Il n’est enregistré que si vous choisissez Ajouter au calendrier ; l’événement reste dans le calendrier local TextToools de ce navigateur et n’est pas synchronisé avec Google ou Outlook."
         }
       ]
     },

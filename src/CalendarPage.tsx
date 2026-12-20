@@ -12,7 +12,9 @@ import {
   type TodoLists,
 } from './tool-logic'
 import {
+  CALENDAR_EVENTS_STORAGE_KEY,
   CALENDAR_EVENT_COLORS,
+  createCalendarEventId,
   formatCalendarRange,
   getCalendarEventColor,
   getCalendarDateKey,
@@ -32,7 +34,6 @@ import {
   isValidCalendarRecurrence,
 } from './calendar-logic'
 
-const STORAGE_KEY = 'texttools-calendar-events'
 const TODO_STORAGE_KEY = 'texttools-daily-todo-lists'
 const focusRingClasses = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2'
 
@@ -411,11 +412,6 @@ const calendarCopy = {
 
 type EventDraft = Omit<CalendarEvent, 'id'>
 
-function createEventId() {
-  return globalThis.crypto?.randomUUID?.() ??
-    `event-${Date.now()}-${Math.random().toString(36).slice(2)}`
-}
-
 function getDefaultDraft(date: Date): EventDraft {
   return {
     title: '',
@@ -546,7 +542,7 @@ export default function CalendarPage({
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
       try {
-        const savedEvents = window.localStorage.getItem(STORAGE_KEY)
+        const savedEvents = window.localStorage.getItem(CALENDAR_EVENTS_STORAGE_KEY)
         const parsedEvents = parseCalendarEvents(savedEvents ?? '')
         storedEventsRef.current = savedEvents
         setEvents(parsedEvents)
@@ -569,9 +565,9 @@ export default function CalendarPage({
 
   useEffect(() => {
     function handleStorageChange(event: StorageEvent) {
-      if ((event.key !== STORAGE_KEY && event.key !== null) || storedEventsRef.current === undefined) return
+      if ((event.key !== CALENDAR_EVENTS_STORAGE_KEY && event.key !== null) || storedEventsRef.current === undefined) return
       try {
-        if (window.localStorage.getItem(STORAGE_KEY) !== storedEventsRef.current) {
+        if (window.localStorage.getItem(CALENDAR_EVENTS_STORAGE_KEY) !== storedEventsRef.current) {
           setStorageConflict(true)
         }
       } catch (error) {
@@ -647,12 +643,12 @@ export default function CalendarPage({
 
   function persistEvents(nextEvents: CalendarEvent[]) {
     try {
-      if (storageConflict || window.localStorage.getItem(STORAGE_KEY) !== storedEventsRef.current) {
+      if (storageConflict || window.localStorage.getItem(CALENDAR_EVENTS_STORAGE_KEY) !== storedEventsRef.current) {
         setStorageConflict(true)
         return false
       }
       const serialized = serializeCalendarEvents(nextEvents)
-      window.localStorage.setItem(STORAGE_KEY, serialized)
+      window.localStorage.setItem(CALENDAR_EVENTS_STORAGE_KEY, serialized)
       storedEventsRef.current = serialized
       setEvents(nextEvents)
       setStorageError(false)
@@ -773,7 +769,7 @@ export default function CalendarPage({
     }
 
     const savedEvent: CalendarEvent = {
-      id: editorEventId ?? createEventId(),
+      id: editorEventId ?? createCalendarEventId(),
       ...draft,
       title: draft.title.trim(),
       description: draft.description.trim(),

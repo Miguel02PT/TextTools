@@ -1505,6 +1505,8 @@ test('meeting agenda builder is fully localized across supported languages', () 
       'agendaTitle',
       'meetingTitle',
       'meeting',
+      'date',
+      'startTime',
       'objective',
       'attendees',
       'duration',
@@ -1515,6 +1517,11 @@ test('meeting agenda builder is fully localized across supported languages', () 
       'durationHint',
       'invalidDuration',
       'tooManyTopics',
+      'addToCalendar',
+      'calendarAdded',
+      'calendarLocalHint',
+      'calendarSaveError',
+      'calendarTimeRangeError',
     ]) {
       assert.ok(labels[key], `${key} is localized`)
     }

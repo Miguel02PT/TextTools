@@ -393,6 +393,8 @@
         "agendaTitle": "AGENDA DE LA REUNIÓN",
         "meetingTitle": "Título de la reunión",
         "meeting": "Reunión",
+        "date": "Fecha de la reunión",
+        "startTime": "Hora de inicio",
         "objective": "Objetivo",
         "attendees": "Asistentes",
         "duration": "Duración",
@@ -402,7 +404,12 @@
         "topicsHelp": "Cada línea con texto se convierte en un punto de la agenda. Se conserva el orden.",
         "durationHint": "Elige entre 5 y 480 minutos. El tiempo se reparte por igual; los minutos sobrantes se asignan a los primeros temas.",
         "invalidDuration": "Introduce una duración entera de entre 5 y 480 minutos.",
-        "tooManyTopics": "Hay más temas que minutos de reunión. Reduce la lista o aumenta la duración."
+        "tooManyTopics": "Hay más temas que minutos de reunión. Reduce la lista o aumenta la duración.",
+        "addToCalendar": "Añadir al calendario",
+        "calendarAdded": "Añadido a tu calendario de TextToools.",
+        "calendarLocalHint": "Al añadirla, la reunión se guarda solo en el calendario de TextToools de este navegador, con la hora local. No se sincroniza con Google ni Outlook.",
+        "calendarSaveError": "No se pudo guardar el evento. Los eventos existentes del calendario no se modificaron.",
+        "calendarTimeRangeError": "La reunión debe terminar antes de medianoche en la fecha seleccionada."
       },
       "sections": [
         {
@@ -427,9 +434,9 @@
           ]
         },
         {
-          "heading": "La agenda permanece en tu navegador",
+          "heading": "La agenda y el evento permanecen en tu navegador",
           "paragraphs": [
-            "La agenda se genera en este navegador. La información que introduces no se envía a TextToools para procesarla ni se guarda en esta herramienta. Copia o descarga el resultado y sigue las normas de tu organización sobre los detalles de las reuniones y los asistentes."
+            "La agenda se genera en este navegador y tus datos no se envían a TextToools. No se guarda a menos que elijas Añadir al calendario; esa acción guarda los datos de la reunión solo en el calendario local de TextToools de este navegador y no los sincroniza con Google ni Outlook. Borrar los datos de este sitio en el navegador puede eliminar el evento. Sigue las normas de tu organización sobre reuniones y asistentes."
           ]
         }
       ],
@@ -448,7 +455,7 @@
         },
         {
           "question": "¿Se suben o guardan los datos de la reunión?",
-          "answer": "No. La agenda se genera en tu navegador y esta herramienta no sube ni guarda lo que escribes. Cópiala o descárgala si necesitas conservarla."
+          "answer": "La agenda se genera en tu navegador y tus datos no se envían. No se guarda a menos que elijas Añadir al calendario, que almacena el evento solo en el calendario local de TextToools de este navegador; no se sincroniza con Google ni Outlook."
         }
       ]
     },
