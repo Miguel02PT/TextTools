@@ -308,6 +308,47 @@ test('meeting cancellation guide distinguishes cancelling, rescheduling, and dec
   assert.equal(png.readUInt32BE(20), 630)
 })
 
+test('feedback email guide gives focused workplace templates and social images', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) => candidate.slug === 'how-to-ask-for-feedback-in-an-email',
+  )
+  assert.ok(post)
+  assert.equal(post.englishOnly, true)
+  assert.match(post.title, /ask for feedback in an email/i)
+  assert.doesNotMatch(post.title, /meeting recap|meeting cancellation|deadline reminder/i)
+  assert.ok(post.sections.some((section: { heading: string }) => /email template/i.test(section.heading)))
+  assert.ok(post.sections.some((section: { heading: string }) => /respond when feedback arrives/i.test(section.heading)))
+  assert.equal(post.sources.length, 3)
+
+  const articleText = [
+    post.title,
+    post.description,
+    post.summary,
+    ...post.sections.flatMap((section: {
+      heading: string
+      paragraphs: string[]
+      bullets?: string[]
+      paragraphsAfterBullets?: string[]
+    }) => [
+      section.heading,
+      ...section.paragraphs,
+      ...(section.bullets ?? []),
+      ...(section.paragraphsAfterBullets ?? []),
+    ]),
+  ].join(' ')
+  assert.ok(countWords(articleText, 'en') >= 1200)
+  assert.match(articleText, /one to three focused questions/i)
+  assert.match(articleText, /silence means approval/i)
+
+  const svgPath = new URL(`../public/${post.image}`, import.meta.url)
+  assert.ok(existsSync(svgPath))
+  assert.match(readFileSync(svgPath, 'utf8'), /ASK FOR FEEDBACK[\s\S]*USEFUL ANSWERS/)
+  const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.equal(png.readUInt32BE(16), 1200)
+  assert.equal(png.readUInt32BE(20), 630)
+})
+
 test('meeting decline guide targets invitees and includes respectful, actionable templates', () => {
   const post = parsedEnglishBlogPosts.find(
     (candidate: { slug: string }) => candidate.slug === 'how-to-decline-a-meeting',
