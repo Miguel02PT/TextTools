@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import {
@@ -26,6 +26,7 @@ import {
   Sun,
   Trash2,
   Type,
+  UserRound,
   Wand2,
   X,
 } from 'lucide-react'
@@ -36,6 +37,12 @@ import { createGoogleAnalyticsCommand } from './google-analytics'
 import { meetingRecapTemplate } from './meeting-recap-template'
 import { projectCommunicationPlanTemplate } from './project-communication-plan-template'
 import { storageConflictMessage } from './storage-conflict'
+import {
+  DAILY_TODO_LIST_STORAGE_KEY,
+  WORKSPACE_STORAGE_CHANGED_EVENT,
+  removeWorkspaceStorageItem,
+  setWorkspaceStorageItem,
+} from './workspace-storage'
 import {
   sendToolAnalyticsEvent,
   type ToolAnalyticsEvent,
@@ -90,6 +97,8 @@ import {
   type TodoLists,
   type ToolId,
 } from './tool-logic'
+
+const FirebaseAccount = lazy(() => import('./FirebaseAccount'))
 
 type Category = 'Writing' | 'Text Cleaning' | 'Text Formatting' | 'Text Analysis'
 
@@ -209,7 +218,6 @@ const GA_MEASUREMENT_ID = 'G-CDBK2W6TB0'
 const ANALYTICS_CONSENT_STORAGE_KEY = 'texttools-ga4-consent'
 const GOOGLE_ANALYTICS_SCRIPT_ID = 'google-analytics-script'
 const ANALYTICS_CONSENT_CHANGE_EVENT = 'texttools-analytics-consent-change'
-const DAILY_TODO_LIST_STORAGE_KEY = 'texttools-daily-todo-lists'
 const TOOL_MENU_CLOSE_DISTANCE = 64
 
 type AnalyticsConsent = 'accepted' | 'rejected' | null
@@ -944,6 +952,8 @@ function App({ localizedContent, blogPosts }: {
     .replace('{total}', String(localizedBlogPosts.length))
   const [activeTool] = useState<ToolId>(routeTool?.id ?? 'word-counter')
   const [isToolMenuOpen, setIsToolMenuOpen] = useState(false)
+  const [isAccountDialogMounted, setIsAccountDialogMounted] = useState(false)
+  const [isAccountDialogOpen, setIsAccountDialogOpen] = useState(false)
   const [toolMenuLeft, setToolMenuLeft] = useState(8)
   const [isDarkMode, setIsDarkMode] = useState(false)
   const [themeStorageError, setThemeStorageError] = useState(false)
@@ -963,6 +973,10 @@ function App({ localizedContent, blogPosts }: {
   const notepadStoredValueRef = useRef<string | null | undefined>(undefined)
   const notepadSerializedRef = useRef<string | null>(null)
   const [activeNotepadNoteId, setActiveNotepadNoteId] = useState<string | null>(null)
+  const activeNotepadNoteIdRef = useRef<string | null>(null)
+  useLayoutEffect(() => {
+    activeNotepadNoteIdRef.current = activeNotepadNoteId
+  }, [activeNotepadNoteId])
   const [notepadDraftTitle, setNotepadDraftTitle] = useState(
     localeText?.notepadUntitled ?? 'Untitled note',
   )
@@ -1062,6 +1076,50 @@ function App({ localizedContent, blogPosts }: {
     })
     return () => window.cancelAnimationFrame(frame)
   }, [activeTool])
+  useEffect(() => {
+    function handleWorkspaceStorageChanged(event: Event) {
+      const { keys } = (event as CustomEvent<{ keys: string[] }>).detail
+      if (keys.includes(DAILY_TODO_LIST_STORAGE_KEY)) {
+        try {
+          const storedLists = window.localStorage.getItem(DAILY_TODO_LIST_STORAGE_KEY)
+          const lists = storedLists ? parseTodoLists(storedLists) : {}
+          todoStoredValueRef.current = storedLists
+          todoSerializedRef.current = JSON.stringify(lists)
+          setTodoItemsByDate(lists)
+          setTodoStorageConflict(false)
+          setTodoStorageError(false)
+        } catch (error) {
+          console.error('Unable to apply synchronized daily task lists.', error)
+          setTodoStorageError(true)
+        }
+      }
+
+      if (keys.includes(BROWSER_NOTEPAD_STORAGE_KEY)) {
+        try {
+          const storedNotes = window.localStorage.getItem(BROWSER_NOTEPAD_STORAGE_KEY)
+          const notes = parseBrowserNotes(storedNotes ?? '', localeText?.notepadUntitled ?? 'Untitled note')
+          notepadStoredValueRef.current = storedNotes
+          notepadSerializedRef.current = notes.length ? serializeBrowserNotes(notes) : null
+          setNotepadNotes(notes)
+          const currentNoteId = activeNotepadNoteIdRef.current
+          if (currentNoteId) {
+            const activeNote = notes.find((note) => note.id === currentNoteId)
+            setActiveNotepadNoteId(activeNote ? currentNoteId : null)
+            setText(activeNote?.text ?? '')
+            setNotepadDraftTitle(activeNote?.title ?? (localeText?.notepadUntitled ?? 'Untitled note'))
+          }
+          setNotepadStorageConflict(false)
+          setNotepadStorageError(false)
+        } catch (error) {
+          console.error('Unable to apply synchronized browser notes.', error)
+          setNotepadStorageError(true)
+        }
+      }
+    }
+
+    window.addEventListener(WORKSPACE_STORAGE_CHANGED_EVENT, handleWorkspaceStorageChanged)
+    return () => window.removeEventListener(WORKSPACE_STORAGE_CHANGED_EVENT, handleWorkspaceStorageChanged)
+  }, [localeText?.notepadUntitled])
 
   useEffect(() => {
     if (activeTool !== 'daily-todo-list' || !todoStorageLoaded || todoStorageError || todoStorageConflict) return
@@ -1073,7 +1131,7 @@ function App({ localizedContent, blogPosts }: {
         setTodoStorageConflict(true)
         return
       }
-      window.localStorage.setItem(DAILY_TODO_LIST_STORAGE_KEY, serialized)
+      setWorkspaceStorageItem(DAILY_TODO_LIST_STORAGE_KEY, serialized)
       todoStoredValueRef.current = serialized
       todoSerializedRef.current = serialized
     } catch (error) {
@@ -1120,9 +1178,9 @@ function App({ localizedContent, blogPosts }: {
         return
       }
       if (serialized !== null) {
-        window.localStorage.setItem(BROWSER_NOTEPAD_STORAGE_KEY, serialized)
+        setWorkspaceStorageItem(BROWSER_NOTEPAD_STORAGE_KEY, serialized)
       } else {
-        window.localStorage.removeItem(BROWSER_NOTEPAD_STORAGE_KEY)
+        removeWorkspaceStorageItem(BROWSER_NOTEPAD_STORAGE_KEY)
       }
       notepadStoredValueRef.current = serialized
       notepadSerializedRef.current = serialized
@@ -1722,7 +1780,7 @@ function App({ localizedContent, blogPosts }: {
         description: meetingAgendaResult.output,
       }
       const serialized = serializeCalendarEvents([...events, event])
-      window.localStorage.setItem(CALENDAR_EVENTS_STORAGE_KEY, serialized)
+      setWorkspaceStorageItem(CALENDAR_EVENTS_STORAGE_KEY, serialized)
       setSavedMeetingCalendarFingerprint(meetingCalendarFingerprint)
     } catch (error) {
       console.error('Unable to add the meeting agenda to the calendar.', error)
@@ -2190,6 +2248,28 @@ function App({ localizedContent, blogPosts }: {
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setIsAccountDialogMounted(true)
+              setIsAccountDialogOpen(true)
+            }}
+            aria-label={localeText?.accountButton ?? 'Cloud account and sync'}
+            title={localeText?.accountButton ?? 'Cloud account and sync'}
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+          >
+            <UserRound className="h-5 w-5" aria-hidden="true" />
+          </button>
+          {isAccountDialogMounted ? (
+            <Suspense fallback={null}>
+              <FirebaseAccount
+                locale={locale}
+                site={localeText}
+                open={isAccountDialogOpen}
+                onClose={() => setIsAccountDialogOpen(false)}
+              />
+            </Suspense>
+          ) : null}
           <button
             type="button"
             onClick={toggleTheme}
@@ -3554,7 +3634,7 @@ function App({ localizedContent, blogPosts }: {
                 <p>
                   {localeText
                     ? localeText.aboutPrivacy
-                    : 'Text processing happens in your browser. The text you enter into a tool is not uploaded to TextToools for processing, and no account is required.'}
+                    : 'Text processing happens in your browser. Text entered into tools is not uploaded for processing. Notes, tasks, and calendar entries stay local by default; optional account sync stores a copy in Firebase.'}
                 </p>
                 <p>
                   {localeText
@@ -3569,15 +3649,16 @@ function App({ localizedContent, blogPosts }: {
                 <p className="font-medium text-slate-800">{localeText?.lastUpdated ?? 'Last updated:'} {currentYear}</p>
                 <h2 className="text-lg font-semibold text-slate-900">{localeText?.privacyInputHeading ?? 'Text entered into tools'}</h2>
                 <p>
-                  {localeText?.privacyInput ?? 'Text transformations and calculations run in your browser; text is not sent to TextToools servers. Other tools keep text only in memory and clear it when you close the page. Calendar events, Browser Notepad notes, and Daily To-Do List entries are saved in this browser’s local storage so they are available when you return. Clearing this site’s browser data can remove them. Do not store sensitive information here.'}
+                  {localeText?.privacyInput ?? 'Text transformations and calculations run in your browser; text is not sent to TextToools servers. Other tools keep text only in memory and clear it when you close the page. Calendar events, Browser Notepad notes, and Daily To-Do List entries are saved locally by default. If you choose account sync and verify your email, copies are stored in Firebase for access on other devices; they are not end-to-end encrypted. Firebase Authentication processes your email address and, if you choose Google sign-in, Google shares basic account details such as your name and email with Firebase Authentication. Clearing this site’s browser data can remove the local copy. Do not store sensitive information here.'}
                 </p>
+                {localeText?.privacyGoogleAuth ? <p>{localeText.privacyGoogleAuth}</p> : null}
                 <h2 className="text-lg font-semibold text-slate-900">{localeText?.privacyFormsHeading ?? 'Contact forms'}</h2>
                 <p>
                   {localeText?.privacyForms ?? 'Submitting a contact or bug report sends your name (if provided), reply email, subject, message, form type, and page path to TextToools. Cloudflare Turnstile checks the anti-spam token and receives your connection IP for verification. Resend delivers the message to the project mailbox. Delivered emails are retained there according to that mailbox’s settings. Resend states that its Free plan retains email event data for 30 days. Do not include passwords, payment details, or private document text.'}
                 </p>
                 <h2 className="text-lg font-semibold text-slate-900">{localeText?.privacyStorageHeading ?? 'Local storage and analytics'}</h2>
                 <p>
-                  {localeText?.privacyStorage ?? 'Calendar events, Browser Notepad notes, and Daily To-Do List entries are saved in local storage on this browser and device; they are not uploaded to TextToools or synced with our servers. Task lists are stored by date. Text entered into other tools is not saved, and no account is required. We do not currently use Cloudflare Web Analytics. We use Google Analytics 4 (GA4) to understand site usage only after you explicitly accept. If you reject or make no choice, the GA4 tag is not loaded and no GA4 requests are sent. With consent, GA4 records page views, tool starts, generated results, and copy, download, or calendar-add actions. Your choice is stored in this browser’s local storage and can be changed at any time using Privacy settings. GA4 never receives text entered into tools, search terms, replacement values, or generated output; all text processing stays in your browser.'}
+                  {localeText?.privacyStorage ?? 'Calendar events, Browser Notepad notes, and Daily To-Do List entries are saved in this browser by default. If you choose account sync and verify your email, copies of those items are stored in Google Firebase so you can access them on other devices; they are not end-to-end encrypted. Firebase Authentication processes your email address and, if you choose Google sign-in, Google shares basic account details such as your name and email with Firebase Authentication. Other tool text is not saved or uploaded, and no account is required to use the tools. We do not currently use Cloudflare Web Analytics. We use Google Analytics 4 (GA4) to understand site usage only after you explicitly accept. If you reject or make no choice, the GA4 tag is not loaded and no GA4 requests are sent. With consent, GA4 records page views, tool starts, generated results, and copy, download, or calendar-add actions. Your choice is stored in this browser’s local storage and can be changed at any time using Privacy settings. GA4 never receives notes, tasks, calendar events, text entered into other tools, search terms, replacement values, or generated output.'}
                 </p>
                 <p>
                   <a

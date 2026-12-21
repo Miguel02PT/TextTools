@@ -3,6 +3,11 @@ import type { FormEvent, KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { CalendarDays, ChevronLeft, ChevronRight, Plus, Repeat, Trash2, X } from 'lucide-react'
 import { storageConflictMessage } from './storage-conflict'
 import {
+  DAILY_TODO_LIST_STORAGE_KEY,
+  WORKSPACE_STORAGE_CHANGED_EVENT,
+  setWorkspaceStorageItem,
+} from './workspace-storage'
+import {
   BROWSER_NOTEPAD_STORAGE_KEY,
   parseBrowserNotes,
   parseTodoLists,
@@ -34,7 +39,7 @@ import {
   isValidCalendarRecurrence,
 } from './calendar-logic'
 
-const TODO_STORAGE_KEY = 'texttools-daily-todo-lists'
+const TODO_STORAGE_KEY = DAILY_TODO_LIST_STORAGE_KEY
 const focusRingClasses = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2'
 
 const eventColorClasses: Record<CalendarEventColor, string> = {
@@ -581,6 +586,54 @@ export default function CalendarPage({
   }, [])
 
   useEffect(() => {
+    function handleWorkspaceStorageChanged(event: Event) {
+      const { keys } = (event as CustomEvent<{ keys: string[] }>).detail
+      if (keys.includes(CALENDAR_EVENTS_STORAGE_KEY)) {
+        try {
+          const storedEvents = window.localStorage.getItem(CALENDAR_EVENTS_STORAGE_KEY)
+          const nextEvents = parseCalendarEvents(storedEvents ?? '')
+          storedEventsRef.current = storedEvents
+          setEvents(nextEvents)
+          setStorageConflict(false)
+          setStorageError(false)
+        } catch (error) {
+          console.error('Unable to apply synchronized calendar events.', error)
+          setStorageError(true)
+        }
+      }
+
+      if (keys.includes(TODO_STORAGE_KEY)) {
+        try {
+          const storedLists = window.localStorage.getItem(TODO_STORAGE_KEY)
+          setTodoItemsByDate(storedLists ? parseTodoLists(storedLists) : {})
+          setTodoStorageError(false)
+        } catch (error) {
+          console.error('Unable to apply synchronized daily task lists to the calendar.', error)
+          setTodoStorageError(true)
+        }
+      }
+
+      if (keys.includes(BROWSER_NOTEPAD_STORAGE_KEY)) {
+        try {
+          const storedNotes = window.localStorage.getItem(BROWSER_NOTEPAD_STORAGE_KEY)
+          const nextNotes = parseBrowserNotes(storedNotes ?? '', text.untitledNote)
+          setSavedNotes(nextNotes)
+          setSelectedNoteId((current) => (
+            current && nextNotes.some((note) => note.id === current) ? current : null
+          ))
+          setNotesStorageError(false)
+        } catch (error) {
+          console.error('Unable to apply synchronized notes to the calendar.', error)
+          setNotesStorageError(true)
+        }
+      }
+    }
+
+    window.addEventListener(WORKSPACE_STORAGE_CHANGED_EVENT, handleWorkspaceStorageChanged)
+    return () => window.removeEventListener(WORKSPACE_STORAGE_CHANGED_EVENT, handleWorkspaceStorageChanged)
+  }, [text.untitledNote])
+
+  useEffect(() => {
     function handleStorageChange(event: StorageEvent) {
       if (event.key !== TODO_STORAGE_KEY) return
       try {
@@ -648,7 +701,7 @@ export default function CalendarPage({
         return false
       }
       const serialized = serializeCalendarEvents(nextEvents)
-      window.localStorage.setItem(CALENDAR_EVENTS_STORAGE_KEY, serialized)
+      setWorkspaceStorageItem(CALENDAR_EVENTS_STORAGE_KEY, serialized)
       storedEventsRef.current = serialized
       setEvents(nextEvents)
       setStorageError(false)

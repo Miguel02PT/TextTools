@@ -1,0 +1,57 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null
+        && request.auth.uid == userId
+        && request.auth.token.email_verified == true;
+    }
+
+    function isValidWorkspace() {
+      return request.resource.data.keys().hasAll([
+          'format',
+          'schemaVersion',
+          'revision',
+          'notes',
+          'calendarEvents',
+          'todoLists',
+          'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'format',
+          'schemaVersion',
+          'revision',
+          'notes',
+          'calendarEvents',
+          'todoLists',
+          'updatedAt'
+        ])
+        && request.resource.data.format == 'texttools-cloud-workspace'
+        && request.resource.data.schemaVersion == 1
+        && request.resource.data.revision is int
+        && request.resource.data.notes is list
+        && request.resource.data.calendarEvents is list
+        && request.resource.data.todoLists is map
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /users/{userId}/workspace/{workspaceId} {
+      allow get: if workspaceId == 'current' && isOwner(userId);
+      allow list: if false;
+      allow create: if workspaceId == 'current'
+        && isOwner(userId)
+        && isValidWorkspace()
+        && request.resource.data.revision == 1;
+      allow update: if workspaceId == 'current'
+        && isOwner(userId)
+        && isValidWorkspace()
+        && request.resource.data.revision == resource.data.revision + 1;
+      allow delete: if workspaceId == 'current' && isOwner(userId);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
