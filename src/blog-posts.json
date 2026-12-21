@@ -1,5 +1,148 @@
 [
   {
+    "slug": "one-on-one-meeting-agenda",
+    "published": "2026-12-21",
+    "englishOnly": true,
+    "title": "One-on-One Meeting Agenda: Questions and a Copyable Template | TextToools",
+    "description": "Plan a useful manager and direct-report check-in with a flexible one-on-one agenda, thoughtful questions, preparation guidance, and clear follow-up.",
+    "summary": "A practical guide to one-on-one meetings: choose a purpose, prepare together, use a copyable agenda, ask better questions, and turn the conversation into agreed next steps.",
+    "image": "blog-images/one-on-one-meeting-agenda.svg",
+    "imageAlt": "A one-on-one meeting agenda organized around a check-in, priorities, support, and next steps.",
+    "sections": [
+      {
+        "heading": "What makes a one-on-one meeting useful?",
+        "paragraphs": [
+          "A one-on-one is a private conversation between a manager and a direct report, held regularly to discuss the work and the working relationship. It gives both people time to raise questions that might be lost in a team meeting: unclear priorities, a blocker, feedback, a change in workload, or a development goal. The value comes from listening and agreeing what happens next, not from filling a calendar slot.",
+          "It is not simply a smaller status meeting. Project updates can often be shared asynchronously; a one-on-one is more useful for context, coaching, two-way feedback, and topics that need a thoughtful conversation. If a routine update takes most of the time, move the update to a shared written channel and use the meeting for the questions that benefit from discussion.",
+          "The format should fit the people and workplace. A new employee may need help navigating expectations, while an experienced colleague may want to focus on decisions, feedback, or growth. Neither person needs to follow a rigid script. A shared agenda is a prompt for the conversation, not a rule that prevents an important topic from being raised."
+        ]
+      },
+      {
+        "heading": "Agree on a purpose and a realistic rhythm",
+        "paragraphs": [
+          "Start by agreeing what the meeting is for. Ask the employee what would make the time useful, and explain what the manager can help with. Some pairs keep one recurring meeting for work and development; others have a short operational check-in and schedule a separate conversation for a sensitive or substantial subject. Make the distinction clear so neither person is surprised by the format.",
+          "Choose a cadence and length that match the work, availability, and level of support needed. Weekly, fortnightly, or monthly meetings can each make sense in different situations. A public GitLab handbook, for example, describes its own preference for regular one-on-ones while also recognizing that synchronous or asynchronous approaches can depend on the pair. Treat that as one organization's practice, not a universal rule.",
+          "Protect the time where practical, but review the arrangement when circumstances change. A new role, a busy launch, or a period of low support may call for more contact; steady work may need less. If a meeting must move, agree on another time or a useful written check-in rather than letting an important conversation disappear without notice."
+        ]
+      },
+      {
+        "heading": "Copyable 30-minute one-on-one agenda",
+        "paragraphs": [
+          "Use this as a starting point for a half-hour conversation. The employee can add topics before the meeting, and the manager can add questions that need preparation. Change the timing or remove sections that do not serve the pair; the example is not a target for every workplace."
+        ],
+        "bullets": [
+          "0–5 minutes — Check in: What is taking most of your attention this week? Is there anything urgent we should make room for?",
+          "5–12 minutes — Employee priorities: What is going well, what feels unclear, and where would another perspective help?",
+          "12–20 minutes — Work and support: Review one blocker, decision, or collaboration issue that needs a conversation. Agree whether the manager can help or connect the employee with someone else.",
+          "20–26 minutes — Feedback and development: Share one specific observation or discuss a skill, responsibility, or goal the employee wants to develop.",
+          "26–30 minutes — Close: Repeat the agreed actions, name an owner and date for each, and check what should be carried to the next conversation."
+        ],
+        "paragraphsAfterBullets": [
+          "Keep a short space for the employee's highest-priority topic, even if it changes the planned order. If a complicated issue needs more time, decide together whether to extend, book a separate meeting, or identify an immediate next step. Do not rush a sensitive conversation just to finish every line."
+        ]
+      },
+      {
+        "heading": "Questions that open a useful conversation",
+        "paragraphs": [
+          "Broad questions invite more than a yes-or-no answer, but they should still feel natural and relevant. Ask one question, listen to the response, and follow up on what the person actually says. A long checklist can make a supportive conversation feel like an interview, so select a few prompts and leave room for topics the employee brings."
+        ],
+        "bullets": [
+          "Workload: What has felt most manageable or most difficult since we last spoke?",
+          "Priorities: Is anything competing with your main goals, or do you need help deciding what can wait?",
+          "Blockers: What is slowing you down, and what have you already tried?",
+          "Collaboration: Is there a conversation or decision you would like help preparing for?",
+          "Feedback: What feedback would be useful from me? Is there anything I could do differently to support your work?",
+          "Growth: What skill or responsibility would you like to practice next, and what is one realistic opportunity to do that?"
+        ],
+        "paragraphsAfterBullets": [
+          "Avoid asking every question at every meeting. Return to a topic when it remains unresolved, and make it safe to say that no help is needed. If a person raises a concern about another colleague, listen without promising an outcome or sharing information you are not authorized to disclose."
+        ]
+      },
+      {
+        "heading": "Prepare together, not just for the employee",
+        "paragraphs": [
+          "Preparation should be light enough that it does not become extra work. The employee can add one or two topics, mark a decision they need, or share a link to relevant material. The manager can review previous actions, check any promise they made, and bring context or options that will help the conversation. Either person can add a topic that needs advance thought.",
+          "Give the other person enough context to prepare without writing a full report. “I need your help choosing between these two priorities” is easier to respond to than a vague “I have a problem.” A manager who wants to give difficult feedback should be ready with a specific, work-related example and an invitation for the employee's perspective, rather than surprising them with a general judgment.",
+          "Do not put sensitive personal details into a broadly shared agenda or calendar description. Use the organization's approved systems and access rules for private information. If a subject requires a formal HR, safety, or employee-relations process, follow that process instead of assuming a regular one-on-one is an adequate substitute."
+        ]
+      },
+      {
+        "heading": "Make the conversation two-way",
+        "paragraphs": [
+          "The manager should listen to understand before proposing a solution. Let the employee finish, ask what they have already considered, and check whether they want advice, a decision, or simply space to explain the situation. When the employee has a different view, summarize it fairly before responding. This reduces the chance that the meeting becomes a manager's list of instructions.",
+          "The employee should have meaningful control over at least part of the agenda. Invite them to choose the first topic, ask what is missing, and allow time for a concern that was not written down in advance. A manager can still raise a necessary issue, but should explain why it matters and make room for a response rather than presenting the meeting as a verdict.",
+          "When you disagree, identify what is known, what is an assumption, and what decision is needed. You may not resolve everything in one conversation. It is still useful to agree who will gather information, who has authority to decide, and when you will revisit the question. Do not record a proposal as an agreed commitment until both people understand it."
+        ]
+      },
+      {
+        "heading": "Close with clear actions and proportionate notes",
+        "paragraphs": [
+          "Use the final minutes to summarize only what needs to continue after the conversation. An action should say what will happen, who owns it, and a realistic date or check-in point. If an item is waiting on someone else, record the dependency rather than assigning an impossible deadline. The employee and manager should both be able to correct the summary before relying on it.",
+          "Keep notes concise and appropriate for the workplace. Record agreed actions, useful decisions, and topics to revisit; avoid a transcript of every comment. Confirm where notes belong, who can access them, and how long they should be retained under the organization's policy. Do not imply that a private meeting has absolute confidentiality when workplace rules may require a concern to be escalated.",
+          "At the next one-on-one, check the actions without turning the whole meeting into an audit. If something did not happen, ask what changed and whether the action, owner, or date should be revised. A brief, accurate record is more useful than a detailed document that no one trusts or maintains."
+        ]
+      },
+      {
+        "heading": "Worked example: a check-in about competing priorities",
+        "paragraphs": [
+          "Imagine an employee responsible for a customer guide and an urgent request from another team. They are unsure which task should come first. The employee adds “agree what can move” to the agenda. Before the meeting, the manager reviews the published deadline and checks whether the other team has authority to change it.",
+          "During the conversation, the manager asks what each task depends on and what would be affected by a delay. They do not assume the newest request is automatically the most important. Together they confirm that the customer guide has an external review date, while the other request can be delivered in two stages. The manager agrees to clarify the second team's expectations; the employee drafts the first section of the guide.",
+          "The follow-up is specific: “Manager — confirm the staged delivery with the requesting team by Wednesday. Employee — send the first guide section for review by Thursday. Revisit the remaining work at next week's one-on-one.” If the external date changes, both people can update the plan rather than quietly allowing two incompatible commitments to remain."
+        ]
+      },
+      {
+        "heading": "Adjust the agenda for different situations",
+        "paragraphs": [
+          "For a new employee, include questions about access, expectations, relationships, and what is still confusing. For an experienced employee, a recurring check-in may focus on decisions, feedback, workload, or a development opportunity. If someone is preparing for a new responsibility, agree on what success looks like and when you will review progress. Keep the conversation specific to the person's current needs.",
+          "For remote or hybrid pairs, share the agenda in a place both people can reach and check whether the meeting format works for them. Do not assume a camera is required for a useful conversation. Allow a pause after asking an open question, and consider whether a written follow-up would help when people are in different time zones or need time to reflect.",
+          "If a topic deserves more time than the recurring slot allows, arrange a separate conversation with the right participants and preparation. A one-on-one should not become the only place to resolve team-wide process problems, formal performance matters, or decisions that belong to another role."
+        ]
+      },
+      {
+        "heading": "Common one-on-one mistakes to avoid",
+        "paragraphs": [
+          "A recurring meeting can become unhelpful when it is treated as routine rather than reviewed. Watch for patterns that make the conversation less useful:"
+        ],
+        "bullets": [
+          "Only reporting status: Move routine updates to an agreed written channel and use the time for questions, feedback, and support.",
+          "A manager-owned checklist: Let the employee add topics and choose what needs attention first.",
+          "Too many agenda items: Pick the most important discussion and carry lower-priority topics forward with agreement.",
+          "Solving before listening: Ask whether the person wants advice, a decision, or help thinking through options.",
+          "Vague follow-up: Turn “look into it” into a named owner, an action, and a realistic review date.",
+          "Treating a template as policy: Adapt the structure to the relationship and follow the organization's actual procedures."
+        ],
+        "paragraphsAfterBullets": [
+          "Review the format together every so often. Ask which topics are useful, which should move elsewhere, and whether the current cadence still fits. If either person is repeatedly cancelling, discuss the reason and agree on a workable alternative rather than assuming the meeting no longer matters."
+        ]
+      },
+      {
+        "heading": "Draft the agenda with TextToools",
+        "paragraphs": [
+          "The TextToools Meeting Agenda Builder can turn a meeting title, objective, attendee list, duration, and topic lines into a timed agenda. For a one-on-one, keep the topics short and leave the employee room to add their own priorities. The builder divides the selected duration across the topics; include a check-in or closing item if you want to reserve time for one.",
+          "The tool can add an event to the built-in TextTools Calendar in the current browser. That calendar is local to the browser and does not sync to Google or Outlook. Treat the generated agenda as a drafting aid, then share it only through the channel and storage approved for your workplace."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools, a collection of straightforward browser tools for working with text."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "1-1",
+        "publisher": "GitLab Handbook",
+        "url": "https://handbook.gitlab.com/handbook/leadership/1-1/"
+      },
+      {
+        "title": "Suggested 1:1 Agenda and Daily Standup Format",
+        "publisher": "GitLab Handbook",
+        "url": "https://handbook.gitlab.com/handbook/leadership/1-1/suggested-agenda-format/"
+      }
+    ]
+  },
+  {
     "slug": "project-communication-plan-template",
     "published": "2026-12-18",
     "englishOnly": true,

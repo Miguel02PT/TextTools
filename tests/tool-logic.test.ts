@@ -42,7 +42,10 @@ test('homepage tool list stays curated while new tools remain available to All t
     { id: 'future-tool' },
   ]
 
-  assert.deepEqual(getHomeFeaturedTools(tools), [{ id: 'word-counter' }])
+  assert.deepEqual(getHomeFeaturedTools(tools), [
+    { id: 'word-counter' },
+    { id: 'meeting-agenda-builder' },
+  ])
   assert.equal(tools.length, 4)
 })
 

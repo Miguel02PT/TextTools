@@ -33,6 +33,7 @@ const HOME_FEATURED_TOOL_IDS = new Set([
   'keyword-density',
   'browser-notepad',
   'daily-todo-list',
+  'meeting-agenda-builder',
 ])
 
 export function getHomeFeaturedTools<T extends { id: string }>(tools: readonly T[]): T[] {
