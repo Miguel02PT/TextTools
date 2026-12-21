@@ -19,7 +19,7 @@ import {
   type User,
 } from 'firebase/auth'
 import { deleteDoc, doc } from 'firebase/firestore'
-import { Download, X } from 'lucide-react'
+import { Download, UserRound, X } from 'lucide-react'
 import type { Locale } from './tool-logic'
 import { getFirebaseClient, isFirebaseConfigured } from './firebase-client'
 import {
@@ -822,7 +822,33 @@ export default function FirebaseAccount({ locale, site, open, onClose }: Props) 
               </p>
             ) : user ? (
               <div className="mt-5 space-y-4">
-                <p className="text-sm font-medium text-slate-800">{user.email}</p>
+                <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-slate-600 ring-1 ring-slate-200">
+                      <UserRound className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                        {labels('accountConnectedAs', 'Signed in as')}
+                      </p>
+                      <p className="break-all text-sm font-semibold text-slate-900">
+                        {user.email ?? labels('accountEmailUnavailable', 'Email unavailable')}
+                      </p>
+                    </div>
+                  </div>
+                  <span className={`inline-flex w-fit shrink-0 items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium ${
+                    user.emailVerified
+                      ? 'bg-emerald-100 text-emerald-800'
+                      : 'bg-amber-100 text-amber-900'
+                  }`}>
+                    <span className={`h-1.5 w-1.5 rounded-full ${
+                      user.emailVerified ? 'bg-emerald-600' : 'bg-amber-600'
+                    }`} aria-hidden="true" />
+                    {user.emailVerified
+                      ? labels('accountVerified', 'Email verified')
+                      : labels('accountUnverified', 'Email not verified')}
+                  </span>
+                </div>
                 {!user.emailVerified ? (
                   <div className="space-y-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
                     <p>{labels('accountVerifyRequired', 'Verify your email address before syncing your workspace.')}</p>
