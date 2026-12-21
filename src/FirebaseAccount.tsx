@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
+import { createPortal } from 'react-dom'
 import {
   createUserWithEmailAndPassword,
   deleteUser,
@@ -764,8 +765,8 @@ export default function FirebaseAccount({ locale, site, open, onClose }: Props) 
   const hasGoogleSignIn = user ? hasProvider(user, 'google.com') : false
   const hasPasswordSignIn = user ? hasProvider(user, 'password') : false
 
-  return (
-      open ? (
+  return open
+    ? createPortal(
         <div
           className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/40 p-4"
           onKeyDown={(event) => {
@@ -776,7 +777,7 @@ export default function FirebaseAccount({ locale, site, open, onClose }: Props) 
             role="dialog"
             aria-modal="true"
             aria-labelledby="firebase-account-title"
-            className="my-auto w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:p-7"
+            className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:p-7"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -1013,9 +1014,10 @@ export default function FirebaseAccount({ locale, site, open, onClose }: Props) 
               </button>
             </div>
           </section>
-        </div>
-      ) : null
-  )
+        </div>,
+        document.body,
+      )
+    : null
 }
 
 function getAccountErrorMessage(
