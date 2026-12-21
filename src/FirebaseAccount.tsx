@@ -585,8 +585,16 @@ export default function FirebaseAccount({ locale, site, open, onClose }: Props) 
       await sendEmailVerification(user)
       setStatusMessage(labels('accountVerifySent', 'A verification email has been sent.'))
     } catch (error) {
-      console.error('Unable to send Firebase verification email.', errorCode(error) || 'unknown error')
-      setErrorMessage(labels('accountSyncError', 'The email could not be sent. Please try again later.'))
+      const code = errorCode(error)
+      console.error('Unable to send Firebase verification email.', code || 'unknown error')
+      setErrorMessage(
+        code === 'auth/too-many-requests'
+          ? labels(
+            'accountTooManyRequests',
+            'Firebase is temporarily limiting verification emails. Check your inbox and spam folder, then wait before requesting another.',
+          )
+          : labels('accountSyncError', 'The email could not be sent. Please try again later.'),
+      )
     } finally {
       setIsBusy(false)
     }
@@ -1045,6 +1053,11 @@ function getAccountErrorMessage(
       return labels(
         'accountGoogleAlreadyLinked',
         'This Google account is already linked to another TextTools account.',
+      )
+    case 'auth/too-many-requests':
+      return labels(
+        'accountTooManyRequests',
+        'Firebase is temporarily limiting requests. Wait before trying again.',
       )
     case 'auth/popup-closed-by-user':
       return labels('accountGoogleCancelled', 'Google sign-in was cancelled.')

@@ -163,6 +163,7 @@
     "accountSyncChecking": "Verificando a conta…",
     "accountSyncReady": "Suas notas, tarefas e calendário estão sincronizados.",
     "accountSyncError": "Não foi possível concluir a solicitação. Tente novamente.",
+    "accountTooManyRequests": "O Firebase está limitando temporariamente os envios de e-mail de verificação. Confira a caixa de entrada e o spam; aguarde antes de solicitar outro e-mail.",
     "accountNotConfigured": "As contas na nuvem ainda não estão configuradas neste site.",
     "accountVerifyRequired": "Verifique seu e-mail antes de sincronizar o espaço de trabalho.",
     "accountVerifySent": "Confira seu e-mail e verifique a conta antes de sincronizar.",
