@@ -128,7 +128,7 @@ function downloadWorkspaceBackup(workspace: WorkspaceSnapshot, locale: Locale) {
 }
 
 export default function FirebaseAccount({ locale, site, open, onClose }: Props) {
-  const [mode, setMode] = useState<'sign-in' | 'create'>('sign-in')
+  const [mode, setMode] = useState<'sign-in' | 'create' | 'reset-password' | 'reset-sent'>('sign-in')
   const [user, setUser] = useState<User | null>(null)
   const [authReady, setAuthReady] = useState(!isFirebaseConfigured)
   const [email, setEmail] = useState('')
@@ -494,8 +494,8 @@ export default function FirebaseAccount({ locale, site, open, onClose }: Props) 
   }, [])
 
   useEffect(() => {
-    if (open) emailInputRef.current?.focus()
-  }, [open, authReady])
+    if (open && mode !== 'reset-sent') emailInputRef.current?.focus()
+  }, [open, authReady, mode])
 
   async function submitAuth(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -624,23 +624,49 @@ export default function FirebaseAccount({ locale, site, open, onClose }: Props) 
     }
   }
 
-  async function resetPassword() {
+  function beginPasswordReset() {
+    setMode('reset-password')
+    setPassword('')
+    setErrorMessage('')
+    setStatusMessage('')
+  }
+
+  async function submitPasswordReset(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setErrorMessage('')
+    setStatusMessage('')
+    if (!isFirebaseConfigured) {
+      setErrorMessage(labels('accountNotConfigured', 'Cloud accounts are not configured on this site yet.'))
+      return
+    }
     if (!email.trim()) {
       setErrorMessage(labels('accountEmailRequired', 'Enter your email address first.'))
       return
     }
     setIsBusy(true)
-    setErrorMessage('')
     try {
       const { auth } = getFirebaseClient()
       await sendPasswordResetEmail(auth, email.trim())
+      setMode('reset-sent')
       setStatusMessage(labels(
         'accountResetSent',
-        'If an account exists for this address, a password reset email will arrive shortly.',
+        'If an account exists for this address, check your inbox shortly. If nothing arrives, wait a while and try again.',
       ))
     } catch (error) {
-      console.error('Firebase password reset request failed.', errorCode(error) || 'unknown error')
-      setErrorMessage(labels('accountSyncError', 'The password reset email could not be sent.'))
+      const code = errorCode(error)
+      console.error('Firebase password reset request failed.', code || 'unknown error')
+      // Keep account and rate-limit responses indistinguishable from accepted reset requests.
+      if (code === 'auth/user-not-found' || code === 'auth/too-many-requests') {
+        setMode('reset-sent')
+        setStatusMessage(labels(
+          'accountResetSent',
+          'If an account exists for this address, check your inbox shortly. If nothing arrives, wait a while and try again.',
+        ))
+      } else if (code === 'auth/invalid-email') {
+        setErrorMessage(labels('accountInvalidEmail', 'Enter a valid email address.'))
+      } else {
+        setErrorMessage(labels('accountResetError', 'We could not send the reset request. Please try again later.'))
+      }
     } finally {
       setIsBusy(false)
     }
@@ -767,6 +793,8 @@ export default function FirebaseAccount({ locale, site, open, onClose }: Props) 
 
   const closeDialog = () => {
     onClose()
+    setMode('sign-in')
+    setPassword('')
     setErrorMessage('')
     setStatusMessage('')
   }
@@ -790,13 +818,24 @@ export default function FirebaseAccount({ locale, site, open, onClose }: Props) 
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 id="firebase-account-title" className="text-xl font-semibold text-slate-900">
-                  {labels('accountTitle', 'Your TextTools account')}
+                  {mode === 'reset-password'
+                    ? labels('accountResetTitle', 'Reset your password')
+                    : mode === 'reset-sent'
+                      ? labels('accountResetSentTitle', 'Check your email')
+                      : labels('accountTitle', 'Your TextTools account')}
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-slate-600">
-                  {labels(
-                    'accountConsent',
-                    'Optional sync stores your notes, tasks, and calendar in Firebase so you can access them on other devices. This data is not end-to-end encrypted.',
-                  )}
+                  {mode === 'reset-password'
+                    ? labels(
+                      'accountResetInstructions',
+                      'Enter the email address for your account. If an account exists, we will send password reset instructions.',
+                    )
+                    : mode === 'reset-sent'
+                      ? labels('accountResetCheckFolders', 'Check your inbox and spam folder.')
+                      : labels(
+                        'accountConsent',
+                        'Optional sync stores your notes, tasks, and calendar in Firebase so you can access them on other devices. This data is not end-to-end encrypted.',
+                      )}
                 </p>
               </div>
               <button
@@ -962,84 +1001,162 @@ export default function FirebaseAccount({ locale, site, open, onClose }: Props) 
                 ) : null}
               </div>
             ) : (
-              <form className="mt-5 space-y-4" onSubmit={(event) => void submitAuth(event)}>
-                <label className="grid gap-1 text-sm font-medium text-slate-800">
-                  {labels('accountEmail', 'Email')}
-                  <input
-                    ref={emailInputRef}
-                    type="email"
-                    autoComplete="email"
-                    required
-                    value={email}
-                    onChange={(event) => setEmail(event.target.value)}
-                    className="rounded-lg border border-slate-300 px-3 py-2 text-slate-900"
-                  />
-                </label>
-                <label className="grid gap-1 text-sm font-medium text-slate-800">
-                  {labels('accountPassword', 'Password')}
-                  <input
-                    type="password"
-                    autoComplete={mode === 'create' ? 'new-password' : 'current-password'}
-                    minLength={8}
-                    required
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                    className="rounded-lg border border-slate-300 px-3 py-2 text-slate-900"
-                  />
-                </label>
-                <label className="flex items-start gap-2 text-sm leading-5 text-slate-700">
-                  <input
-                    type="checkbox"
-                    checked={acceptedCloudStorage}
-                    onChange={(event) => setAcceptedCloudStorage(event.target.checked)}
-                    className="mt-1 h-4 w-4 rounded border-slate-300 accent-slate-900"
-                  />
-                  <span>{labels(
-                    'accountConsent',
-                    'I understand that notes, tasks, and calendar entries are stored in Firebase for syncing and are not end-to-end encrypted.',
-                  )}</span>
-                </label>
-
-                {errorMessage ? <p role="alert" className="text-sm text-red-700">{errorMessage}</p> : null}
-                {statusMessage ? <p role="status" className="text-sm text-slate-600">{statusMessage}</p> : null}
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <button type="submit" disabled={isBusy} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50">
-                    {isBusy
-                      ? labels('accountWorking', 'Please wait…')
-                      : mode === 'create'
-                        ? labels('accountCreate', 'Create account')
-                        : labels('accountSignIn', 'Sign in')}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={isBusy}
-                    onClick={() => {
-                      setMode((current) => current === 'create' ? 'sign-in' : 'create')
-                      setErrorMessage('')
-                      setStatusMessage('')
-                    }}
-                    className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
-                  >
-                    {mode === 'create'
-                      ? labels('accountSignIn', 'Sign in')
-                      : labels('accountCreate', 'Create account')}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={isBusy}
-                    onClick={() => void signInWithGoogle()}
-                    className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
-                  >
-                    {labels('accountGoogleSignIn', 'Continue with Google')}
-                  </button>
-                  {mode === 'sign-in' ? (
-                    <button type="button" disabled={isBusy} onClick={() => void resetPassword()} className="text-sm text-slate-600 underline underline-offset-4 hover:text-slate-900 disabled:opacity-50">
-                      {labels('accountResetPassword', 'Forgot password?')}
+              mode === 'reset-sent' ? (
+                <div className="mt-5 space-y-4">
+                  <p role="status" className="text-sm leading-6 text-slate-700">
+                    {statusMessage || labels(
+                      'accountResetSent',
+                      'If an account exists for this address, a password reset email will arrive shortly.',
+                    )}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={isBusy}
+                      onClick={() => {
+                        setEmail('')
+                        setMode('reset-password')
+                        setErrorMessage('')
+                        setStatusMessage('')
+                      }}
+                      className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                    >
+                      {labels('accountUseDifferentEmail', 'Use a different email')}
                     </button>
-                  ) : null}
+                    <button
+                      type="button"
+                      disabled={isBusy}
+                      onClick={() => {
+                        setMode('sign-in')
+                        setErrorMessage('')
+                        setStatusMessage('')
+                      }}
+                      className="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-50"
+                    >
+                      {labels('accountSignIn', 'Back to sign in')}
+                    </button>
+                  </div>
                 </div>
-              </form>
+              ) : (
+                <form
+                  className="mt-5 space-y-4"
+                  onSubmit={(event) => void (
+                    mode === 'reset-password'
+                      ? submitPasswordReset(event)
+                      : submitAuth(event)
+                  )}
+                >
+                  <label className="grid gap-1 text-sm font-medium text-slate-800">
+                    {labels('accountEmail', 'Email')}
+                    <input
+                      ref={emailInputRef}
+                      type="email"
+                      autoComplete="email"
+                      required
+                      value={email}
+                      onChange={(event) => setEmail(event.target.value)}
+                      className="rounded-lg border border-slate-300 px-3 py-2 text-slate-900"
+                    />
+                  </label>
+                  {mode !== 'reset-password' ? (
+                    <>
+                      <label className="grid gap-1 text-sm font-medium text-slate-800">
+                        {labels('accountPassword', 'Password')}
+                        <input
+                          type="password"
+                          autoComplete={mode === 'create' ? 'new-password' : 'current-password'}
+                          minLength={8}
+                          required
+                          value={password}
+                          onChange={(event) => setPassword(event.target.value)}
+                          className="rounded-lg border border-slate-300 px-3 py-2 text-slate-900"
+                        />
+                      </label>
+                      <label className="flex items-start gap-2 text-sm leading-5 text-slate-700">
+                        <input
+                          type="checkbox"
+                          checked={acceptedCloudStorage}
+                          onChange={(event) => setAcceptedCloudStorage(event.target.checked)}
+                          className="mt-1 h-4 w-4 rounded border-slate-300 accent-slate-900"
+                        />
+                        <span>{labels(
+                          'accountConsent',
+                          'I understand that notes, tasks, and calendar entries are stored in Firebase for syncing and are not end-to-end encrypted.',
+                        )}</span>
+                      </label>
+                    </>
+                  ) : null}
+
+                  {errorMessage ? <p role="alert" className="text-sm text-red-700">{errorMessage}</p> : null}
+                  {statusMessage ? <p role="status" className="text-sm text-slate-600">{statusMessage}</p> : null}
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    {mode === 'reset-password' ? (
+                      <>
+                        <button type="submit" disabled={isBusy} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50">
+                          {isBusy
+                            ? labels('accountWorking', 'Please wait…')
+                            : labels('accountSendReset', 'Send reset link')}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() => {
+                            setMode('sign-in')
+                            setErrorMessage('')
+                            setStatusMessage('')
+                          }}
+                          className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                        >
+                          {labels('accountSignIn', 'Back to sign in')}
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button type="submit" disabled={isBusy} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50">
+                          {isBusy
+                            ? labels('accountWorking', 'Please wait…')
+                            : mode === 'create'
+                              ? labels('accountCreate', 'Create account')
+                              : labels('accountSignIn', 'Sign in')}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() => {
+                            setMode((current) => current === 'create' ? 'sign-in' : 'create')
+                            setErrorMessage('')
+                            setStatusMessage('')
+                          }}
+                          className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                        >
+                          {mode === 'create'
+                            ? labels('accountSignIn', 'Sign in')
+                            : labels('accountCreate', 'Create account')}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() => void signInWithGoogle()}
+                          className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                        >
+                          {labels('accountGoogleSignIn', 'Continue with Google')}
+                        </button>
+                        {mode === 'sign-in' ? (
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={beginPasswordReset}
+                            className="text-sm text-slate-600 underline underline-offset-4 hover:text-slate-900 disabled:opacity-50"
+                          >
+                            {labels('accountResetPassword', 'Forgot password?')}
+                          </button>
+                        ) : null}
+                      </>
+                    )}
+                  </div>
+                </form>
+              )
             )}
 
             <div className="mt-5 border-t border-slate-200 pt-4">

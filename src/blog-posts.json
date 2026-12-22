@@ -1,5 +1,182 @@
 [
   {
+    "slug": "how-to-write-a-meeting-reminder-email",
+    "published": "2026-12-22",
+    "englishOnly": true,
+    "title": "How to Write a Meeting Reminder Email: Templates and Timing | TextToools",
+    "description": "Write a clear meeting reminder email with the right timing, agenda, location, and next step. Adapt practical templates for team, client, and changed-meeting scenarios.",
+    "summary": "A practical guide to reminding people about an upcoming meeting: when to send a note, what details to repeat, how to handle time zones and changed plans, and copyable examples for common situations.",
+    "image": "blog-images/meeting-reminder-email.svg",
+    "imageAlt": "A meeting reminder email confirms the time, joining details, purpose, and a simple next step.",
+    "sections": [
+      {
+        "heading": "What a meeting reminder email is - and what it is not",
+        "paragraphs": [
+          "A meeting reminder email is a short message sent before a scheduled conversation to help attendees arrive prepared and find the correct details. It may repeat the meeting time, location or video link, purpose, and any preparation that still matters. The best reminder reduces uncertainty; it does not make recipients reread a long thread to discover where to go.",
+          "It is different from a meeting request, which asks someone to attend or proposes a time. It is also different from a follow-up after no response, which checks whether an earlier request was received, and from a meeting recap, which records what happened afterward. A deadline reminder is about an agreed task or due date, not the meeting itself. Naming the purpose correctly helps you choose the right subject and ask.",
+          "A reminder should not be used to introduce a surprise agenda, change a decision without explanation, or pressure someone who has not agreed to attend. If the time, purpose, or required participants have changed, say so plainly and update the calendar invitation as well as the email."
+        ]
+      },
+      {
+        "heading": "Decide whether a separate email will help",
+        "paragraphs": [
+          "Start with the invitation and the audience. A routine internal check-in may need no extra note if everyone has accepted the calendar event and the details are unchanged. A reminder is more useful when attendees need to prepare, the meeting is important or infrequent, an external guest may not rely on your calendar system, or a detail is easy to miss.",
+          "The email should add value beyond a duplicate notification. Use it to point to a short pre-read, explain what decision is needed, mention a changed room or link, or make it easier for a client to join. If you have nothing new to add, check whether the calendar invitation already communicates the essentials before sending another message."
+        ],
+        "bullets": [
+          "Send a brief note when a participant needs to bring a document, review a draft, or make a decision.",
+          "Use an updated message when the time, location, link, attendees, or expected outcome has changed.",
+          "Skip a separate reminder when it would only repeat a routine event that the recipients already track.",
+          "For sensitive or confidential meetings, use an approved channel and avoid exposing private details in a broad email."
+        ]
+      },
+      {
+        "heading": "Choose a reminder time that fits the meeting",
+        "paragraphs": [
+          "There is no single reminder interval that works for every meeting. Consider how much preparation is required, how often the group meets, the time between the invitation and the event, and when participants are likely to read email. A short daily check-in may need only a same-day note if a detail changed. A review that requires preparation may benefit from an earlier message that gives people time to read the material.",
+          "For a client meeting, an appointment, or a conversation with people outside your organization, make sure the reminder arrives early enough to resolve a scheduling problem. If the event is in another time zone, state the zone rather than assuming the recipient's calendar will display it correctly. Avoid sending repeated messages simply because you have not received a reply; first decide whether an RSVP is actually required.",
+          "If you use an automated reminder, check its configured lead time and audience before relying on it. Microsoft Bookings, for example, lets a business configure appointment email reminders at selected intervals and customize the message. That is a product-specific feature, not a rule that every calendar invitation sends a custom reminder."
+        ]
+      },
+      {
+        "heading": "Include the details people need to act",
+        "paragraphs": [
+          "A useful reminder is easy to scan. Put the most important facts near the top and keep the email aligned with the calendar event. The exact details depend on the meeting, but most recipients need to answer three questions quickly: when is it, how do I join, and what should I do before or during it?"
+        ],
+        "bullets": [
+          "A subject that identifies the meeting and date, especially when the recipient has several events.",
+          "The local date, start time, end time, and time zone when participants may be in different regions.",
+          "The room address or video link, plus any access instructions that are safe to share.",
+          "The meeting purpose and a short agenda or decision to prepare for.",
+          "A pre-read or file link, who should review it, and any realistic preparation deadline.",
+          "One clear response request, such as confirming attendance or flagging a conflict, only when you need that response."
+        ]
+      },
+      {
+        "heading": "Copyable meeting reminder email template",
+        "paragraphs": [
+          "Use this as a starting point for a meeting that is already scheduled. Replace every bracketed item, remove anything that does not apply, and check that the invitation matches the message."
+        ],
+        "bullets": [
+          "Subject: Reminder: [meeting name] - [day, date] at [time and time zone]",
+          "Hi [name/team],",
+          "A quick reminder that [meeting name] is scheduled for [day, date] from [start time] to [end time] [time zone]. We will meet [in room / at address / using video link in the calendar invitation].",
+          "Our goal is to [purpose or decision]. Please [specific preparation], if you have not already. The agenda or pre-read is here: [link].",
+          "Please reply by [time] only if you cannot attend or need an accommodation. Otherwise, I look forward to speaking with you.",
+          "Thanks, [your name]"
+        ],
+        "paragraphsAfterBullets": [
+          "The template is intentionally short. If attendees need several documents or background details, link to one source of truth instead of pasting a long packet into the email. Do not write that a person has agreed to a decision when the meeting is meant to discuss it."
+        ]
+      },
+      {
+        "heading": "Examples for common situations",
+        "paragraphs": [
+          "A template is useful only when it fits the relationship and the reason for the meeting. These examples keep the same core facts but change the amount of context and the request."
+        ],
+        "bullets": [
+          "Internal project review: Subject: Tomorrow: release review at 10:00 a.m. PT. Hi team, our release review is tomorrow, Wednesday, at 10:00 a.m. PT in the project room. Please add any open risks to the shared list before we meet. We will decide which items need an owner and a follow-up date.",
+          "External client appointment: Subject: Reminder: design review on Thursday, March 12. Hello Jordan, I am looking forward to our design review on Thursday, March 12, from 2:00 to 2:30 p.m. Eastern Time. The video link is in the calendar invitation. We will review the two draft options and agree on any changes for the next round. Please let me know if the invitation is not accessible.",
+          "Preparation required: Subject: Reminder: budget discussion on Friday. Hi Priya, our budget discussion is Friday at 11:00 a.m. Central Time. To make the time useful, please review the one-page forecast before the meeting and note any assumptions you would like us to check. We will use the meeting to resolve the two open cost questions.",
+          "Changed meeting link: Subject: Updated link for today's partner call. Hi everyone, today's partner call is still at 3:00 p.m. UTC, but the video link has changed. Please use the link in the updated calendar invitation: [link]. The agenda and meeting purpose are unchanged. Reply if you cannot open the new link."
+        ],
+        "paragraphsAfterBullets": [
+          "For a recurring meeting, avoid sending a full template every time. A short note can point to the normal agenda and call out only the week's exception. For an external attendee, provide enough context to recognize your organization and the reason for the appointment without disclosing internal notes."
+        ]
+      },
+      {
+        "heading": "Make the subject line and first sentence useful",
+        "paragraphs": [
+          "A subject such as Meeting reminder may be hard to find later. Add the event name and date, or the single changed detail if that is the reason for writing. Keep the subject factual; avoid urgent labels unless the meeting genuinely requires immediate action. If the event is today, make that visible without implying that the recipient forgot.",
+          "Open with a direct sentence that confirms the meeting. For example, A quick reminder that our hiring debrief is Tuesday at 1:30 p.m. Eastern Time gives the reader a useful anchor immediately. Then add the location, link, purpose, and preparation. A greeting and courteous close are enough; a long explanation of why reminders matter usually is not."
+        ]
+      },
+      {
+        "heading": "Handle time zones, links, and accessibility carefully",
+        "paragraphs": [
+          "When attendees are in different regions, write the date and time together with a named time zone or a clear UTC offset. Avoid ambiguous abbreviations if participants may interpret them differently, and do not write only tomorrow or next Friday when the message may be read later. Check whether daylight-saving changes affect the meeting date.",
+          "For video meetings, prefer the current link from the calendar invitation or the approved conferencing system. If you paste a link into the email, verify that it is the right event and that its access settings allow the intended guests. Do not forward a private link to a wider group without checking the organizer's permissions.",
+          "Make the message accessible on a phone: use short paragraphs, descriptive link text, and plain language. Do not rely on color, an image, or an attachment alone to explain where to join. If an attendee needs an accommodation or a different format, provide a simple way to ask without requiring them to disclose personal information to everyone."
+        ]
+      },
+      {
+        "heading": "Coordinate email reminders with calendar notifications",
+        "paragraphs": [
+          "A calendar event and a personal email solve different problems. The invitation is the shared record for the time, attendees, and joining information; a reminder email adds context or calls attention to a required action. When details change, update the invitation as well as sending a note so that people do not rely on conflicting versions.",
+          "Notification behavior varies by product and by each attendee's settings. Google Calendar lets users choose notification types and timing for their own events; those personal settings do not control notifications for everyone else. Microsoft Bookings can send configured appointment reminders with a custom message, but that applies to appointments managed through Bookings. Do not promise that a recipient will receive a particular automated email unless you have checked the actual setup.",
+          "To avoid inbox clutter, decide which message is authoritative, send only the reminder that is useful, and remove outdated links or duplicated instructions. If the event is cancelled, update or cancel the calendar event and send a clear cancellation message instead of leaving the old reminder in place."
+        ]
+      },
+      {
+        "heading": "What to do when someone has not responded",
+        "paragraphs": [
+          "First check the invitation status and the meeting's purpose. If attendance is optional, a missing response may not need another email. If a decision depends on a particular person, explain why their attendance matters and ask for a response by a reasonable time. Keep that request separate from the reminder itself so the recipient can see exactly what you need.",
+          "Do not treat silence as acceptance, agreement, or evidence that someone saw the message. If the meeting cannot proceed without a response, state what you will do next, such as reschedule or continue with the available attendees, and follow the team's normal process. If there is no response after the event, that becomes a follow-up question, not another reminder for a meeting that has already passed."
+        ]
+      },
+      {
+        "heading": "Common meeting reminder mistakes",
+        "paragraphs": [
+          "A reminder can create more confusion when it is sent without checking the event details. Before sending, look for these common problems:"
+        ],
+        "bullets": [
+          "Repeating a stale link or time: compare the email with the current calendar invitation.",
+          "Leaving out the time zone: include it whenever an attendee may be elsewhere.",
+          "Sending an agenda with no purpose: say what the group should accomplish or decide.",
+          "Requesting unnecessary confirmation: ask for a reply only when you will use it.",
+          "Adding too many recipients: include people who need the reminder and protect private addresses.",
+          "Using an alarmist subject: keep the tone proportionate and respectful.",
+          "Sending multiple automatic and manual notes: check existing notifications and remove duplication."
+        ],
+        "paragraphsAfterBullets": [
+          "If a meeting is repeatedly missed, an email template may not be the solution. Review whether the invite reaches the right people, the timing is workable, the meeting has a clear purpose, and the organization has an agreed attendance process."
+        ]
+      },
+      {
+        "heading": "A final checklist before you send",
+        "paragraphs": [
+          "Use this quick check when the meeting is important, includes external guests, or has changed since the invitation:"
+        ],
+        "bullets": [
+          "Is the event already scheduled, and is this email adding something useful?",
+          "Do the date, start and end times, time zone, location, and link match the latest invitation?",
+          "Can the recipient tell why the meeting is happening and what to prepare?",
+          "Is any requested reply necessary, specific, and tied to a realistic deadline?",
+          "Have you shared only information and links that the recipients are allowed to see?",
+          "If something changed, did you update the calendar event too?"
+        ],
+        "paragraphsAfterBullets": [
+          "If every answer is clear, the reminder is ready. If not, fix the event or clarify the purpose before asking others to rely on it."
+        ]
+      },
+      {
+        "heading": "Prepare the agenda with TextToools",
+        "paragraphs": [
+          "A reminder is easier to write when the meeting purpose and agenda are already clear. The TextToools Meeting Agenda Builder can help turn a meeting title, objective, attendees, duration, and topic lines into a timed draft. Add only the preparation that attendees need, then include the agenda link or a short summary in the reminder.",
+          "The built-in TextTools Calendar is local to the current browser and does not sync to Google or Outlook. Treat the agenda and reminder as drafting aids, then share the final event through the calendar and channel your team actually uses."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools, a collection of straightforward browser tools for working with text."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Add email reminders and follow-up",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/bookings/add-email-reminder?view=o365-worldwide"
+      },
+      {
+        "title": "Change Google Calendar notifications",
+        "publisher": "Google Calendar Help",
+        "url": "https://support.google.com/calendar/answer/37242?hl=en-GB"
+      }
+    ]
+  },
+  {
     "slug": "one-on-one-meeting-agenda",
     "published": "2026-12-21",
     "englishOnly": true,
