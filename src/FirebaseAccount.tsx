@@ -19,7 +19,7 @@ import {
   type User,
 } from 'firebase/auth'
 import { deleteDoc, doc } from 'firebase/firestore'
-import { Download, UserRound, X } from 'lucide-react'
+import { CalendarDays, Download, FileText, ListTodo, UserRound, X } from 'lucide-react'
 import type { Locale } from './tool-logic'
 import { getFirebaseClient, isFirebaseConfigured } from './firebase-client'
 import {
@@ -800,6 +800,7 @@ export default function FirebaseAccount({ locale, site, open, onClose }: Props) 
   }
   const hasGoogleSignIn = user ? hasProvider(user, 'google.com') : false
   const hasPasswordSignIn = user ? hasProvider(user, 'password') : false
+  const showAuthPanel = authReady && isFirebaseConfigured && !user
 
   return open
     ? createPortal(
@@ -813,54 +814,71 @@ export default function FirebaseAccount({ locale, site, open, onClose }: Props) 
             role="dialog"
             aria-modal="true"
             aria-labelledby="firebase-account-title"
-            className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:p-7"
+            className={`my-auto max-h-[calc(100dvh-2rem)] w-full overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl ${
+              showAuthPanel ? 'max-w-5xl p-3 sm:p-4' : 'max-w-lg p-5 sm:p-7'
+            }`}
           >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h2 id="firebase-account-title" className="text-xl font-semibold text-slate-900">
-                  {mode === 'reset-password'
-                    ? labels('accountResetTitle', 'Reset your password')
-                    : mode === 'reset-sent'
-                      ? labels('accountResetSentTitle', 'Check your email')
-                      : labels('accountTitle', 'Your TextTools account')}
-                </h2>
-                <p className="mt-2 text-sm leading-6 text-slate-600">
-                  {mode === 'reset-password'
-                    ? labels(
-                      'accountResetInstructions',
-                      'Enter the email address for your account. If an account exists, we will send password reset instructions.',
-                    )
-                    : mode === 'reset-sent'
-                      ? labels('accountResetCheckFolders', 'Check your inbox and spam folder.')
-                      : labels(
-                        'accountConsent',
-                        'Optional sync stores your notes, tasks, and calendar in Firebase so you can access them on other devices. This data is not end-to-end encrypted.',
-                      )}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={closeDialog}
-                aria-label={labels('accountClose', 'Close')}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
+            <div className={showAuthPanel ? 'grid gap-3 md:grid-cols-[minmax(0,1.05fr)_minmax(19rem,0.95fr)]' : undefined}>
+              <div className={showAuthPanel ? 'min-w-0 px-1 py-1 sm:px-3 sm:py-3 lg:px-7 lg:py-6' : undefined}>
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="mb-5 flex items-center gap-2 text-sm font-semibold tracking-tight text-slate-900">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-sm font-bold text-white" aria-hidden="true">T</span>
+                      TextToools
+                    </p>
+                    <h2 id="firebase-account-title" className="text-2xl font-semibold tracking-tight text-slate-950">
+                      {mode === 'reset-password'
+                        ? labels('accountResetTitle', 'Reset your password')
+                        : mode === 'reset-sent'
+                          ? labels('accountResetSentTitle', 'Check your email')
+                          : user
+                            ? labels('accountTitle', 'Your TextToools account')
+                            : mode === 'create'
+                              ? labels('accountCreateHeading', 'Create your TextToools account')
+                              : labels('accountSignInHeading', 'Sign in to TextToools')}
+                    </h2>
+                    <p className="mt-2 max-w-md text-sm leading-6 text-slate-600">
+                      {mode === 'reset-password'
+                        ? labels(
+                          'accountResetInstructions',
+                          'Enter the email address for your account. If an account exists, we will send password reset instructions.',
+                        )
+                        : mode === 'reset-sent'
+                          ? labels('accountResetCheckFolders', 'Check your inbox and spam folder.')
+                          : user
+                            ? labels(
+                              'accountConsent',
+                              'Optional sync stores your notes, tasks, and calendar in Firebase so you can access them on other devices. This data is not end-to-end encrypted.',
+                            )
+                            : labels(
+                              'accountAuthIntro',
+                              'Sign in to sync your notes, tasks, and calendar across devices. Sync is optional; the text tools work without an account.',
+                            )}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={closeDialog}
+                    aria-label={labels('accountClose', 'Close')}
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                  >
+                    <X className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                </div>
 
-            {!authReady ? (
-              <p className="mt-5 text-sm text-slate-600" role="status">
-                {labels('accountSyncChecking', 'Checking account availability…')}
-              </p>
-            ) : !isFirebaseConfigured ? (
-              <p className="mt-5 rounded-lg bg-amber-50 p-3 text-sm text-amber-900" role="status">
-                {labels(
-                  'accountNotConfigured',
-                  'Cloud sync is not configured on this site yet. Your data remains local.',
-                )}
-              </p>
-            ) : user ? (
-              <div className="mt-5 space-y-4">
+                {!authReady ? (
+                  <p className="mt-5 text-sm text-slate-600" role="status">
+                    {labels('accountSyncChecking', 'Checking account availability…')}
+                  </p>
+                ) : !isFirebaseConfigured ? (
+                  <p className="mt-5 rounded-lg bg-amber-50 p-3 text-sm text-amber-900" role="status">
+                    {labels(
+                      'accountNotConfigured',
+                      'Cloud sync is not configured on this site yet. Your data remains local.',
+                    )}
+                  </p>
+                ) : user ? (
+                  <div className="mt-5 space-y-4">
                 <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex min-w-0 items-center gap-3">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-slate-600 ring-1 ring-slate-200">
@@ -999,101 +1017,154 @@ export default function FirebaseAccount({ locale, site, open, onClose }: Props) 
                     </div>
                   </div>
                 ) : null}
-              </div>
-            ) : (
-              mode === 'reset-sent' ? (
-                <div className="mt-5 space-y-4">
-                  <p role="status" className="text-sm leading-6 text-slate-700">
-                    {statusMessage || labels(
-                      'accountResetSent',
-                      'If an account exists for this address, a password reset email will arrive shortly.',
-                    )}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      disabled={isBusy}
-                      onClick={() => {
-                        setEmail('')
-                        setMode('reset-password')
-                        setErrorMessage('')
-                        setStatusMessage('')
-                      }}
-                      className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
-                    >
-                      {labels('accountUseDifferentEmail', 'Use a different email')}
-                    </button>
-                    <button
-                      type="button"
-                      disabled={isBusy}
-                      onClick={() => {
-                        setMode('sign-in')
-                        setErrorMessage('')
-                        setStatusMessage('')
-                      }}
-                      className="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-50"
-                    >
-                      {labels('accountSignIn', 'Back to sign in')}
-                    </button>
                   </div>
-                </div>
-              ) : (
-                <form
-                  className="mt-5 space-y-4"
-                  onSubmit={(event) => void (
-                    mode === 'reset-password'
-                      ? submitPasswordReset(event)
-                      : submitAuth(event)
-                  )}
-                >
-                  <label className="grid gap-1 text-sm font-medium text-slate-800">
-                    {labels('accountEmail', 'Email')}
-                    <input
-                      ref={emailInputRef}
-                      type="email"
-                      autoComplete="email"
-                      required
-                      value={email}
-                      onChange={(event) => setEmail(event.target.value)}
-                      className="rounded-lg border border-slate-300 px-3 py-2 text-slate-900"
-                    />
-                  </label>
-                  {mode !== 'reset-password' ? (
-                    <>
-                      <label className="grid gap-1 text-sm font-medium text-slate-800">
-                        {labels('accountPassword', 'Password')}
-                        <input
-                          type="password"
-                          autoComplete={mode === 'create' ? 'new-password' : 'current-password'}
-                          minLength={8}
-                          required
-                          value={password}
-                          onChange={(event) => setPassword(event.target.value)}
-                          className="rounded-lg border border-slate-300 px-3 py-2 text-slate-900"
-                        />
-                      </label>
-                      <label className="flex items-start gap-2 text-sm leading-5 text-slate-700">
-                        <input
-                          type="checkbox"
-                          checked={acceptedCloudStorage}
-                          onChange={(event) => setAcceptedCloudStorage(event.target.checked)}
-                          className="mt-1 h-4 w-4 rounded border-slate-300 accent-slate-900"
-                        />
-                        <span>{labels(
-                          'accountConsent',
-                          'I understand that notes, tasks, and calendar entries are stored in Firebase for syncing and are not end-to-end encrypted.',
-                        )}</span>
-                      </label>
-                    </>
-                  ) : null}
+                ) : mode === 'reset-sent' ? (
+                  <div className="mt-6 space-y-5">
+                    <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-slate-700 ring-1 ring-slate-200">
+                        <FileText className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <p role="status" className="pt-1 text-sm leading-6 text-slate-700">
+                        {statusMessage || labels(
+                          'accountResetSent',
+                          'If an account exists for this address, a password reset email will arrive shortly.',
+                        )}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => {
+                          setEmail('')
+                          setMode('reset-password')
+                          setErrorMessage('')
+                          setStatusMessage('')
+                        }}
+                        className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+                      >
+                        {labels('accountUseDifferentEmail', 'Use a different email')}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => {
+                          setMode('sign-in')
+                          setErrorMessage('')
+                          setStatusMessage('')
+                        }}
+                        className="rounded-lg px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 disabled:opacity-50"
+                      >
+                        {labels('accountSignIn', 'Back to sign in')}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <form
+                    className="mt-6 space-y-4"
+                    onSubmit={(event) => void (
+                      mode === 'reset-password'
+                        ? submitPasswordReset(event)
+                        : submitAuth(event)
+                    )}
+                  >
+                    {mode !== 'reset-password' ? (
+                      <div className="grid grid-cols-2 rounded-xl bg-slate-100 p-1" aria-label="Account options">
+                        {(['sign-in', 'create'] as const).map((nextMode) => (
+                          <button
+                            key={nextMode}
+                            type="button"
+                            aria-pressed={mode === nextMode}
+                            disabled={isBusy}
+                            onClick={() => {
+                              setMode(nextMode)
+                              setErrorMessage('')
+                              setStatusMessage('')
+                            }}
+                            className={`rounded-lg px-3 py-2 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 disabled:opacity-50 ${
+                              mode === nextMode
+                                ? 'bg-white text-slate-950 shadow-sm'
+                                : 'text-slate-600 hover:text-slate-950'
+                            }`}
+                          >
+                            {nextMode === 'create'
+                              ? labels('accountCreate', 'Create account')
+                              : labels('accountSignIn', 'Sign in')}
+                          </button>
+                        ))}
+                      </div>
+                    ) : null}
 
-                  {errorMessage ? <p role="alert" className="text-sm text-red-700">{errorMessage}</p> : null}
-                  {statusMessage ? <p role="status" className="text-sm text-slate-600">{statusMessage}</p> : null}
+                    <label className="grid gap-1.5 text-sm font-medium text-slate-800">
+                      {labels('accountEmail', 'Email')}
+                      <input
+                        ref={emailInputRef}
+                        type="email"
+                        autoComplete="email"
+                        required
+                        value={email}
+                        onChange={(event) => setEmail(event.target.value)}
+                        className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                      />
+                    </label>
 
-                  <div className="flex flex-wrap items-center gap-2">
-                    {mode === 'reset-password' ? (
+                    {mode !== 'reset-password' ? (
                       <>
-                        <button type="submit" disabled={isBusy} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50">
+                        <div>
+                          <label className="grid gap-1.5 text-sm font-medium text-slate-800">
+                            {labels('accountPassword', 'Password')}
+                            <input
+                              type="password"
+                              autoComplete={mode === 'create' ? 'new-password' : 'current-password'}
+                              minLength={8}
+                              required
+                              value={password}
+                              onChange={(event) => setPassword(event.target.value)}
+                              className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                            />
+                          </label>
+                          {mode === 'sign-in' ? (
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              onClick={beginPasswordReset}
+                              className="mt-2 text-sm font-medium text-slate-600 underline underline-offset-4 transition hover:text-slate-950 disabled:opacity-50"
+                            >
+                              {labels('accountResetPassword', 'Forgot password?')}
+                            </button>
+                          ) : null}
+                        </div>
+                        <label className="flex items-start gap-2.5 text-sm leading-5 text-slate-600">
+                          <input
+                            type="checkbox"
+                            checked={acceptedCloudStorage}
+                            onChange={(event) => setAcceptedCloudStorage(event.target.checked)}
+                            className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 accent-slate-900"
+                          />
+                          <span>{labels(
+                            'accountConsent',
+                            'I understand that notes, tasks, and calendar entries are stored in Firebase for syncing and are not end-to-end encrypted.',
+                          )}</span>
+                        </label>
+                      </>
+                    ) : null}
+
+                    {errorMessage ? (
+                      <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">
+                        {errorMessage}
+                      </p>
+                    ) : null}
+                    {statusMessage ? (
+                      <p role="status" className="text-sm text-slate-600">{statusMessage}</p>
+                    ) : null}
+
+                    {mode === 'reset-password' ? (
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        <button
+                          type="submit"
+                          disabled={isBusy}
+                          className="rounded-lg bg-slate-950 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 disabled:opacity-50"
+                        >
                           {isBusy
                             ? labels('accountWorking', 'Please wait…')
                             : labels('accountSendReset', 'Send reset link')}
@@ -1106,63 +1177,94 @@ export default function FirebaseAccount({ locale, site, open, onClose }: Props) 
                             setErrorMessage('')
                             setStatusMessage('')
                           }}
-                          className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                          className="rounded-lg border border-slate-300 px-4 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 disabled:opacity-50"
                         >
                           {labels('accountSignIn', 'Back to sign in')}
                         </button>
-                      </>
+                      </div>
                     ) : (
                       <>
-                        <button type="submit" disabled={isBusy} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50">
+                        <button
+                          type="submit"
+                          disabled={isBusy}
+                          className="w-full rounded-lg bg-slate-950 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 disabled:opacity-50"
+                        >
                           {isBusy
                             ? labels('accountWorking', 'Please wait…')
                             : mode === 'create'
                               ? labels('accountCreate', 'Create account')
                               : labels('accountSignIn', 'Sign in')}
                         </button>
-                        <button
-                          type="button"
-                          disabled={isBusy}
-                          onClick={() => {
-                            setMode((current) => current === 'create' ? 'sign-in' : 'create')
-                            setErrorMessage('')
-                            setStatusMessage('')
-                          }}
-                          className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
-                        >
-                          {mode === 'create'
-                            ? labels('accountSignIn', 'Sign in')
-                            : labels('accountCreate', 'Create account')}
-                        </button>
+                        <div className="flex items-center gap-3 py-1 text-xs text-slate-500">
+                          <span className="h-px flex-1 bg-slate-200" aria-hidden="true" />
+                          <span>{labels('accountOrContinue', 'or continue with')}</span>
+                          <span className="h-px flex-1 bg-slate-200" aria-hidden="true" />
+                        </div>
                         <button
                           type="button"
                           disabled={isBusy}
                           onClick={() => void signInWithGoogle()}
-                          className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                          className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-800 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 disabled:opacity-50"
                         >
                           {labels('accountGoogleSignIn', 'Continue with Google')}
                         </button>
-                        {mode === 'sign-in' ? (
-                          <button
-                            type="button"
-                            disabled={isBusy}
-                            onClick={beginPasswordReset}
-                            className="text-sm text-slate-600 underline underline-offset-4 hover:text-slate-900 disabled:opacity-50"
-                          >
-                            {labels('accountResetPassword', 'Forgot password?')}
-                          </button>
-                        ) : null}
                       </>
                     )}
-                  </div>
-                </form>
-              )
-            )}
+                  </form>
+                )}
 
-            <div className="mt-5 border-t border-slate-200 pt-4">
-              <button type="button" onClick={closeDialog} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900">
-                {labels('accountClose', 'Close')}
-              </button>
+                <div className="mt-5 border-t border-slate-200 pt-4">
+                  <button type="button" onClick={closeDialog} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+                    {labels('accountClose', 'Close')}
+                  </button>
+                </div>
+              </div>
+
+              {showAuthPanel ? (
+                <aside
+                  aria-labelledby="firebase-account-panel-title"
+                  className="relative hidden min-h-[480px] flex-col justify-between overflow-hidden rounded-xl bg-slate-50 p-7 text-slate-950 ring-1 ring-inset ring-slate-200 md:flex lg:p-9"
+                >
+                  <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full border border-slate-200">
+                    <span className="absolute inset-6 rounded-full border border-slate-200" />
+                    <span className="absolute inset-12 rounded-full border border-slate-200" />
+                  </div>
+                  <div className="relative">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                      {labels('accountPanelKicker', 'Optional cloud sync')}
+                    </p>
+                    <h3 id="firebase-account-panel-title" className="mt-4 max-w-sm text-3xl font-semibold leading-tight tracking-tight">
+                      {labels('accountPanelHeading', 'Your workspace, on your terms')}
+                    </h3>
+                    <p className="mt-4 max-w-sm text-sm leading-6 text-slate-600">
+                      {labels(
+                        'accountPanelCopy',
+                        'Keep notes, tasks, and calendar events available across your devices. You choose whether to sync; the text tools work without an account.',
+                      )}
+                    </p>
+                  </div>
+                  <div aria-hidden="true" className="relative mt-10 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                      <span className="h-2.5 w-24 rounded-full bg-slate-200" />
+                      <span className="h-2.5 w-10 rounded-full bg-slate-100" />
+                    </div>
+                    <div className="mt-4 grid grid-cols-3 gap-3">
+                      {[FileText, ListTodo, CalendarDays].map((Icon, index) => (
+                        <div key={index} className="rounded-lg bg-slate-50 p-3">
+                          <Icon className="h-4 w-4 text-slate-600" />
+                          <span className="mt-3 block h-1.5 w-full rounded-full bg-slate-200" />
+                          <span className="mt-1.5 block h-1.5 w-2/3 rounded-full bg-slate-100" />
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-4 space-y-2 border-t border-slate-100 pt-4">
+                      <span className="block h-2 w-full rounded-full bg-slate-100" />
+                      <span className="block h-2 w-4/5 rounded-full bg-slate-100" />
+                      <span className="block h-2 w-3/5 rounded-full bg-slate-100" />
+                    </div>
+                  </div>
+                </aside>
+              ) : null}
             </div>
           </section>
         </div>,
