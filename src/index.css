@@ -355,3 +355,60 @@ html.dark button.notepad-note-selected {
   background-color: #172554;
   box-shadow: 0 0 0 2px #60a5fa;
 }
+
+html.dark .firebase-account-dialog [class~='bg-slate-950'] {
+  background-color: #475569;
+}
+
+html.dark .firebase-account-dialog [class~='text-slate-950'] {
+  color: #f1f5f9;
+}
+
+html.dark .firebase-account-dialog [class~='ring-slate-200'] {
+  --tw-ring-color: #334155;
+}
+
+html.dark .firebase-account-dialog [class~='bg-red-50'] {
+  background-color: #3b1720;
+}
+
+html.dark .firebase-account-dialog [class~='bg-red-700'] {
+  background-color: #be123c;
+}
+
+html.dark .firebase-account-dialog [class~='text-red-700'],
+html.dark .firebase-account-dialog [class~='text-red-800'],
+html.dark .firebase-account-dialog [class~='text-red-900'],
+html.dark .firebase-account-dialog [class~='text-red-950'] {
+  color: #fda4af;
+}
+
+html.dark .firebase-account-dialog [class~='text-emerald-800'] {
+  color: #86efac;
+}
+
+html.dark .firebase-account-dialog [class~='border-red-200'],
+html.dark .firebase-account-dialog [class~='border-red-300'] {
+  border-color: #7f1d1d;
+}
+
+html.dark .firebase-account-dialog [class~='border-amber-300'],
+html.dark .firebase-account-dialog [class~='border-amber-400'] {
+  border-color: #92400e;
+}
+
+html.dark .firebase-account-dialog [class~='hover:bg-red-50']:hover {
+  background-color: #3b1720;
+}
+
+html.dark .firebase-account-dialog [class~='hover:bg-red-800']:hover {
+  background-color: #9f1239;
+}
+
+html.dark .firebase-account-dialog [class~='hover:bg-amber-100']:hover {
+  background-color: #55310d;
+}
+
+html.dark .firebase-account-dialog [class~='hover:bg-white']:hover {
+  background-color: #1e293b;
+}

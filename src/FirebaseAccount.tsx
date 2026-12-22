@@ -814,7 +814,7 @@ export default function FirebaseAccount({ locale, site, open, onClose }: Props) 
             role="dialog"
             aria-modal="true"
             aria-labelledby="firebase-account-title"
-            className={`my-auto max-h-[calc(100dvh-2rem)] w-full overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl ${
+            className={`firebase-account-dialog my-auto max-h-[calc(100dvh-2rem)] w-full overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl ${
               showAuthPanel ? 'max-w-5xl p-3 sm:p-4' : 'max-w-lg p-5 sm:p-7'
             }`}
           >
