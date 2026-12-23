@@ -1,5 +1,176 @@
 [
   {
+    "slug": "how-to-write-a-standard-operating-procedure",
+    "published": "2026-12-23",
+    "englishOnly": true,
+    "title": "How to Write a Standard Operating Procedure (SOP): A Practical Guide | TextToools",
+    "description": "Learn how to write a clear standard operating procedure (SOP), with a copyable outline, a worked example, and practical checks for scope, steps, exceptions, review, and version control.",
+    "summary": "Turn a recurring task into a clear, usable procedure. Define who and what it covers, write steps people can follow, test the draft with a first-time reader, and keep approved versions easy to find.",
+    "image": "blog-images/standard-operating-procedure.svg",
+    "imageAlt": "A standard operating procedure outline turns a recurring task into clear steps, checks, and a review date.",
+    "sections": [
+      {
+        "heading": "What a standard operating procedure is",
+        "paragraphs": [
+          "A standard operating procedure, usually shortened to SOP, is a documented set of instructions for carrying out a recurring task in an agreed way. It helps the person doing the work understand what to do, who is responsible, which checks matter, and what to do when the normal path is not available. A useful SOP makes a process easier to repeat and review; it does not guarantee a perfect result or replace the judgment required for unusual situations.",
+          "An SOP is not automatically the same thing as a policy, checklist, or job aid. A policy explains a rule or requirement. An SOP describes how a defined process is performed. A checklist is a compact way to verify that important actions were completed, while a job aid may give quick reminders or reference information. A team may use all of these together, but should make clear which document is authoritative and which one supports it.",
+          "SOPs are most useful for work that happens repeatedly, involves handoffs, has a quality or safety consequence, or depends on people remembering the same sequence. They can also help a team onboard new staff or reduce avoidable variation. Do not create one for every small task by default: if a short checklist or a link to an existing approved instruction solves the problem, a longer document may add unnecessary maintenance."
+        ]
+      },
+      {
+        "heading": "Define the process before you write",
+        "paragraphs": [
+          "Start with the process owner and the people who actually perform the work. Ask what starts the task, what result counts as complete, who receives the result, and what rules or records already apply. Watch the task being performed or walk through a recent example with a subject-matter expert. Do not rely only on an idealized description from a manager: informal handoffs, exceptions, and system limitations often determine whether the written steps will work in practice.",
+          "Write a narrow scope statement. Name the starting point, ending point, people or team covered, and any important exclusions. For example, a procedure for publishing an approved help-center article might begin when final copy is approved and end when the public page is checked. It would not cover drafting the content or approving legal claims. A precise boundary prevents the SOP from silently taking responsibility for decisions that belong elsewhere.",
+          "Separate observed facts from proposed changes. If the current process contains a workaround, do not present it as approved simply because staff use it. Ask the appropriate owner whether the workaround should remain, be corrected, or be escalated. Likewise, do not invent permissions, service targets, review periods, or approval authority. Confirm those requirements with the people and documents that govern the work."
+        ],
+        "bullets": [
+          "Trigger: What event or request starts the process?",
+          "Outcome: What visible result shows that the process is complete?",
+          "Owner: Which role maintains the procedure and answers questions?",
+          "Users: Who performs the task, checks it, or receives its output?",
+          "Boundary: Where does this procedure begin and end, and what is out of scope?",
+          "Existing controls: Which policies, systems, approvals, or records already apply?"
+        ]
+      },
+      {
+        "heading": "Map the real workflow and its handoffs",
+        "paragraphs": [
+          "Outline the process from beginning to end before polishing sentences. A simple numbered list or a small flowchart can reveal missing decisions, repeated checks, and handoffs between roles. For each stage, ask who acts, what information they need, what they produce, and where the next person receives it. The goal is not to diagram every click in a software interface; it is to expose the meaningful sequence and the points where work can stop, return, or change direction.",
+          "Pay particular attention to decision points. If an item is incomplete, who returns it, what is missing, and how does the requester learn that? If a required approval is declined, does the process stop, return for revision, or go to another authority? State what actually happens and name the role responsible. If the team has not agreed on an exception path, record that as an unresolved question rather than writing a confident but fictional instruction.",
+          "Keep the level of detail appropriate to the person doing the work. Experienced specialists may need a concise sequence with links to controlled references; a new employee may need definitions, examples, or training material. When a step depends on a system screen that changes often, point to the maintained system guide instead of embedding screenshots that will quickly become stale."
+        ]
+      },
+      {
+        "heading": "A practical SOP outline you can adapt",
+        "paragraphs": [
+          "There is no single layout that fits every organization or task. The U.S. Environmental Protection Agency's guidance describes possible SOP sections while noting that the format should fit its purpose. Use the outline below as a starting point, remove fields that do not help the reader, and add the controls required by your organization."
+        ],
+        "bullets": [
+          "Document control: Title, identifier if used, owner, version, status, effective date, approver, and review trigger or date.",
+          "Purpose and outcome: Why the procedure exists and what result it is meant to produce.",
+          "Scope and prerequisites: Who and what it covers, when it applies, required inputs, access, equipment, training, or approvals.",
+          "Roles and terms: The roles that perform, review, approve, or receive work, plus definitions a reader needs.",
+          "Procedure: The ordered actions, decision points, checks, handoffs, and records created.",
+          "Exceptions and escalation: What to do when a step cannot be completed, a check fails, or a risk appears.",
+          "Records and references: Where the evidence is stored and which related approved documents apply.",
+          "Revision history: What changed, who authorized it, and when the new version takes effect."
+        ],
+        "paragraphsAfterBullets": [
+          "Not every short office procedure needs every heading. For a simple task, purpose, scope, roles, steps, and document owner may be enough. A higher-risk or regulated process may require formal approvals, training records, controlled forms, or a specific retention history. Follow the format and controls your organization requires rather than treating this generic outline as a compliance standard."
+        ]
+      },
+      {
+        "heading": "Write steps people can follow",
+        "paragraphs": [
+          "Use plain language and put the action near the start of each step. Prefer one main instruction per numbered step, name the role responsible, and use the same term for the same thing throughout. “The coordinator checks that the request includes an account name and an approved change ticket” is more useful than “The request should be reviewed for completeness.” Avoid vague directions such as “handle appropriately,” “as needed,” or “in a timely manner” unless the procedure defines who decides what those phrases mean.",
+          "Include enough detail for a person to act and recognize a successful result. A step can name an input, action, check, and record without becoming a paragraph of background. If the action is “verify the contact,” say which approved source to check and what to do if the name does not match. If the record matters, name where it is entered. Keep rationale or context in a short note when it helps someone understand why the control exists, but do not bury the actual instruction in a long explanation.",
+          "Use numbered steps for sequence, bullets for alternatives or lists, and a table when readers need to compare roles or inputs. Define unfamiliar abbreviations at first use. Link to a controlled policy or specialized instruction rather than copying a large block of text that will drift out of date. Write so the reader can distinguish a required action from a helpful suggestion."
+        ],
+        "bullets": [
+          "Name the actor: “The reviewer…” is clearer than an instruction with no owner.",
+          "Use a concrete verb: check, enter, compare, save, notify, or stop.",
+          "State the condition: explain what must be true before continuing.",
+          "Make completion observable: identify the result, record, or confirmation.",
+          "Keep one main action in each numbered step and put exceptions where the reader needs them."
+        ]
+      },
+      {
+        "heading": "Worked example: publishing an approved help-center article",
+        "paragraphs": [
+          "Imagine a fictional support team that publishes help-center articles after an editor approves the final copy. The SOP covers publication, not writing or approving claims. The content editor owns the procedure; a publishing coordinator performs the steps; and the support lead reviews the live page. The team already has a content-management system and a separate approval record, so the SOP points to those systems rather than copying their data into another document."
+        ],
+        "bullets": [
+          "Trigger: The publishing coordinator receives an approval notification linked to the final article and its approval record.",
+          "Step 1: Confirm that the approval status is complete and that the approved file is the version being published. If the file or approval is missing, stop and ask the editor to resolve the mismatch.",
+          "Step 2: Create the draft page in the content-management system, enter the approved title and body, and apply the team’s existing publishing settings.",
+          "Step 3: Preview the page and check the title, links, headings, formatting, and any required accessibility fields against the approved copy.",
+          "Step 4: If the preview matches, publish the page and record the page address, publication date, and coordinator in the content record.",
+          "Step 5: Ask the support lead to check the live page. Record the check in the content record and notify the editor when it is complete.",
+          "Exception: If the page differs from the approved copy or a link is broken, unpublish or hold it according to the team’s existing permissions, then notify the editor. Do not silently edit approved claims."
+        ],
+        "paragraphsAfterBullets": [
+          "The example is deliberately small: it identifies the boundary, responsible roles, checks, evidence, and a stop condition. It does not invent a response deadline or claim that the support lead has authority to approve content. A real organization should replace these fictional details with its approved workflow and use its own controlled records."
+        ]
+      },
+      {
+        "heading": "Test the draft with someone who did not write it",
+        "paragraphs": [
+          "A procedure can look obvious to its author because the author already knows the process. Ask a representative first-time user to complete a normal example using only the draft and the approved resources it references. Observe where they pause, what they interpret differently, and which information they have to ask for. If possible, test a common exception as well. This is a usability check, not an assessment of the person.",
+          "Revise the instructions where the test exposes ambiguity. Replace undefined acronyms, specify which version of a file to use, identify the right role, or add the condition for continuing. If the user cannot locate a referenced form, confirm the link and access. If two readers interpret a step differently, the wording or process may need clarification. Do not solve every problem by adding more words; sometimes a better heading, a short table, or a link to an existing guide is clearer.",
+          "Have the process owner and any required subject-matter reviewers verify technical accuracy, permissions, and existing controls. The final check should confirm that the process described is approved—not merely convenient—and that every record or reference named in the document actually exists and can be accessed by its intended users."
+        ]
+      },
+      {
+        "heading": "Approve, publish, and maintain the current version",
+        "paragraphs": [
+          "Before a procedure takes effect, identify the person or role authorized to approve it and make the status visible. A draft should not look like an active instruction. Include the version, effective date, and owner where your document-control process expects them. Tell affected users where the authoritative copy lives, and remove or clearly mark superseded copies so that someone does not follow an obsolete version saved in a personal folder.",
+          "Set a review trigger that suits the process. Review the SOP when the system, policy, equipment, role, or approved workflow changes, when an incident or repeated error reveals a gap, or when a scheduled review is due. There is no universal review interval appropriate to every task; use the schedule required by your organization or the risk of the process. A review should confirm that steps, links, owners, training, and records are still accurate, even if the decision is to make no change.",
+          "Record meaningful revisions: what changed, who reviewed or authorized the change, and when the new version applies. Communicate changes to the people who perform the work and provide any required training before they use the revised procedure. Retain or archive old versions according to the applicable recordkeeping rules, and prevent them from being mistaken for current instructions."
+        ]
+      },
+      {
+        "heading": "Common SOP writing mistakes to avoid",
+        "paragraphs": [
+          "The most common failure is documenting the process the author wishes existed instead of the process that has been reviewed and approved. Others come from trying to make one document cover too many tasks, assuming new staff know internal shorthand, or writing every click into a process that changes weekly. A useful procedure makes the recurring work clear without pretending that every situation is predictable."
+        ],
+        "bullets": [
+          "Scope creep: Split unrelated tasks or decision authorities into separate procedures or references.",
+          "Unowned actions: Name the role that performs, checks, approves, or escalates each important step.",
+          "Vague instructions: Replace “check everything” with the specific items and acceptable result.",
+          "Missing failure paths: Explain when to stop, who to contact, and what to record if a check fails.",
+          "Duplicated rules: Link to the authoritative policy or system guide instead of maintaining conflicting copies.",
+          "Uncontrolled distribution: Identify the current version and keep outdated copies from circulating as active instructions.",
+          "Excessive detail: Keep stable process steps in the SOP and point to maintained references for changing screen-level guidance.",
+          "Unapproved promises: Do not invent deadlines, permissions, retention periods, or regulatory requirements."
+        ]
+      },
+      {
+        "heading": "A final review checklist",
+        "paragraphs": [
+          "Before sharing an SOP, use this short review to check whether a person can understand and safely apply the procedure. Adapt it to the task, audience, and organization rather than using it as a substitute for required approvals."
+        ],
+        "bullets": [
+          "Does the purpose explain the intended outcome, and is the scope specific?",
+          "Are the performer, owner, reviewer, and approver roles clear?",
+          "Can a new user identify the trigger, inputs, steps, and completion point?",
+          "Does each step use direct language and name the right action?",
+          "Are checks, handoffs, records, and exception paths included?",
+          "Have the process owner and appropriate subject-matter reviewers verified the content?",
+          "Is the current version, approval status, effective date, and source of truth visible?",
+          "Is there a suitable review trigger and a way to communicate future changes?"
+        ],
+        "paragraphsAfterBullets": [
+          "You can draft or tidy non-confidential wording in a browser-based text tool, then check that labels and steps are consistent. TextToools’ Word Counter and Text Cleaner process text in the browser, but they are not document-control systems, approval records, or secure repositories. Keep the authoritative SOP in the storage your organization approves, and do not paste sensitive or restricted process details into a tool unless your organization permits it.",
+          "A good SOP is not the longest document or the most elaborate template. It is an accurate, approved, appropriately detailed instruction that its intended users can find, follow, and help keep current."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. I build privacy-respecting text tools because I believe your text should not have to leave your browser."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Guidance for Preparing Standard Operating Procedures",
+        "publisher": "U.S. Environmental Protection Agency",
+        "url": "https://www.epa.gov/quality/guidance-preparing-standard-operating-procedures"
+      },
+      {
+        "title": "Basic SOP Guidelines for Writers",
+        "publisher": "UCLA ResearchGo",
+        "url": "https://www.researchgo.ucla.edu/basic-sop-guidelines-writers"
+      },
+      {
+        "title": "Procedures Template",
+        "publisher": "University of Auckland",
+        "url": "https://www.auckland.ac.nz/en/about-us/about-the-university/policy-hub/policy-development-review/document-templates/procedures-template.html"
+      }
+    ]
+  },
+  {
     "slug": "how-to-write-a-meeting-reminder-email",
     "published": "2026-12-22",
     "englishOnly": true,
