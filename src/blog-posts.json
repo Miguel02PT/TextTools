@@ -1,5 +1,196 @@
 [
   {
+    "slug": "how-to-run-a-project-retrospective",
+    "published": "2026-12-24",
+    "englishOnly": true,
+    "title": "How to Run a Project Retrospective: Agenda, Questions, and Template | TextToools",
+    "description": "Run a useful project retrospective with a copyable 60-minute agenda, reflection questions, a worked example, and a simple way to turn lessons into owned, measurable improvements.",
+    "summary": "A project retrospective helps a team improve how it works, not assign blame or retell every event. Use this practical agenda to review evidence, find patterns, agree on a small experiment, and follow up on whether it helped.",
+    "image": "blog-images/project-retrospective.svg",
+    "imageAlt": "A project retrospective agenda guides a team from evidence and shared insights to one owned improvement.",
+    "sections": [
+      {
+        "heading": "What a project retrospective is (and is not)",
+        "paragraphs": [
+          "A project retrospective is a structured conversation in which the people involved look back at how work was done and decide what to improve. The team considers what helped, what created friction, and what it wants to try differently. The goal is not to produce a perfect story of the project. It is to leave with a small, realistic change that the team can put into practice and revisit.",
+          "Retrospectives are common in Agile teams, but the idea can also work after a campaign, a product launch, a research project, a busy season, or another piece of shared work. Choose a review period that people can still remember and support with useful evidence. You do not need a formal Agile framework to have a focused discussion about collaboration, process, tools, and decisions.",
+          "A retrospective is different from a project review or status report. A project review asks what was delivered, whether goals were met, and what remains. A status report communicates current progress and risks to stakeholders. Meeting minutes record what happened in a particular meeting. The retrospective asks how the team worked and what it should adjust. It may produce actions, but it does not replace formal approvals, incident reporting, or required project records.",
+          "A serious operational incident may need a separate postmortem or investigation with a timeline, impact assessment, technical analysis, and accountable corrective actions. A routine retrospective can still examine the surrounding process, but it should not substitute for the organization’s incident, safety, HR, or compliance procedure."
+        ]
+      },
+      {
+        "heading": "Decide what the retrospective should cover",
+        "paragraphs": [
+          "Before scheduling the session, define the work period and the question the team hopes to answer. “Review the website launch from approved scope through the first week of support” is more useful than “talk about the project.” A clear boundary prevents the meeting from drifting into unrelated history or trying to solve every organizational problem at once.",
+          "Invite the people who did or coordinated the work and who can help change the process. Keep the group small enough for everyone to contribute. A facilitator can guide the conversation, manage time, and help the team examine patterns without taking over the discussion. If the work involved people outside the core team, invite them when their perspective is relevant and the conversation is appropriate for them.",
+          "Explain the purpose in the invitation: learn and improve how the work happened, not evaluate individual performance. If people need to discuss confidential, personnel, or sensitive customer information, use the organization’s approved route instead of adding details to a broad meeting or shared retrospective board. Participants should know what notes will be kept, who can see them, and where the record belongs."
+        ],
+        "bullets": [
+          "Name the project, phase, or time period under review.",
+          "State what is in scope and what belongs in another meeting or formal process.",
+          "Invite contributors who can describe the work and help make a change.",
+          "Choose a facilitator and explain how notes and sensitive information will be handled.",
+          "Gather a few useful records before the meeting so the discussion is not based only on memory."
+        ]
+      },
+      {
+        "heading": "A copyable 60-minute project retrospective agenda",
+        "paragraphs": [
+          "Use this agenda as a starting point for a team of roughly four to eight people. For a shorter review, reduce the number of discussion topics rather than skipping the action and close. A larger or more complex project may need more time, multiple sessions, or separate reviews for distinct workstreams."
+        ],
+        "bullets": [
+          "0–5 minutes — Set the stage: restate the scope, purpose, confidentiality expectations, and the working agreement to discuss systems and choices rather than blame.",
+          "5–15 minutes — Gather observations: give everyone quiet time to write what helped, what hindered the work, and what surprised them.",
+          "15–25 minutes — Group and clarify: cluster related observations, ask neutral questions, and distinguish a single event from a recurring pattern.",
+          "25–40 minutes — Explore: choose one or two important themes and examine the conditions, handoffs, assumptions, and information that shaped them.",
+          "40–52 minutes — Agree on an experiment: select one small process change, name one owner, decide when it will be tried, and identify evidence that would show whether it helped.",
+          "52–57 minutes — Read back decisions: confirm the wording, owner, due date or checkpoint, and where the action will be tracked.",
+          "57–60 minutes — Close: ask what was useful or missing, thank participants, and state when the team will review the experiment."
+        ],
+        "paragraphsAfterBullets": [
+          "The schedule is a facilitation aid, not a required methodology. If a conversation raises a concern that needs investigation or a private discussion, pause and route it appropriately instead of forcing it into the remaining agenda. Keep enough time to decide what will change; an insightful discussion without a follow-through plan is easy to repeat without making progress."
+        ]
+      },
+      {
+        "heading": "Questions that lead to useful reflection",
+        "paragraphs": [
+          "Use open, neutral questions and give people a little time to think before the group discussion. Silent writing before open discussion can help people who need time to organize their thoughts and reduce the chance that the first speaker sets the only interpretation. Not everyone needs to answer every prompt, and no one should be pressured to disclose personal or confidential information."
+        ],
+        "bullets": [
+          "What helped us make progress or deliver work with quality?",
+          "Where did we wait, redo work, or discover an assumption too late?",
+          "Which handoff, decision, or tool made the work easier or harder?",
+          "What changed during the project, and how did we respond?",
+          "What evidence would help us understand this pattern more accurately?",
+          "Which part of this is within our team’s influence?",
+          "What is one small change we could try next time?",
+          "How would we know whether that change made a difference?"
+        ],
+        "paragraphsAfterBullets": [
+          "Ask about conditions before people. “What information was available when the decision was made?” is more useful than “Why did someone make the wrong choice?” A missed handoff may involve unclear ownership, competing priorities, a late change, or a gap in the process. The team can discuss those possibilities without assuming intent or treating one person as the entire explanation."
+        ]
+      },
+      {
+        "heading": "Turn observations into a small, testable action",
+        "paragraphs": [
+          "A list of comments is not yet a plan. Group observations that appear connected, then look for the underlying condition. If several tasks were delayed, the pattern might be that review ownership was unclear or that requests arrived after the team had committed to a schedule. Do not jump from one event to a sweeping rule without checking whether the evidence supports it.",
+          "Prioritize a theme using practical questions: How much did it affect the work? Is it likely to happen again? Can this team influence it? Would a small experiment teach us something? A team does not have to fix every problem in one meeting. A short list of experiments that people can actually complete is better than a long list of unowned ambitions.",
+          "Write each action so that another person can tell what will happen. Name one accountable owner, a first checkpoint or date, and an observable sign of progress. If the action depends on approval or another team, record that dependency and the person who will follow it up. Separate an experiment from a permanent policy: try the change, review its effect, and decide whether to keep, adjust, or stop it."
+        ],
+        "bullets": [
+          "Observation: Late content changes arrived after the review window.",
+          "Pattern to explore: The request path did not distinguish required corrections from new scope.",
+          "Experiment: For the next launch, route new content requests through one change log and review them at the weekly planning checkpoint.",
+          "Owner: The project coordinator maintains the log and brings open requests to the checkpoint.",
+          "Evidence: At the next retrospective, compare late changes and rework with the previous launch, and ask contributors whether the process made decisions clearer."
+        ],
+        "paragraphsAfterBullets": [
+          "The example does not assume that fewer changes automatically means success. A necessary correction should not be blocked to improve a metric. The useful question is whether requests became visible early enough to make an informed decision about scope, timing, and quality."
+        ]
+      },
+      {
+        "heading": "Worked example: a fictional customer onboarding project",
+        "paragraphs": [
+          "A fictional team has just launched a revised customer onboarding guide. The launch reached customers, but the team completed several content reviews at the last minute. In the retrospective, people first mention late feedback, an unclear approver, and repeated changes to screenshots. Instead of concluding that the reviewers were careless, the facilitator asks when each person received the draft and what they understood their role to be.",
+          "The team checks the review dates and finds that the approval request did not identify one final decision-maker. Two reviewers believed they were approving different things: one checked factual accuracy while another expected to approve the full customer experience. Screenshot changes followed from that mismatch. The team agrees that the process lacked a clear review brief and approval boundary; individual effort alone would not have prevented the confusion.",
+          "The team chooses one experiment for the next guide: the coordinator will attach a one-page review brief that names the type of feedback requested, the final approver, and the review window. The coordinator will check whether every reviewer has access before the review begins. At the next retrospective, the team will inspect whether late conflicting changes occurred and whether approval was clearer. If the change adds too much overhead or fails to reduce confusion, the team can adjust it rather than keeping it automatically.",
+          "The action is specific enough to try, but modest enough to learn from. It does not claim that every delay has one cause, blame a reviewer, or promise that future launches will be on time. It gives the team a practical next step and a moment to inspect the result."
+        ]
+      },
+      {
+        "heading": "Copyable project retrospective notes template",
+        "paragraphs": [
+          "Copy this outline into the team’s approved project space. Keep the record proportionate to the work and follow the organization’s access, retention, and documentation rules. Avoid recording personal or restricted details that do not belong in a shared improvement record."
+        ],
+        "bullets": [
+          "Project or period:",
+          "Retrospective date and participants:",
+          "Scope and intended outcome:",
+          "What helped the work:",
+          "What created friction or rework:",
+          "Evidence or examples reviewed:",
+          "Theme the team chose to explore:",
+          "Conditions or contributing factors:",
+          "Experiment or improvement:",
+          "Owner and first checkpoint:",
+          "What evidence will show whether it helped:",
+          "Date or event for follow-up:",
+          "Decision after follow-up: keep, adjust, stop, or investigate further:"
+        ],
+        "paragraphsAfterBullets": [
+          "Keep the original observations distinct from the team’s interpretation and the action it selects. That makes it easier to revisit what the team actually saw, what it inferred, and what it agreed to test."
+        ]
+      },
+      {
+        "heading": "Facilitation practices that make retrospectives safer and more useful",
+        "paragraphs": [
+          "A facilitator does not need to be an expert in every topic. Their job is to keep the conversation within scope, invite different perspectives, clarify what the team means, and make sure the session ends with a realistic decision. If the facilitator is also a project leader, they can acknowledge that role and consider rotating facilitation or asking a neutral colleague to guide a sensitive discussion.",
+          "Use quiet writing, round-robin sharing, or small groups when a few voices tend to dominate. Online participants should have a way to contribute without competing for the microphone. Anonymous input may help identify themes, but do not promise anonymity if the tool or group cannot protect it. Explain who can see the notes before people share.",
+          "Use specific language about work and conditions. Replace “the team is bad at planning” with a concrete example of when scope or timing changed and what effect it had. Distinguish impact from intent, and ask what the team could change in its process. If the discussion turns into personal accusations, pause, restate the improvement purpose, and handle any conduct concern through the appropriate separate route."
+        ]
+      },
+      {
+        "heading": "Common retrospective mistakes",
+        "paragraphs": [
+          "Retrospectives can become ceremonial when teams repeat the same format without acting on what they learn. A few practical safeguards can keep the meeting focused on improvement rather than producing a polished archive."
+        ],
+        "bullets": [
+          "Trying to review everything: choose a clear time period and one or two themes.",
+          "Relying only on memory: bring a few relevant records and distinguish evidence from interpretation.",
+          "Starting with blame: ask about information, constraints, handoffs, and decisions before assigning meaning.",
+          "Treating every comment as a fact: clarify examples and look for more than one perspective.",
+          "Creating too many actions: select a small experiment the team has time and authority to try.",
+          "Assigning a group as the owner: name one person accountable for coordinating the next checkpoint.",
+          "Failing to follow up: begin the next review by checking whether the previous experiment happened and what it changed.",
+          "Recording sensitive details broadly: use the appropriate restricted process and share only what the audience needs."
+        ]
+      },
+      {
+        "heading": "A quick retrospective checklist",
+        "paragraphs": [
+          "Before ending the session, read the action aloud and check that participants agree on what it means. A useful retrospective should leave the team with understanding, not just a set of notes."
+        ],
+        "bullets": [
+          "Is the project period and scope clear?",
+          "Did people have a fair chance to contribute?",
+          "Did the team use evidence as well as recollection?",
+          "Did the discussion identify a process or condition it can influence?",
+          "Is the chosen improvement specific, small, and testable?",
+          "Does one owner know the first checkpoint and what progress looks like?",
+          "Is the follow-up date or event recorded?",
+          "Are the notes stored and shared according to the team’s rules?"
+        ],
+        "paragraphsAfterBullets": [
+          "TextToools’ guides to meeting agendas, minutes, and action items can help with the surrounding written work: prepare a focused conversation, record decisions appropriately, and make follow-up responsibilities clearer. A retrospective template is only a starting point. The team’s actual process, appropriate governance, and willingness to test and revisit a change are what make the meeting useful.",
+          "A good retrospective does not promise that a project will never encounter the same obstacle again. It gives the people doing the work a disciplined way to notice patterns, choose a practical response, and learn whether that response helped."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. I build privacy-respecting text tools because I believe your text should not have to leave your browser."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Scrum Guide",
+        "publisher": "Scrum Guides",
+        "url": "https://scrumguides.org/scrum-guide.html"
+      },
+      {
+        "title": "What are agile retrospectives?",
+        "publisher": "Atlassian",
+        "url": "https://www.atlassian.com/agile/scrum/retrospectives"
+      },
+      {
+        "title": "Postmortem Culture: Learning from Failure",
+        "publisher": "Google SRE",
+        "url": "https://sre.google/sre-book/postmortem-culture/"
+      }
+    ]
+  },
+  {
     "slug": "how-to-write-a-standard-operating-procedure",
     "published": "2026-12-23",
     "englishOnly": true,

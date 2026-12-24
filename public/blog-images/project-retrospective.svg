@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Run a useful project retrospective</title>
+  <desc id="description">A focused agenda helps a project team turn observations into one owned improvement.</desc>
+  <rect width="1200" height="630" fill="#f3f0e9"/>
+  <rect width="18" height="630" fill="#6c5aa7"/>
+  <text x="88" y="115" fill="#62548f" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="3">PRACTICAL TEAM GUIDE</text>
+  <text x="84" y="215" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" letter-spacing="-2">PROJECT</text>
+  <text x="84" y="284" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" letter-spacing="-2">RETROSPECTIVE</text>
+  <text x="88" y="343" fill="#56535f" font-family="Arial, Helvetica, sans-serif" font-size="23">Learn from the work. Choose what to improve.</text>
+  <path d="M88 389H524" stroke="#cbc6d7" stroke-width="2"/>
+  <text x="88" y="431" fill="#62548f" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="1.5">TURN INSIGHT INTO ACTION</text>
+  <text x="88" y="466" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="20">Evidence | one owner | next check</text>
+  <rect x="630" y="76" width="490" height="478" rx="22" fill="#fff" stroke="#dedbe5" stroke-width="2"/>
+  <rect x="664" y="108" width="170" height="38" rx="19" fill="#eeeaf7"/>
+  <text x="749" y="133" text-anchor="middle" fill="#62548f" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">60-MINUTE AGENDA</text>
+  <text x="664" y="190" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">Review how the work went</text>
+  <rect x="664" y="216" width="420" height="65" rx="11" fill="#f5f3f8"/>
+  <text x="684" y="242" fill="#6c6874" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1">GATHER</text>
+  <text x="684" y="265" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">What helped? What got in the way?</text>
+  <rect x="664" y="294" width="420" height="65" rx="11" fill="#f5f3f8"/>
+  <text x="684" y="320" fill="#6c6874" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1">EXPLORE</text>
+  <text x="684" y="343" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Find a pattern, not a person to blame</text>
+  <rect x="664" y="372" width="420" height="65" rx="11" fill="#f5f3f8"/>
+  <text x="684" y="398" fill="#6c6874" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1">TRY</text>
+  <text x="684" y="421" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Choose one owned experiment</text>
+  <path d="M664 460H1084" stroke="#e5e2e9" stroke-width="2"/>
+  <circle cx="678" cy="500" r="12" fill="#6c5aa7"/>
+  <path d="m672 500 4 4 8-9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="701" y="506" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="16">Follow up and learn whether it helped</text>
+</svg>

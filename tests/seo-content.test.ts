@@ -3211,3 +3211,59 @@ test('standard operating procedure guide covers a distinct SOP-writing intent an
   assert.equal(png.readUInt32BE(16), 1200)
   assert.equal(png.readUInt32BE(20), 630)
 })
+
+test('project retrospective guide has a distinct meeting-improvement intent and complete agenda artwork', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) =>
+      candidate.slug === 'how-to-run-a-project-retrospective',
+  )
+  assert.ok(post)
+  assert.equal(post.published, '2026-12-24')
+  assert.equal(post.englishOnly, true)
+  assert.match(post.title, /project retrospective/i)
+  assert.doesNotMatch(post.title, /meeting minutes|status report|meeting agenda/i)
+  assert.equal(
+    parsedEnglishBlogPosts.filter(
+      (candidate: { slug: string }) => candidate.slug === post.slug,
+    ).length,
+    1,
+  )
+
+  const articleText = [
+    post.title,
+    post.description,
+    post.summary,
+    ...post.sections.flatMap((section: {
+      heading: string
+      paragraphs: string[]
+      bullets?: string[]
+      paragraphsAfterBullets?: string[]
+    }) => [
+      section.heading,
+      ...section.paragraphs,
+      ...(section.bullets ?? []),
+      ...(section.paragraphsAfterBullets ?? []),
+    ]),
+  ].join(' ')
+  assert.ok(countWords(articleText, 'en') >= 1200)
+  assert.match(articleText, /A copyable 60-minute project retrospective agenda/i)
+  assert.match(articleText, /one owner, decide when it will be tried/i)
+  assert.match(articleText, /conditions before people/i)
+  assert.match(articleText, /keep, adjust, or stop/i)
+  assert.match(articleText, /does not replace formal approvals, incident reporting/i)
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://scrumguides.org/scrum-guide.html'))
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://www.atlassian.com/agile/scrum/retrospectives'))
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://sre.google/sre-book/postmortem-culture/'))
+
+  const svg = readFileSync(new URL(`../public/${post.image}`, import.meta.url), 'utf8')
+  assert.match(svg, /PROJECT/)
+  assert.match(svg, /RETROSPECTIVE/)
+  assert.match(svg, /one owned experiment/)
+  const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.equal(png.readUInt32BE(16), 1200)
+  assert.equal(png.readUInt32BE(20), 630)
+})
