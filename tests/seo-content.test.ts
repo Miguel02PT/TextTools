@@ -3267,3 +3267,58 @@ test('project retrospective guide has a distinct meeting-improvement intent and 
   assert.equal(png.readUInt32BE(16), 1200)
   assert.equal(png.readUInt32BE(20), 630)
 })
+
+test('release notes guide has a distinct software-change intent, practical examples, and complete artwork', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) => candidate.slug === 'how-to-write-release-notes',
+  )
+  assert.ok(post)
+  assert.equal(post.published, '2026-12-27')
+  assert.equal(post.englishOnly, true)
+  assert.match(post.title, /how to write release notes/i)
+  assert.doesNotMatch(post.title, /status report|meeting minutes|project communication plan/i)
+  assert.equal(
+    parsedEnglishBlogPosts.filter(
+      (candidate: { slug: string }) => candidate.slug === post.slug,
+    ).length,
+    1,
+  )
+
+  const articleText = [
+    post.title,
+    post.description,
+    post.summary,
+    ...post.sections.flatMap((section: {
+      heading: string
+      paragraphs: string[]
+      bullets?: string[]
+      paragraphsAfterBullets?: string[]
+    }) => [
+      section.heading,
+      ...section.paragraphs,
+      ...(section.bullets ?? []),
+      ...(section.paragraphsAfterBullets ?? []),
+    ]),
+  ].join(' ')
+  assert.ok(countWords(articleText, 'en') >= 1200)
+  assert.match(articleText, /A copyable release notes template/i)
+  assert.match(articleText, /what should the reader understand or do after reading/i)
+  assert.match(articleText, /Treat generated notes as source material to review/i)
+  assert.match(articleText, /old and new behavior/i)
+  assert.match(articleText, /commits, a pull request archive/i)
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://docs.github.com/en/contributing/style-guide-and-content-model/release-note-content-type'))
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes'))
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://keepachangelog.com/en/1.1.0/'))
+
+  const svg = readFileSync(new URL(`../public/${post.image}`, import.meta.url), 'utf8')
+  assert.match(svg, /WRITE RELEASE/)
+  assert.match(svg, /NOTES THAT HELP/)
+  assert.match(svg, /Who is affected\? What happens next\?/)
+  const png = readFileSync(new URL(`../public/${post.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+  assert.equal(png.readUInt32BE(16), 1200)
+  assert.equal(png.readUInt32BE(20), 630)
+})

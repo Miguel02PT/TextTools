@@ -1,5 +1,187 @@
 [
   {
+    "slug": "how-to-write-release-notes",
+    "published": "2026-12-27",
+    "englishOnly": true,
+    "title": "How to Write Release Notes: Template, Examples, and Checklist | TextToools",
+    "description": "Write software release notes people can use. Copy a practical template, turn technical changes into clear user benefits, explain breaking changes, and review examples before publishing.",
+    "summary": "Useful release notes tell readers what changed, who it affects, and what to do next. This guide includes a copyable template, before-and-after examples, and a review checklist for product teams.",
+    "image": "blog-images/how-to-write-release-notes.svg",
+    "imageAlt": "A concise release notes template helps teams explain what changed and what users should do next.",
+    "sections": [
+      {
+        "heading": "What release notes are (and what they are not)",
+        "paragraphs": [
+          "Release notes are a short, audience-facing explanation of changes included in a product or software release. Their job is to help a reader understand what is new or different, decide whether it matters to them, and take any useful next step. Depending on the product, that reader might be an end user, an administrator planning an upgrade, a developer integrating an API, or a customer support teammate helping someone else.",
+          "A release note is not a raw list of commits, a pull request archive, or a marketing announcement. Those materials can contain useful source information, but they serve different purposes. A commit log records development activity; a changelog is a maintained history of notable changes across versions; an announcement may tell a broader story about a launch. Release notes select and explain the changes that a specific audience needs to know about in a particular release.",
+          "There is no single format that suits every product. A mobile app with small weekly improvements may need a brief list. An enterprise platform with administrator-controlled upgrades may need sections for features, fixes, compatibility, and upgrade actions. Choose the length and categories based on what readers need to understand, not on how many pull requests were merged."
+        ]
+      },
+      {
+        "heading": "Start with the reader, release, and purpose",
+        "paragraphs": [
+          "Before writing, answer three questions: Which release is this? Who will read these notes? What should the reader understand or do after reading? A note for a person using a new editing button should explain the task it makes easier. A note for an administrator about a changed permission should name the affected configuration and any action needed before upgrading. One document can have sections for more than one audience, but label them so readers can find the part relevant to them.",
+          "Set a clear boundary for the release. Confirm the version, release date if you publish one, supported product or platform, and the previous version used for comparison. Check which changes actually shipped; a feature that was announced but postponed should not appear as available. If availability depends on a plan, region, account setting, rollout phase, or platform, say so plainly and verify the wording with the team responsible for that behavior.",
+          "For every candidate change, collect the underlying facts before drafting: what was different before, what is different now, who experiences the change, where it appears, whether there is an action to take, and where a reader can get more information. These questions prevent a short note from making a broad promise that the product does not support."
+        ],
+        "bullets": [
+          "Release identity: version, date, and product or component.",
+          "Audience: end user, administrator, developer, or another specific group.",
+          "Availability: platform, plan, region, rollout, and prerequisites, when relevant.",
+          "Impact: the task, behavior, limitation, or workflow that changed.",
+          "Next step: whether the reader needs to configure, migrate, review, or do nothing."
+        ]
+      },
+      {
+        "heading": "A copyable release notes template",
+        "paragraphs": [
+          "Use this as a starting point, then remove headings that do not help your readers. Do not keep an empty section just because it appears in the template. If a section has no relevant changes, omit it or say so only when readers would otherwise expect an update."
+        ],
+        "bullets": [
+          "## [Product or release name] — [version] ([date])",
+          "### Highlights — [One or two changes readers are most likely to care about.]",
+          "- **[Change name]:** [What is now possible or different, who can use it, and where to find it.]",
+          "### Improvements — [Useful refinements to existing workflows.]",
+          "- [Describe the changed behavior and the practical effect; include availability or limits if they matter.]",
+          "### Fixes — [Visible problems that have been corrected.]",
+          "- [State what issue was corrected and the affected area without implying unrelated issues are fixed.]",
+          "### Changes requiring action — [Breaking changes, deprecations, migrations, or configuration updates.]",
+          "- **Who is affected:** [Specific user, integration, or setup.] **What changed:** [Old behavior and new behavior.] **What to do:** [Action and timing.]",
+          "### Learn more — [Link to the relevant help article, migration guide, support page, or announcement.]"
+        ],
+        "paragraphsAfterBullets": [
+          "Keep the version and date format consistent with the product’s existing release history. Add a link beside a change when it saves the reader from searching for instructions. If readers need no action, do not manufacture one; a direct statement such as “No action is needed” can be reassuring when a change might otherwise sound disruptive."
+        ]
+      },
+      {
+        "heading": "Turn technical work into a useful explanation",
+        "paragraphs": [
+          "A strong entry connects a product change to an observable user experience. Start with what the reader can do, what behaves differently, or what problem has been corrected. Keep internal implementation details only when a technical reader needs them to make a decision, upgrade safely, or integrate with the change.",
+          "Consider a fictional project-management app that changed how it stores a saved filter. “Refactor filter persistence using the new query-state module” describes implementation. An end user is more likely to need: “Saved task filters now remain selected when you return to a board, so you can pick up where you left off.” The team should verify that persistence really works across the stated workflow before publishing that claim.",
+          "A useful pattern is: change + audience or location + effect. For example, “Workspace admins can now export member roles from Settings, making access reviews easier without opening each profile.” If the benefit is uncertain or the change is mostly maintenance, describe the verified improvement without inventing a customer outcome: “Fixed an error that could prevent the member list from loading after switching workspaces.”",
+          "Translate jargon only as far as the audience requires. Developers may appreciate an API name or compatibility note; general users usually need the task and result, not a component name or ticket identifier. If an internal name is necessary for support, put it after the plain-language explanation rather than making it the headline."
+        ]
+      },
+      {
+        "heading": "Before-and-after examples",
+        "paragraphs": [
+          "The examples below use a fictional product. They demonstrate how to make a note more specific without claiming results that the team has not verified."
+        ],
+        "bullets": [
+          "Too vague: “Improved search.” Better: “Search now includes project names as well as task titles. You can narrow results by project from the search panel.”",
+          "Too technical for general users: “Added cursor pagination to the activity endpoint.” Better for users: “Long activity histories now load in smaller groups, so opening older updates is more reliable.” For API developers, add the endpoint and pagination parameters in a developer-specific section.",
+          "Overstated: “The fastest dashboard ever.” Better: “Reduced the time it takes to load the dashboard’s first summary cards.” Publish a measured percentage only if the team has a valid measurement and a defined comparison.",
+          "Incomplete: “Changed the default export format.” Better: “New exports now default to CSV instead of XLSX. Existing saved exports are unchanged. Choose Excel in Export settings if you need an .xlsx file.”",
+          "Unhelpful fix: “Fixed bugs in notifications.” Better: “Fixed an issue that could send a duplicate email when a reminder was edited shortly before it was due.” Include this detail only if it is accurate and safe to share.",
+          "Unclear audience: “Role permissions updated.” Better: “Workspace owners can now let project leads edit task dates without granting them access to billing settings.”"
+        ],
+        "paragraphsAfterBullets": [
+          "The better examples answer a reader’s likely question: What changed for me? If the change has no visible user impact, it may belong in an engineering changelog rather than the public release notes. A short, relevant list is more useful than a complete inventory of every internal task."
+        ]
+      },
+      {
+        "heading": "Explain breaking changes and required actions",
+        "paragraphs": [
+          "A change that can interrupt an existing workflow deserves more than a brief mention under “Improvements.” Put it where affected readers can notice it, name the affected audience or integration, describe the old and new behavior, and provide a safe action with a deadline or version boundary when one exists. Link to a migration guide if the steps are too detailed for the release note.",
+          "Avoid ambiguous phrases such as “update your integration soon.” Say what should be updated and when it stops working, but only if those details have been confirmed. If there is a temporary compatibility period, describe its actual limits. If no action is required, state that explicitly instead of leaving users to infer it.",
+          "For example: “The v1 Reports API will stop accepting the `owner_name` field on March 15. Integrations using that field should switch to `owner_id` before upgrading to v4. See the migration guide for a request example. The web app is not affected.” This hypothetical note identifies the audience, changed behavior, date, action, and excluded audience. In a real release, verify the version and date with the API owner before publishing.",
+          "For security, privacy, or reliability changes, coordinate with the appropriate product and security owners. Release notes should give readers the information and action they need, while any sensitive technical detail or disclosure timing follows the organization’s approved process."
+        ]
+      },
+      {
+        "heading": "Build release notes from trustworthy source material",
+        "paragraphs": [
+          "Do not draft solely from memory on release day. Capture a plain-language change summary while work is being reviewed or merged. Ask the person closest to the change to confirm user impact, availability, and any required action. A product manager or documentation owner can then decide which changes deserve a public note and group them in a way that matches the reader’s mental model.",
+          "Automation can help collect merged pull requests, contributors, or links, and labels can help organize a draft. It cannot reliably decide which internal change matters to a particular audience, confirm that a feature actually shipped, explain a migration, or check a benefit claim. Treat generated notes as source material to review, not as finished copy. Remove duplicate entries, internal-only work, and changes that did not reach the stated release.",
+          "Keep a short source record for each note: the work item or pull request, the person who verified the behavior, the release it belongs to, and a documentation link if one is needed. This makes corrections and future support questions easier to trace without exposing internal tracking details to the public."
+        ]
+      },
+      {
+        "heading": "A complete fictional example",
+        "paragraphs": [
+          "Here is a compact example for a fictional release of a team task app. The details are illustrative, not claims about a real product."
+        ],
+        "bullets": [
+          "**Taskboard 3.8 — April 12**",
+          "**Highlights**",
+          "- **Save a board view:** Workspace members can save filters for a board and reopen them from the Views menu. Saved views are private to the person who created them.",
+          "**Improvements**",
+          "- **Search by project:** Search results now include project names. Select a project filter to narrow a large result list.",
+          "**Fixes**",
+          "- Fixed an issue that could show a stale task count after moving a task between projects.",
+          "**Action required for API users**",
+          "- API clients using the `owner_name` field must migrate to `owner_id` before upgrading to API v4 on April 12. The web app is not affected. Follow the API migration guide for examples."
+        ],
+        "paragraphsAfterBullets": [
+          "Before publishing a note like this, the team would verify that the release date and API cutoff are correct, that saved views really are private to their creator, that the search filter is available to the stated users, and that the migration guide matches the released API. Specificity is useful only when the facts are right."
+        ]
+      },
+      {
+        "heading": "Review checklist before publishing",
+        "paragraphs": [
+          "Ask a reviewer who did not write the draft to read it as the intended audience. Can that person identify what changed, whether it affects them, and what to do next without asking the project team to translate the note?"
+        ],
+        "bullets": [
+          "Does the heading identify the correct product, version, and release date?",
+          "Does every entry describe a shipped change, not a planned or delayed one?",
+          "Can the intended reader understand the impact without decoding internal jargon?",
+          "Are audiences, plans, platforms, regions, and rollout limits stated where relevant?",
+          "Do breaking changes explain the old behavior, new behavior, affected audience, and action?",
+          "Are benefits and performance claims verified rather than promotional guesses?",
+          "Are links live, relevant, and accessible to the people who need them?",
+          "Have duplicate, internal-only, and irrelevant implementation details been removed?",
+          "Have product, engineering, documentation, support, and security reviewers checked the parts they own?",
+          "Does the published format match earlier releases so readers can scan it?"
+        ],
+        "paragraphsAfterBullets": [
+          "After publication, keep a simple route for corrections. If an entry is wrong or an important action was omitted, update the notes in the normal documentation process and make the correction visible to affected readers. A release note is part of the product’s support information, not disposable launch-day copy."
+        ]
+      },
+      {
+        "heading": "Common release notes mistakes",
+        "paragraphs": [
+          "Long notes are not automatically informative. These habits often make them harder to use:"
+        ],
+        "bullets": [
+          "Pasting the commit log: filter for audience impact, then rewrite the selected changes in reader language.",
+          "Listing every merged pull request: omit work that does not change what the audience needs to know.",
+          "Using vague praise: replace “better,” “faster,” and “easier” with the verified behavior or measured result.",
+          "Hiding breaking changes among minor fixes: give required actions a clearly labeled section.",
+          "Treating a feature as universally available: state any real rollout, platform, plan, or permission limits.",
+          "Publishing a template unchanged: remove empty categories and confirm every example matches the actual release.",
+          "Using only internal ticket numbers: keep traceability in source records and write a human-readable explanation for users.",
+          "Promising a benefit without checking it: ask the feature owner to confirm what users can actually do."
+        ],
+        "paragraphsAfterBullets": [
+          "The simplest quality test is to ask a reader what they would do differently after reading the note. If the answer is unclear, revise the entry or decide that it does not belong in that audience’s release notes."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. I build privacy-respecting text tools because I believe your text should not have to leave your browser."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Release note content type",
+        "publisher": "GitHub Docs",
+        "url": "https://docs.github.com/en/contributing/style-guide-and-content-model/release-note-content-type"
+      },
+      {
+        "title": "Automatically generated release notes",
+        "publisher": "GitHub Docs",
+        "url": "https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes"
+      },
+      {
+        "title": "Keep a Changelog 1.1.0",
+        "publisher": "Keep a Changelog",
+        "url": "https://keepachangelog.com/en/1.1.0/"
+      }
+    ]
+  },
+  {
     "slug": "how-to-run-a-project-retrospective",
     "published": "2026-12-24",
     "englishOnly": true,
