@@ -1,5 +1,186 @@
 [
   {
+    "slug": "how-to-write-a-project-brief",
+    "published": "2026-12-28",
+    "englishOnly": true,
+    "title": "How to Write a Project Brief: Free Template, Examples, and Checklist | TextToools",
+    "description": "Create a clear project brief with a copyable template. Define the problem, objective, scope, audience, deliverables, ownership, assumptions, and success measures before detailed planning begins.",
+    "summary": "A project brief gives a team and its sponsor one concise starting point: why the work matters, what it will and will not deliver, and how success will be recognized. Use this practical template and examples to write one without turning it into a full project plan.",
+    "image": "blog-images/how-to-write-a-project-brief.svg",
+    "imageAlt": "A concise project brief connects a clear objective, scope, and deliverables before detailed planning.",
+    "sections": [
+      {
+        "heading": "What a project brief is",
+        "paragraphs": [
+          "A project brief is a concise description of a proposed or newly approved project. It gives the sponsor, team, and other important readers a shared starting point: the situation that prompted the work, the outcome it should achieve, the boundaries of the work, and the people who will guide it. A reader should be able to understand the central idea without sitting through the conversations that led to it.",
+          "The brief helps people decide whether they understand the same project before they invest in detailed planning. It records what is known, makes important unknowns visible, and gives later decisions something to refer back to. It is not a promise that every estimate or assumption is already certain. When a date, budget, or outcome is still tentative, label it as an estimate or open question rather than presenting it as approved.",
+          "A useful brief is short enough to scan and specific enough to correct misunderstandings. A small internal improvement may need only a page. A complicated effort may need more context and links to supporting material. The right length depends on the decision and audience, not a universal page limit."
+        ]
+      },
+      {
+        "heading": "Project brief vs. proposal, charter, plan, and kickoff agenda",
+        "paragraphs": [
+          "These documents can share information, but they answer different questions. A project proposal makes a case for choosing or funding an idea. A brief summarizes the work and the intended outcome so stakeholders can align on its starting definition. A project charter or equivalent approval record may formally authorize the work under an organization’s governance rules. A project plan explains how the approved work will be organized, scheduled, resourced, and controlled in detail. A kickoff agenda structures the conversation where people begin coordinating the work; it is not a substitute for a written brief.",
+          "A creative brief focuses on the direction and requirements of a particular creative assignment, such as a campaign or design. It may be one supporting document within a larger project. A project brief can link to that creative brief, a business case, a risk register, or a communication plan rather than duplicating all their details.",
+          "There is no single naming or approval convention across all organizations. Some teams use “charter,” “project brief,” or “initiation document” differently. Follow the governance terms your organization actually uses, and state what decision the document supports. Do not imply that a brief authorizes spending, staffing, or delivery unless the appropriate decision-maker has approved it."
+        ]
+      },
+      {
+        "heading": "What to include in a project brief",
+        "paragraphs": [
+          "Include the information a reader needs to judge the purpose, boundaries, and proposed direction of the work. The sections below are a practical starting point; remove any that do not help the decision and mark unresolved details as open."
+        ],
+        "bullets": [
+          "Project name and status: a recognizable title, owner, last-updated date, and whether the idea is proposed, approved, or in discovery.",
+          "Background and problem: what situation, need, or opportunity prompted the work and why it matters now.",
+          "Objective and outcome: the change the project is meant to create, expressed in observable terms where possible.",
+          "Audience or beneficiaries: who experiences the problem, uses the result, or is affected by the change.",
+          "Scope: the main work included and explicit exclusions that prevent different interpretations.",
+          "Deliverables and acceptance: the tangible outputs and how the responsible reviewer will judge whether they are complete.",
+          "Success measures: evidence that would indicate the intended outcome, with a source and a time to review when known.",
+          "People and decisions: sponsor, project lead, essential contributors, and who can approve scope or resolve a question.",
+          "Outline timing and resources: known milestones, constraints, or budget range, clearly labeled as confirmed or estimated.",
+          "Assumptions, dependencies, and open questions: conditions that could change feasibility or the proposed direction.",
+          "Decision requested: what the reader is being asked to approve, clarify, or authorize next."
+        ]
+      },
+      {
+        "heading": "A copyable project brief template",
+        "paragraphs": [
+          "Copy this outline into the document your team uses. Replace prompts with concise facts, delete sections that do not apply, and link to deeper materials instead of pasting an entire plan into the brief."
+        ],
+        "bullets": [
+          "PROJECT BRIEF — [Project name]",
+          "Status / version / updated: [Proposed, approved, or in discovery] | [Version] | [Date]",
+          "Sponsor: [Name or role] | Project lead: [Name or role]",
+          "BACKGROUND — [What problem or opportunity prompted this work? Why now? Link to evidence if useful.]",
+          "OBJECTIVE — [What observable outcome should change, for whom, and by when if agreed?]",
+          "AUDIENCE — [Who benefits from, uses, or is affected by the result?]",
+          "SCOPE — Included: [Main work]. Excluded: [Important boundaries and work handled elsewhere.]",
+          "DELIVERABLES AND ACCEPTANCE — [Output] | [Who reviews it and what makes it acceptable?]",
+          "SUCCESS MEASURES — [Indicator] | [Current or baseline value if known] | [Target and review date if agreed] | [Data source]",
+          "APPROACH AND MILESTONES — [High-level sequence and known dates; identify estimates.]",
+          "PEOPLE AND DECISIONS — [Sponsor, project lead, key contributors, approver, and decision route.]",
+          "CONSTRAINTS, ASSUMPTIONS, DEPENDENCIES — [Conditions, limits, and other work this relies on.]",
+          "OPEN QUESTIONS — [Question] | [Owner for finding the answer] | [Checkpoint]",
+          "NEXT DECISION — [What approval or clarification is needed, from whom, and by when?]",
+          "RELATED MATERIAL — [Proposal, research, plan, creative brief, risk register, or communication plan link.]"
+        ],
+        "paragraphsAfterBullets": [
+          "A template is a prompt, not a compliance checklist. For a small project, some fields may be one line or absent. For work with formal governance, use the required organizational documents and approval path; this outline does not replace them."
+        ]
+      },
+      {
+        "heading": "Write an objective people can recognize",
+        "paragraphs": [
+          "An objective should describe a meaningful outcome, not just the activity the team plans to perform. “Build a new help center” names work. “Help first-time customers find setup instructions without contacting support” describes an intended change. The deliverable may be the help center; the outcome is what should improve for its audience.",
+          "When evidence exists, add a measure, baseline, and time for review. For example, a fictional support team might write: “Reduce the median time for new customers to find the account setup instructions from about six minutes to under three minutes during the first month after launch, measured in moderated usability tests.” The team should only use that target if it has a reasonable baseline and a method for collecting the result.",
+          "Avoid targets that sound precise but cannot be measured reliably, or that reward the wrong behavior. “Publish ten articles” can count output but does not show whether readers found the answers. If an outcome depends on factors beyond the project team’s control, state the boundary: the team can improve findability, but cannot promise that overall support volume will fall.",
+          "A project may have several objectives, but prioritize the one that best explains why the work is being considered. If stakeholders disagree about the outcome, write that as an unresolved decision rather than hiding it in a vague sentence."
+        ]
+      },
+      {
+        "heading": "Define scope with inclusions and exclusions",
+        "paragraphs": [
+          "Scope is easier to discuss when the brief names both what the project includes and what it excludes. A phrase such as “refresh the customer onboarding experience” can mean new emails, product screens, support documentation, analytics, or all of them. A short boundary list tells collaborators which interpretation is intended and which requests need a separate decision.",
+          "For example, a fictional onboarding project might include a revised welcome email, an updated setup checklist, and usability testing with new customers. It might exclude changes to billing, account authentication, and the mobile app. Those exclusions do not say that the work is unimportant; they make clear that this project does not own it.",
+          "Describe deliverables separately from outcomes. “An approved checklist and two revised emails” are outputs the team can produce. “Customers complete setup with less confusion” is an outcome the project hopes to influence. This distinction makes acceptance reviews more concrete while keeping success focused on why the work exists.",
+          "If a new request appears, compare it with the written boundary and use the agreed decision route. The brief does not prevent scope changes; it helps people recognize that a change is being proposed and consider its effect on time, resources, and the objective."
+        ]
+      },
+      {
+        "heading": "Worked example: a small onboarding project",
+        "paragraphs": [
+          "Imagine a fictional software company whose new customers often ask support where to start after creating an account. The team has heard the question in support conversations, but has not yet measured how often people get stuck. A useful brief can acknowledge that evidence gap instead of pretending the cause and solution are already proven.",
+          "The objective might be to help new customers find and complete the first setup task. The initial deliverables could be a short setup checklist and a revised welcome email that links to it. The scope could include reviewing the current onboarding messages and testing the draft checklist with a few new users. It could explicitly exclude changes to sign-in, billing, or the mobile application.",
+          "A proposed success measure could be the share of test participants who can locate the setup instructions and correctly identify the next step without help. The team would record the current result before revising the materials, then repeat the same task after testing the draft. Support contacts might be a useful later signal, but they should not be treated as proof that the content alone caused a change.",
+          "The sponsor could be the customer experience lead; the project lead could be a content designer; support staff and a product specialist could review accuracy. Open questions might include whether the checklist belongs in the product or in an email, and what customer data may be used for testing. The next decision could be approval to conduct discovery and user testing, not approval for a full product redesign.",
+          "That brief gives the team enough context to discuss whether the work is worthwhile and what to learn first. It avoids deciding the entire delivery plan before the team knows which explanation or channel will help."
+        ]
+      },
+      {
+        "heading": "Keep estimates, assumptions, and unknowns honest",
+        "paragraphs": [
+          "Early briefs often contain uncertainty. Separate confirmed facts from estimates and assumptions so that a reader does not mistake an early guess for a commitment. “Target launch: late May, subject to legal review” communicates more than a date with no condition. “Budget range under review” is safer than inserting a number that has not been authorized.",
+          "An assumption is a condition the team is currently treating as true, such as access to a subject-matter reviewer. A dependency is something outside the project’s direct control that must happen, such as a vendor delivering an integration. An open question is an unresolved fact or choice. Name an owner or checkpoint for important questions so they do not disappear into the document.",
+          "Keep risk detail proportional. A short brief can mention the few uncertainties that might change whether the work should proceed. A complex project may need a separate risk register or formal assessment. Link to that source rather than copying it into the brief and letting the two versions drift apart.",
+          "When an estimate changes or an assumption proves false, update the brief or link to the approved current record. A dated document helps readers know whether they are looking at the current definition or an old snapshot."
+        ]
+      },
+      {
+        "heading": "Review and share the brief",
+        "paragraphs": [
+          "Ask the sponsor or decision-maker to confirm that the problem, outcome, scope, and requested decision match their understanding. Ask the project lead and people expected to deliver the work whether the boundaries and proposed approach are feasible. Invite representatives of the audience or the teams affected when their input can reveal a missing requirement or an incorrect assumption.",
+          "A useful review is not an invitation for every reader to rewrite every sentence. Ask focused questions: Is this the problem we are addressing? What is explicitly out of scope? Can we recognize whether the deliverables are complete? Which assumptions could invalidate the proposal? What decision is needed now? Record changes and unresolved disagreements instead of silently smoothing them into ambiguous wording.",
+          "Share the approved or current brief in the team’s agreed source of truth, with access appropriate to its contents. Avoid placing confidential customer details, credentials, or unnecessary personal information in a broadly accessible document. Link to approved restricted records when supporting evidence is sensitive.",
+          "Revisit the brief when the project’s objective, scope, sponsor, or major assumptions change. Minor task updates belong in the working plan; the brief should stay a concise account of the project’s direction, not a daily progress log."
+        ]
+      },
+      {
+        "heading": "Common project brief mistakes",
+        "paragraphs": [
+          "A brief can look complete and still fail to align people. Watch for these common problems:"
+        ],
+        "bullets": [
+          "Writing an activity as the objective: state the change the work is meant to create, then list deliverables separately.",
+          "Describing scope only with broad labels: name included work and important exclusions in concrete terms.",
+          "Confusing outputs with outcomes: a document, feature, or campaign is not by itself proof of user or business impact.",
+          "Treating an estimate as an approved commitment: label estimates, assumptions, and conditions visibly.",
+          "Adding every planning detail: keep the brief concise and link to the detailed plan, schedule, budget, or risk record.",
+          "Leaving the decision unclear: state whether readers are being asked to approve discovery, authorize delivery, or resolve an open question.",
+          "Using a generic success metric: choose evidence connected to the objective and explain how it will be collected.",
+          "Keeping conflicting versions: identify one current source and give the brief an owner and update date."
+        ],
+        "paragraphsAfterBullets": [
+          "A brief does not guarantee that a project will succeed. It makes the initial intent and boundaries visible early enough for people to question, improve, or decline the work before detailed plans depend on different assumptions."
+        ]
+      },
+      {
+        "heading": "Project brief readiness checklist",
+        "paragraphs": [
+          "Before sharing the brief for a decision, check whether a new reader can answer these questions without needing the original conversation."
+        ],
+        "bullets": [
+          "What problem or opportunity prompted the project, and why now?",
+          "What outcome is the project trying to change, and for whom?",
+          "What work and deliverables are included, and what is explicitly excluded?",
+          "How will deliverables be reviewed and the intended outcome assessed?",
+          "Who sponsors the work, leads it, contributes, and makes key decisions?",
+          "Which dates, budgets, and targets are confirmed versus estimated?",
+          "What assumptions, dependencies, and unanswered questions could change the direction?",
+          "What specific decision is needed next, from whom, and by when?",
+          "Where is the current brief stored, and what supporting documents should readers consult?"
+        ],
+        "paragraphsAfterBullets": [
+          "TextToools’ guides to project proposals, kickoff agendas, communication plans, status reports, and handover documents cover related stages and documents. A brief is the concise starting definition; use the relevant companion document when the work needs a funding case, meeting plan, delivery detail, ongoing update, or transition record."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. I build privacy-respecting text tools because I believe your text should not have to leave your browser."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "A guide to project briefs",
+        "publisher": "PRINCE2",
+        "url": "https://www.prince2.com/uk/blog/a-guide-to-project-briefs-2"
+      },
+      {
+        "title": "Project Brief: Definition, Template, Examples + Steps",
+        "publisher": "Asana",
+        "url": "https://asana.com/resources/project-brief"
+      },
+      {
+        "title": "What Is a Project Brief? The Complete Guide",
+        "publisher": "Institute of Project Management",
+        "url": "https://instituteprojectmanagement.com/blog/what-is-a-project-brief/"
+      }
+    ]
+  },
+  {
     "slug": "how-to-write-release-notes",
     "published": "2026-12-27",
     "englishOnly": true,
