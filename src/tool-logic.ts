@@ -250,11 +250,16 @@ export function getBlogPageCount(postCount: number) {
   return Math.max(1, Math.ceil(postCount / BLOG_POSTS_PER_PAGE))
 }
 
-export function getBlogPostsForLocale<T extends { englishOnly?: boolean }>(
+export function getBlogPostsForLocale<T extends {
+  englishOnly?: boolean
+  locales?: readonly Locale[]
+}>(
   posts: T[],
   locale: Locale,
 ) {
-  return locale === 'en' ? posts : posts.filter((post) => !post.englishOnly)
+  return posts.filter((post) => post.locales
+    ? post.locales.includes(locale)
+    : locale === 'en' || !post.englishOnly)
 }
 
 export function getBlogPagePath(page: number) {

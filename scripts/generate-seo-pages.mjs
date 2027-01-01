@@ -94,15 +94,16 @@ function localizedUrls(relativePath) {
   }
 }
 
-function localizedAlternates(relativePath) {
+function localizedAlternates(relativePath, locales = ['en', 'zh-CN', 'es', 'pt-BR', 'fr']) {
   const urls = localizedUrls(relativePath)
-  return [
-    { language: 'en', url: urls.en },
-    { language: 'zh-CN', url: urls.zh },
-    { language: 'es', url: urls.es },
-    { language: 'pt-BR', url: urls.ptBR },
-    { language: 'fr', url: urls.fr },
-  ]
+  const urlsByLocale = {
+    en: urls.en,
+    'zh-CN': urls.zh,
+    es: urls.es,
+    'pt-BR': urls.ptBR,
+    fr: urls.fr,
+  }
+  return locales.map((locale) => ({ language: locale, url: urlsByLocale[locale] }))
 }
 
 const spanishInformationPages = {
@@ -879,7 +880,9 @@ for (let page = 2; page <= blogPageCount; page += 1) {
 }
 
 for (const post of blogPosts) {
-  const postLocales = post.englishOnly ? ['en'] : ['en', 'zh-CN', 'es', 'pt-BR', 'fr']
+  const postLocales = post.locales ?? (post.englishOnly
+    ? ['en']
+    : ['en', 'zh-CN', 'es', 'pt-BR', 'fr'])
   for (const locale of postLocales) {
     const localizedPost =
       locale === 'en'
@@ -891,6 +894,9 @@ for (const post of blogPosts) {
             : locale === 'pt-BR'
               ? portuguese.blog.posts[post.slug]
               : french.blog.posts[post.slug]
+    if (!localizedPost) {
+      throw new Error(`Missing ${locale} translation for blog post "${post.slug}".`)
+    }
     const localizedPath = `blog/${post.slug}/`
     const canonicalUrl =
       locale === 'en'
@@ -947,9 +953,7 @@ for (const post of blogPosts) {
         imageAlt: localizedPost.imageAlt,
         routePath: new URL(canonicalUrl).pathname,
         locale,
-        alternates: post.englishOnly
-          ? [{ language: 'en', url: canonicalUrl }]
-          : localizedAlternates(localizedPath),
+        alternates: localizedAlternates(localizedPath, postLocales),
       }),
       'utf8',
     )

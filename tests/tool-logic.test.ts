@@ -555,3 +555,13 @@ test('English-only blog posts are omitted from other locale indexes', () => {
   assert.deepEqual(getBlogPostsForLocale(posts, 'en'), posts)
   assert.deepEqual(getBlogPostsForLocale(posts, 'fr'), [posts[0]])
 })
+
+test('locale-limited blog posts appear only in their translated locales', () => {
+  const posts = [
+    { slug: 'shared' },
+    { slug: 'english-and-spanish', locales: ['en', 'es'] as const },
+  ]
+  assert.deepEqual(getBlogPostsForLocale(posts, 'en'), posts)
+  assert.deepEqual(getBlogPostsForLocale(posts, 'es'), posts)
+  assert.deepEqual(getBlogPostsForLocale(posts, 'fr'), [posts[0]])
+})

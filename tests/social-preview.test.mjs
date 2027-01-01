@@ -55,17 +55,19 @@ test('blog metadata generates escaped Open Graph and X image cards', () => {
 
 test('each localized article image is a local 1200x630 PNG', () => {
   for (const englishPost of englishPosts) {
-    const locales = [
-      englishPost,
-      ...englishPost.englishOnly ? [] : [
-        chinesePosts[englishPost.slug],
-        spanishPosts[englishPost.slug],
-        portuguesePosts[englishPost.slug],
-        frenchPosts[englishPost.slug],
-      ],
-    ]
+    const localizedPosts = {
+      en: englishPost,
+      'zh-CN': chinesePosts[englishPost.slug],
+      es: spanishPosts[englishPost.slug],
+      'pt-BR': portuguesePosts[englishPost.slug],
+      fr: frenchPosts[englishPost.slug],
+    }
+    const locales = englishPost.locales ??
+      (englishPost.englishOnly ? ['en'] : ['en', 'zh-CN', 'es', 'pt-BR', 'fr'])
 
-    for (const post of locales) {
+    for (const locale of locales) {
+      const post = localizedPosts[locale]
+      assert.ok(post, `${englishPost.slug} has ${locale} content`)
       assert.ok(post.imageAlt, `${englishPost.slug} has localized alternative text`)
       const svgUrl = new URL(`../public/${post.image}`, import.meta.url)
       assert.ok(existsSync(svgUrl), `${post.image} exists`)

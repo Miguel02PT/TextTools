@@ -31,6 +31,19 @@
     "blogPageLabel": "Página {page}",
     "blogPaginationTitle": "Página {page} de {total}",
     "blogShowingPosts": "Mostrando {start}–{end} de {total} guías",
+    "newsletterHeading": "Una nota útil para quienes trabajan con texto",
+    "newsletterIntro": "Ideas prácticas de escritura, ejemplos cuidados y novedades importantes de TextToools por correo.",
+    "newsletterEmail": "Correo electrónico",
+    "newsletterConsent": "Acepto recibir la newsletter de TextToools por correo. Puedo darme de baja cuando quiera.",
+    "newsletterPrivacyLink": "Política de privacidad",
+    "newsletterSubmit": "Suscribirme",
+    "newsletterSending": "Enviando la solicitud…",
+    "newsletterSubmitted": "Revisa tu correo; te hemos enviado un mensaje para confirmar la suscripción.",
+    "newsletterConfirmed": "Tu suscripción está confirmada. Gracias por unirte.",
+    "newsletterFailed": "No se pudo iniciar la suscripción. Inténtalo más tarde.",
+    "newsletterNotConfigured": "La suscripción a la newsletter estará disponible aquí próximamente.",
+    "newsletterChallengeUnavailable": "La comprobación antispam no está disponible. Inténtalo más tarde.",
+    "newsletterLink": "Newsletter",
     "product": "Producto",
     "popularTools": "Herramientas populares",
     "resources": "Recursos",
@@ -235,6 +248,9 @@
     "privacyInput": "Las transformaciones y los cálculos se realizan en tu navegador; el texto no se envía a los servidores de TextToools. El contenido de las demás herramientas solo permanece en memoria y desaparece al cerrar la página. El Calendario, el Bloc de notas y la Lista diaria de tareas se guardan localmente por defecto; si activas la sincronización con una cuenta y verificas tu correo, se copian a Firebase para acceder desde otros dispositivos. Firebase Authentication procesa tu correo electrónico. Borrar los datos del sitio puede eliminar la copia local. No guardes información sensible.",
     "privacyFormsHeading": "Formularios de contacto",
     "privacyForms": "Al enviar un formulario de contacto o de informe de problemas, se envían a TextToools tu nombre (si lo indicas), correo para responderte, asunto, mensaje, tipo de formulario y ruta de la página. Cloudflare Turnstile comprueba el token antispam y recibe tu dirección IP para verificarlo. Resend entrega el mensaje al buzón del proyecto. Los correos entregados se conservan allí según la configuración de ese buzón. Resend indica que su plan gratuito conserva los datos de eventos de correo durante 30 días. No incluyas contraseñas, datos de pago ni texto privado de documentos.",
+    "privacyNewsletterHeading": "Newsletter",
+    "privacyNewsletter": "Si te suscribes, tu correo electrónico se envía a Brevo para recibir la confirmación de doble opt-in. Brevo solo lo añade a la lista de TextToools cuando confirmas; también gestiona el estado de la suscripción, el envío de newsletters y las solicitudes de baja. Cloudflare Turnstile comprueba que la solicitud no sea spam y recibe tu dirección IP para verificarla. Puedes darte de baja desde el enlace incluido en cualquier newsletter.",
+    "privacyNewsletterProvider": "Consulta la política de privacidad de Brevo.",
     "privacyStorageHeading": "Almacenamiento local y analítica",
     "privacyStorage": "El Calendario, el Bloc de notas del navegador y la Lista diaria de tareas se guardan localmente en este navegador por defecto. Si eliges sincronizarlos con una cuenta y verificas tu correo, Firebase almacena una copia de notas, tareas y eventos para acceder desde otros dispositivos; estos datos no tienen cifrado de extremo a extremo. Firebase Authentication procesa tu correo electrónico. Las listas de tareas se guardan por fecha. El texto de las demás herramientas no se guarda ni se sube, y no necesitas una cuenta para usarlas. Actualmente no utilizamos Cloudflare Web Analytics. También usamos Google Analytics 4 (GA4) para entender el uso del sitio, pero solo después de que aceptes expresamente. Si rechazas o no eliges, la etiqueta de GA4 no se carga ni se envían solicitudes a Google. Con tu consentimiento, GA4 registra páginas vistas, inicios de uso de herramientas, resultados generados y acciones de copia, descarga o añadido al calendario. Tu elección se guarda en el almacenamiento local de este navegador y puedes cambiarla en cualquier momento desde Ajustes de privacidad. GA4 nunca recibe notas, tareas, eventos, texto introducido en otras herramientas, búsquedas, valores de reemplazo ni resultados generados.",
     "privacySettings": "Ajustes de privacidad",
@@ -778,6 +794,168 @@
     "description": "Guías prácticas sobre recuento de palabras y caracteres, limpieza de texto y escritura.",
     "intro": "Guías claras y prácticas para entender los recuentos, ordenar contenido y trabajar mejor con texto.",
     "posts": {
+      "how-to-write-an-email-newsletter": {
+        "modified": "2027-01-01",
+        "image": "blog-images/es/email-newsletter.svg",
+        "imageAlt": "Una newsletter enfocada combina un inicio útil, una idea clara y un único siguiente paso.",
+        "title": "Cómo escribir una newsletter que la gente quiera leer: plantilla y ejemplos | TextToools",
+        "description": "Escribe una newsletter con una promesa clara para el lector, una idea útil, un inicio cercano y un siguiente paso concreto. Incluye una plantilla reutilizable y un ejemplo completo.",
+        "summary": "Una newsletter se parece menos a un envío masivo y más a una nota que merece abrirse cuando ayuda a un tipo de lector a hacer algo concreto. Define un formato sostenible, cuenta una historia breve y utiliza esta plantilla para redactar el primer número.",
+        "sections": [
+          {
+            "heading": "La prueba de la bandeja de entrada: ¿la abrirías en un día ajetreado?",
+            "paragraphs": [
+              "Imagina a una persona que abre el correo entre dos tareas. Un mensaje se titula «Novedades de enero» y reúne seis anuncios, tres ofertas y un enlace corporativo. Otro dice «Una forma rápida de revisar el próximo borrador» y ofrece un consejo práctico. El segundo deja más claro lo que promete antes de que el lector lo abra. Esa es la función de una buena newsletter: merecer la pequeña interrupción que supone aparecer en la bandeja de entrada.",
+              "Una newsletter es un correo periódico dirigido a personas que han elegido recibir noticias de una persona, publicación, organización o negocio. Puede contar una historia, compartir una lección, recomendar enlaces, presentar novedades o invitar a un evento. Pero «tenemos novedades» no es un beneficio para quien lee. Una newsletter empieza a ser reconocible cuando la gente sabe para quién está escrita, qué tipo de valor ofrece y, aproximadamente, cuándo llegará.",
+              "Esta guía es para pequeños negocios, creadores independientes, escritores y equipos que preparan una newsletter editorial o para clientes. No es una fórmula mágica para conseguir aperturas o ventas. Es una forma práctica de hacer que cada envío sea más claro, cercano y fácil de terminar."
+            ]
+          },
+          {
+            "heading": "Haz una promesa a un lector concreto y cúmplela",
+            "paragraphs": [
+              "Antes de elegir el asunto, completa esta frase: «Cada [periodo], [tipo de lector] recibirá [algo útil] para ayudarle a [hacer algo]». Por ejemplo: «Una vez al mes, quienes escriben por trabajo recibirán una idea de edición práctica para revisar un borrador antes de enviarlo». La promesa sirve para elegir el contenido; no hace falta pegarla en todos los números.",
+              "Sé lo bastante específico para que alguien pueda decidir si la newsletter le interesa. «Noticias, consejos y ofertas de nuestra empresa» podría describir casi cualquier lista. «Una nota breve al mes con un ejercicio de escritura, una herramienta de texto y un ejemplo» crea una expectativa más concreta. Promete solo la frecuencia y el contenido que puedes mantener. Es mejor enviar algo útil cuando lo tengas que rellenar el calendario con mensajes vacíos.",
+              "Elige un público principal, aunque también se suscriban otras personas. Una librería pequeña podría escribir para lectores de la zona que buscan una recomendación para el fin de semana. Una empresa de software podría dirigirse a quienes quieren hacer una tarea frecuente con menos complicaciones. Cuando un mismo número intenta hablar a la vez con clientes potenciales, clientes actuales, personas candidatas y socios, suele convertirse en una lista de anuncios inconexos.",
+              "Anota también lo que la newsletter no es. Quizá no sea un buzón de soporte, el registro completo de cambios del producto, un folleto de ventas semanal ni un lugar para copiar todas las publicaciones de redes sociales. Marcar esos límites protege el tiempo del lector y facilita decidir qué incluir."
+            ]
+          },
+          {
+            "heading": "Dale a cada número una idea central",
+            "paragraphs": [
+              "Un buen número suele tener una idea central, aunque incluya algunos enlaces o anuncios. Empieza preguntándote qué sabrá, notará o podrá hacer el lector después de leerlo. Si no puedes contestar en una frase sencilla, tal vez el borrador mezcle varios temas. Guarda lo demás para otro envío o para una página donde se pueda explorar con calma.",
+              "Una forma útil de encontrar la idea es partir de un momento real: una pregunta de un cliente, un error que el equipo corrigió, un método pequeño que evitó un paso innecesario o un detalle curioso del trabajo. No inventes un origen dramático. A menudo, un detalle cotidiano y concreto funciona mejor que una gran afirmación porque el lector puede reconocerse en la situación.",
+              "Después, conecta ese momento con la idea que quieres compartir. Si alguien pregunta cómo facilitar la revisión de un borrador, no saltes directamente a «hemos lanzado tres funciones». Explica primero el principio, muestra cómo se aplica y menciona un producto o recurso solo si de verdad ayuda con el siguiente paso. Así el mensaje resulta útil incluso para quien todavía no piensa comprar nada."
+            ]
+          },
+          {
+            "heading": "Plantilla reutilizable para un número de newsletter",
+            "paragraphs": [
+              "Usa esta estructura en texto sin formato para redactar el primer borrador. Sirve para un pequeño negocio o una persona que crea contenido y luego se puede adaptar a un correo diseñado. Sustituye las indicaciones, elimina los bloques que no aporten y coloca el valor para el lector antes que las novedades internas."
+            ],
+            "bullets": [
+              "Nombre del remitente: [Persona, publicación o negocio reconocible]",
+              "Asunto: [Vista previa específica y sincera de la idea principal]",
+              "Preencabezado: [Un detalle adicional que ayude a decidir si abrir el correo]",
+              "Inicio: [Un momento real, una pregunta, una observación o un dato útil]",
+              "Idea principal: [Una lección, historia o novedad, con contexto suficiente para entenderla]",
+              "Pruébalo: [Una acción pequeña que pueda realizar el lector, si tiene sentido]",
+              "Un siguiente paso: [Un enlace, una respuesta, una inscripción o una página de producto pertinente]",
+              "Despedida: [Un cierre cercano, con la misma voz que el resto del mensaje]",
+              "Pie del correo: [Datos del remitente, opciones de preferencias o baja y avisos aplicables al público y su jurisdicción]"
+            ],
+            "paragraphsAfterBullets": [
+              "La plantilla es un punto de partida, no una norma que obligue a incluir todos los bloques. Si la idea principal ya está clara, no añadas una sección de «novedades» para llenar espacio. Si el envío es un aviso importante de servicio y no contenido editorial, identifícalo como tal en vez de disfrazarlo de historia amistosa."
+            ]
+          },
+          {
+            "heading": "Escribe un inicio cercano, no una frase prefabricada",
+            "paragraphs": [
+              "Un inicio cercano le da al lector un motivo para continuar. Puede ser una pregunta, un momento concreto, una observación breve o el problema que el número ayudará a resolver. No tiene que empezar con «Espero que este correo te encuentre bien» ni fingir una relación personal entre quien escribe y quien se suscribió.",
+              "Compara estos inicios. «Nos hace mucha ilusión compartir nuestras últimas noticias y novedades» habla de la ilusión de quien envía el mensaje, pero no anticipa su contenido. «Un borrador largo cuesta recortarlo cuando cada frase parece importante. Antes de editar palabras, marca qué decisión quieres que tome el lector» comienza con una dificultad reconocible y propone una dirección.",
+              "Si cuentas una historia, que sea real y proporcionada. Una escena breve puede explicar una lección; no la conviertas en un falso testimonio ni en una afirmación de que una anécdota demuestra que el producto funciona para todo el mundo. Pide permiso antes de identificar a un cliente o citar un mensaje privado y comprueba los datos que puedan afectar a la reputación o privacidad de alguien.",
+              "Lee el inicio en voz alta. ¿Se lo dirías así a una persona de verdad? ¿Conduce de forma natural a la idea principal? Si suena a eslogan, sustitúyelo por un detalle concreto. La personalidad aparece en lo que observas y en cómo lo explicas, no en añadir signos de exclamación a todas las frases."
+            ]
+          },
+          {
+            "heading": "Ejemplo completo: un primer número al estilo de TextToools",
+            "paragraphs": [
+              "Este es un número ilustrativo de una newsletter ficticia sobre herramientas de texto. No afirma que TextToools haya lanzado una lista de correo ni que haya obtenido resultados de suscriptores; muestra cómo una idea pequeña puede pasar de un inicio útil a un único siguiente paso."
+            ],
+            "bullets": [
+              "De: TextToools",
+              "Asunto: Una comprobación rápida antes de enviar un borrador",
+              "Preencabezado: Lee solo la primera frase de cada párrafo.",
+              "Hola:",
+              "Mientras escribes, un borrador puede parecer claro y, aun así, resultar difícil de recorrer más tarde. Antes de dedicar otra media hora a pulir palabras sueltas, prueba esto: lee únicamente la primera frase de cada párrafo.",
+              "Esas frases iniciales deberían ofrecer un mapa aproximado del mensaje. Si saltan de un tema a otro, repiten lo mismo u ocultan la petición principal hasta el final, quizá convenga revisar la estructura antes que la redacción.",
+              "Pruébalo con tu próximo correo o informe. Marca los párrafos que parezcan fuera de lugar y decide si debes moverlos, combinarlos o reescribirlos.",
+              "¿Quieres comprobar la extensión mientras editas? Usa el Contador de palabras de TextToools y después vuelve a leer el mensaje para revisar su claridad.",
+              "Hasta la próxima, El equipo de TextToools"
+            ],
+            "paragraphsAfterBullets": [
+              "El ejemplo parte de una observación breve, propone una acción concreta y ofrece un enlace relacionado. No intenta incluir todas las herramientas, anunciar un hito inventado ni exigir una compra. Si el consejo no encaja con una persona o situación concreta, se puede ignorar y aun así queda claro de qué trataba el correo."
+            ]
+          },
+          {
+            "heading": "Escribe asuntos y preencabezados que cumplan la promesa",
+            "paragraphs": [
+              "El asunto y el preencabezado funcionan juntos como una vista previa breve. Haz que ambos sean específicos y fieles al contenido. «Una comprobación rápida antes de enviar un borrador» indica el tema y sugiere una acción manejable. «No te creerás este secreto» crea suspense sin contexto y puede decepcionar a quien abra el mensaje.",
+              "Redacta el asunto después de definir la idea central. Prueba varios enfoques: el problema («Cuando cuesta leer un borrador»), la acción («Prueba la revisión de la primera frase») o el resultado («Haz que la estructura sea más fácil de revisar»). Elige el que mejor represente el correo, no el que suene más estridente por sí solo.",
+              "Utiliza el preencabezado para añadir información, no para repetir el asunto. Si el asunto es «Prueba la revisión de la primera frase», el preencabezado podría decir «Una forma de dos minutos de revisar la estructura de un borrador». Evita dejar el texto predeterminado «Ver este correo en el navegador» si puedes controlar la vista previa. Comprueba el envío en la plataforma y en una pantalla pequeña; el espacio visible cambia según el cliente y el dispositivo.",
+              "No conviertas el asunto en una promesa que el correo no pueda respaldar. Si ofreces un descuento, explica sus condiciones reales. Si mencionas una fecha límite, asegúrate de que exista y aparezca en el mensaje. Una vista previa honesta genera expectativas más fiables que un truco capaz de conseguir una apertura y perder confianza."
+            ]
+          },
+          {
+            "heading": "Haz que el correo se pueda recorrer y facilite actuar",
+            "paragraphs": [
+              "Muchas personas leen el correo en ratos cortos y en pantallas estrechas. Coloca la idea principal cerca del inicio, utiliza títulos descriptivos en los números largos, dedica cada párrafo a una idea y haz que los enlaces indiquen adónde llevan. «Lee la guía» es más útil que «Haz clic aquí» si la frase explica qué guía es.",
+              "Elige una llamada a la acción principal. Si quieres que la persona lea un artículo, responda una pregunta, se inscriba en un evento y compre un producto en el mismo envío, las peticiones compiten entre sí. Puede haber enlaces secundarios, pero el siguiente paso principal debe ser fácil de encontrar y su relación con el tema debe estar clara. No todos los correos necesitan una llamada de venta; un ejercicio breve o una pregunta pueden ser el paso adecuado.",
+              "Diseña para quien no carga las imágenes. Mantén en texto la información esencial, añade texto alternativo útil a las imágenes informativas y utiliza buen contraste y jerarquía clara. Prueba el mensaje en la plataforma que piensas usar y envíate una copia. Antes de enviar, comprueba el asunto y la vista previa, los saltos de línea, los enlaces, las imágenes, el diseño móvil y el pie.",
+              "La newsletter debería tener sentido si alguien la reenvía o la lee sin contexto previo. Nombra el evento, recurso o producto, en lugar de depender de «esto» o «lo que comentamos la semana pasada». Personalizar el saludo solo ayuda si los datos de la lista funcionan bien; dejar un nombre en blanco puede parecer menos cercano, no más."
+            ]
+          },
+          {
+            "heading": "Elige una frecuencia que puedas mantener",
+            "paragraphs": [
+              "Tener un calendario ayuda a que el lector sepa qué esperar, pero ser constante no significa enviar mensajes por obligación. Empieza con la frecuencia mínima que te permita encontrar algo útil, redactarlo, revisarlo y enviarlo bien. Para algunas organizaciones será mensual; para otras, cada dos semanas o solo cuando haya novedades relevantes.",
+              "Prepara un plan editorial ligero con algunos temas futuros, no una pila de correos terminados que no tendrás tiempo de comprobar. Anota preguntas interesantes de los lectores y momentos de tu trabajo. Antes de redactar cada número, confirma que la idea sigue siendo importante y que puedes ofrecer algo útil ahora. Si no, aplázala en lugar de rellenar el mensaje.",
+              "Define un proceso sencillo: elegir la idea, reunir datos y enlaces, redactar, verificar afirmaciones y permisos, editar, probar el correo y programarlo o enviarlo. Una persona puede asumir varios papeles, pero una segunda lectura ayuda a detectar enlaces rotos, frases confusas o notas internas olvidadas. Si se retrasa un envío, explica el cambio de frecuencia en vez de seguir prometiendo un ritmo que no puedes cumplir."
+            ]
+          },
+          {
+            "heading": "El permiso, la privacidad y el pie también importan",
+            "paragraphs": [
+              "Envía la newsletter a personas que tengan un motivo adecuado para recibirla y una forma clara de cambiar sus preferencias o darse de baja. No des por hecho que encontrar una dirección de correo en internet, hacer una venta puntual o importar una lista antigua significa que alguien espera recibir mensajes periódicos. Utiliza un proceso de suscripción apropiado para tu público, tu proveedor y la normativa aplicable.",
+              "Las reglas del correo varían según el país y el tipo de mensaje. En Estados Unidos, la guía CAN-SPAM de la FTC para correos comerciales incluye requisitos como identificar correctamente al remitente, indicar una dirección postal válida y respetar las solicitudes de baja. Otras regiones pueden imponer obligaciones de consentimiento y privacidad distintas o adicionales. Esta guía trata sobre redacción, no es asesoramiento jurídico; comprueba los requisitos vigentes en los lugares donde estáis tú y tus suscriptores.",
+              "Explica con sinceridad qué recibirá la persona y con qué frecuencia. Recoge solo los datos necesarios, protege la lista y no compartas ni reutilices los datos de suscriptores fuera de las expectativas y permisos comunicados. La información de privacidad y el enlace de baja no son adornos del pie: forman parte de una relación respetuosa por correo."
+            ]
+          },
+          {
+            "heading": "Lista de comprobación de dos minutos antes del envío",
+            "paragraphs": [
+              "Antes de enviar, lee el correo desde el punto de vista de quien se suscribió. Si necesita una larga explicación interna para entenderse, todavía no está listo."
+            ],
+            "bullets": [
+              "¿Se entiende quién lo envía y qué tipo de newsletter es?",
+              "¿El asunto describe la idea principal y el preencabezado aporta algo útil?",
+              "¿El primer párrafo da un motivo para seguir leyendo?",
+              "¿Hay una idea central, un ejemplo o una historia útil?",
+              "¿Las afirmaciones, nombres, citas, enlaces, fechas y ofertas son correctos y están aprobados?",
+              "¿El siguiente paso principal es claro, pertinente y fácil de realizar?",
+              "¿Se puede recorrer en un teléfono y entender si las imágenes no se cargan?",
+              "¿Son correctos la expectativa de suscripción, los datos del remitente, la información de privacidad y los controles de baja para el público y la región?",
+              "¿Alguien ha recibido y revisado una copia de prueba antes del envío real?"
+            ],
+            "paragraphsAfterBullets": [
+              "Si el número no cumple un punto, corrige ese aspecto en vez de reescribirlo entero por instinto. El objetivo no es crear una voz de marca perfecta: es enviar un mensaje útil y fiable que parezca escrito por una persona real de una organización real.",
+              "Y si esta vez no tienes una idea útil, no inventes una solo para ocupar una fecha. La guía de Mailchimp para escribir newsletters lo resume así: envía cuando tengas algo que decir. La bandeja de entrada de un lector no es un calendario de contenidos vacío."
+            ]
+          },
+          {
+            "heading": "Sobre el autor",
+            "paragraphs": [
+              "Escrito por el fundador de TextToools. Creo herramientas de texto que respetan la privacidad porque pienso que tu texto no debería tener que salir de tu navegador."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Redacción de newsletters por correo electrónico",
+            "publisher": "Guía de estilo de Mailchimp",
+            "url": "https://styleguide.mailchimp.com/writing-email-newsletters/"
+          },
+          {
+            "title": "Ejemplos y consejos para newsletters por correo",
+            "publisher": "Mailchimp",
+            "url": "https://mailchimp.com/resources/email/email-newsletter-examples/"
+          },
+          {
+            "title": "Ley CAN-SPAM: guía de cumplimiento para empresas",
+            "publisher": "Federal Trade Commission",
+            "url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"
+          }
+        ]
+      },
       "how-to-create-content-calendar": {
         "modified": "2026-12-01",
         "image": "blog-images/es/how-to-create-content-calendar.svg",

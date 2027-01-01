@@ -1,3 +1,5 @@
+import { verifyTurnstile } from '../_shared/turnstile'
+
 type ContactCategory = 'contact' | 'bug'
 
 type ContactEnvironment = {
@@ -70,42 +72,6 @@ function normalizePayload(value: unknown): ContactPayload | null {
     subject: subject.trim().replace(/[\r\n]/g, ' '),
     turnstileToken,
     website,
-  }
-}
-
-async function verifyTurnstile(
-  token: string,
-  category: ContactCategory,
-  request: Request,
-  env: ContactEnvironment,
-): Promise<'valid' | 'invalid' | 'unavailable'> {
-  const form = new FormData()
-  form.set('secret', env.TURNSTILE_SECRET_KEY)
-  form.set('response', token)
-  const remoteAddress = request.headers.get('CF-Connecting-IP')
-  if (remoteAddress) form.set('remoteip', remoteAddress)
-
-  try {
-    const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-      method: 'POST',
-      body: form,
-    })
-    if (!response.ok) {
-      console.error('Turnstile verification service returned an error.', response.status)
-      return 'unavailable'
-    }
-
-    const result: unknown = await response.json()
-    const expectedHostname = new URL(env.ALLOWED_ORIGIN).hostname
-    if (!isRecord(result)) return 'unavailable'
-    return result.success === true &&
-      result.hostname === expectedHostname &&
-      result.action === category
-      ? 'valid'
-      : 'invalid'
-  } catch (error) {
-    console.error('Unable to verify the contact form challenge.', error)
-    return 'unavailable'
   }
 }
 

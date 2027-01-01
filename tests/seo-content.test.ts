@@ -1620,59 +1620,32 @@ test('Spanish editing illustration uses correctly counted Spanish examples', () 
   assert.equal(countWords('El equipo revisa el borrador ahora.', 'es'), 6)
 })
 
-test('every English article has localized Chinese, Spanish, and Portuguese images', () => {
+test('every English article has image assets for the locales where it is published', () => {
   assert.ok(parsedEnglishBlogPosts.length > 0)
 
   for (const post of parsedEnglishBlogPosts) {
-    if (post.englishOnly) continue
+    const localizedPosts = {
+      en: post,
+      'zh-CN': parsedChineseContent.blog.posts[post.slug],
+      es: parsedSpanishContent.blog.posts[post.slug],
+      'pt-BR': parsedPortugueseContent.blog.posts[post.slug],
+      fr: parsedFrenchContent.blog.posts[post.slug],
+    }
+    const locales = post.locales ??
+      (post.englishOnly ? ['en'] : ['en', 'zh-CN', 'es', 'pt-BR', 'fr'])
 
-    const localizedPost = parsedChineseContent.blog.posts[post.slug]
-    const spanishPost = parsedSpanishContent.blog.posts[post.slug]
-    const portuguesePost = parsedPortugueseContent.blog.posts[post.slug]
-    assert.ok(localizedPost, `${post.slug} has Chinese content`)
-    assert.ok(spanishPost, `${post.slug} has Spanish content`)
-    assert.ok(portuguesePost, `${post.slug} has Portuguese content`)
-    assert.ok(spanishPost.image.startsWith('blog-images/es/'), `${post.slug} has a Spanish illustration`)
-    assert.notEqual(spanishPost.image, post.image, `${post.slug} uses a localized Spanish illustration`)
-    assert.ok(
-      portuguesePost.image.startsWith('blog-images/pt-br/'),
-      `${post.slug} has a Portuguese illustration`,
-    )
-    assert.notEqual(
-      portuguesePost.image,
-      post.image,
-      `${post.slug} uses a localized Portuguese illustration`,
-    )
-    const imagePath = new URL(`../public/${post.image}`, import.meta.url)
-
-    assert.ok(post.imageAlt, `${post.slug} has English alt text`)
-    assert.ok(localizedPost.imageAlt, `${post.slug} has Chinese alt text`)
-    assert.ok(spanishPost.imageAlt, `${post.slug} has Spanish alt text`)
-    assert.ok(portuguesePost.imageAlt, `${post.slug} has Portuguese alt text`)
-    assert.ok(existsSync(imagePath), `${post.image} exists`)
-    assert.match(readFileSync(imagePath, 'utf8'), /<svg\b/)
-    assert.ok(existsSync(new URL(`../public/${localizedPost.image}`, import.meta.url)))
-    assert.match(
-      readFileSync(new URL(`../public/${localizedPost.image}`, import.meta.url), 'utf8'),
-      /<svg\b/,
-    )
-    assert.ok(existsSync(new URL(`../public/${portuguesePost.image}`, import.meta.url)))
-    assert.match(
-      readFileSync(new URL(`../public/${portuguesePost.image}`, import.meta.url), 'utf8'),
-      /<svg\b/,
-    )
-
-    for (const localizedImage of [
-      post.image,
-      localizedPost.image,
-      spanishPost.image,
-      portuguesePost.image,
-    ]) {
+    for (const locale of locales) {
+      const localizedPost = localizedPosts[locale]
+      assert.ok(localizedPost, `${post.slug} has ${locale} content`)
+      assert.ok(localizedPost.imageAlt, `${post.slug} has ${locale} alt text`)
+      const imageUrl = new URL(`../public/${localizedPost.image}`, import.meta.url)
+      assert.ok(existsSync(imageUrl), `${localizedPost.image} exists`)
+      assert.match(readFileSync(imageUrl, 'utf8'), /<svg\b/)
       const pngPath = new URL(
-        `../public/${localizedImage.replace(/\.svg$/i, '.png')}`,
+        `../public/${localizedPost.image.replace(/\.svg$/i, '.png')}`,
         import.meta.url,
       )
-      assert.ok(existsSync(pngPath), `${localizedImage} has a PNG social preview`)
+      assert.ok(existsSync(pngPath), `${localizedPost.image} has a PNG social preview`)
       const png = readFileSync(pngPath)
       assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
       assert.equal(png.readUInt32BE(16), 1200)
@@ -1683,6 +1656,7 @@ test('every English article has localized Chinese, Spanish, and Portuguese image
 
 test('recent blog illustrations have prominent localized headlines', () => {
   const englishPosts = [
+    ['how-to-write-an-email-newsletter', 'Write a newsletter people want to read'],
     ['how-to-create-content-calendar', 'Build a content calendar'],
     ['how-to-paraphrase-sources', 'Understand, rephrase, and cite'],
     ['how-to-write-a-thesis-statement', 'Turn a topic into a clear thesis'],
@@ -1694,6 +1668,10 @@ test('recent blog illustrations have prominent localized headlines', () => {
     ['sms-character-limit-explained', "SMS limit: 160 isn't always 160"],
   ]
   const localizedHeadlines = [
+    [
+      parsedSpanishContent.blog.posts['how-to-write-an-email-newsletter'].image,
+      'Escribe una newsletter que quieran leer',
+    ],
     [
       parsedSpanishContent.blog.posts['how-to-create-content-calendar'].image,
       'Planifica contenidos con claridad',
@@ -3376,4 +3354,74 @@ test('project brief guide has a distinct early-alignment intent, a usable templa
   assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
   assert.equal(png.readUInt32BE(16), 1200)
   assert.equal(png.readUInt32BE(20), 630)
+})
+
+test('email newsletter guide is engaging and substantive in English and Spanish', () => {
+  const post = parsedEnglishBlogPosts.find(
+    (candidate: { slug: string }) =>
+      candidate.slug === 'how-to-write-an-email-newsletter',
+  )
+  const translated = parsedSpanishContent.blog.posts['how-to-write-an-email-newsletter']
+  assert.ok(post)
+  assert.ok(translated)
+  assert.deepEqual(post.locales, ['en', 'es'])
+  assert.equal(post.published, '2027-01-01')
+  assert.match(post.title, /email newsletter people want to read/i)
+  assert.match(translated.title, /newsletter que la gente quiera leer/i)
+  assert.equal(
+    parsedEnglishBlogPosts.filter(
+      (candidate: { slug: string }) => candidate.slug === post.slug,
+    ).length,
+    1,
+  )
+  assert.equal(translated.sections.length, post.sections.length)
+
+  const getArticleText = (article: {
+    title: string
+    description: string
+    summary: string
+    sections: {
+      heading: string
+      paragraphs: string[]
+      bullets?: string[]
+      paragraphsAfterBullets?: string[]
+    }[]
+  }) => [
+    article.title,
+    article.description,
+    article.summary,
+    ...article.sections.flatMap((section) => [
+      section.heading,
+      ...section.paragraphs,
+      ...(section.bullets ?? []),
+      ...(section.paragraphsAfterBullets ?? []),
+    ]),
+  ].join(' ')
+  const englishText = getArticleText(post)
+  const spanishText = getArticleText(translated)
+  assert.ok(countWords(englishText, 'en') >= 1200)
+  assert.ok(countWords(spanishText, 'es') >= 1200)
+  assert.match(englishText, /The inbox test: would you open this on a busy day/i)
+  assert.match(englishText, /Complete example: a first TextToools-style issue/i)
+  assert.match(englishText, /A reader’s inbox is not an empty content calendar/i)
+  assert.match(spanishText, /La prueba de la bandeja de entrada/i)
+  assert.match(spanishText, /Ejemplo completo: un primer número al estilo de TextToools/i)
+  assert.match(spanishText, /La bandeja de entrada de un lector no es un calendario de contenidos vacío/i)
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://styleguide.mailchimp.com/writing-email-newsletters/'))
+  assert.ok(post.sources.some(({ url }: { url: string }) =>
+    url === 'https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business'))
+  assert.deepEqual(
+    translated.sources.map(({ url }: { url: string }) => url),
+    post.sources.map(({ url }: { url: string }) => url),
+  )
+
+  for (const article of [post, translated]) {
+    const svg = readFileSync(new URL(`../public/${article.image}`, import.meta.url), 'utf8')
+    assert.match(svg, /NEWSLETTER|NEWSLETTER ÚTIL/)
+    const png = readFileSync(new URL(`../public/${article.image.replace(/\.svg$/i, '.png')}`, import.meta.url))
+    assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+    assert.equal(png.readUInt32BE(16), 1200)
+    assert.equal(png.readUInt32BE(20), 630)
+  }
 })

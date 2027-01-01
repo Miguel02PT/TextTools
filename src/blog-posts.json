@@ -1,5 +1,169 @@
 [
   {
+    "slug": "how-to-write-an-email-newsletter",
+    "published": "2027-01-01",
+    "locales": ["en", "es"],
+    "title": "How to Write an Email Newsletter People Want to Read: Template and Examples | TextToools",
+    "description": "Write an email newsletter with a clear reader promise, one useful idea, a human opening, and a focused next step. Includes a copyable issue template and a complete example.",
+    "summary": "A newsletter feels less like a broadcast and more like a note worth opening when it helps one kind of reader do one useful thing. Build a repeatable format, tell a small true story, and use this template to draft your first issue.",
+    "image": "blog-images/email-newsletter.svg",
+    "imageAlt": "A focused newsletter pairs a useful opening, one clear idea, and a single next step.",
+    "sections": [
+      {
+        "heading": "The inbox test: would you open this on a busy day?",
+        "paragraphs": [
+          "Picture a reader opening their inbox between two tasks. One message says “January news” and offers six updates, three offers, and a link to a company announcement. Another says “A quick way to make your next draft easier to scan” and gives one practical tip. The second message makes a clearer promise before the reader opens it. That is the job of a useful newsletter: earn attention by being worth the small interruption.",
+          "A newsletter is a recurring email for people who chose to hear from a person, publication, organization, or business. It can share a story, lesson, curated links, product news, or an invitation. But “we have updates” is not a reader benefit on its own. A newsletter becomes recognizable when subscribers know who it is for, what kind of value it brings, and roughly when it will arrive.",
+          "This guide is for small businesses, independent creators, writers, and teams creating an editorial or customer newsletter. It is not a magic formula for opens or sales. It is a practical way to make each issue clearer, more personal, and easier to finish."
+        ]
+      },
+      {
+        "heading": "Make one reader a promise you can keep",
+        "paragraphs": [
+          "Before choosing a subject line, write a one-sentence promise: “Every [period], [reader] gets [useful thing] to help them [do something].” For example: “Once a month, people who write for work get one practical editing idea they can use before they send a draft.” The promise is an editorial filter, not copy you have to paste into every issue.",
+          "Be specific enough that a reader can decide whether the newsletter is for them. “News, tips, and offers from our company” could describe nearly any mailing list. “One short note each month with a writing exercise, a useful text tool, and a real example” gives a more concrete expectation. Only promise a cadence and content you can maintain. It is better to send a useful note when you have one than to send filler because the calendar says so.",
+          "Choose the primary audience, even if other people may also subscribe. A small bookstore might write for local readers looking for a thoughtful weekend read. A software company might write for people trying to get a recurring task done with less friction. When one issue tries to speak equally to prospects, current customers, job applicants, and partners, it often becomes a stack of disconnected announcements.",
+          "Write down what the newsletter is not. It may not be a support inbox, a full product changelog, a weekly sales flyer, or a place to repost every social update. Clear exclusions protect the reader’s time and make editorial decisions easier."
+        ]
+      },
+      {
+        "heading": "Give every issue one central idea",
+        "paragraphs": [
+          "A strong issue usually has one central idea, even if it includes a few links or announcements. Start by asking what the reader will know, notice, or be able to do after reading. If you cannot answer in one plain sentence, the draft may contain several competing issues. Save the extra material for a later email or a page where readers can explore it at their own pace.",
+          "A useful way to find the idea is to start with a real moment: a question a customer asked, a mistake the team corrected, a small method that saved an unnecessary step, or a surprising detail from your work. Do not invent a dramatic origin story. Ordinary specifics often make a better opening than a grand claim because readers can recognize the situation.",
+          "Then connect the moment to the takeaway. If a reader asks how to make a draft easier to review, do not jump straight to “We launched three features.” Explain the small principle first, show what it looks like, and mention a relevant product or resource only if it genuinely helps with that next step. This order makes the issue useful even to a subscriber who is not ready to buy anything."
+        ]
+      },
+      {
+        "heading": "A copyable newsletter issue template",
+        "paragraphs": [
+          "Use this plain-text structure for a first draft. It works for a small business or solo creator and can later be adapted to a designed email. Replace the prompts, delete sections that do not serve this issue, and keep the reader’s promised value ahead of internal updates."
+        ],
+        "bullets": [
+          "From name: [A recognizable person, publication, or business name]",
+          "Subject: [A specific, honest preview of the main idea]",
+          "Preheader: [One extra detail that helps the reader decide to open]",
+          "Opening: [A short real moment, question, observation, or useful fact]",
+          "Main idea: [One clear lesson, story, or update, with the context needed to understand it]",
+          "Try this: [A small action the reader can take, when appropriate]",
+          "One next step: [A relevant link, reply, registration, or product page]",
+          "Sign-off: [A human closing in the same voice as the rest of the email]",
+          "Footer: [Required sender details, preference or unsubscribe controls, and other disclosures for your audience and jurisdiction]"
+        ],
+        "paragraphsAfterBullets": [
+          "The template is a starting point, not a rule that every newsletter needs every block. If the main idea is already clear, do not add a separate “news” section just to fill space. If the issue is an important service notice rather than editorial content, label it accordingly instead of disguising it as a friendly story."
+        ]
+      },
+      {
+        "heading": "Build an opening that sounds human, not manufactured",
+        "paragraphs": [
+          "A human opening gives the reader a reason to keep going. It can be a question, a specific moment, a short observation, or the problem the issue will help solve. It does not have to begin with “I hope this email finds you well,” and it should not pretend that the sender and subscriber have a personal relationship they do not have.",
+          "Compare these openings. “We are excited to share our latest news and updates” describes the sender’s excitement but gives the reader no clue what follows. “A long draft is hard to trim when every sentence feels important. Try marking the one decision you want the reader to make before editing anything else” starts with a recognizable difficulty and offers a direction.",
+          "If you use a story, keep it true and proportional. One small scene can illustrate a lesson; it should not be stretched into a fake customer testimonial or a claim that one anecdote proves a product works for everyone. Get permission before identifying a customer or quoting a private message, and verify any facts that could affect someone’s reputation or privacy.",
+          "Read the opening aloud. Would you say it to a real person? Does it lead naturally to the main idea? If it sounds like a slogan, replace it with a concrete detail. A little personality comes from the way you notice and explain things, not from adding exclamation marks to every sentence."
+        ]
+      },
+      {
+        "heading": "Complete example: a first TextToools-style issue",
+        "paragraphs": [
+          "Here is an illustrative issue for a fictional text-tools newsletter. It is not a claim about a launched TextToools mailing list or subscriber results; it shows how one small idea can move from a useful opening to a single next step."
+        ],
+        "bullets": [
+          "From: TextToools",
+          "Subject: One quick check before you send a draft",
+          "Preheader: Read only the first sentence of each paragraph.",
+          "Hi there,",
+          "A draft can feel clear while you are writing it and still be difficult to scan later. Before you spend another half hour polishing individual words, try this: read only the first sentence of each paragraph.",
+          "Those opening sentences should give a reader a rough map of the message. If they jump between topics, repeat the same point, or hide the main request until the end, the structure may need attention before the wording does.",
+          "Try it on your next email or report. Mark any paragraph that feels out of order, then decide whether to move, combine, or rewrite it.",
+          "Need to check a draft’s length while you edit? Use the TextToools Word Counter, then review the message once more for clarity.",
+          "Until next time, The TextToools team"
+        ],
+        "paragraphsAfterBullets": [
+          "This example has one small observation, one concrete editing action, and one related link. It does not try to include every tool, announce an imaginary milestone, or demand a purchase. If the tip does not fit a particular reader or situation, they can ignore it and still know what the email was about."
+        ]
+      },
+      {
+        "heading": "Write subject lines and preheaders that keep the promise",
+        "paragraphs": [
+          "The subject line and preheader work together as a short preview. Make them specific to the issue and accurate about what is inside. “One quick check before you send a draft” tells a reader the topic and suggests a manageable action. “You won’t believe this secret” creates suspense without useful context and risks disappointing the person who opens it.",
+          "Draft the subject after you know the main idea. Try a few versions with different angles: the problem (“When your draft is hard to scan”), the action (“Try the first-sentence test”), or the outcome (“Make the structure easier to review”). Pick the one that best matches the actual email, not the one that sounds loudest in isolation.",
+          "Use the preheader to add information rather than echo the subject. If the subject is “Try the first-sentence test,” the preheader could be “A two-minute way to check the shape of a draft.” Avoid leaving it as “View this email in your browser” or other boilerplate if you can control the preview text. Check the email in the sending platform and on a small screen; available space varies by client and device.",
+          "Do not treat a subject line as a place to make claims the email cannot support. If an issue offers a discount, state the actual terms clearly. If a subject implies a deadline, make sure the deadline is real and visible in the message. A clear preview builds a more dependable expectation than a trick that may earn one opening and lose trust."
+        ]
+      },
+      {
+        "heading": "Make the email easy to scan and act on",
+        "paragraphs": [
+          "Many people read email in short intervals and on narrow screens. Put the main point near the beginning, use descriptive headings when the issue is long, keep paragraphs focused, and make links say where they lead. A link called “Read the guide” is more useful than “Click here” when the surrounding sentence identifies which guide.",
+          "Choose one primary call to action. If you want the reader to read an article, reply with a question, register for an event, and buy a product in the same issue, those requests compete. Supporting links can still appear, but make the main next step easy to find and explain why it belongs in this issue. Not every email needs a sales CTA; a small exercise or a thoughtful reply can be the right action.",
+          "Design for readers who do not load images. Keep essential information in text, add meaningful alternative text to informative images, and use readable contrast and a clear hierarchy. Test the message in the email service you plan to use and send a proof to yourself. Check the subject and preview, line breaks, links, images, mobile layout, and footer before sending.",
+          "A newsletter should still make sense if someone forwards it or reads it without the original context. Name the event, resource, or product instead of relying on “this” or “the thing we mentioned last week.” Use a greeting only if it works reliably with your list data; an awkward blank name can make a message feel less human, not more."
+        ]
+      },
+      {
+        "heading": "Choose a cadence you can sustain",
+        "paragraphs": [
+          "A schedule helps readers know what to expect, but consistency is not the same as sending on an arbitrary timetable. Start with the smallest cadence that gives you enough time to gather something useful, write it, review it, and send it well. For some organizations that might be monthly; for others it could be every two weeks or only around meaningful releases.",
+          "Make a light editorial plan with a few future themes, not a stack of finished emails you have no time to verify. Keep a note of good reader questions and moments from your work. Before writing each issue, ask whether the idea still matters and whether you can offer something useful now. If not, move it rather than padding the email.",
+          "Set a simple workflow: choose the idea, gather the facts and links, draft, verify claims and permissions, edit, test the email, and schedule or send. One person can hold multiple roles, but a second reader is valuable for catching a broken link, unclear sentence, or accidental internal note. If a send is delayed, tell subscribers when the cadence changes instead of silently promising a frequency you cannot meet."
+        ]
+      },
+      {
+        "heading": "Permission, privacy, and the footer matter",
+        "paragraphs": [
+          "A newsletter should go to people who have an appropriate reason to receive it and a clear way to change their preferences or unsubscribe. Do not assume that finding an email address online, doing business once, or importing an old contact list means someone expects an ongoing newsletter. Use an opt-in process suited to your audience, mailing provider, and applicable laws.",
+          "Email rules differ by country and by message type. In the United States, the FTC’s CAN-SPAM guidance for commercial email covers requirements such as accurate sender information, a valid postal address, and honoring opt-out requests. Other regions may impose different or additional consent and privacy obligations. This guide is writing guidance, not legal advice; check current requirements for the places where you and your subscribers are located.",
+          "Keep the signup description honest about what people will receive and how often. Collect only the data you need, protect the list, and do not share or repurpose subscriber details outside the expectations and permissions you provided. A privacy note and working unsubscribe control are not decorative footer elements; they are part of a respectful email relationship."
+        ]
+      },
+      {
+        "heading": "A pre-send checklist that takes two minutes",
+        "paragraphs": [
+          "Before sending, read the email from the subscriber’s point of view. If the message needs a long internal explanation to make sense, it is not ready yet."
+        ],
+        "bullets": [
+          "Can a reader tell who sent this and what kind of newsletter it is?",
+          "Does the subject accurately preview the main idea, with a useful preheader?",
+          "Does the first paragraph give the reader a reason to continue?",
+          "Is there one central takeaway, example, or useful story?",
+          "Are claims, names, quotations, links, dates, and offers accurate and approved?",
+          "Is the main next step obvious, relevant, and easy to use?",
+          "Can the message be scanned on a phone and understood with images disabled?",
+          "Are the signup expectations, sender details, privacy information, and unsubscribe controls correct for the audience and location?",
+          "Did someone send and review a test copy before the real send?"
+        ],
+        "paragraphsAfterBullets": [
+          "If the issue fails one item, fix that item rather than rewriting the whole email by reflex. The goal is not a perfectly polished brand voice; it is a useful, trustworthy message that sounds like a real person at a real organization.",
+          "And if you have no useful idea this time, do not invent one just to fill a slot. Mailchimp’s own newsletter writing guidance puts the principle simply: send when you have something to say. A reader’s inbox is not an empty content calendar."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. I build privacy-respecting text tools because I believe your text should not have to leave your browser."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Writing Email Newsletters",
+        "publisher": "Mailchimp Content Style Guide",
+        "url": "https://styleguide.mailchimp.com/writing-email-newsletters/"
+      },
+      {
+        "title": "Email Newsletter Examples and Writing Guidance",
+        "publisher": "Mailchimp",
+        "url": "https://mailchimp.com/resources/email/email-newsletter-examples/"
+      },
+      {
+        "title": "CAN-SPAM Act: A Compliance Guide for Business",
+        "publisher": "Federal Trade Commission",
+        "url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"
+      }
+    ]
+  },
+  {
     "slug": "how-to-write-a-project-brief",
     "published": "2026-12-28",
     "englishOnly": true,

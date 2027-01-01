@@ -107,7 +107,7 @@ type TurnstileApi = {
     container: HTMLElement,
     options: {
       sitekey: string
-      action: 'contact' | 'bug'
+      action: 'contact' | 'bug' | 'newsletter'
       callback: (token: string) => void
       'expired-callback': () => void
       'error-callback': () => void
@@ -194,6 +194,7 @@ export type BlogPost = {
   published: string
   modified?: string
   englishOnly?: boolean
+  locales?: Locale[]
   title: string
   description: string
   summary: string
@@ -605,7 +606,7 @@ function TurnstileWidget({
   unavailableLabel,
 }: {
   siteKey: string
-  action: 'contact' | 'bug'
+  action: 'contact' | 'bug' | 'newsletter'
   onToken: (token: string) => void
   unavailableLabel: string
 }) {
@@ -813,6 +814,157 @@ function FeedbackForm({
   )
 }
 
+function NewsletterSignup({
+  locale,
+  localizedContent,
+  privacyHref,
+}: {
+  locale: Locale
+  localizedContent?: LocalizedContent
+  privacyHref: string
+}) {
+  const text = getLocaleSite(locale, localizedContent)
+  const [submissionMessage, setSubmissionMessage] = useState(() =>
+    new URLSearchParams(window.location.search).get('newsletter') === 'confirmed'
+      ? text?.newsletterConfirmed ?? 'Your subscription is confirmed. Thanks for joining us.'
+      : '',
+  )
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const [turnstileWidgetVersion, setTurnstileWidgetVersion] = useState(0)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const formEndpoint = import.meta.env.VITE_NEWSLETTER_FORM_ENDPOINT
+  const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY
+  const formEnabled = Boolean(formEndpoint && turnstileSiteKey)
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!formEndpoint || !turnstileSiteKey || !turnstileToken || isSubmitting) return
+
+    const form = event.currentTarget
+    const formData = new FormData(form)
+    setIsSubmitting(true)
+    setSubmissionMessage(text?.newsletterSending ?? 'Submitting your signup…')
+
+    try {
+      const response = await fetch(formEndpoint, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: formData.get('email'),
+          consent: formData.get('consent') === 'yes',
+          locale,
+          turnstileToken,
+          website: formData.get('website'),
+        }),
+      })
+      if (!response.ok) throw new Error(`Newsletter service returned ${response.status}`)
+      form.reset()
+      setTurnstileToken('')
+      setTurnstileWidgetVersion((version) => version + 1)
+      setSubmissionMessage(text?.newsletterSubmitted
+        ?? 'Check your inbox for an email to confirm your subscription.')
+    } catch (error) {
+      console.error('Unable to submit the newsletter signup.', error)
+      setTurnstileToken('')
+      setTurnstileWidgetVersion((version) => version + 1)
+      setSubmissionMessage(text?.newsletterFailed
+        ?? 'We could not start your subscription. Please try again later.')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return (
+    <section
+      id="newsletter-signup"
+      aria-labelledby="newsletter-heading"
+      className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"
+    >
+      <div className="max-w-2xl">
+        <h2 id="newsletter-heading" className="text-xl font-semibold tracking-tight text-slate-900">
+          {text?.newsletterHeading ?? 'Useful notes for people who work with text'}
+        </h2>
+        <p className="mt-2 text-sm leading-6 text-slate-600">
+          {text?.newsletterIntro
+            ?? 'Get practical writing ideas, thoughtful examples, and notable TextToools updates by email.'}
+        </p>
+        {formEnabled ? (
+          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+            <label className="block space-y-1.5 text-sm font-medium text-slate-700">
+              {text?.newsletterEmail ?? 'Email address'}
+              <input
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                maxLength={254}
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-slate-500"
+              />
+            </label>
+            <label aria-hidden="true" className="hidden">
+              <span>Leave this field empty</span>
+              <input
+                aria-hidden="true"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </label>
+            <label className="flex items-start gap-2 text-sm leading-6 text-slate-600">
+              <input
+                name="consent"
+                type="checkbox"
+                value="yes"
+                required
+                className="mt-1 h-4 w-4 rounded border-slate-300 accent-slate-900"
+              />
+              <span>
+                {text?.newsletterConsent
+                  ?? 'I agree to receive the TextToools newsletter by email. I can unsubscribe at any time.'}
+                {' '}
+                <a
+                  href={privacyHref}
+                  className="font-medium text-slate-800 underline decoration-slate-300 underline-offset-4 hover:text-slate-950"
+                >
+                  {text?.newsletterPrivacyLink ?? 'Privacy policy'}
+                </a>
+              </span>
+            </label>
+            <TurnstileWidget
+              key={turnstileWidgetVersion}
+              siteKey={turnstileSiteKey}
+              action="newsletter"
+              onToken={setTurnstileToken}
+              unavailableLabel={text?.newsletterChallengeUnavailable
+                ?? 'The anti-spam check is unavailable. Please try again later.'}
+            />
+            <button
+              type="submit"
+              disabled={!turnstileToken || isSubmitting}
+              className="rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+            >
+              {text?.newsletterSubmit ?? 'Subscribe'}
+            </button>
+          </form>
+        ) : (
+          <p role="status" className="mt-4 rounded-lg bg-slate-50 px-3 py-2 text-sm leading-6 text-slate-600">
+            {text?.newsletterNotConfigured ?? 'Newsletter signups will be available here soon.'}
+          </p>
+        )}
+        {submissionMessage ? (
+          <p role="status" aria-live="polite" className="mt-4 text-sm leading-6 text-slate-700">
+            {submissionMessage}
+          </p>
+        ) : null}
+      </div>
+    </section>
+  )
+}
+
 function App({ localizedContent, blogPosts }: {
   localizedContent?: LocalizedContent
   blogPosts: readonly BlogPost[]
@@ -851,7 +1003,8 @@ function App({ localizedContent, blogPosts }: {
   const requestedBlogPost = routeBlogSlug
     ? sortedBlogPosts.find((post) => post.slug === routeBlogSlug)
     : undefined
-  const isEnglishOnlyBlogPost = Boolean(requestedBlogPost?.englishOnly)
+  const blogPostLocales = requestedBlogPost?.locales ??
+    (requestedBlogPost?.englishOnly ? ['en'] : ['en', 'zh-CN', 'es', 'pt-BR', 'fr'])
   const availableBlogPosts = getBlogPostsForLocale(sortedBlogPosts, locale)
   const routeKind = resolveRouteKind(
     relativePath,
@@ -871,25 +1024,24 @@ function App({ localizedContent, blogPosts }: {
   const copy = (english: string, chineseText: string) =>
     localizedCopy(locale, english, chineseText, localizedContent)
   const localizedHref = (path = '') => `${basePath}${localePrefix}${path}`
-  const englishLanguageHref = `${basePath}${relativePath}`
-  const chineseLanguageHref = isEnglishOnlyBlogPost
-    ? `${basePath}zh-cn/blog/`
-    : `${basePath}zh-cn/${relativePath}`
-  const spanishLanguageHref = isEnglishOnlyBlogPost
-    ? `${basePath}es/blog/`
-    : `${basePath}es/${relativePath}`
-  const portugueseLanguageHref = isEnglishOnlyBlogPost
-    ? `${basePath}pt-br/blog/`
-    : `${basePath}pt-br/${relativePath}`
-  const frenchLanguageHref = isEnglishOnlyBlogPost
-    ? `${basePath}fr/blog/`
-    : `${basePath}fr/${relativePath}`
+  const languageHref = (targetLocale: Locale) => {
+    const targetLocalePrefix = targetLocale === 'en' ? ''
+      : targetLocale === 'zh-CN' ? 'zh-cn/'
+        : targetLocale === 'es' ? 'es/'
+          : targetLocale === 'pt-BR' ? 'pt-br/' : 'fr/'
+    const targetPath = routeBlogSlug &&
+      requestedBlogPost &&
+      !blogPostLocales.includes(targetLocale)
+      ? 'blog/'
+      : relativePath
+    return `${basePath}${targetLocalePrefix}${targetPath}`
+  }
   const languageOptions: { locale: Locale; href: string; label: string }[] = [
-    { locale: 'en', href: englishLanguageHref, label: 'English' },
-    { locale: 'zh-CN', href: chineseLanguageHref, label: '简体中文' },
-    { locale: 'es', href: spanishLanguageHref, label: 'Español' },
-    { locale: 'pt-BR', href: portugueseLanguageHref, label: 'Português' },
-    { locale: 'fr', href: frenchLanguageHref, label: 'Français' },
+    { locale: 'en', href: languageHref('en'), label: 'English' },
+    { locale: 'zh-CN', href: languageHref('zh-CN'), label: '简体中文' },
+    { locale: 'es', href: languageHref('es'), label: 'Español' },
+    { locale: 'pt-BR', href: languageHref('pt-BR'), label: 'Português' },
+    { locale: 'fr', href: languageHref('fr'), label: 'Français' },
   ]
   const routeToolId = relativePath.match(/^tools\/([^/]+)\/?$/)?.[1]
   const routeTool = toolList.find((tool) => tool.id === routeToolId)
@@ -3656,6 +3808,23 @@ function App({ localizedContent, blogPosts }: {
                 <p>
                   {localeText?.privacyForms ?? 'Submitting a contact or bug report sends your name (if provided), reply email, subject, message, form type, and page path to TextToools. Cloudflare Turnstile checks the anti-spam token and receives your connection IP for verification. Resend delivers the message to the project mailbox. Delivered emails are retained there according to that mailbox’s settings. Resend states that its Free plan retains email event data for 30 days. Do not include passwords, payment details, or private document text.'}
                 </p>
+                <h2 className="text-lg font-semibold text-slate-900">
+                  {localeText?.privacyNewsletterHeading ?? 'Newsletter'}
+                </h2>
+                <p>
+                  {localeText?.privacyNewsletter
+                    ?? 'If you subscribe, your email address is sent to Brevo to deliver a double opt-in confirmation. Brevo adds it to the TextToools newsletter list only after you confirm, stores the subscription status, and processes newsletter delivery and unsubscribe requests. Cloudflare Turnstile checks the signup for spam and receives your connection IP for verification. You can unsubscribe using the link in any newsletter email.'}
+                </p>
+                <p>
+                  <a
+                    href="https://www.brevo.com/legal/privacypolicy/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-slate-900"
+                  >
+                    {localeText?.privacyNewsletterProvider ?? 'Read Brevo’s privacy policy.'}
+                  </a>
+                </p>
                 <h2 className="text-lg font-semibold text-slate-900">{localeText?.privacyStorageHeading ?? 'Local storage and analytics'}</h2>
                 <p>
                   {localeText?.privacyStorage ?? 'Calendar events, Browser Notepad notes, and Daily To-Do List entries are saved in this browser by default. If you choose account sync and verify your email, copies of those items are stored in Google Firebase so you can access them on other devices; they are not end-to-end encrypted. Firebase Authentication processes your email address and, if you choose Google sign-in, Google shares basic account details such as your name and email with Firebase Authentication. Other tool text is not saved or uploaded, and no account is required to use the tools. We do not currently use Cloudflare Web Analytics. We use Google Analytics 4 (GA4) to understand site usage only after you explicitly accept. If you reject or make no choice, the GA4 tag is not loaded and no GA4 requests are sent. With consent, GA4 records page views, tool starts, generated results, and copy, download, or calendar-add actions. Your choice is stored in this browser’s local storage and can be changed at any time using Privacy settings. GA4 never receives notes, tasks, calendar events, text entered into other tools, search terms, replacement values, or generated output.'}
@@ -3723,6 +3892,11 @@ function App({ localizedContent, blogPosts }: {
               </p>
               <p className="mt-4 text-sm text-slate-500">{blogSummary}</p>
             </div>
+            <NewsletterSignup
+              locale={locale}
+              localizedContent={localizedContent}
+              privacyHref={localizedHref('privacy/')}
+            />
             {featuredBlogPost ? (
               <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white md:grid md:grid-cols-2">
                 <a
@@ -4395,6 +4569,9 @@ function App({ localizedContent, blogPosts }: {
               </a>
               <a href={localizedHref('blog/')} className="text-slate-500 hover:text-slate-900">
                 {localeText?.blog ?? 'Blog'}
+              </a>
+              <a href={localizedHref('blog/#newsletter-signup')} className="text-slate-500 hover:text-slate-900">
+                {localeText?.newsletterLink ?? 'Newsletter'}
               </a>
             </nav>
 

@@ -87,3 +87,36 @@ them before setup. Do not upgrade or add billing details without explicit approv
 Before enabling production delivery, ensure the Privacy page accurately describes the
 providers and data sent by the forms. That factual update is separate from the broader
 Privacy/Terms review.
+
+## Newsletter configuration
+
+The blog newsletter uses Brevo's double opt-in contact flow. The signup form stays
+unavailable until its build-time variables are set, and the Pages Function returns an error
+unless its runtime secrets and IDs are configured. Subscribers are added to the Brevo list
+only after they confirm the email; future campaigns are created and sent from Brevo, not
+from the TextToools app.
+
+Create a Brevo mailing list and a double opt-in email template. The template's confirmation
+button must use `{{ params.DOIurl }}`. Verify the sender/domain in Brevo before sending any
+campaigns. The Free plan currently has no credit-card requirement and allows up to 300
+emails per day after sending approval; provider limits can change. Do not select paid
+features or add billing details without explicit approval.
+
+Set these build-time variables in Cloudflare Pages:
+
+- `VITE_NEWSLETTER_FORM_ENDPOINT=/api/newsletter`
+- `VITE_TURNSTILE_SITE_KEY` to the public site key for the production Turnstile widget
+
+Set these Pages Function runtime values, keeping the API key as a secret:
+
+- `ALLOWED_ORIGIN` to the canonical site origin
+- `TURNSTILE_SECRET_KEY` (secret)
+- `BREVO_API_KEY` (secret)
+- `BREVO_LIST_ID` to the numeric ID of the newsletter list
+- `BREVO_DOI_TEMPLATE_ID` to the numeric ID of the double opt-in email template
+
+The subscriber email is sent only to Brevo for confirmation and newsletter delivery. The
+site verifies consent, same-origin requests, and Turnstile before requesting a double
+opt-in. After configuring the values, rebuild and deploy, then test a signup and unsubscribe
+using an address you control. The Privacy page describes this processing and links to
+[Brevo's privacy policy](https://www.brevo.com/legal/privacypolicy/).
