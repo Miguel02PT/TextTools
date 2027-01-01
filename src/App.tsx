@@ -28,6 +28,7 @@ import {
   Type,
   UserRound,
   Wand2,
+  Volume2,
   X,
 } from 'lucide-react'
 import importedToolGuides from './tool-pages.json'
@@ -94,6 +95,7 @@ import {
   type MeetingMinutesAction,
   type MeetingMinutesDraft,
   type MeetingMinutesLabels,
+  type SpeechToolLabels,
   type JsonFormatMode,
   type Locale,
   type SortMode,
@@ -119,10 +121,35 @@ type TurnstileApi = {
   ) => string
   remove: (widgetId: string) => void
 }
+const defaultSpeechToolLabels: SpeechToolLabels = {
+  textLabel: 'Text to read aloud',
+  placeholder: 'Paste or type text to hear it read aloud...',
+  voice: 'Voice',
+  defaultVoice: 'Device default',
+  localVoice: 'local voice',
+  networkVoice: 'network voice',
+  voiceHint: 'Available voices depend on your browser and device.',
+  rate: 'Speed',
+  pitch: 'Pitch',
+  play: 'Read aloud',
+  pause: 'Pause',
+  resume: 'Resume',
+  stop: 'Stop',
+  ready: 'Ready to read.',
+  speaking: 'Reading aloud...',
+  paused: 'Speech paused.',
+  emptyText: 'Enter text before starting playback.',
+  unsupported: 'Text-to-speech is not available in this browser.',
+  playbackError: 'Speech could not be played. Try another voice or browser.',
+  privacyHint: 'TextToools does not receive the text. Selected browser voices may use local or network services; check the provider terms.',
+  characterCount: 'Characters',
+  characterLimitHint: 'Up to 15,000 characters.',
+}
 type MeetingMinutesActionDraft = MeetingMinutesAction & { id: string }
 type MeetingMinutesForm = Omit<MeetingMinutesDraft, 'actionItems'> & {
   actionItems: MeetingMinutesActionDraft[]
 }
+type SpeechPlaybackState = 'idle' | 'speaking' | 'paused'
 
 const createEmptyMeetingMinutesForm = (): MeetingMinutesForm => ({
   meetingTitle: '',
@@ -174,6 +201,7 @@ type ToolGuide = {
   }
   agendaLabels?: MeetingAgendaLabels
   minutesLabels?: MeetingMinutesLabels
+  speechLabels?: SpeechToolLabels
   sections: {
     heading: string
     paragraphs: string[]
@@ -406,6 +434,13 @@ const toolList: Tool[] = [
     description: 'Estimate how long it takes to read your content.',
     category: 'Text Analysis',
     icon: Clock3,
+  },
+  {
+    id: 'text-to-speech',
+    name: 'Text to Speech Reader',
+    description: 'Listen to text with speech voices available in your browser or device.',
+    category: 'Writing',
+    icon: Volume2,
   },
   {
     id: 'keyword-density',
@@ -1086,6 +1121,7 @@ function App({ localizedContent, blogPosts }: {
     : undefined
   const agendaLabels = activeToolGuide?.agendaLabels
   const minutesLabels = activeToolGuide?.minutesLabels
+  const speechLabels = activeToolGuide?.speechLabels ?? defaultSpeechToolLabels
   const routePageSlug = relativePath.match(/^(faq|about|privacy|terms|contact|report-bug)\/?$/)?.[1]
   const activeInformationPage = informationPages.find((page) => page.slug === routePageSlug)
   const activeBlogPost = routeBlogSlug
@@ -1148,6 +1184,12 @@ function App({ localizedContent, blogPosts }: {
   const [selectedCategory, setSelectedCategory] = useState<(typeof categories)[number]>('All')
   const [search, setSearch] = useState('')
   const [text, setText] = useState('')
+  const [speechVoices, setSpeechVoices] = useState<SpeechSynthesisVoice[]>([])
+  const [selectedSpeechVoiceURI, setSelectedSpeechVoiceURI] = useState('')
+  const [speechRate, setSpeechRate] = useState(1)
+  const [speechPitch, setSpeechPitch] = useState(1)
+  const [speechPlaybackState, setSpeechPlaybackState] = useState<SpeechPlaybackState>('idle')
+  const [speechError, setSpeechError] = useState('')
   const [notepadStorageError, setNotepadStorageError] = useState(false)
   const [notepadStorageConflict, setNotepadStorageConflict] = useState(false)
   const [notepadLoaded, setNotepadLoaded] = useState(activeTool !== 'browser-notepad')
@@ -1202,6 +1244,22 @@ function App({ localizedContent, blogPosts }: {
   const [removeExtraBlankLines, setRemoveExtraBlankLines] = useState(true)
   const notepadRef = useRef<HTMLTextAreaElement>(null)
   const activeNotepadNote = notepadNotes.find((note) => note.id === activeNotepadNoteId)
+
+  useEffect(() => {
+    if (activeTool !== 'text-to-speech' || typeof window === 'undefined' || !window.speechSynthesis) {
+      return
+    }
+
+    const speechSynthesis = window.speechSynthesis
+    const updateVoices = () => setSpeechVoices(speechSynthesis.getVoices())
+    updateVoices()
+    speechSynthesis.addEventListener('voiceschanged', updateVoices)
+
+    return () => {
+      speechSynthesis.removeEventListener('voiceschanged', updateVoices)
+      speechSynthesis.cancel()
+    }
+  }, [activeTool])
 
   const openToolMenu = (anchor: HTMLButtonElement | null, alignRight = false) => {
     if (toolMenuPanelRef.current?.contains(document.activeElement)) return
@@ -1861,13 +1919,67 @@ function App({ localizedContent, blogPosts }: {
     if (
       hasTrackedToolResult.current ||
       !hasTrackedToolStart.current ||
+      activeTool === 'text-to-speech' ||
       !outputContent.trim()
     ) {
       return
     }
 
     hasTrackedToolResult.current = trackToolEvent('result_generated')
-  }, [analyticsConsent, outputContent])
+  }, [activeTool, analyticsConsent, outputContent])
+
+  const startSpeechPlayback = () => {
+    const textToSpeak = text.trim()
+    if (!textToSpeak) {
+      setSpeechError(speechLabels.emptyText)
+      return
+    }
+
+    if (
+      typeof window === 'undefined' ||
+      !window.speechSynthesis ||
+      typeof SpeechSynthesisUtterance === 'undefined'
+    ) {
+      setSpeechError(speechLabels.unsupported)
+      return
+    }
+
+    const selectedVoice = speechVoices.find(
+      (voice) => voice.voiceURI === selectedSpeechVoiceURI,
+    )
+    const utterance = new SpeechSynthesisUtterance(textToSpeak)
+    utterance.lang = selectedVoice?.lang ?? (
+      locale === 'pt-BR' ? 'pt-BR' :
+        locale === 'zh-CN' ? 'zh-CN' :
+          locale === 'es' ? 'es-ES' :
+            locale === 'fr' ? 'fr-FR' : 'en-US'
+    )
+    if (selectedVoice) utterance.voice = selectedVoice
+    utterance.rate = speechRate
+    utterance.pitch = speechPitch
+    utterance.onstart = () => {
+      setSpeechPlaybackState('speaking')
+      setSpeechError('')
+      hasTrackedToolResult.current = trackToolEvent('result_generated')
+    }
+    utterance.onend = () => setSpeechPlaybackState('idle')
+    utterance.onerror = (event) => {
+      setSpeechPlaybackState('idle')
+      if (event.error !== 'canceled' && event.error !== 'interrupted') {
+        setSpeechError(speechLabels.playbackError)
+      }
+    }
+
+    setSpeechError('')
+    try {
+      window.speechSynthesis.cancel()
+      window.speechSynthesis.speak(utterance)
+    } catch (error) {
+      console.error('Unable to start browser speech playback.', error)
+      setSpeechPlaybackState('idle')
+      setSpeechError(speechLabels.playbackError)
+    }
+  }
 
   const copyText = async () => {
     const contentToCopy = outputContent
@@ -2869,6 +2981,7 @@ function App({ localizedContent, blogPosts }: {
               <div>
                 <p className="mt-1 text-base text-slate-600">{getToolDescription(activeToolInfo)}</p>
               </div>
+              {activeTool !== 'text-to-speech' ? (
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -2909,6 +3022,7 @@ function App({ localizedContent, blogPosts }: {
                   {localeText?.download ?? 'Download'}
                 </button>
               </div>
+              ) : null}
             </div>
             <p className="min-h-5 text-sm text-slate-600" aria-live="polite" role="status">
               {actionMessage}
@@ -2919,7 +3033,8 @@ function App({ localizedContent, blogPosts }: {
                 className={`grid grid-cols-1 gap-4 ${
                   activeTool === 'lorem-ipsum' ||
                   activeTool === 'browser-notepad' ||
-                  activeTool === 'daily-todo-list'
+                  activeTool === 'daily-todo-list' ||
+                  activeTool === 'text-to-speech'
                     ? ''
                     : 'lg:grid-cols-2'
                 }`}
@@ -3637,6 +3752,166 @@ function App({ localizedContent, blogPosts }: {
                         </button>
                       </div>
                     </div>
+                  ) : activeTool === 'text-to-speech' ? (
+                    <div className="space-y-5">
+                      <label htmlFor="tool-input" className="block space-y-2 text-sm font-medium text-slate-700">
+                        {speechLabels.textLabel}
+                        <textarea
+                          id="tool-input"
+                          value={text}
+                          maxLength={15000}
+                          rows={10}
+                          placeholder={speechLabels.placeholder}
+                          onChange={(event) => {
+                            setText(event.target.value)
+                            setSpeechError('')
+                            setSpeechPlaybackState('idle')
+                            if (typeof window !== 'undefined' && window.speechSynthesis) {
+                              window.speechSynthesis.cancel()
+                            }
+                          }}
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-base text-slate-900 outline-none transition focus:border-slate-400"
+                        />
+                        <span className="flex flex-wrap justify-between gap-2 text-xs font-normal text-slate-500">
+                          <span>{speechLabels.characterLimitHint}</span>
+                          <span>{speechLabels.characterCount}: {text.length.toLocaleString(locale)} / 15,000</span>
+                        </span>
+                      </label>
+
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <label htmlFor="speech-voice" className="block space-y-2 text-sm font-medium text-slate-700 sm:col-span-2">
+                          {speechLabels.voice}
+                          <select
+                            id="speech-voice"
+                            value={selectedSpeechVoiceURI}
+                            onChange={(event) => setSelectedSpeechVoiceURI(event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
+                          >
+                            <option value="">{speechLabels.defaultVoice}</option>
+                            {speechVoices.map((voice) => (
+                              <option key={voice.voiceURI} value={voice.voiceURI}>
+                                {voice.name} ({voice.lang}) · {voice.localService
+                                  ? speechLabels.localVoice
+                                  : speechLabels.networkVoice}
+                              </option>
+                            ))}
+                          </select>
+                          <span className="block text-xs font-normal text-slate-500">
+                            {speechLabels.voiceHint}
+                          </span>
+                        </label>
+                        <label htmlFor="speech-rate" className="block space-y-2 text-sm font-medium text-slate-700">
+                          <span className="flex items-center justify-between gap-3">
+                            {speechLabels.rate}
+                            <output htmlFor="speech-rate" className="font-normal text-slate-500">
+                              {speechRate.toFixed(1)}×
+                            </output>
+                          </span>
+                          <input
+                            id="speech-rate"
+                            type="range"
+                            min="0.6"
+                            max="1.6"
+                            step="0.1"
+                            value={speechRate}
+                            onChange={(event) => setSpeechRate(Number(event.target.value))}
+                            className="w-full accent-slate-900"
+                          />
+                        </label>
+                        <label htmlFor="speech-pitch" className="block space-y-2 text-sm font-medium text-slate-700">
+                          <span className="flex items-center justify-between gap-3">
+                            {speechLabels.pitch}
+                            <output htmlFor="speech-pitch" className="font-normal text-slate-500">
+                              {speechPitch.toFixed(1)}
+                            </output>
+                          </span>
+                          <input
+                            id="speech-pitch"
+                            type="range"
+                            min="0.5"
+                            max="2"
+                            step="0.1"
+                            value={speechPitch}
+                            onChange={(event) => setSpeechPitch(Number(event.target.value))}
+                            className="w-full accent-slate-900"
+                          />
+                        </label>
+                      </div>
+
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={startSpeechPlayback}
+                          disabled={!text.trim()}
+                          className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-300"
+                        >
+                          <Volume2 className="h-4 w-4" aria-hidden="true" />
+                          {speechLabels.play}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (!window.speechSynthesis) {
+                              setSpeechError(speechLabels.unsupported)
+                              return
+                            }
+                            if (speechPlaybackState === 'paused') {
+                              window.speechSynthesis.resume()
+                              setSpeechPlaybackState('speaking')
+                            } else {
+                              window.speechSynthesis.pause()
+                              setSpeechPlaybackState('paused')
+                            }
+                          }}
+                          disabled={speechPlaybackState === 'idle'}
+                          className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          {speechPlaybackState === 'paused' ? speechLabels.resume : speechLabels.pause}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (typeof window !== 'undefined' && window.speechSynthesis) {
+                              window.speechSynthesis.cancel()
+                            }
+                            setSpeechPlaybackState('idle')
+                            setSpeechError('')
+                          }}
+                          disabled={speechPlaybackState === 'idle'}
+                          className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          {speechLabels.stop}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setText('')
+                            setSpeechError('')
+                            setSpeechPlaybackState('idle')
+                            if (typeof window !== 'undefined' && window.speechSynthesis) {
+                              window.speechSynthesis.cancel()
+                            }
+                          }}
+                          disabled={!text}
+                          className="rounded-md px-2 py-1 text-sm font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-slate-900 disabled:cursor-not-allowed disabled:text-slate-400"
+                        >
+                          {localeText?.clearInput ?? 'Clear input'}
+                        </button>
+                      </div>
+
+                      <p role={speechError ? 'alert' : 'status'} aria-live="polite" className="text-sm text-slate-600">
+                        {speechError || (
+                          speechPlaybackState === 'speaking'
+                            ? speechLabels.speaking
+                            : speechPlaybackState === 'paused'
+                              ? speechLabels.paused
+                              : speechLabels.ready
+                        )}
+                      </p>
+                      <p className="text-xs leading-5 text-slate-500">
+                        {speechLabels.privacyHint}
+                      </p>
+                    </div>
                   ) : (
                     <div className="space-y-2">
                       <label
@@ -3676,11 +3951,13 @@ function App({ localizedContent, blogPosts }: {
                 ) : null}
 
                 <div
-                  className={`${                  activeTool === 'browser-notepad' || activeTool === 'daily-todo-list'
+                  className={`${                  activeTool === 'browser-notepad' || activeTool === 'daily-todo-list' || activeTool === 'text-to-speech'
                     ? 'hidden '
                     : ''
                   }space-y-2 text-sm font-medium text-slate-700 ${
-                    activeTool === 'text-diff' ? 'lg:col-span-2' : ''
+                    activeTool === 'text-diff' || activeTool === 'text-to-speech'
+                      ? 'lg:col-span-2'
+                      : ''
                   }`}
                 >
                   <p id="tool-output-label">{localeText?.output ?? 'Output'}</p>

@@ -470,6 +470,86 @@
         }
       ]
     },
+    "text-to-speech": {
+      "name": "Lecteur de texte à voix haute",
+      "description": "Écoutez jusqu’à 15 000 caractères avec les voix disponibles dans votre navigateur ou appareil.",
+      "title": "Lecteur de texte à voix haute gratuit | TextToools",
+      "meta": "Écoutez vos textes avec les voix de votre navigateur ou appareil. Choisissez une voix et réglez le débit et la hauteur ; votre texte n’est pas envoyé à TextToools.",
+      "heading": "Lecteur de texte à voix haute gratuit",
+      "intro": "Écoutez un texte avec les voix de votre navigateur ou appareil. Choisissez une voix, réglez le débit et la hauteur, puis mettez la lecture en pause ou reprenez-la. Les voix varient selon l’appareil et aucun fichier audio téléchargeable n’est créé.",
+      "speechLabels": {
+        "textLabel": "Texte à lire à voix haute",
+        "placeholder": "Collez ou saisissez un texte pour l’écouter...",
+        "voice": "Voix",
+        "defaultVoice": "Voix par défaut de l’appareil",
+        "localVoice": "voix locale",
+        "networkVoice": "voix réseau",
+        "voiceHint": "Les voix disponibles dépendent du navigateur et de l’appareil.",
+        "rate": "Débit",
+        "pitch": "Hauteur",
+        "play": "Lire à voix haute",
+        "pause": "Mettre en pause",
+        "resume": "Reprendre",
+        "stop": "Arrêter",
+        "ready": "Prêt à lire.",
+        "speaking": "Lecture en cours...",
+        "paused": "Lecture en pause.",
+        "emptyText": "Saisissez ou collez du texte avant de lancer la lecture.",
+        "unsupported": "La lecture à voix haute n’est pas disponible dans ce navigateur.",
+        "playbackError": "La lecture a échoué. Essayez une autre voix ou un autre navigateur.",
+        "privacyHint": "TextToools ne reçoit pas votre texte. Une voix choisie peut utiliser un service local ou réseau ; consultez les conditions du fournisseur.",
+        "characterCount": "Caractères",
+        "characterLimitHint": "Jusqu’à 15 000 caractères."
+      },
+      "sections": [
+        {
+          "heading": "Écouter un texte dans le navigateur",
+          "paragraphs": [
+            "Collez ou saisissez jusqu’à 15 000 caractères, choisissez une voix disponible, puis lancez la lecture. Vous pouvez la mettre en pause, la reprendre ou l’arrêter, et régler le débit ou la hauteur pour la prochaine lecture. Cela peut aider à relire un texte, à réviser des notes ou à écouter lorsque lire à l’écran n’est pas pratique.",
+            "Le lecteur utilise l’API vocale fournie par votre navigateur et votre système d’exploitation. Il ne transcrit pas, ne reformule pas et ne crée pas de fichier audio. La voix et la prononciation proviennent de l’appareil, pas de TextToools."
+          ]
+        },
+        {
+          "heading": "Les voix et les langues dépendent de l’appareil",
+          "paragraphs": [
+            "Le menu affiche les voix que le navigateur met à disposition, leur langue et s’il les identifie comme locales ou réseau. Si aucune voix n’apparaît, le navigateur peut encore charger la liste ou ne pas proposer la synthèse vocale. Essayez un autre navigateur compatible ou installez une voix dans les réglages de l’appareil.",
+            "La voix choisie détermine la langue et la prononciation. Avec la voix par défaut, le lecteur demande une langue selon la page TextToools, mais le navigateur peut en choisir une autre. Écoutez un extrait avant de vous fier à la prononciation de noms ou de termes spécialisés."
+          ]
+        },
+        {
+          "heading": "Régler la lecture pour plus de confort",
+          "paragraphs": [
+            "Choisissez un débit modéré pour relire et plus lent pour examiner des mots inconnus. La hauteur modifie le ton de la voix, pas le sens ni le volume. Ces réglages s’appliquent à la prochaine lecture ; arrêtez et relancez si le texte est en cours de lecture.",
+            "La limite est de 15 000 caractères. Pour un document plus long, découpez le texte en plusieurs parties. La lecture dépend du moteur vocal du navigateur ; la qualité et les interruptions varient selon l’appareil."
+          ]
+        },
+        {
+          "heading": "Confidentialité et limites de l’audio",
+          "paragraphs": [
+            "TextToools n’envoie pas le texte à ses serveurs pour générer la voix. Le navigateur le transmet au moteur vocal choisi sur l’appareil. Certaines voix sont locales ; d’autres peuvent utiliser un service réseau du navigateur ou du système. Consultez les conditions du fournisseur avant de lire des informations sensibles.",
+            "L’outil diffuse la voix sur votre appareil, mais n’exporte pas de fichiers MP3 ou WAV. Pour enregistrer un fichier audio, utilisez un service qui propose cette fonction et vérifiez ses conditions de confidentialité et de licence."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Puis-je télécharger la lecture au format MP3 ?",
+          "answer": "Non. Le lecteur utilise le moteur vocal du navigateur, mais ne crée ni n’exporte de fichier audio."
+        },
+        {
+          "question": "Mon texte est-il envoyé à TextToools ?",
+          "answer": "Non. TextToools ne reçoit ni n’envoie votre texte. La voix choisie peut être locale ou utiliser le réseau ; vérifiez les conditions du fournisseur avant de lire un texte sensible."
+        },
+        {
+          "question": "Pourquoi aucune voix n’apparaît-elle dans le menu ?",
+          "answer": "Les voix dépendent du navigateur et du système d’exploitation. Attendez le chargement, vérifiez les réglages vocaux de l’appareil ou essayez un autre navigateur compatible."
+        },
+        {
+          "question": "Puis-je choisir une voix dans une autre langue ?",
+          "answer": "Oui, si votre navigateur ou appareil propose une voix pour cette langue. Choisissez-la dans le menu ; les langues et la qualité de prononciation varient selon l’appareil."
+        }
+      ]
+    },
     "meeting-minutes-builder": {
       "name": "Générateur de compte rendu de réunion",
       "description": "Organisez vos notes en compte rendu avec décisions, questions ouvertes et actions attribuées.",

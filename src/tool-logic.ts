@@ -18,6 +18,7 @@ export type ToolId =
   | 'daily-todo-list'
   | 'meeting-agenda-builder'
   | 'meeting-minutes-builder'
+  | 'text-to-speech'
   | 'json-formatter'
 
 const HOME_FEATURED_TOOL_IDS = new Set([
@@ -402,6 +403,31 @@ export type MeetingMinutesDraft = {
   decisions: string
   actionItems: readonly MeetingMinutesAction[]
   openQuestions: string
+}
+
+export type SpeechToolLabels = {
+  textLabel: string
+  placeholder: string
+  voice: string
+  defaultVoice: string
+  localVoice: string
+  networkVoice: string
+  voiceHint: string
+  rate: string
+  pitch: string
+  play: string
+  pause: string
+  resume: string
+  stop: string
+  ready: string
+  speaking: string
+  paused: string
+  emptyText: string
+  unsupported: string
+  playbackError: string
+  privacyHint: string
+  characterCount: string
+  characterLimitHint: string
 }
 
 export function buildMeetingMinutes(

@@ -1079,6 +1079,13 @@ test('meeting minutes generator renders its structured form and preview', async 
   )
 })
 
+test('text-to-speech page renders voice selection and playback controls', async () => {
+  await assertPreRenderedRouteHydrates(
+    '/tools/text-to-speech/',
+    /(?=[\s\S]*id="tool-input")(?=[\s\S]*id="speech-voice")(?=[\s\S]*id="speech-rate")(?=[\s\S]*id="speech-pitch")(?=[\s\S]*Read aloud)(?=[\s\S]*TextToools does not receive)/i,
+  )
+})
+
 test('daily task list links back to the English meeting minutes guide', async () => {
   await assertPreRenderedRouteHydrates(
     '/tools/daily-todo-list/',

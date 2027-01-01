@@ -859,5 +859,84 @@
         "answer": "No. The form is processed in your browser and this tool does not upload or save the minutes. Copy or download the output before leaving the page."
       }
     ]
+  },
+  {
+    "id": "text-to-speech",
+    "title": "Free Text to Speech Reader Online | TextToools",
+    "description": "Listen to up to 15,000 characters with voices available in your browser or device. Adjust speech rate and pitch in this free text to speech reader.",
+    "heading": "Free text to speech reader",
+    "intro": "Listen to written text with your browser or device's speech voices. Choose a voice, adjust its speed and pitch, and pause or resume playback. Voice choices depend on your device; this tool does not create downloadable audio files.",
+    "speechLabels": {
+      "textLabel": "Text to read aloud",
+      "placeholder": "Paste or type text to hear it read aloud...",
+      "voice": "Voice",
+      "defaultVoice": "Device default",
+      "localVoice": "local voice",
+      "networkVoice": "network voice",
+      "voiceHint": "Available voices depend on your browser and device.",
+      "rate": "Speed",
+      "pitch": "Pitch",
+      "play": "Read aloud",
+      "pause": "Pause",
+      "resume": "Resume",
+      "stop": "Stop",
+      "ready": "Ready to read.",
+      "speaking": "Reading aloud...",
+      "paused": "Speech paused.",
+      "emptyText": "Enter text before starting playback.",
+      "unsupported": "Text-to-speech is not available in this browser.",
+      "playbackError": "Speech could not be played. Try another voice or browser.",
+      "privacyHint": "TextToools does not receive your text. A selected browser voice may use local or network services; check the voice provider's privacy terms.",
+      "characterCount": "Characters",
+      "characterLimitHint": "Up to 15,000 characters."
+    },
+    "sections": [
+      {
+        "heading": "Listen to text in your browser",
+        "paragraphs": [
+          "Paste or type up to 15,000 characters, choose an available voice, and select Read aloud. You can pause, resume, or stop playback, then adjust the rate and pitch for your next listen. This can help you proofread your own writing, review study notes, or listen when reading on screen is inconvenient.",
+          "The reader uses the Web Speech API provided by your browser and operating system. It does not generate a transcript, rewrite your text, or make an audio file. The voice and pronunciation are supplied by the device, not by TextToools."
+        ]
+      },
+      {
+        "heading": "Voice and language options vary by device",
+        "paragraphs": [
+          "The voice menu lists the voices your current browser makes available, along with their language and whether the browser identifies them as local or network-based. If the menu is empty, the browser may load its voice list later or may not provide speech synthesis; try another supported browser or install a voice through your device settings.",
+          "The selected voice determines the language and pronunciation. When you use the device default, the reader requests a language based on the current TextToools page, but the browser may choose a different available voice. Listen to a short sample before relying on pronunciation for names, specialist terms, or another language."
+        ]
+      },
+      {
+        "heading": "Use playback controls for comfortable listening",
+        "paragraphs": [
+          "Use a moderate rate for proofreading and a slower rate when checking unfamiliar wording. Pitch changes the voice's pitch, not the meaning or loudness. These controls affect new playback; stop and restart after changing them if the current reading is still running.",
+          "Long passages are limited to 15,000 characters for this reader. For longer documents, split the text into sections and review each one. Playback runs through the browser's speech engine, so interruptions and voice quality can vary by device."
+        ]
+      },
+      {
+        "heading": "Understand voice privacy and audio limits",
+        "paragraphs": [
+          "TextToools does not upload the text or send it to a TextToools server for speech generation. The browser passes it to the voice engine selected on your device. Some voices are local; others may use a network service from the browser or operating-system provider. Check the voice menu and that provider's terms before reading sensitive material.",
+          "This tool plays speech through your device and does not export MP3 or WAV audio. If you need a saved recording, use a voice service that clearly supports audio export and review its privacy and licensing conditions."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I download the spoken result as an MP3?",
+        "answer": "No. This reader plays speech using the browser's speech engine but does not create or export audio files."
+      },
+      {
+        "question": "Is my text sent to TextToools?",
+        "answer": "No. TextToools does not receive or upload the text. The selected browser or device voice may be local or network-based, so check the provider's privacy terms before reading sensitive text."
+      },
+      {
+        "question": "Why are there no voices in the menu?",
+        "answer": "Voice availability depends on your browser and operating system. Give the browser a moment to load voices, check the device's speech settings, or try another supported browser."
+      },
+      {
+        "question": "Can I use a voice in another language?",
+        "answer": "Yes, if your browser or device provides a voice for that language. Choose it in the voice menu; available languages and pronunciation quality vary by device."
+      }
+    ]
   }
 ]

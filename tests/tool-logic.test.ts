@@ -41,6 +41,7 @@ test('homepage tool list stays curated while new tools remain available to All t
     { id: 'text-sorter' },
     { id: 'meeting-agenda-builder' },
     { id: 'meeting-minutes-builder' },
+    { id: 'text-to-speech' },
     { id: 'future-tool' },
   ]
 
@@ -48,7 +49,7 @@ test('homepage tool list stays curated while new tools remain available to All t
     { id: 'word-counter' },
     { id: 'meeting-agenda-builder' },
   ])
-  assert.equal(tools.length, 5)
+  assert.equal(tools.length, 6)
 })
 
 test('meeting agenda builder allocates the full duration across non-empty topics', () => {

@@ -470,6 +470,86 @@
         }
       ]
     },
+    "text-to-speech": {
+      "name": "Lector de texto a voz",
+      "description": "Escucha hasta 15.000 caracteres con las voces disponibles en tu navegador o dispositivo.",
+      "title": "Lector de texto a voz gratis online | TextToools",
+      "meta": "Escucha texto con las voces de tu navegador o dispositivo. Elige una voz y ajusta la velocidad y el tono; el texto no se envía a TextToools.",
+      "heading": "Lector de texto a voz gratis",
+      "intro": "Escucha texto con las voces de tu navegador o dispositivo. Elige una voz, ajusta la velocidad y el tono, y pausa o reanuda la lectura. Las voces dependen de tu dispositivo y no se crean archivos de audio descargables.",
+      "speechLabels": {
+        "textLabel": "Texto para leer en voz alta",
+        "placeholder": "Pega o escribe texto para escucharlo...",
+        "voice": "Voz",
+        "defaultVoice": "Voz predeterminada del dispositivo",
+        "localVoice": "voz local",
+        "networkVoice": "voz de red",
+        "voiceHint": "Las voces disponibles dependen del navegador y del dispositivo.",
+        "rate": "Velocidad",
+        "pitch": "Tono",
+        "play": "Leer en voz alta",
+        "pause": "Pausar",
+        "resume": "Reanudar",
+        "stop": "Detener",
+        "ready": "Listo para leer.",
+        "speaking": "Leyendo en voz alta...",
+        "paused": "Lectura pausada.",
+        "emptyText": "Escribe o pega texto antes de iniciar la lectura.",
+        "unsupported": "Este navegador no admite la lectura de texto en voz alta.",
+        "playbackError": "No se pudo reproducir el texto. Prueba otra voz o navegador.",
+        "privacyHint": "TextToools no recibe tu texto. La voz seleccionada puede usar servicios locales o de red; consulta las condiciones del proveedor.",
+        "characterCount": "Caracteres",
+        "characterLimitHint": "Hasta 15.000 caracteres."
+      },
+      "sections": [
+        {
+          "heading": "Escucha texto en el navegador",
+          "paragraphs": [
+            "Pega o escribe hasta 15.000 caracteres, elige una voz disponible y pulsa Leer en voz alta. Puedes pausar, reanudar o detener la lectura y ajustar la velocidad y el tono para la siguiente reproducción. Puede ayudarte a revisar tus textos, repasar apuntes o escuchar cuando no te resulte cómodo leer en pantalla.",
+            "El lector utiliza la API de voz del navegador y el sistema operativo. No genera transcripciones, no reescribe el texto ni crea archivos de audio. La voz y la pronunciación las proporciona el dispositivo, no TextToools."
+          ]
+        },
+        {
+          "heading": "Las voces y los idiomas dependen del dispositivo",
+          "paragraphs": [
+            "El menú muestra las voces disponibles en el navegador, su idioma y si el navegador las identifica como locales o de red. Si no aparece ninguna, el navegador quizá aún esté cargando la lista o no admita síntesis de voz. Prueba otro navegador o instala una voz desde los ajustes del dispositivo.",
+            "La voz elegida determina el idioma y la pronunciación. Con la opción predeterminada, el lector solicita un idioma según la página de TextToools, pero el navegador puede elegir otra voz. Escucha una muestra antes de confiar en la pronunciación de nombres o términos especializados."
+          ]
+        },
+        {
+          "heading": "Ajusta los controles para escuchar cómodamente",
+          "paragraphs": [
+            "Usa una velocidad moderada para revisar un texto y una más lenta para analizar palabras desconocidas. El tono modifica la altura de la voz, no el significado ni el volumen. Si cambias estos controles durante la lectura, detén y vuelve a iniciar la reproducción.",
+            "El límite de este lector es de 15.000 caracteres. Divide los documentos más largos en secciones. La reproducción depende del motor de voz del navegador, por lo que la calidad y las interrupciones pueden variar."
+          ]
+        },
+        {
+          "heading": "Privacidad y límites del audio",
+          "paragraphs": [
+            "TextToools no sube el texto ni lo envía a sus servidores para generar voz. El navegador lo entrega al motor de voz elegido en el dispositivo. Algunas voces son locales y otras pueden usar servicios de red del navegador o del sistema operativo. Consulta sus condiciones antes de leer contenido sensible.",
+            "La herramienta reproduce audio en el dispositivo, pero no exporta archivos MP3 o WAV. Si necesitas guardar una grabación, usa un servicio que permita exportar audio y revisa sus condiciones de privacidad y licencia."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿Puedo descargar la voz como archivo MP3?",
+          "answer": "No. El lector reproduce voz con el motor del navegador, pero no crea ni exporta archivos de audio."
+        },
+        {
+          "question": "¿Se envía mi texto a TextToools?",
+          "answer": "No. TextToools no recibe ni sube el texto. La voz elegida puede ser local o usar la red; consulta las condiciones del proveedor antes de leer texto sensible."
+        },
+        {
+          "question": "¿Por qué no aparecen voces?",
+          "answer": "Las voces dependen del navegador y del sistema operativo. Espera a que se carguen, revisa los ajustes de voz del dispositivo o prueba otro navegador compatible."
+        },
+        {
+          "question": "¿Puedo elegir una voz en otro idioma?",
+          "answer": "Sí, si el navegador o el dispositivo ofrece una voz para ese idioma. Elige una en el menú; los idiomas y la pronunciación varían según el dispositivo."
+        }
+      ]
+    },
     "meeting-minutes-builder": {
       "name": "Generador de actas de reunión",
       "description": "Organiza notas de reuniones en actas con decisiones, preguntas pendientes y tareas con responsables.",
