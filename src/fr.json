@@ -470,6 +470,81 @@
         }
       ]
     },
+    "meeting-minutes-builder": {
+      "name": "Générateur de compte rendu de réunion",
+      "description": "Organisez vos notes en compte rendu avec décisions, questions ouvertes et actions attribuées.",
+      "title": "Générateur gratuit de compte rendu de réunion | TextToools",
+      "meta": "Transformez vos notes en compte rendu clair avec décisions, questions et actions attribuées. Gratuit dans le navigateur, sans transcription ni IA.",
+      "heading": "Générateur gratuit de compte rendu de réunion",
+      "intro": "Organisez vos notes pour garder une trace claire des échanges, décisions et actions. Ajoutez des responsables et des échéances, puis copiez ou téléchargez le résultat. Aucun enregistrement, aucune transcription ni aucun résumé par IA.",
+      "minutesLabels": {
+        "minutesTitle": "COMPTE RENDU DE RÉUNION",
+        "meetingTitle": "Titre de la réunion",
+        "date": "Date",
+        "facilitator": "Animateur",
+        "attendees": "Participants",
+        "objective": "Objectif de la réunion",
+        "discussionNotes": "Notes de discussion",
+        "decisions": "Décisions",
+        "actionItems": "Actions à suivre",
+        "action": "Action",
+        "owner": "Responsable",
+        "dueDate": "Échéance",
+        "openQuestions": "Questions ouvertes",
+        "addAction": "Ajouter une action",
+        "removeAction": "Supprimer",
+        "clearMinutes": "Tout effacer",
+        "privacyHint": "Le compte rendu est traité dans ce navigateur et n’est ni envoyé ni enregistré. Copiez ou téléchargez le résultat avant de quitter."
+      },
+      "sections": [
+        {
+          "heading": "Créer un compte rendu utile à partir de vos notes",
+          "paragraphs": [
+            "Saisissez les informations à conserver, comme le nom et la date de la réunion, l’animateur, les participants et l’objectif. Ajoutez ensuite les notes, décisions, questions ouvertes et actions. L’aperçu se met à jour pendant la saisie ; copiez ou téléchargez le compte rendu terminé.",
+            "Cet outil met en forme les comptes rendus manuellement ; ce n’est ni un enregistreur ni un service de transcription. Il n’écoute pas les réunions, ne déduit pas les décisions et ne résume pas les notes avec l’IA. Vous choisissez le contenu de chaque rubrique et pouvez le vérifier avant de le partager."
+          ]
+        },
+        {
+          "heading": "Distinguer échanges, décisions et questions",
+          "paragraphs": [
+            "Les notes résument le contexte et les points importants. Les décisions indiquent ce que le groupe a convenu de faire. Les questions ouvertes rendent visibles les points non résolus sans les présenter comme des décisions.",
+            "Restez concis et factuel. Vérifiez les noms, les dates et les détails sensibles avant de partager le document ; l’outil met votre texte en forme, mais ne peut pas confirmer qu’une décision a été approuvée."
+          ]
+        },
+        {
+          "heading": "Faciliter le suivi des actions",
+          "paragraphs": [
+            "Formulez chaque tâche comme une action concrète, puis ajoutez un responsable et une échéance réaliste. Si l’un des deux n’a pas été décidé, laissez le champ vide ou notez le point comme une question ouverte au lieu de deviner.",
+            "Vérifiez les attributions avec les personnes concernées, puis partagez le compte rendu par le canal habituel de l’équipe. L’outil n’envoie pas d’e-mails, ne crée pas de tâches dans un autre service et ne synchronise pas les calendriers."
+          ]
+        },
+        {
+          "heading": "Votre compte rendu reste dans ce navigateur",
+          "paragraphs": [
+            "Le formulaire et l’aperçu sont traités dans votre navigateur. L’outil n’envoie ni n’enregistre le compte rendu ; il est effacé lorsque vous quittez ou actualisez la page. Copiez ou téléchargez le résultat pour le conserver.",
+            "Évitez les informations confidentielles ou personnelles, sauf autorisation des règles de votre organisation. Un navigateur local n’est pas un système d’archivage sécurisé et les téléchargements peuvent être visibles sur un appareil partagé."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "L’outil enregistre-t-il ou transcrit-il les réunions ?",
+          "answer": "Non. Il n’accède pas au microphone et ne crée pas de transcription. Saisissez vos propres notes pour les organiser."
+        },
+        {
+          "question": "Résume-t-il automatiquement les notes avec l’IA ?",
+          "answer": "Non. Vous choisissez quoi écrire dans chaque rubrique. L’outil met en forme vos entrées, mais n’interprète ni ne vérifie le contenu de la réunion."
+        },
+        {
+          "question": "Puis-je attribuer un responsable et une échéance à chaque action ?",
+          "answer": "Oui. Ajoutez les actions nécessaires et indiquez un responsable et une échéance pour chacune."
+        },
+        {
+          "question": "Mes notes sont-elles envoyées ou enregistrées ?",
+          "answer": "Non. Le formulaire est traité dans votre navigateur et l’outil n’envoie ni n’enregistre le compte rendu. Copiez ou téléchargez le résultat avant de quitter."
+        }
+      ]
+    },
     "meeting-agenda-builder": {
       "name": "Créateur d’ordre du jour",
       "description": "Créez un ordre du jour avec un objectif, les participants, les sujets et un temps réparti équitablement.",

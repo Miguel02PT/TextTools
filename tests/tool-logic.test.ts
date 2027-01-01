@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   buildMeetingAgenda,
+  buildMeetingMinutes,
   compareText,
   cleanText,
   computeMetrics,
@@ -39,6 +40,7 @@ test('homepage tool list stays curated while new tools remain available to All t
     { id: 'word-counter' },
     { id: 'text-sorter' },
     { id: 'meeting-agenda-builder' },
+    { id: 'meeting-minutes-builder' },
     { id: 'future-tool' },
   ]
 
@@ -46,7 +48,7 @@ test('homepage tool list stays curated while new tools remain available to All t
     { id: 'word-counter' },
     { id: 'meeting-agenda-builder' },
   ])
-  assert.equal(tools.length, 4)
+  assert.equal(tools.length, 5)
 })
 
 test('meeting agenda builder allocates the full duration across non-empty topics', () => {
@@ -94,6 +96,79 @@ test('meeting agenda builder allocates the full duration across non-empty topics
       '00:11–00:22 · Risks',
       '00:22–00:32 · Next steps',
     ].join('\n'),
+  )
+})
+
+test('meeting minutes builder omits empty sections and includes action owners and due dates', () => {
+  const labels = {
+    minutesTitle: 'MEETING MINUTES',
+    meetingTitle: 'Meeting',
+    date: 'Date',
+    facilitator: 'Facilitator',
+    attendees: 'Attendees',
+    objective: 'Objective',
+    discussionNotes: 'Discussion notes',
+    decisions: 'Decisions',
+    actionItems: 'Action items',
+    action: 'Action',
+    owner: 'Owner',
+    dueDate: 'Due date',
+    openQuestions: 'Open questions',
+    addAction: 'Add action',
+    removeAction: 'Remove action',
+    clearMinutes: 'Clear minutes',
+    privacyHint: 'Processed in this browser.',
+  }
+
+  assert.equal(
+    buildMeetingMinutes({
+      meetingTitle: '  Weekly planning ',
+      date: '2027-01-05',
+      facilitator: '',
+      attendees: 'Design team',
+      objective: '',
+      discussionNotes: 'Reviewed the launch timeline.',
+      decisions: 'Move the review to Friday.',
+      actionItems: [
+        { action: 'Share the updated plan', owner: 'Sam', dueDate: '2027-01-07' },
+        { action: '  ', owner: 'Ignored', dueDate: '' },
+        { action: 'Confirm the room', owner: '', dueDate: '' },
+      ],
+      openQuestions: '',
+    }, labels),
+    [
+      'MEETING MINUTES',
+      'Meeting: Weekly planning',
+      'Date: 2027-01-05',
+      'Attendees: Design team',
+      '',
+      'Discussion notes:',
+      'Reviewed the launch timeline.',
+      '',
+      'Decisions:',
+      'Move the review to Friday.',
+      '',
+      'Action items:',
+      '- Share the updated plan',
+      '  Owner: Sam',
+      '  Due date: 2027-01-07',
+      '- Confirm the room',
+    ].join('\n'),
+  )
+
+  assert.equal(
+    buildMeetingMinutes({
+      meetingTitle: '',
+      date: '',
+      facilitator: '',
+      attendees: '',
+      objective: '',
+      discussionNotes: '',
+      decisions: '',
+      actionItems: [],
+      openQuestions: '',
+    }, labels),
+    '',
   )
 })
 

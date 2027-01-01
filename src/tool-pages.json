@@ -781,5 +781,83 @@
         "answer": "Agenda generation runs in your browser and does not upload your input. It is not saved unless you choose Add to calendar, which stores the event only in this browser's local TextTools Calendar; it is not synced to Google or Outlook."
       }
     ]
+  },
+  {
+    "id": "meeting-minutes-builder",
+    "title": "Free Meeting Minutes Generator and Template | TextToools",
+    "description": "Turn meeting notes into organized minutes with decisions, open questions, and action owners. A free, browser-based meeting minutes generator.",
+    "heading": "Free meeting minutes generator",
+    "intro": "Turn your own meeting notes into a clear record of what was discussed, decided, and assigned. Add owners and due dates to action items, then copy or download the finished minutes. No transcription or AI summary is claimed.",
+    "minutesLabels": {
+      "minutesTitle": "MEETING MINUTES",
+      "meetingTitle": "Meeting title",
+      "date": "Date",
+      "facilitator": "Facilitator",
+      "attendees": "Attendees",
+      "objective": "Meeting objective",
+      "discussionNotes": "Discussion notes",
+      "decisions": "Decisions",
+      "actionItems": "Action items",
+      "action": "Action",
+      "owner": "Owner",
+      "dueDate": "Due date",
+      "openQuestions": "Open questions",
+      "addAction": "Add action item",
+      "removeAction": "Remove",
+      "clearMinutes": "Clear all",
+      "privacyHint": "Your minutes are processed in this browser and are not uploaded or saved. Copy or download them before leaving."
+    },
+    "sections": [
+      {
+        "heading": "Create a useful record from meeting notes",
+        "paragraphs": [
+          "Enter the details you want to keep, such as the meeting name, date, facilitator, attendees, and objective. Then add your discussion notes, decisions, open questions, and follow-up tasks. The preview updates as you type; copy or download the formatted minutes when they are ready.",
+          "This is a manual minutes builder, not a recorder or transcription service. It does not listen to a meeting, infer decisions, or summarize notes with AI. You choose what belongs in each section, which keeps the record under your control and makes it easier to verify before sharing."
+        ],
+        "example": {
+          "input": "Discussion: Reviewed the onboarding pilot.\nDecision: Keep the pilot open for one more week.\nAction: Send the updated checklist — owner: Alex — due: Friday",
+          "output": "DISCUSSION NOTES:\nReviewed the onboarding pilot.\n\nDECISIONS:\nKeep the pilot open for one more week.\n\nACTION ITEMS:\n- Send the updated checklist\n  Owner: Alex\n  Due date: Friday"
+        }
+      },
+      {
+        "heading": "Separate discussion, decisions, and questions",
+        "paragraphs": [
+          "Discussion notes capture relevant context and viewpoints. Decisions record what the group agreed to do, including constraints or dates that matter. Open questions make unresolved points visible without presenting them as settled.",
+          "Keep the record concise and factual. Attribute a statement to a person only when that is necessary and appropriate, and check names, dates, and sensitive details before circulating the minutes. The tool formats the text you provide; it cannot verify whether a decision was actually approved."
+        ]
+      },
+      {
+        "heading": "Make action items easy to follow up",
+        "paragraphs": [
+          "Write each task as a concrete action, then add one owner and a realistic due date. “Share the revised budget with the project team by Friday” is easier to track than “Budget follow-up.” If an owner or deadline has not been agreed, leave it blank or record the gap as an open question instead of guessing.",
+          "Use the output as a draft: confirm ownership and deadlines with the people involved, then share it through your usual workspace or meeting channel. The generator does not send emails, assign tasks in another service, or sync with a calendar."
+        ]
+      },
+      {
+        "heading": "Your minutes stay in this browser",
+        "paragraphs": [
+          "The form and preview are processed in your browser. The minutes are not uploaded to TextToools or saved by this tool, and they will be cleared when you leave or refresh the page. Copy or download the result first if you need to keep it.",
+          "Avoid entering confidential, personal, or regulated information unless your organization's policies allow it. A local browser tool is not a secure records system, and browser downloads may be visible to other users of a shared device."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does this meeting minutes generator record or transcribe meetings?",
+        "answer": "No. It does not access your microphone or create a transcript. Enter your own notes and use the form to organize them into minutes."
+      },
+      {
+        "question": "Does it automatically summarize notes with AI?",
+        "answer": "No. You decide what to put under discussion, decisions, actions, and open questions. The tool formats those entries but does not infer or verify meeting content."
+      },
+      {
+        "question": "Can I assign owners and due dates to action items?",
+        "answer": "Yes. Add as many action items as needed and enter an owner and due date for each. Those details appear beneath the action in the generated minutes."
+      },
+      {
+        "question": "Are my meeting notes uploaded or saved?",
+        "answer": "No. The form is processed in your browser and this tool does not upload or save the minutes. Copy or download the output before leaving the page."
+      }
+    ]
   }
 ]

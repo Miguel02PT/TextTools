@@ -1072,6 +1072,13 @@ test('meeting minutes guide renders its outline, worked examples, and downloadab
   )
 })
 
+test('meeting minutes generator renders its structured form and preview', async () => {
+  await assertPreRenderedRouteHydrates(
+    '/tools/meeting-minutes-builder/',
+    /(?=[\s\S]*id="minutes-meeting-title")(?=[\s\S]*id="minutes-discussion")(?=[\s\S]*id="minutes-decisions")(?=[\s\S]*id="minutes-actions-heading")(?=[\s\S]*id="minutes-open-questions")(?=[\s\S]*Meeting Minutes Generator)/i,
+  )
+})
+
 test('daily task list links back to the English meeting minutes guide', async () => {
   await assertPreRenderedRouteHydrates(
     '/tools/daily-todo-list/',

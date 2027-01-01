@@ -59,6 +59,7 @@ import {
 import {
   BROWSER_NOTEPAD_STORAGE_KEY,
   buildMeetingAgenda,
+  buildMeetingMinutes,
   cleanText,
   computeMetrics,
   convertCase,
@@ -90,6 +91,9 @@ import {
   type BrowserNote,
   type CaseFormat,
   type MeetingAgendaLabels,
+  type MeetingMinutesAction,
+  type MeetingMinutesDraft,
+  type MeetingMinutesLabels,
   type JsonFormatMode,
   type Locale,
   type SortMode,
@@ -115,6 +119,22 @@ type TurnstileApi = {
   ) => string
   remove: (widgetId: string) => void
 }
+type MeetingMinutesActionDraft = MeetingMinutesAction & { id: string }
+type MeetingMinutesForm = Omit<MeetingMinutesDraft, 'actionItems'> & {
+  actionItems: MeetingMinutesActionDraft[]
+}
+
+const createEmptyMeetingMinutesForm = (): MeetingMinutesForm => ({
+  meetingTitle: '',
+  date: '',
+  facilitator: '',
+  attendees: '',
+  objective: '',
+  discussionNotes: '',
+  decisions: '',
+  actionItems: [],
+  openQuestions: '',
+})
 
 declare global {
   interface Window {
@@ -153,6 +173,7 @@ type ToolGuide = {
     invalidJson: string
   }
   agendaLabels?: MeetingAgendaLabels
+  minutesLabels?: MeetingMinutesLabels
   sections: {
     heading: string
     paragraphs: string[]
@@ -413,6 +434,13 @@ const toolList: Tool[] = [
     description: 'Turn meeting topics into a clear agenda with an even time plan.',
     category: 'Writing',
     icon: ClipboardList,
+  },
+  {
+    id: 'meeting-minutes-builder',
+    name: 'Meeting Minutes Generator',
+    description: 'Turn meeting notes into clear minutes, decisions, and assigned action items.',
+    category: 'Writing',
+    icon: FileText,
   },
 ]
 
@@ -1056,6 +1084,8 @@ function App({ localizedContent, blogPosts }: {
             ? localizedContent?.tools[routeTool.id]
             : toolGuides.find((guide) => guide.id === routeTool.id)
     : undefined
+  const agendaLabels = activeToolGuide?.agendaLabels
+  const minutesLabels = activeToolGuide?.minutesLabels
   const routePageSlug = relativePath.match(/^(faq|about|privacy|terms|contact|report-bug)\/?$/)?.[1]
   const activeInformationPage = informationPages.find((page) => page.slug === routePageSlug)
   const activeBlogPost = routeBlogSlug
@@ -1147,6 +1177,7 @@ function App({ localizedContent, blogPosts }: {
   const [agendaMeetingDate, setAgendaMeetingDate] = useState('')
   const [agendaMeetingStartTime, setAgendaMeetingStartTime] = useState('')
   const [agendaDurationMinutes, setAgendaDurationMinutes] = useState('30')
+  const [meetingMinutesForm, setMeetingMinutesForm] = useState(createEmptyMeetingMinutesForm)
   const [calendarSaveError, setCalendarSaveError] = useState('')
   const [savedMeetingCalendarFingerprint, setSavedMeetingCalendarFingerprint] = useState('')
   const [findText, setFindText] = useState('')
@@ -1492,6 +1523,29 @@ function App({ localizedContent, blogPosts }: {
     search,
     selectedCategory,
   ])
+  const meetingMinutesResult = useMemo(() => {
+    if (activeTool !== 'meeting-minutes-builder') return ''
+    const labels = minutesLabels ?? {
+      minutesTitle: 'MEETING MINUTES',
+      meetingTitle: 'Meeting',
+      date: 'Date',
+      facilitator: 'Facilitator',
+      attendees: 'Attendees',
+      objective: 'Objective',
+      discussionNotes: 'Discussion notes',
+      decisions: 'Decisions',
+      actionItems: 'Action items',
+      action: 'Action',
+      owner: 'Owner',
+      dueDate: 'Due date',
+      openQuestions: 'Open questions',
+      addAction: 'Add action item',
+      removeAction: 'Remove',
+      clearMinutes: 'Clear all',
+      privacyHint: 'Your minutes are processed in this browser and are not uploaded or saved.',
+    }
+    return buildMeetingMinutes(meetingMinutesForm, labels)
+  }, [activeTool, meetingMinutesForm, minutesLabels])
 
   const activeToolInfo =
     toolList.find((tool) => tool.id === activeTool) ?? toolList[0]
@@ -1585,7 +1639,13 @@ function App({ localizedContent, blogPosts }: {
     </div>
   )
   const activeToolName = getToolName(activeToolInfo)
-  const agendaLabels = activeToolGuide?.agendaLabels
+  const updateMeetingMinutesField = (
+    field: keyof Omit<MeetingMinutesForm, 'actionItems'>,
+    value: string,
+  ) => {
+    setMeetingMinutesForm((current) => ({ ...current, [field]: value }))
+    setActionMessage('')
+  }
   const meetingTemplateDownloadClassName =
     'inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2'
 
@@ -1704,6 +1764,9 @@ function App({ localizedContent, blogPosts }: {
       case 'meeting-agenda-builder':
         return meetingAgendaResult.output
 
+      case 'meeting-minutes-builder':
+        return meetingMinutesResult
+
       case 'json-formatter':
         return jsonFormatterResult.output
 
@@ -1741,6 +1804,7 @@ function App({ localizedContent, blogPosts }: {
   }, [
     activeTool,
     meetingAgendaResult,
+    meetingMinutesResult,
     jsonFormatterResult,
     textDiffResult,
     caseFormat,
@@ -2815,6 +2879,7 @@ function App({ localizedContent, blogPosts }: {
                     (activeTool === 'browser-notepad' && (!activeNotepadNoteId || !text)) ||
                     (activeTool === 'meeting-agenda-builder' &&
                       (meetingAgendaResult.error !== null || !meetingAgendaResult.output)) ||
+                    (activeTool === 'meeting-minutes-builder' && !meetingMinutesResult) ||
                     (activeTool === 'json-formatter' &&
                       (jsonFormatterResult.error !== null || !text.trim()))
                   }
@@ -2833,6 +2898,7 @@ function App({ localizedContent, blogPosts }: {
                     (activeTool === 'browser-notepad' && (!activeNotepadNoteId || !text)) ||
                     (activeTool === 'meeting-agenda-builder' &&
                       (meetingAgendaResult.error !== null || !meetingAgendaResult.output)) ||
+                    (activeTool === 'meeting-minutes-builder' && !meetingMinutesResult) ||
                     (activeTool === 'json-formatter' &&
                       (jsonFormatterResult.error !== null || !text.trim()))
                   }
@@ -3380,6 +3446,196 @@ function App({ localizedContent, blogPosts }: {
                           {calendarSaveError}
                         </p>
                       ) : null}
+                    </div>
+                  ) : activeTool === 'meeting-minutes-builder' ? (
+                    <div className="space-y-5">
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <label htmlFor="minutes-meeting-title" className="space-y-2 text-sm font-medium text-slate-700">
+                          {minutesLabels?.meetingTitle ?? 'Meeting title'}
+                          <input
+                            id="minutes-meeting-title"
+                            value={meetingMinutesForm.meetingTitle}
+                            onChange={(event) => updateMeetingMinutesField('meetingTitle', event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
+                          />
+                        </label>
+                        <label htmlFor="minutes-date" className="space-y-2 text-sm font-medium text-slate-700">
+                          {minutesLabels?.date ?? 'Date'}
+                          <input
+                            id="minutes-date"
+                            type="date"
+                            value={meetingMinutesForm.date}
+                            onChange={(event) => updateMeetingMinutesField('date', event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
+                          />
+                        </label>
+                        <label htmlFor="minutes-facilitator" className="space-y-2 text-sm font-medium text-slate-700">
+                          {minutesLabels?.facilitator ?? 'Facilitator'}
+                          <input
+                            id="minutes-facilitator"
+                            value={meetingMinutesForm.facilitator}
+                            onChange={(event) => updateMeetingMinutesField('facilitator', event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
+                          />
+                        </label>
+                        <label htmlFor="minutes-attendees" className="space-y-2 text-sm font-medium text-slate-700">
+                          {minutesLabels?.attendees ?? 'Attendees'}
+                          <input
+                            id="minutes-attendees"
+                            value={meetingMinutesForm.attendees}
+                            onChange={(event) => updateMeetingMinutesField('attendees', event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
+                          />
+                        </label>
+                        <label htmlFor="minutes-objective" className="space-y-2 text-sm font-medium text-slate-700 sm:col-span-2">
+                          {minutesLabels?.objective ?? 'Objective'}
+                          <input
+                            id="minutes-objective"
+                            value={meetingMinutesForm.objective}
+                            onChange={(event) => updateMeetingMinutesField('objective', event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
+                          />
+                        </label>
+                      </div>
+                      <label htmlFor="minutes-discussion" className="block space-y-2 text-sm font-medium text-slate-700">
+                        {minutesLabels?.discussionNotes ?? 'Discussion notes'}
+                        <textarea
+                          id="minutes-discussion"
+                          value={meetingMinutesForm.discussionNotes}
+                          onChange={(event) => updateMeetingMinutesField('discussionNotes', event.target.value)}
+                          rows={5}
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-base text-slate-900 outline-none transition focus:border-slate-400"
+                        />
+                      </label>
+                      <label htmlFor="minutes-decisions" className="block space-y-2 text-sm font-medium text-slate-700">
+                        {minutesLabels?.decisions ?? 'Decisions'}
+                        <textarea
+                          id="minutes-decisions"
+                          value={meetingMinutesForm.decisions}
+                          onChange={(event) => updateMeetingMinutesField('decisions', event.target.value)}
+                          rows={3}
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-base text-slate-900 outline-none transition focus:border-slate-400"
+                        />
+                      </label>
+                      <section aria-labelledby="minutes-actions-heading" className="space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <h3 id="minutes-actions-heading" className="text-sm font-medium text-slate-700">
+                            {minutesLabels?.actionItems ?? 'Action items'}
+                          </h3>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setMeetingMinutesForm((current) => ({
+                                ...current,
+                                actionItems: [
+                                  ...current.actionItems,
+                                  { id: window.crypto.randomUUID(), action: '', owner: '', dueDate: '' },
+                                ],
+                              }))
+                              setActionMessage('')
+                            }}
+                            className="rounded-md px-2 py-1 text-sm font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 transition hover:text-slate-900"
+                          >
+                            {minutesLabels?.addAction ?? 'Add action item'}
+                          </button>
+                        </div>
+                        {meetingMinutesForm.actionItems.map((item, index) => (
+                          <div key={item.id} className="space-y-3 rounded-xl border border-slate-200 p-3">
+                            <div className="grid gap-3 sm:grid-cols-2">
+                              <label htmlFor={`minutes-action-${item.id}`} className="space-y-2 text-sm font-medium text-slate-700 sm:col-span-2">
+                                {minutesLabels?.action ?? 'Action'}
+                                <input
+                                  id={`minutes-action-${item.id}`}
+                                  value={item.action}
+                                  onChange={(event) => {
+                                    setMeetingMinutesForm((current) => ({
+                                      ...current,
+                                      actionItems: current.actionItems.map((action) =>
+                                        action.id === item.id ? { ...action, action: event.target.value } : action,
+                                      ),
+                                    }))
+                                    setActionMessage('')
+                                  }}
+                                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
+                                />
+                              </label>
+                              <label htmlFor={`minutes-owner-${item.id}`} className="space-y-2 text-sm font-medium text-slate-700">
+                                {minutesLabels?.owner ?? 'Owner'}
+                                <input
+                                  id={`minutes-owner-${item.id}`}
+                                  value={item.owner}
+                                  onChange={(event) => {
+                                    setMeetingMinutesForm((current) => ({
+                                      ...current,
+                                      actionItems: current.actionItems.map((action) =>
+                                        action.id === item.id ? { ...action, owner: event.target.value } : action,
+                                      ),
+                                    }))
+                                    setActionMessage('')
+                                  }}
+                                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
+                                />
+                              </label>
+                              <label htmlFor={`minutes-due-${item.id}`} className="space-y-2 text-sm font-medium text-slate-700">
+                                {minutesLabels?.dueDate ?? 'Due date'}
+                                <input
+                                  id={`minutes-due-${item.id}`}
+                                  type="date"
+                                  value={item.dueDate}
+                                  onChange={(event) => {
+                                    setMeetingMinutesForm((current) => ({
+                                      ...current,
+                                      actionItems: current.actionItems.map((action) =>
+                                        action.id === item.id ? { ...action, dueDate: event.target.value } : action,
+                                      ),
+                                    }))
+                                    setActionMessage('')
+                                  }}
+                                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
+                                />
+                              </label>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setMeetingMinutesForm((current) => ({
+                                  ...current,
+                                  actionItems: current.actionItems.filter((action) => action.id !== item.id),
+                                }))
+                                setActionMessage('')
+                              }}
+                              className="text-sm font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-slate-900"
+                            >
+                              {minutesLabels?.removeAction ?? 'Remove'} {index + 1}
+                            </button>
+                          </div>
+                        ))}
+                      </section>
+                      <label htmlFor="minutes-open-questions" className="block space-y-2 text-sm font-medium text-slate-700">
+                        {minutesLabels?.openQuestions ?? 'Open questions'}
+                        <textarea
+                          id="minutes-open-questions"
+                          value={meetingMinutesForm.openQuestions}
+                          onChange={(event) => updateMeetingMinutesField('openQuestions', event.target.value)}
+                          rows={3}
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-base text-slate-900 outline-none transition focus:border-slate-400"
+                        />
+                      </label>
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <p className="text-xs leading-5 text-slate-500">
+                          {minutesLabels?.privacyHint ?? 'Your minutes are processed in this browser and are not uploaded or saved.'}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMeetingMinutesForm(createEmptyMeetingMinutesForm())
+                            setActionMessage('')
+                          }}
+                          className="rounded-md px-2 py-1 text-sm font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-slate-900"
+                        >
+                          {minutesLabels?.clearMinutes ?? 'Clear all'}
+                        </button>
+                      </div>
                     </div>
                   ) : (
                     <div className="space-y-2">
@@ -4421,7 +4677,8 @@ function App({ localizedContent, blogPosts }: {
                               (tool) =>
                                 tool.id === 'daily-todo-list' ||
                                 tool.id === 'reading-time' ||
-                                tool.id === 'meeting-agenda-builder',
+                                tool.id === 'meeting-agenda-builder' ||
+                                tool.id === 'meeting-minutes-builder',
                             )
                           : activeBlogPost.slug === 'how-to-write-project-status-report' && locale === 'en'
                             ? toolList.filter(

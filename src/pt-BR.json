@@ -472,6 +472,81 @@
         }
       ]
     },
+    "meeting-minutes-builder": {
+      "name": "Gerador de atas de reunião",
+      "description": "Organize notas de reuniões em atas com decisões, questões em aberto e tarefas com responsáveis.",
+      "title": "Gerador grátis de atas de reunião | TextToools",
+      "meta": "Transforme suas notas em atas claras com decisões, questões e tarefas atribuídas. Grátis e no navegador, sem transcrição ou IA.",
+      "heading": "Gerador grátis de atas de reunião",
+      "intro": "Organize suas notas em um registro claro do que foi discutido, decidido e atribuído. Inclua responsáveis e prazos, depois copie ou baixe o resultado. A ferramenta não transcreve nem cria resumos com IA.",
+      "minutesLabels": {
+        "minutesTitle": "ATA DA REUNIÃO",
+        "meetingTitle": "Título da reunião",
+        "date": "Data",
+        "facilitator": "Facilitador",
+        "attendees": "Participantes",
+        "objective": "Objetivo da reunião",
+        "discussionNotes": "Notas da discussão",
+        "decisions": "Decisões",
+        "actionItems": "Tarefas",
+        "action": "Tarefa",
+        "owner": "Responsável",
+        "dueDate": "Prazo",
+        "openQuestions": "Questões em aberto",
+        "addAction": "Adicionar tarefa",
+        "removeAction": "Remover",
+        "clearMinutes": "Limpar tudo",
+        "privacyHint": "A ata é processada neste navegador e não é enviada nem salva. Copie ou baixe o resultado antes de sair."
+      },
+      "sections": [
+        {
+          "heading": "Crie um registro útil a partir das suas notas",
+          "paragraphs": [
+            "Informe os dados que deseja guardar, como o nome da reunião, a data, quem facilitou, os participantes e o objetivo. Depois, organize as notas, decisões, questões em aberto e tarefas. A prévia é atualizada enquanto você digita; copie ou baixe a ata quando terminar.",
+            "Este é um organizador manual de atas, não um gravador ou serviço de transcrição. Ele não escuta reuniões, não deduz decisões e não resume notas com IA. Você escolhe o conteúdo de cada seção e pode revisar tudo antes de compartilhar."
+          ]
+        },
+        {
+          "heading": "Separe discussão, decisões e questões",
+          "paragraphs": [
+            "As notas registram contexto e pontos relevantes. As decisões descrevem o que o grupo concordou em fazer. As questões em aberto mostram o que ainda não foi resolvido sem apresentar isso como uma decisão.",
+            "Mantenha o registro conciso e factual. Confira nomes, datas e informações sensíveis antes de compartilhar; a ferramenta formata o texto, mas não confirma se uma decisão foi realmente aprovada."
+          ]
+        },
+        {
+          "heading": "Facilite o acompanhamento das tarefas",
+          "paragraphs": [
+            "Descreva cada tarefa como uma ação concreta e inclua uma pessoa responsável e um prazo realista. Se ainda não houver responsável ou prazo definido, deixe o campo vazio ou registre a pendência em vez de presumir uma resposta.",
+            "Revise as atribuições com as pessoas envolvidas e compartilhe a ata pelo canal habitual da equipe. A ferramenta não envia e-mails, cria tarefas em outros serviços nem sincroniza calendários."
+          ]
+        },
+        {
+          "heading": "Suas atas ficam no navegador",
+          "paragraphs": [
+            "O formulário e a prévia são processados no navegador. Esta ferramenta não envia nem salva as atas; elas são apagadas ao sair ou atualizar a página. Copie ou baixe o resultado se precisar mantê-lo.",
+            "Evite inserir informações confidenciais ou pessoais, a menos que as regras da sua organização permitam. Um navegador local não é um sistema seguro de arquivamento, e downloads podem ficar visíveis em dispositivos compartilhados."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "A ferramenta grava ou transcreve reuniões?",
+          "answer": "Não. Ela não acessa o microfone nem cria transcrições. Digite suas próprias notas e use o formulário para organizá-las."
+        },
+        {
+          "question": "Ela resume as notas automaticamente com IA?",
+          "answer": "Não. Você decide o que escrever em cada seção. A ferramenta formata os dados, mas não interpreta nem verifica o conteúdo da reunião."
+        },
+        {
+          "question": "Posso atribuir responsáveis e prazos às tarefas?",
+          "answer": "Sim. Adicione quantas tarefas precisar e informe um responsável e um prazo para cada uma."
+        },
+        {
+          "question": "Minhas notas são enviadas ou salvas?",
+          "answer": "Não. O formulário é processado no navegador e a ferramenta não envia nem salva as atas. Copie ou baixe o resultado antes de sair."
+        }
+      ]
+    },
     "meeting-agenda-builder": {
       "name": "Criador de pautas de reunião",
       "description": "Crie pautas com objetivo, participantes, tópicos e tempo distribuído igualmente.",

@@ -17,6 +17,7 @@ export type ToolId =
   | 'browser-notepad'
   | 'daily-todo-list'
   | 'meeting-agenda-builder'
+  | 'meeting-minutes-builder'
   | 'json-formatter'
 
 const HOME_FEATURED_TOOL_IDS = new Set([
@@ -363,6 +364,92 @@ export type MeetingAgendaLabels = {
   calendarLocalHint: string
   calendarSaveError: string
   calendarTimeRangeError: string
+}
+
+export type MeetingMinutesLabels = {
+  minutesTitle: string
+  meetingTitle: string
+  date: string
+  facilitator: string
+  attendees: string
+  objective: string
+  discussionNotes: string
+  decisions: string
+  actionItems: string
+  action: string
+  owner: string
+  dueDate: string
+  openQuestions: string
+  addAction: string
+  removeAction: string
+  clearMinutes: string
+  privacyHint: string
+}
+
+export type MeetingMinutesAction = {
+  action: string
+  owner: string
+  dueDate: string
+}
+
+export type MeetingMinutesDraft = {
+  meetingTitle: string
+  date: string
+  facilitator: string
+  attendees: string
+  objective: string
+  discussionNotes: string
+  decisions: string
+  actionItems: readonly MeetingMinutesAction[]
+  openQuestions: string
+}
+
+export function buildMeetingMinutes(
+  draft: MeetingMinutesDraft,
+  labels: MeetingMinutesLabels,
+) {
+  const details = [
+    [labels.date, draft.date],
+    [labels.facilitator, draft.facilitator],
+    [labels.attendees, draft.attendees],
+    [labels.objective, draft.objective],
+  ] as const
+  const sections = [
+    [labels.discussionNotes, draft.discussionNotes],
+    [labels.decisions, draft.decisions],
+    [labels.openQuestions, draft.openQuestions],
+  ] as const
+  const actionItems = draft.actionItems.filter((item) => item.action.trim())
+
+  if (
+    !draft.meetingTitle.trim() &&
+    details.every(([, value]) => !value.trim()) &&
+    sections.every(([, value]) => !value.trim()) &&
+    actionItems.length === 0
+  ) {
+    return ''
+  }
+
+  const lines = [labels.minutesTitle]
+  if (draft.meetingTitle.trim()) {
+    lines.push(`${labels.meetingTitle}: ${draft.meetingTitle.trim()}`)
+  }
+  for (const [label, value] of details) {
+    if (value.trim()) lines.push(`${label}: ${value.trim()}`)
+  }
+  for (const [heading, value] of sections) {
+    if (value.trim()) lines.push('', `${heading}:`, value.trim())
+  }
+  if (actionItems.length > 0) {
+    lines.push('', `${labels.actionItems}:`)
+    for (const item of actionItems) {
+      lines.push(`- ${item.action.trim()}`)
+      if (item.owner.trim()) lines.push(`  ${labels.owner}: ${item.owner.trim()}`)
+      if (item.dueDate.trim()) lines.push(`  ${labels.dueDate}: ${item.dueDate.trim()}`)
+    }
+  }
+
+  return lines.join('\n')
 }
 
 export function buildMeetingAgenda(

@@ -470,6 +470,81 @@
         }
       ]
     },
+    "meeting-minutes-builder": {
+      "name": "Generador de actas de reunión",
+      "description": "Organiza notas de reuniones en actas con decisiones, preguntas pendientes y tareas con responsables.",
+      "title": "Generador gratuito de actas de reunión | TextToools",
+      "meta": "Convierte notas propias en actas claras con decisiones, preguntas y tareas asignadas. Gratis y en el navegador; sin transcripción ni IA.",
+      "heading": "Generador gratuito de actas de reunión",
+      "intro": "Organiza tus notas en un registro claro de lo que se habló, decidió y asignó. Añade responsables y fechas límite, y copia o descarga el resultado. No es un servicio de transcripción ni de resúmenes con IA.",
+      "minutesLabels": {
+        "minutesTitle": "ACTA DE LA REUNIÓN",
+        "meetingTitle": "Título de la reunión",
+        "date": "Fecha",
+        "facilitator": "Facilitador",
+        "attendees": "Asistentes",
+        "objective": "Objetivo de la reunión",
+        "discussionNotes": "Notas de la conversación",
+        "decisions": "Decisiones",
+        "actionItems": "Tareas",
+        "action": "Tarea",
+        "owner": "Responsable",
+        "dueDate": "Fecha límite",
+        "openQuestions": "Preguntas pendientes",
+        "addAction": "Añadir tarea",
+        "removeAction": "Quitar",
+        "clearMinutes": "Borrar todo",
+        "privacyHint": "Las actas se procesan en este navegador; no se suben ni se guardan. Copia o descarga el resultado antes de salir."
+      },
+      "sections": [
+        {
+          "heading": "Crea un registro útil a partir de tus notas",
+          "paragraphs": [
+            "Añade los datos que quieras conservar, como el nombre de la reunión, la fecha, quién la facilitó, los asistentes y el objetivo. Después organiza las notas, decisiones, preguntas pendientes y tareas. La vista previa se actualiza al escribir; copia o descarga el acta cuando esté lista.",
+            "Esta herramienta organiza actas manualmente: no graba, transcribe ni resume con IA. Tú decides qué va en cada sección y puedes revisar el contenido antes de compartirlo."
+          ]
+        },
+        {
+          "heading": "Distingue la conversación de las decisiones",
+          "paragraphs": [
+            "Las notas recogen el contexto y los puntos relevantes. Las decisiones indican qué acordó hacer el grupo. Las preguntas pendientes dejan constancia de lo que todavía no está resuelto, sin presentarlo como una decisión.",
+            "Redacta un registro breve y objetivo. Comprueba nombres, fechas y detalles sensibles antes de compartirlo; la herramienta da formato al texto, pero no puede verificar si una decisión fue aprobada."
+          ]
+        },
+        {
+          "heading": "Facilita el seguimiento de las tareas",
+          "paragraphs": [
+            "Describe cada tarea con una acción concreta y añade una persona responsable y una fecha límite realista. Si el responsable o el plazo aún no se han acordado, déjalos vacíos o anota la cuestión pendiente en lugar de suponerlos.",
+            "Revisa las asignaciones con las personas involucradas y comparte el resultado por el canal habitual del equipo. La herramienta no envía correos, asigna tareas a otros servicios ni sincroniza calendarios."
+          ]
+        },
+        {
+          "heading": "Tus actas permanecen en el navegador",
+          "paragraphs": [
+            "El formulario y la vista previa se procesan en el navegador. Esta herramienta no sube ni guarda las actas; se borran al salir o actualizar la página. Copia o descarga el resultado si necesitas conservarlo.",
+            "No incluyas información confidencial o personal salvo que las normas de tu organización lo permitan. Un navegador local no es un sistema seguro de archivo y las descargas podrían ser visibles en dispositivos compartidos."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿La herramienta graba o transcribe reuniones?",
+          "answer": "No. No accede al micrófono ni crea transcripciones. Introduce tus propias notas y organízalas en el acta."
+        },
+        {
+          "question": "¿Resume las notas automáticamente con IA?",
+          "answer": "No. Tú eliges qué escribir en cada sección. La herramienta da formato a las entradas, pero no interpreta ni verifica el contenido de la reunión."
+        },
+        {
+          "question": "¿Puedo asignar responsables y fechas límite?",
+          "answer": "Sí. Añade las tareas que necesites y especifica una persona responsable y una fecha para cada una."
+        },
+        {
+          "question": "¿Se suben o guardan mis notas?",
+          "answer": "No. El formulario se procesa en el navegador y la herramienta no sube ni guarda las actas. Copia o descarga el resultado antes de salir."
+        }
+      ]
+    },
     "meeting-agenda-builder": {
       "name": "Creador de agendas de reuniones",
       "description": "Crea agendas con objetivo, asistentes, temas y tiempos distribuidos por igual.",
