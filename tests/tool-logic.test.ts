@@ -28,6 +28,7 @@ import {
   parseBrowserNotes,
   parseTodoLists,
   serializeBrowserNotes,
+  splitSpeechText,
   getToolOutputContent,
   removeDuplicateLines,
   replaceMatches,
@@ -50,6 +51,20 @@ test('homepage tool list stays curated while new tools remain available to All t
     { id: 'meeting-agenda-builder' },
   ])
   assert.equal(tools.length, 6)
+})
+
+test('speech text is split at sentence or word boundaries without breaking Unicode pairs', () => {
+  const text = 'First sentence. Second sentence is longer than this chunk. Final.'
+  const chunks = splitSpeechText(text, 24)
+
+  assert.equal(chunks[0], 'First sentence.')
+  assert.ok(chunks.every((chunk) => chunk.length <= 24))
+  assert.equal(chunks.join(' ').replace(/\s+/gu, ' '), text)
+
+  const emojiChunks = splitSpeechText('😀'.repeat(50), 3)
+  assert.ok(emojiChunks.every((chunk) => !/[\uD800-\uDBFF]$/u.test(chunk)))
+  assert.equal(emojiChunks.join(''), '😀'.repeat(50))
+  assert.deepEqual(splitSpeechText('😀', 1), ['😀'])
 })
 
 test('meeting agenda builder allocates the full duration across non-empty topics', () => {

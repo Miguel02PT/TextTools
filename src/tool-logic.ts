@@ -42,6 +42,50 @@ export function getHomeFeaturedTools<T extends { id: string }>(tools: readonly T
   return tools.filter((tool) => HOME_FEATURED_TOOL_IDS.has(tool.id))
 }
 
+export function splitSpeechText(input: string, maxLength = 80): string[] {
+  if (!Number.isInteger(maxLength) || maxLength < 1) {
+    throw new RangeError('Speech chunk length must be a positive integer.')
+  }
+
+  let remaining = input.trim()
+  const chunks: string[] = []
+
+  while (remaining.length > maxLength) {
+    let cutAt = maxLength
+
+    for (let index = maxLength; index > 0; index -= 1) {
+      if (!/\s/u.test(remaining.charAt(index))) continue
+      if (/[.!?…;:。！？；：]/u.test(remaining.charAt(index - 1))) {
+        cutAt = index
+        break
+      }
+    }
+
+    if (cutAt === maxLength) {
+      for (let index = maxLength; index > 0; index -= 1) {
+        if (/\s/u.test(remaining.charAt(index))) {
+          cutAt = index
+          break
+        }
+      }
+    }
+
+    if (
+      cutAt < remaining.length &&
+      /[\uD800-\uDBFF]/u.test(remaining.charAt(cutAt - 1)) &&
+      /[\uDC00-\uDFFF]/u.test(remaining.charAt(cutAt))
+    ) {
+      cutAt = cutAt > 1 ? cutAt - 1 : cutAt + 1
+    }
+
+    chunks.push(remaining.slice(0, cutAt).trimEnd())
+    remaining = remaining.slice(cutAt).trimStart()
+  }
+
+  if (remaining) chunks.push(remaining)
+  return chunks
+}
+
 export type TextListStyle = 'bulleted' | 'numbered'
 export type TodoItem = { id: string; text: string; completed: boolean }
 export type TodoLists = Record<string, TodoItem[]>

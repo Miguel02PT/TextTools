@@ -88,6 +88,7 @@ import {
   replaceMatches,
   resolveRouteKind,
   getBrowserNoteDownloadFilename,
+  splitSpeechText,
   sortLines,
   type BrowserNote,
   type CaseFormat,
@@ -1190,6 +1191,7 @@ function App({ localizedContent, blogPosts }: {
   const [speechPitch, setSpeechPitch] = useState(1)
   const [speechPlaybackState, setSpeechPlaybackState] = useState<SpeechPlaybackState>('idle')
   const [speechError, setSpeechError] = useState('')
+  const speechPlaybackIdRef = useRef(0)
   const [notepadStorageError, setNotepadStorageError] = useState(false)
   const [notepadStorageConflict, setNotepadStorageConflict] = useState(false)
   const [notepadLoaded, setNotepadLoaded] = useState(activeTool !== 'browser-notepad')
@@ -1257,6 +1259,7 @@ function App({ localizedContent, blogPosts }: {
 
     return () => {
       speechSynthesis.removeEventListener('voiceschanged', updateVoices)
+      speechPlaybackIdRef.current += 1
       speechSynthesis.cancel()
     }
   }, [activeTool])
@@ -1947,37 +1950,74 @@ function App({ localizedContent, blogPosts }: {
     const selectedVoice = speechVoices.find(
       (voice) => voice.voiceURI === selectedSpeechVoiceURI,
     )
-    const utterance = new SpeechSynthesisUtterance(textToSpeak)
-    utterance.lang = selectedVoice?.lang ?? (
+    const speechSynthesis = window.speechSynthesis
+    const chunks = splitSpeechText(textToSpeak)
+    const playbackId = ++speechPlaybackIdRef.current
+    let nextChunkIndex = 0
+    let hasTrackedPlayback = false
+    const language = selectedVoice?.lang ?? (
       locale === 'pt-BR' ? 'pt-BR' :
         locale === 'zh-CN' ? 'zh-CN' :
           locale === 'es' ? 'es-ES' :
             locale === 'fr' ? 'fr-FR' : 'en-US'
     )
-    if (selectedVoice) utterance.voice = selectedVoice
-    utterance.rate = speechRate
-    utterance.pitch = speechPitch
-    utterance.onstart = () => {
-      setSpeechPlaybackState('speaking')
-      setSpeechError('')
-      hasTrackedToolResult.current = trackToolEvent('result_generated')
-    }
-    utterance.onend = () => setSpeechPlaybackState('idle')
-    utterance.onerror = (event) => {
+
+    const failPlayback = (error: unknown) => {
+      if (playbackId !== speechPlaybackIdRef.current) return
+      console.error('Unable to continue browser speech playback.', error)
+      speechPlaybackIdRef.current += 1
       setSpeechPlaybackState('idle')
-      if (event.error !== 'canceled' && event.error !== 'interrupted') {
-        setSpeechError(speechLabels.playbackError)
+      setSpeechError(speechLabels.playbackError)
+    }
+
+    const speakNextChunk = () => {
+      if (playbackId !== speechPlaybackIdRef.current) return
+      const chunk = chunks[nextChunkIndex]
+      if (!chunk) {
+        setSpeechPlaybackState('idle')
+        return
+      }
+
+      nextChunkIndex += 1
+      const utterance = new SpeechSynthesisUtterance(chunk)
+      utterance.lang = language
+      if (selectedVoice) utterance.voice = selectedVoice
+      utterance.rate = speechRate
+      utterance.pitch = speechPitch
+      utterance.onstart = () => {
+        if (playbackId !== speechPlaybackIdRef.current) return
+        setSpeechPlaybackState('speaking')
+        setSpeechError('')
+        if (!hasTrackedPlayback) {
+          hasTrackedPlayback = true
+          hasTrackedToolResult.current = trackToolEvent('result_generated')
+        }
+      }
+      utterance.onend = () => {
+        if (playbackId === speechPlaybackIdRef.current) speakNextChunk()
+      }
+      utterance.onerror = (event) => {
+        if (playbackId !== speechPlaybackIdRef.current) return
+        speechPlaybackIdRef.current += 1
+        setSpeechPlaybackState('idle')
+        if (event.error !== 'canceled' && event.error !== 'interrupted') {
+          setSpeechError(speechLabels.playbackError)
+        }
+      }
+
+      try {
+        speechSynthesis.speak(utterance)
+      } catch (error) {
+        failPlayback(error)
       }
     }
 
     setSpeechError('')
     try {
-      window.speechSynthesis.cancel()
-      window.speechSynthesis.speak(utterance)
+      speechSynthesis.cancel()
+      speakNextChunk()
     } catch (error) {
-      console.error('Unable to start browser speech playback.', error)
-      setSpeechPlaybackState('idle')
-      setSpeechError(speechLabels.playbackError)
+      failPlayback(error)
     }
   }
 
@@ -3766,6 +3806,7 @@ function App({ localizedContent, blogPosts }: {
                             setText(event.target.value)
                             setSpeechError('')
                             setSpeechPlaybackState('idle')
+                            speechPlaybackIdRef.current += 1
                             if (typeof window !== 'undefined' && window.speechSynthesis) {
                               window.speechSynthesis.cancel()
                             }
@@ -3871,6 +3912,7 @@ function App({ localizedContent, blogPosts }: {
                         <button
                           type="button"
                           onClick={() => {
+                            speechPlaybackIdRef.current += 1
                             if (typeof window !== 'undefined' && window.speechSynthesis) {
                               window.speechSynthesis.cancel()
                             }
@@ -3888,6 +3930,7 @@ function App({ localizedContent, blogPosts }: {
                             setText('')
                             setSpeechError('')
                             setSpeechPlaybackState('idle')
+                            speechPlaybackIdRef.current += 1
                             if (typeof window !== 'undefined' && window.speechSynthesis) {
                               window.speechSynthesis.cancel()
                             }
