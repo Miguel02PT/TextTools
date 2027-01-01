@@ -1086,6 +1086,17 @@ test('text-to-speech page renders voice selection and playback controls', async 
   )
 })
 
+test('long-form articles have jump links and a readable editorial layout', async () => {
+  await assertPreRenderedRouteHydrates(
+    '/blog/how-to-proofread-your-own-writing/',
+    /(?=[\s\S]*aria-label="In this article")(?=[\s\S]*href="#article-section-1")(?=[\s\S]*id="article-section-1")(?=[\s\S]*text-base leading-7)(?=[\s\S]*How to Proofread Your Own Writing)/i,
+  )
+  await assertPreRenderedRouteHydrates(
+    '/es/blog/how-to-proofread-your-own-writing/',
+    /(?=[\s\S]*aria-label="En este artículo")(?=[\s\S]*href="#article-section-1")(?=[\s\S]*id="article-section-1")(?=[\s\S]*text-base leading-7)(?=[\s\S]*Cómo corregir tu propio texto)/i,
+  )
+})
+
 test('daily task list links back to the English meeting minutes guide', async () => {
   await assertPreRenderedRouteHydrates(
     '/tools/daily-todo-list/',

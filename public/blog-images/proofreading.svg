@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Proofread your own writing</title>
+  <desc id="description">A four-pass proofreading route checks structure, meaning, sound, and final details.</desc>
+  <rect width="1200" height="630" fill="#f3f0e9"/>
+  <rect width="18" height="630" fill="#6c5aa7"/>
+  <text x="88" y="101" fill="#62548f" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="3">PRACTICAL WRITING GUIDE</text>
+  <text x="84" y="205" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="59" font-weight="700" letter-spacing="-2">PROOFREAD YOUR</text>
+  <text x="84" y="274" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="59" font-weight="700" letter-spacing="-2">OWN WRITING</text>
+  <text x="88" y="337" fill="#56535f" font-family="Arial, Helvetica, sans-serif" font-size="23">Four focused passes. One clearer draft.</text>
+  <path d="M88 382H520" stroke="#cbc6d7" stroke-width="2"/>
+  <text x="88" y="428" fill="#62548f" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="1.5">A CHECKLIST FOR YOUR NEXT READ</text>
+  <text x="88" y="466" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="20">Structure · meaning · sound · details</text>
+  <rect x="620" y="63" width="510" height="504" rx="24" fill="#fff" stroke="#dedbe5" stroke-width="2"/>
+  <text x="662" y="116" fill="#62548f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="1.5">THE FOUR-PASS ROUTE</text>
+  <path d="M690 178V431" stroke="#d8d1e7" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="690" cy="184" r="21" fill="#6c5aa7"/>
+  <text x="690" y="190" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">1</text>
+  <text x="731" y="192" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">Structure</text>
+  <text x="731" y="219" fill="#686471" font-family="Arial, Helvetica, sans-serif" font-size="16">Does the reader get the map?</text>
+  <circle cx="690" cy="270" r="21" fill="#6c5aa7"/>
+  <text x="690" y="276" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">2</text>
+  <text x="731" y="278" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">Meaning</text>
+  <text x="731" y="305" fill="#686471" font-family="Arial, Helvetica, sans-serif" font-size="16">Are the details unmistakable?</text>
+  <circle cx="690" cy="356" r="21" fill="#6c5aa7"/>
+  <text x="690" y="362" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">3</text>
+  <text x="731" y="364" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">Sound</text>
+  <text x="731" y="391" fill="#686471" font-family="Arial, Helvetica, sans-serif" font-size="16">Read aloud. Notice the stumble.</text>
+  <circle cx="690" cy="442" r="21" fill="#6c5aa7"/>
+  <text x="690" y="448" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">4</text>
+  <text x="731" y="450" fill="#20202a" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">Final details</text>
+  <text x="731" y="477" fill="#686471" font-family="Arial, Helvetica, sans-serif" font-size="16">Names, numbers, links, and dates.</text>
+  <rect x="662" y="512" width="421" height="2" fill="#e5e2e9"/>
+  <text x="662" y="542" fill="#62548f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">ONE PASS, ONE JOB</text>
+</svg>

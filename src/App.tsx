@@ -1048,6 +1048,15 @@ function App({ localizedContent, blogPosts }: {
   const isSpanishLocale = locale === 'es'
   const isPortugueseLocale = locale === 'pt-BR'
   const isFrenchLocale = locale === 'fr'
+  const articleContentsLabel = isChineseLocale
+    ? '本文内容'
+    : isSpanishLocale
+      ? 'En este artículo'
+      : isPortugueseLocale
+        ? 'Neste artigo'
+        : isFrenchLocale
+          ? 'Dans cet article'
+          : 'In this article'
   const localePrefix = isChineseLocale
     ? 'zh-cn/'
     : isSpanishLocale
@@ -4648,7 +4657,7 @@ function App({ localizedContent, blogPosts }: {
         ) : null}
 
         {activeBlogPost && localizedBlogPost ? (
-          <article className="mx-auto max-w-4xl space-y-6">
+          <article className="mx-auto max-w-4xl space-y-8">
             <nav aria-label={copy('Breadcrumb', '面包屑导航')} className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
               <a href={localizedHref()} className="hover:text-slate-900">
                 {localeText?.home ?? 'Home'}
@@ -4692,6 +4701,28 @@ function App({ localizedContent, blogPosts }: {
                 className="aspect-[1200/630] w-full object-cover"
               />
             </figure>
+            <nav
+              aria-label={articleContentsLabel}
+              className="mx-auto w-full max-w-3xl rounded-2xl border border-slate-200 bg-white px-5 py-4 sm:px-6"
+            >
+              <details>
+                <summary className="cursor-pointer font-semibold text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2">
+                  {articleContentsLabel}
+                </summary>
+                <ol className="mt-4 grid list-decimal gap-x-8 gap-y-2 pl-5 text-sm leading-6 text-slate-700 sm:grid-cols-2">
+                  {localizedBlogPost.sections.map((section, index) => (
+                    <li key={section.heading}>
+                      <a
+                        href={`#article-section-${index + 1}`}
+                        className="underline decoration-slate-300 underline-offset-4 hover:text-slate-950 hover:decoration-slate-700"
+                      >
+                        {section.heading}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            </nav>
             {locale === 'en' && activeBlogPost.slug === 'how-to-write-meeting-minutes' ? (
               <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
                 <h2 className="text-xl font-semibold tracking-tight text-slate-900">
@@ -4871,25 +4902,26 @@ function App({ localizedContent, blogPosts }: {
                 </a>
               </nav>
             ) : null}
-            <div className="space-y-4">
-              {localizedBlogPost.sections.map((section) => (
+            <div className="space-y-12">
+              {localizedBlogPost.sections.map((section, index) => (
                 <section
                   key={section.heading}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+                  id={`article-section-${index + 1}`}
+                  className="mx-auto max-w-3xl scroll-mt-24 border-t border-slate-200 pt-8 first:border-t-0 first:pt-0"
                 >
-                  <h2 className="text-xl font-semibold tracking-tight text-slate-900">
+                  <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
                     {section.heading}
                   </h2>
-                  <div className="mt-3 space-y-3 text-sm leading-7 text-slate-600">
+                  <div className="mt-4 space-y-4 text-base leading-7 text-slate-700">
                     {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                   </div>
                   {section.bullets?.length ? (
-                    <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600">
+                    <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-7 text-slate-700">
                       {section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
                     </ul>
                   ) : null}
                   {section.paragraphsAfterBullets?.length ? (
-                    <div className="mt-4 space-y-3 text-sm leading-7 text-slate-600">
+                    <div className="mt-4 space-y-4 text-base leading-7 text-slate-700">
                       {section.paragraphsAfterBullets.map((paragraph) => (
                         <p key={paragraph}>{paragraph}</p>
                       ))}
@@ -4903,7 +4935,7 @@ function App({ localizedContent, blogPosts }: {
                           className="rounded-xl border border-slate-200 bg-slate-50 p-4"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <code className="break-all whitespace-pre-wrap font-medium text-slate-900">
+                            <code className="break-words whitespace-pre-wrap font-sans text-base font-medium text-slate-900">
                               {example.text}
                             </code>
                             <span className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-slate-700">

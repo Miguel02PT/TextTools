@@ -949,6 +949,148 @@
     "description": "Guías prácticas sobre recuento de palabras y caracteres, limpieza de texto y escritura.",
     "intro": "Guías claras y prácticas para entender los recuentos, ordenar contenido y trabajar mejor con texto.",
     "posts": {
+      "how-to-proofread-your-own-writing": {
+        "modified": "2027-01-01",
+        "image": "blog-images/es/proofreading.svg",
+        "imageAlt": "Cuatro pasadas para corregir un texto: estructura, significado, frases y detalles finales.",
+        "title": "Cómo corregir tu propio texto: método de cuatro pasadas y checklist",
+        "description": "Corrige tus propios textos con cuatro pasadas enfocadas en la estructura, el significado, las frases y los últimos detalles.",
+        "summary": "Ya sabes lo que tu borrador quiere decir; por eso tus ojos pueden pasar por alto justo la palabra que falta. Este método reparte la revisión en cuatro tareas distintas, con ejemplos antes y después y una lista final breve.",
+        "sections": [
+          {
+            "heading": "La palabra que falta y tu cerebro completa por ti",
+            "paragraphs": [
+              "Terminas un correo, lo relees y lo envías. Un minuto después llega la respuesta: «¿Quieres decir que debemos aprobarlo o que no debemos aprobarlo?». Tú querías decir que no. La palabra estaba en la pantalla… o, mejor dicho, no estaba. Tu cerebro completó la frase que tenías en mente y tus ojos dieron por buena la versión corregida.",
+              "Esa es la parte incómoda de corregir un texto propio: eres quien escribe y quien lo lee por primera vez, pero quien escribe ya conoce la respuesta. La solución no es mirar con más intensidad. Consiste en asignar un trabajo diferente a cada lectura, para dejar de pedirle a tu atención que encuentre todos los problemas posibles a la vez."
+            ],
+            "examples": [
+              {
+                "text": "Antes: La actualización fue enviada después de que el equipo la hubiera revisado.",
+                "count": 13,
+                "explanation": "La frase es gramatical, pero la construcción pasiva oculta quién hizo el trabajo y vuelve más pesada la secuencia de lo necesario.",
+                "unit": "word"
+              },
+              {
+                "text": "Después: El equipo revisó la actualización antes de enviarla.",
+                "count": 9,
+                "explanation": "Ahora se reconocen antes el sujeto y la acción. Corregir no significa que todas las frases deban ser más cortas; significa prestar atención a lo que el lector tiene que averiguar.",
+                "unit": "word"
+              }
+            ]
+          },
+          {
+            "heading": "Primero, aclara qué trabajo estás haciendo",
+            "paragraphs": [
+              "La corrección es la última lectura atenta para detectar errores pequeños: una palabra que falta, una errata, signos de puntuación incoherentes o un nombre escrito de distintas maneras. No es el mejor momento para descubrir que la idea principal debería estar en la introducción o que falta una sección entera. Esos son problemas de revisión. Si intentas resolver todos los niveles de edición en una sola pasada, puedes dedicar diez minutos a perfeccionar una frase que luego borrarás.",
+              "Antes de corregir, hazte una pregunta sencilla: ¿este borrador dice lo que necesito decir y lo presenta en un orden que se puede seguir? Si la respuesta es no, revisa primero. Cuando la estructura y el significado estén estables, utiliza las pasadas siguientes para comprobar la escritura. Las guías de escritura de Purdue también distinguen entre la revisión de aspectos generales y la comprobación final de los errores que aún quedan."
+            ]
+          },
+          {
+            "heading": "Cuatro pasadas, cuatro tareas diferentes",
+            "paragraphs": [
+              "Una «pasada» es una lectura intencionada, no una vuelta ceremonial por el documento. Puedes aplicar el método completo a un informe o quedarte con las dos pasadas que mejor encajen con un mensaje breve."
+            ],
+            "bullets": [
+              "Pasada 1 — Estructura: ¿Los párrafos aparecen en un orden que tiene sentido?",
+              "Pasada 2 — Significado: ¿La petición, los nombres, los pronombres y los datos clave se entienden sin dudas?",
+              "Pasada 3 — Sonido: Lee en voz alta o escucha el texto para detectar palabras que faltan, un ritmo extraño y frases que se atascan.",
+              "Pasada 4 — Mecánica: Busca tus errores habituales y comprueba la ortografía, la puntuación, los enlaces, las fechas y las cifras."
+            ],
+            "paragraphsAfterBullets": [
+              "El orden importa. No tiene mucho sentido perfeccionar las comas antes de decidir si el párrafo debe quedarse. Piensa en hacer el equipaje: primero compruebas que llevas lo importante y luego cierras la cremallera con cuidado."
+            ]
+          },
+          {
+            "heading": "Pasada 1: revisa la estructura, no las comas",
+            "paragraphs": [
+              "Por un momento, ignora los signos pequeños. Lee solo el título, los encabezados y la primera frase de cada párrafo. Esos elementos deberían formar un mapa aproximado del texto. Si el mapa salta del problema a un detalle secundario, vuelve al problema y después llega a la petición, el lector puede notar ese mismo salto aunque todas las frases estén pulidas.",
+              "Prueba a hacer un esquema inverso: escribe en el margen unas pocas palabras que describan lo que hace realmente cada párrafo. «Explica el plazo». «Añade contexto». «Pide aprobación». Luego lee esas notas en orden. Si una se repite justo después de la anterior, quizá ambos párrafos hagan el mismo trabajo. Si no sabes resumir un párrafo, puede que necesite un propósito más claro… o que pertenezca a otra parte.",
+              "Comprueba también el final. ¿El último párrafo responde a la pregunta del principio, indica el siguiente paso o simplemente se detiene? Un correo no necesita una conclusión dramática. Sí conviene que el lector sepa qué ocurre ahora."
+            ]
+          },
+          {
+            "heading": "Pasada 2: sigue el significado hasta el final",
+            "paragraphs": [
+              "Ahora lee como si fueras quien recibe el mensaje. Marca cada petición, plazo, decisión e instrucción. ¿Podría alguien actuar sin preguntarte qué querías decir? «Envíamelo cuando puedas» quizá funcione entre compañeros que se conocen bien; si importa la fecha, «Envíame la versión revisada antes de las 15:00 del jueves» permite organizarse.",
+              "Comprueba las palabras pequeñas que se escapan con facilidad: no, solo, antes, después, si y salvo que. Una frase puede parecer casi correcta y, aun así, una de ellas puede invertir la instrucción. Revisa también los pronombres. En «Maya envió a Priya el borrador revisado después de que ella lo aprobara», ¿quién lo aprobó? Si un lector puede elegir a cualquiera de las dos, escribe el nombre.",
+              "Verifica los datos por separado. Compara nombres, cifras, fechas, unidades y citas con la fuente original. Una frase puede ser clarísima y contener la fecha equivocada. No es un problema gramatical, y el corrector ortográfico no lo va a solucionar."
+            ]
+          },
+          {
+            "heading": "Pasada 3: deja que los oídos detecten lo que los ojos omiten",
+            "paragraphs": [
+              "Lee el texto en voz alta a un ritmo natural. Puede que la boca se atasque donde la frase está demasiado cargada, o que el oído detecte una expresión repetida tres veces seguidas. Si tropiezas, no des por hecho que el problema eres tú. Marca el lugar y piensa qué dificultó la lectura.",
+              "Si leer en voz alta no te resulta cómodo, utiliza la conversión de texto a voz o pide a alguien que lea mientras tú sigues el texto. Al escuchar, un borrador conocido se percibe de otra manera: puede ser más fácil advertir la «a» que falta, una palabra repetida o una frase que se queda sin aire. Es otra forma de revisar el texto, no una autoridad capaz de decidir si una afirmación es cierta o si una frase es apropiada.",
+              "También puedes leer una frase cada vez, empezando por el final del documento. No tienes que invertir el orden de las palabras; basta con interrumpir la historia que tu cerebro ya recuerda. Así puedes concentrarte en la gramática y la puntuación de cada frase, en vez de dejarte llevar por el significado general. Hazlo con una sección breve que te dé problemas; no hace falta recorrer al revés un informe entero."
+            ]
+          },
+          {
+            "heading": "Pasada 4: busca tus errores de siempre",
+            "paragraphs": [
+              "Tus errores habituales son más útiles que una lista genérica con todas las reglas gramaticales. Quizá escribes «haber» cuando querías poner «a ver», repites dos espacios después de un punto, mezclas variantes regionales o te olvidas de cerrar los paréntesis. Mantén una lista breve basada en errores que realmente cometes. Antes de la última pasada, elige uno o dos.",
+              "Utiliza la función de búsqueda del documento para localizar una errata probable, una frase repetida o un criterio de formato que quieras comprobar. El contador de palabras también puede ayudarte a detectar un borrador demasiado largo o a compararlo con un límite real. Estas herramientas señalan cosas que merece la pena revisar; no deciden si una frase es clara, cierta o adecuada para quien la va a leer.",
+              "No conviertas la búsqueda en una caza de palabras sospechosas sin contexto. «A ver» y «haber» solo sirven como términos de búsqueda si lees cada resultado dentro de su frase. Una sustitución global puede convertir una expresión correcta en un error nuevo. Revisa cada coincidencia y haz el cambio con intención."
+            ],
+            "bullets": [
+              "Una sola variante ortográfica en todo el texto; evita mezclas accidentales.",
+              "Nombres y términos de producto: compáralos con la fuente original.",
+              "Palabras repetidas: busca una expresión que suelas usar demasiado y revisa cada resultado en contexto."
+            ]
+          },
+          {
+            "heading": "El último repaso: detalles pequeños, sorpresas costosas",
+            "paragraphs": [
+              "Antes de enviar o entregar el documento, revisa los detalles fáciles de verificar y molestos de equivocarse: nombres de destinatarios, direcciones de correo, nombres de archivos, fechas, horas, importes, unidades y enlaces. Abre los enlaces. Comprueba que el archivo está adjunto. Asegúrate de que vas a enviar la versión correcta. Esta pequeña comprobación administrativa es distinta de la lectura de estilo; dale su propio momento.",
+              "Si el documento lleva citas, comprueba que cada referencia en el texto tenga su correspondiente entrada con el formato requerido y que las citas literales coincidan con la fuente. En una página web, revisa también los encabezados, los botones y los textos alternativos importantes. La lista exacta depende de lo que publiques; la idea es revisar aquello que el lector no puede adivinar."
+            ]
+          },
+          {
+            "heading": "Una rutina de 12 minutos para el borrador que tienes que enviar hoy",
+            "paragraphs": [
+              "¿No puedes dejar el texto hasta mañana? Una pausa breve también ayuda. Ciérralo durante diez minutos, cambia de tarea o imprime una copia si te resulta práctico. Cuando vuelvas, utiliza un temporizador y un objetivo concreto en vez de releer el mismo párrafo hasta que las palabras dejen de parecer reales."
+            ],
+            "bullets": [
+              "Minutos 0–2: Lee el asunto, los encabezados y la primera frase de cada párrafo. Mueve o marca lo que esté fuera de orden.",
+              "Minutos 2–5: Localiza la petición, el plazo y la decisión. Hazlos explícitos y contrasta nombres, fechas y cifras con la fuente.",
+              "Minutos 5–9: Lee en voz alta o escucha una vez. Marca solo los lugares donde te atasques o notes una palabra repetida o ausente.",
+              "Minutos 9–12: Busca los errores de tu lista, comprueba los enlaces y archivos adjuntos y vuelve a leer el saludo y la despedida."
+            ],
+            "paragraphsAfterBullets": [
+              "El temporizador marca un límite, no garantiza la calidad. Un documento legal, una instrucción de seguridad, una solicitud importante o un informe de alto riesgo puede necesitar más tiempo y otra persona cualificada. Para un correo cotidiano, esta rutina es un buen último repaso, no una promesa de que jamás se escapará una errata."
+            ]
+          },
+          {
+            "heading": "Cuándo merece la pena pedir otra lectura",
+            "paragraphs": [
+              "Puedes mejorar tu forma de corregir, pero la familiaridad existe. Si el documento puede tener consecuencias importantes, pide a alguien que conozca el tema que compruebe los datos y a un lector nuevo que te diga dónde no se entienden las instrucciones. Haz una pregunta concreta —«¿Puedes encontrar el plazo y decirme qué harías?»— en vez de encargarle la tarea imposible de «encontrar todos los errores».",
+              "Para un mensaje rutinario, cuatro pasadas enfocadas suelen aportar más que diez relecturas nerviosas. No intentas proteger el borrador de cualquier error imaginable. Quieres que una persona real entienda lo que dices, pueda hacer lo que le pides y confíe en los detalles importantes."
+            ]
+          },
+          {
+            "heading": "Sobre el autor",
+            "paragraphs": [
+              "Escrito por el fundador de TextToools. Creo herramientas de texto que respetan la privacidad porque pienso que tu texto no debería tener que salir del navegador."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Proofreading: Where Do I Begin?",
+            "publisher": "Purdue Online Writing Lab",
+            "url": "https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/index.html"
+          },
+          {
+            "title": "Editing & Proofreading",
+            "publisher": "Purdue Online Writing Lab",
+            "url": "https://owl.purdue.edu/owl/graduate_writing/graduate_writing_topics/graduate_writing_topics_editing_proofreading_new.html"
+          },
+          {
+            "title": "Editing Checklist",
+            "publisher": "George Mason University Writing Center",
+            "url": "https://writingcenter.gmu.edu/writing-resources/writing-as-process/editing-checklist"
+          }
+        ]
+      },
       "how-to-write-an-email-newsletter": {
         "modified": "2027-01-01",
         "image": "blog-images/es/email-newsletter.svg",

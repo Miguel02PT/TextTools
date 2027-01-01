@@ -1,5 +1,149 @@
 [
   {
+    "slug": "how-to-proofread-your-own-writing",
+    "published": "2027-01-01",
+    "locales": ["en", "es"],
+    "title": "How to Proofread Your Own Writing: A Four-Pass Checklist",
+    "description": "Catch more errors in your own writing with four focused proofreading passes for structure, meaning, sentences, and final details.",
+    "summary": "You know what your draft is supposed to say, which is exactly why your eyes can glide past the missing word. This practical four-pass method gives each read a different job, with before-and-after examples and a short final checklist.",
+    "image": "blog-images/proofreading.svg",
+    "imageAlt": "Four focused proofreading passes: structure, meaning, sentences, and final details.",
+    "sections": [
+      {
+        "heading": "The missing word your brain helpfully supplies",
+        "paragraphs": [
+          "You finish an email, reread it, and send it. A minute later, the reply arrives: “Did you mean we should approve it, or shouldn’t?” You did mean shouldn’t. The word was on the screen—or, more accurately, it wasn’t. Your brain supplied the sentence you intended, and your eyes accepted the correction.",
+          "That is the awkward part of proofreading your own work: you are both the writer and the first reader, and the writer already knows the answer. The fix is not to stare harder. It is to give each reread a different job, so you are no longer asking your attention to find every possible problem at once."
+        ],
+        "examples": [
+          {
+            "text": "Before: The update was sent after the team had reviewed it.",
+            "count": 11,
+            "explanation": "The sentence is grammatical, but the passive construction hides who did the work and makes the sequence feel heavier than it is.",
+            "unit": "word"
+          },
+          {
+            "text": "After: The team reviewed the update before sending it.",
+            "count": 9,
+            "explanation": "The actor and action are easier to spot. Proofreading is not a command to make every sentence shorter; it is a chance to notice what a reader actually has to work out.",
+            "unit": "word"
+          }
+        ]
+      },
+      {
+        "heading": "First, know which job you are doing",
+        "paragraphs": [
+          "Proofreading is the final close read for small errors: a missing word, a typo, inconsistent punctuation, or a name that changed spelling halfway through. It is not the best moment to discover that the main point belongs in the introduction or that a whole section is missing. Those are revision jobs. If you mix every level of editing into one pass, you can spend ten minutes perfecting a sentence you later delete.",
+          "Before proofreading, ask one simple question: does this draft say what I need it to say, in an order a reader can follow? If the answer is no, revise first. Once the structure and meaning are stable, use the passes below to check the writing itself. Purdue’s writing guidance makes a similar distinction between larger-scale revision and proofreading’s final check for lingering errors."
+        ]
+      },
+      {
+        "heading": "Four passes, four different jobs",
+        "paragraphs": [
+          "A “pass” is one deliberate read, not a ceremonial lap around the document. You can use the whole sequence for a report or just the two passes that fit a short message."
+        ],
+        "bullets": [
+          "Pass 1 — Shape: Do the paragraphs arrive in an order that makes sense?",
+          "Pass 2 — Meaning: Are the request, names, pronouns, and key details unmistakable?",
+          "Pass 3 — Sound: Read aloud or listen for missing words, awkward rhythm, and sentences that trip you up.",
+          "Pass 4 — Mechanics: Search for your repeat mistakes, then check spelling, punctuation, links, dates, and numbers."
+        ],
+        "paragraphsAfterBullets": [
+          "The order matters. There is little point polishing commas before you know whether the paragraph should stay. Think of it like checking a packed bag: first make sure the important things are in it, then zip it carefully."
+        ]
+      },
+      {
+        "heading": "Pass 1: read for shape, not commas",
+        "paragraphs": [
+          "Ignore the small marks for a moment. Read only the title, headings, and first sentence of each paragraph. Those pieces should give you a rough map of the draft. If the map jumps from the problem to a side note, back to the problem, and then to the request, a reader may feel that same jump even if every sentence is polished.",
+          "Try a reverse outline: write a few words in the margin describing what each paragraph actually does. “Explains the deadline.” “Adds background.” “Asks for approval.” Then read those notes in order. A paragraph whose note repeats the one above it may be doing the same job twice. A paragraph with no clear note may need a sharper purpose—or may belong somewhere else.",
+          "This is also where you check the ending. Does the last paragraph answer the question raised at the beginning, state the next step, or simply stop? You do not need a dramatic conclusion for an email. You do need to leave the reader knowing what happens now."
+        ]
+      },
+      {
+        "heading": "Pass 2: follow the meaning all the way through",
+        "paragraphs": [
+          "Now read as the person receiving the message. Highlight every request, deadline, decision, and instruction. Could someone act on each one without asking you what you meant? “Please send it when you can” may be fine between close colleagues; if a deadline matters, “Please send the revised file by 3 p.m. Thursday” gives the reader something they can actually plan around.",
+          "Check the little words that are easy to overlook: not, only, before, after, if, and unless. A sentence can look nearly right while one of these reverses the instruction. Check pronouns too. In “Maya sent Priya the revised draft after she approved it,” who approved the draft? If a reader could reasonably choose either person, name the person instead.",
+          "Give facts a separate check. Compare names, figures, dates, units, and quoted wording with the source they came from. A sentence can be beautifully clear and still contain the wrong date. This is not a grammar problem, and a spellchecker will not rescue it."
+        ]
+      },
+      {
+        "heading": "Pass 3: let your ears catch what your eyes skip",
+        "paragraphs": [
+          "Read the draft aloud at a natural pace. Your mouth may hesitate where a sentence is crowded; your ear may notice that the same phrase appears in three neighboring lines. If you stumble, do not automatically blame yourself. Mark the spot and ask what made it hard to say.",
+          "If reading aloud is awkward, use text-to-speech or ask someone to read while you follow along. Listening changes the texture of a familiar draft: the missing “a,” repeated word, or sentence that runs out of breath can become easier to notice. It is a second way to inspect the text, not an authority on whether a claim is true or a sentence is appropriate.",
+          "You can also read one sentence at a time from the end of the document toward the beginning. You are not reversing the words; you are interrupting the story your brain remembers. This makes it easier to focus on each sentence’s grammar and punctuation instead of being carried along by the overall meaning. Use this for a short, troublesome section rather than forcing yourself through a long report backward."
+        ]
+      },
+      {
+        "heading": "Pass 4: hunt your own repeat offenders",
+        "paragraphs": [
+          "Your error pattern is more useful than a generic list of every grammar rule. Maybe you type “form” when you mean “from,” leave a double space after a period, switch between “organize” and “organise,” or forget to close parentheses. Keep a short personal list based on mistakes you actually make. Before each final pass, pick one or two items from it.",
+          "Use the document’s Find command to search for a likely typo, a repeated phrase, or a formatting choice you want to check. A word counter can also help you spot an unexpectedly long draft or compare a submission against a real limit. These tools point to things worth reviewing; they do not decide whether a sentence is clear, factual, or right for its reader.",
+          "Do not turn the search into a hunt for suspicious words without context. “There,” “their,” and “they’re” are useful search terms only if you read each result in its sentence. A global replace can turn a correct phrase into a new mistake. Review each match, make one deliberate edit, and search again if the document has a known recurring issue."
+        ],
+        "bullets": [
+          "One spelling variant throughout: color or colour, not an accidental mix.",
+          "Names and product terms: compare them with the original source.",
+          "Repeated words: search for a phrase you know you overuse, then check each result in context."
+        ]
+      },
+      {
+        "heading": "The last-minute scan: small details, expensive surprises",
+        "paragraphs": [
+          "Before you send or submit, inspect the details that are easy to verify and annoying to get wrong: recipient names, email addresses, file names, dates, times, amounts, units, and links. Open the links. Check that the attachment is actually attached. Confirm the final version is the one you meant to send. This tiny administrative scan is a different task from reading for style, so give it its own moment.",
+          "For a document with citations, check that each in-text reference has a matching entry in the required style and that quotations match the source. For a web page, test headings, buttons, and meaningful alt text as well as the prose. The exact list depends on what you are publishing; the principle is to check the parts that readers cannot safely guess."
+        ]
+      },
+      {
+        "heading": "A 12-minute routine for the draft you need to send today",
+        "paragraphs": [
+          "No time to leave a draft overnight? A short pause still helps. Close it for ten minutes, switch to another task, or print a copy if that is practical. When you return, work with a timer and a narrow target instead of rereading the same paragraph until the words stop looking real."
+        ],
+        "bullets": [
+          "Minutes 0–2: Read the subject, headings, and first sentence of each paragraph. Move or flag anything out of sequence.",
+          "Minutes 2–5: Find the request, deadline, and decision. Make each one explicit and check names, dates, and numbers against the source.",
+          "Minutes 5–9: Read aloud or listen once. Mark only the places where you stumble or hear a missing or repeated word.",
+          "Minutes 9–12: Search your personal error list, check links and attachments, and read the greeting and sign-off one last time."
+        ],
+        "paragraphsAfterBullets": [
+          "The timer is a boundary, not a quality guarantee. A legal filing, public safety instruction, important application, or high-stakes report may need more time and another qualified reader. For an everyday email, this routine is a useful last look—not a promise that no typo can ever escape."
+        ]
+      },
+      {
+        "heading": "Know when another reader is worth asking",
+        "paragraphs": [
+          "You can improve your own proofreading, but familiarity is real. If the document will have serious consequences, ask a person who understands the subject to check the important facts and a fresh reader to tell you where the instructions are unclear. Give them a specific question—“Can you find the deadline and tell me what action you would take?”—rather than the impossible assignment “Find everything wrong.”",
+          "For a routine message, four focused passes are usually more useful than ten anxious rereads. You are not trying to make the draft immune to every error. You are making it easier for a real person to understand what you mean, do what you ask, and trust the details that matter."
+        ]
+      },
+      {
+        "heading": "About the author",
+        "paragraphs": [
+          "Written by the founder of TextToools. I build privacy-respecting text tools because I believe your text should not have to leave your browser."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Proofreading: Where Do I Begin?",
+        "publisher": "Purdue Online Writing Lab",
+        "url": "https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/index.html"
+      },
+      {
+        "title": "Editing & Proofreading",
+        "publisher": "Purdue Online Writing Lab",
+        "url": "https://owl.purdue.edu/owl/graduate_writing/graduate_writing_topics/graduate_writing_topics_editing_proofreading_new.html"
+      },
+      {
+        "title": "Editing Checklist",
+        "publisher": "George Mason University Writing Center",
+        "url": "https://writingcenter.gmu.edu/writing-resources/writing-as-process/editing-checklist"
+      }
+    ]
+  },
+  {
     "slug": "how-to-write-an-email-newsletter",
     "published": "2027-01-01",
     "locales": ["en", "es"],
